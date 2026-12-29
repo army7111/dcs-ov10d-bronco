@@ -27,7 +27,7 @@ SPRING = 3400
 SPRING_SIDE = { ["S+"] = 1, ["S-"] = -1, S3 = -1 }      -- tipo -> verso del lato col secondo comando
 
 controls = {
-	-- Avviamento, elettrico (CK-02..05)
+	-- Avviamento, elettrico
 	{ 200, "AIR_START_L", "SYS", "T3", 0, 0, "AIR START switch LEFT: ON / AUTO / CRANK" },
 	{ 201, "AIR_START_R", "SYS", "T3", 0, 0, "AIR START switch RIGHT: ON / AUTO / CRANK" },
 	{ 202, "START_L", "SYS", "S+", 0, 0, "START switch LEFT: START / RUN / ABORT" },
@@ -38,7 +38,7 @@ controls = {
 	{ 207, "GEN_R", "SYS", "S3", 0, 0, "GENERATOR switch RIGHT: RESET / NORM / TRIP" },
 	{ 208, "GUARD_AIR_L", "SYS", "T2", 0, 0, "AIR START guard LEFT" },
 	{ 209, "GUARD_AIR_R", "SYS", "T2", 0, 0, "AIR START guard RIGHT" },
-	-- Leve, carrello, flap, trim (CK-06)
+	-- Leve, carrello, flap, trim
 	{ 130, "GEAR", "SYS", "T2", 1, 1, "LANDING GEAR handle: UP / DOWN", air = 0, speed = 2, rear = true, flip = true },
 	{ 136, "COND_L", "SYS", "R", 1/3, 1, "CONDITION lever LEFT: T.O./LAND / NORMAL FLIGHT / FUEL SHUT-OFF / FEATHER", n = 4, step = 1/3 },
 	{ 137, "COND_R", "SYS", "R", 1/3, 1, "CONDITION lever RIGHT: T.O./LAND / NORMAL FLIGHT / FUEL SHUT-OFF / FEATHER", n = 4, step = 1/3 },
@@ -55,7 +55,7 @@ controls = {
 	-- barra nascondibile, clic sulla barra: 0 visibile, 1 nascosta (come "Hide Stick toggle" dei moduli ED); la geometria la nasconde l'EDM
 	{ 590, "STICK_HIDE_F", "SYS", "T2", 0, 0, "Control stick FRONT: HIDE / SHOW" },
 	{ 591, "STICK_HIDE_R", "SYS", "T2", 0, 0, "Control stick REAR: HIDE / SHOW" },
-	-- Carburante (CK-07)
+	-- Carburante
 	{ 223, "XFER_L", "SYS", "T2", 0, 1, "EXT FUEL TRANS switch LEFT: ON / OFF" },
 	{ 224, "XFER_C", "SYS", "T2", 0, 1, "EXT FUEL TRANS switch CENTER: ON / OFF" },
 	{ 225, "XFER_R", "SYS", "T2", 0, 1, "EXT FUEL TRANS switch RIGHT: ON / OFF" },
@@ -72,7 +72,7 @@ controls = {
 	{ 425, "RALT_TEST", "SYS", "B", 0, 0, "RADAR ALTIMETER knob: PUSH TO TEST", no_model = true },      -- sullo stesso connettore del 344: clickable_defs.lua
 	{ 298, "BARO", "NAV", "E", 0, 0, "ALTIMETER setting knob", rear = true },
 	{ 300, "G_RESET", "SYS", "B", 0, 0, "ACCELEROMETER reset button" },
-	-- Armamento (CK-08), sensore lato pilota (CK-11)
+	-- Armamento, sensore lato pilota
 	{ 233, "MASTER_ARM", "WPN", "T2", 0, 0, "MSTR ARM switch: ON / OFF" },
 	{ 234, "LASER_ENABLE", "FLIR", "T2", 0, 0, "LASER ENABLE switch: ON / OFF" },
 	{ 235, "FLIR_CMD", "FLIR", "T3", -1, -1, "FLR CMD switch: NARROW / WIDE / OPERATOR" },
@@ -88,7 +88,7 @@ controls = {
 	{ 245, "STA_RW", "WPN", "T3", 0, 0, "STATION switch RIGHT WING: FIRE / SAFE / DROP" },
 	{ 246, "EMER_REL", "WPN", "B", 0, 0, "STORES EMER REL button (all stations, airborne only)" },
 	{ 247, "EMER_JETT", "WPN", "P", 0, 0, "EMER ST JETT handle (stations 1, 2, 4, 5)" },
-	-- Luci (CK-12, CK-13)
+	-- Luci
 	{ 214, "EXT_MASTER", "SYS", "T3", -1, 0, "EXT LTS MASTER switch: EXT LTS & LDG LTS / EXT LTS / OFF" },
 	{ 252, "ANTI_COLL", "SYS", "T2", 0, 1, "ANTI COLLISION lights switch: ON / OFF" },
 	{ 253, "FORM", "SYS", "T3", 0, 0, "FORM lights switch: BRT / OFF / DIM" },
@@ -103,7 +103,7 @@ controls = {
 	{ 338, "R_CONSOLES", "SYS", "K", 0, 0, "Observer CONSOLE PANEL lights knob" },
 	{ 339, "R_INSTR", "SYS", "K", 0, 0, "Observer INST PANEL lights knob" },
 	{ 288, "R_LTS_TEST", "SYS", "B", 0, 0, "Observer WARN LTS TEST switch" },
-	-- Visore di mira (CPT-01)
+	-- Visore di mira
 	{ 355, "SIGHT_DEPR", "SYS", "K", 0, 0, "GUNSIGHT MIL DEPRESSION knob" },
 	{ 356, "SIGHT_BRT", "SYS", "K", 0, .7, "GUNSIGHT brightness knob" },
 	{ 357, "SIGHT_FIL", "SYS", "T2", 1, 1, "GUNSIGHT FILAMENT switch: NO.1 / NO.2 (no function)" },
@@ -114,7 +114,7 @@ controls = {
 	{ 363, "CM_JMR", "CM", "R", 0, 0, "ALE-39 JMR mode switch: O / S / P / R (no function)", n = 4, step = 1/3 },
 	{ 364, "CM_INIT_F", "CM", "B", 0, 0, "INITIATE switch: FLARE", rear = true },
 	{ 365, "CM_INIT_CJ", "CM", "S3", 0, 0, "INITIATE switch: CHF / JMR", rear = true },
-	-- Posto dietro, sensore (CK-11)
+	-- Posto dietro, sensore
 	{ 270, "FLIR_MODE", "FLIR", "R", 0, 1/5, "FLIR MODE selector: OFF / STBY / MAN TRK / CPTR TRK / POS / FWD", n = 6, step = 1/5 },
 	{ 271, "FLIR_FOV", "FLIR", "T2", 1, 1, "FLIR FOV switch: WIDE / NAR" },
 	{ 272, "FLIR_POL", "FLIR", "T2", 1, 1, "FLIR POL switch: WHT HOT / BLK HOT" },
@@ -142,7 +142,7 @@ controls = {
 	{ 326, "CODE_2", "FLIR", "R", 6/10, 6/10, "LRD CODE digit 2", n = 10, step = 1/10 },
 	{ 327, "CODE_3", "FLIR", "R", 8/10, 8/10, "LRD CODE digit 3", n = 10, step = 1/10 },
 	{ 328, "CODE_4", "FLIR", "R", 8/10, 8/10, "LRD CODE digit 4", n = 10, step = 1/10 },
-	-- TACAN e UHF (CK-10)
+	-- TACAN e UHF
 	{ 307, "TCN_TENS", "NAV", "R", 0, 0, "TACAN CHAN knob: tens", n = 13, step = 1/12 },
 	{ 308, "TCN_UNITS", "NAV", "R", 1/10, 1/10, "TACAN CHAN knob: units", n = 10, step = 1/10 },
 	{ 309, "TCN_FUNC", "NAV", "R", 0, 2/3, "TACAN function knob: OFF / REC / T/R / A/A", n = 4, step = 1/3 },
@@ -226,7 +226,7 @@ controls = {
 	{ 586, "IFF_ANT", "NAV", "T3", 0, 0, "IFF ANT SEL switch: TOP / BOTH / BOTTOM (no function)" },
 	{ 587, "IFF_EMER_G", "NAV", "T2", 0, 0, "Observer EMERGENCY IFF switch guard" },
 	{ 588, "IFF_EMER", "NAV", "T2", 0, 0, "Observer EMERGENCY IFF switch: ON / NORMAL" },
-	-- Minori (CK-15): per ultimi. "nf" = nessuna funzione, l'hint finisce con "(no function)"
+	-- Minori: per ultimi. "nf" = nessuna funzione, l'hint finisce con "(no function)"
 	{ 248, "AM_SEL", "SYS", "T2", 1, 1, "AM SEL switch: NO.1 GEN / NO.2 GEN" },
 	{ 249, "BLEED_L", "SYS", "T2", 1, 1, "BLEED AIR switch LEFT: NORM / EMERG OFF", flip = true },
 	{ 250, "BLEED_R", "SYS", "T2", 1, 1, "BLEED AIR switch RIGHT: NORM / EMERG OFF", flip = true },

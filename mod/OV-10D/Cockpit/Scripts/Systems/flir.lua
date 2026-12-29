@@ -20,7 +20,7 @@
 --     tutto spento. GYRO = giroscopio MD-1, che da' beccheggio e rollio al sensore [1-33]: CPTRTRK non compensa piu' le manovre [STIMA].
 --   * PORTELLONE SMONTATO (lanci): tutto spento. Convertitore, inseguitore e fusibili stanno nel portellone [8-7, 1-25, 1-27] e i cavi si ripongono [TACMAN 10-98]; lo schermo lo scrive.
 --   * AIUTI NOSTRI, non dell'apparato: sullo schermo il modo in corso (o PILOT) e, finche' il sensore si raffredda, NOT TIMED OUT col tempo che manca; a MODE su
---     STBY lo schermo davanti dice come accenderlo [richiesta del pilota, 28/12/2026]. Nel manuale il modo si legge sui pannelli e il tempo non si vede.
+--     STBY lo schermo davanti dice come accenderlo (aiuto della mod). Nel manuale vero il modo si legge sui pannelli e il tempo non si vede.
 --   * CONTRAST e CTRS schiariscono o scuriscono la sola immagine, su fondo nero: la DLL riprende un quadro solo per i due posti, e il livello del nero non cambia.
 dofile(LockOn_Options.script_path .. "command_defs.lua")
 dofile(LockOn_Options.script_path .. "Systems/switches.lua")

@@ -2,7 +2,6 @@
 
 Unica fonte dei numeri condivisi. Chi ha bisogno di un numero nuovo lo aggiunge **in fondo, nella sezione della propria catena**
 (cap. 9), con una modifica mirata; i numeri gia' scritti non si cambiano.
-Le sigle CK-, CPT-, EXT-, FM-, DCS- nei titoli e nei commenti sono vecchi numeri di lavoro: non rimandano a niente.
 
 Sigle: `R` = `<DCS>`, la cartella del gioco; `A4` = mod A-4E-C installata (solo come esempio di meccanismo); [1-37] = pagina del NATOPS
 NAVAIR 01-OV10D-1. **STIMA** = valore non trovato in una fonte. **DA PROVARE** = si vede solo in DCS.
@@ -65,7 +64,7 @@ Dispositivi (`devices.lua`, mai rinumerare; i nuovi in coda):
 | 7-9 | ELECTRIC_SYSTEM, INTERCOM, UHF_RADIO | | | riservati alla radio vera (cap. 8), dietro un interruttore, per ultimi |
 
 I sei numeri si scrivono tutti subito in `devices.lua`; il `creators[...]` si aggiunge quando il file esiste. **Niente `devices.KNEEBOARD`**: i
-tasti comuni di DCS usano il valore predefinito 100. Il dispositivo LIGHTS di CK-02 non si fa: inoltra SYSTEMS, calcola la DLL.
+tasti comuni di DCS usano il valore predefinito 100. Un dispositivo LIGHTS non si fa: inoltra SYSTEMS, calcola la DLL.
 
 ## 2. Argomenti del modello esterno
 
@@ -130,7 +129,7 @@ Per ogni comando con argomento `N` e sigla `ID`: comando = **3000 + N**, connett
 perche' DCS ritrova l'elemento dal comando e applica i limiti della prima azione che lo porta: con un comando solo il clic destro su START si fermava a 0 (volo del 28/12/2026; causa dedotta, DA PROVARE). Il dispositivo accetta i due numeri; tasti e pulsanti usano 3000 + N. Il gemello posteriore usa lo stesso argomento e lo stesso comando, con connettore `PNT_NR`.
 Che due elementi con lo stesso comando si muovano insieme e che `performClickableAction` scelga quello giusto e' DA PROVARE: la funzione resta salva perche' il parametro si pubblica comunque.
 Leva a quattro vie (216/217 e 364/365): due scatole **separate** sulla stessa leva, `PNT_216` e `PNT_364` in punta, `PNT_217` e `PNT_365` alla base; se si sovrappongono il clic e' ambiguo.
-Il connettore e' figlio dell'oggetto mobile, con scala propria (mai 1); mezza misura o misura intera: DA PROVARE con CK-14.
+Il connettore e' figlio dell'oggetto mobile, con scala propria (mai 1); mezza misura o misura intera: DA PROVARE.
 
 | Tipo | Elemento | `arg_lim` |
 |---|---|---|
@@ -152,7 +151,7 @@ Dispositivi: SYS = SYSTEMS, NAV = NAVCOM, WPN = WEAPON_SYSTEM, CM = COUNTERMEASU
 ### 3.2 Comandi cliccabili
 
 
-**Avviamento, elettrico (CK-02..05)**
+**Avviamento, elettrico**
 
 | Arg | ID | Disp. | Com. | Tipo | Posizioni | Freddo | Caldo |
 |---|---|---|---|---|---|---|---|
@@ -167,7 +166,7 @@ Dispositivi: SYS = SYSTEMS, NAV = NAVCOM, WPN = WEAPON_SYSTEM, CM = COUNTERMEASU
 | 208 | GUARD_AIR_L | SYS | 3208 | G | 0 chiusa, 1 aperta (0..90 gradi) | 0 | 0 |
 | 209 | GUARD_AIR_R | SYS | 3209 | G | come 208 | 0 | 0 |
 
-**Leve, carrello, flap, trim (CK-06)**
+**Leve, carrello, flap, trim**
 
 | Arg | ID | Disp. | Com. | Tipo | Posizioni | Freddo | Caldo |
 |---|---|---|---|---|---|---|---|
@@ -187,7 +186,7 @@ Dispositivi: SYS = SYSTEMS, NAV = NAVCOM, WPN = WEAPON_SYSTEM, CM = COUNTERMEASU
 | 590 | STICK_HIDE_F | SYS | 3590 | T2 | barra davanti: 0 visibile, 1 nascosta (visibilita' nell'EDM). `PNT_590` sta dove si clicca la barra e **non** si nasconde con lei; l'argomento non lo muove | 0 | 0 |
 | 591 | STICK_HIDE_R | SYS | 3591 | T2 | come 590, barra dietro, `PNT_591` | 0 | 0 |
 
-**Carburante (CK-07)**
+**Carburante**
 
 | Arg | ID | Disp. | Com. | Tipo | Posizioni | Freddo | Caldo |
 |---|---|---|---|---|---|---|---|
@@ -212,7 +211,7 @@ Dispositivi: SYS = SYSTEMS, NAV = NAVCOM, WPN = WEAPON_SYSTEM, CM = COUNTERMEASU
 | 298 | BARO | NAV | 3298 | E | il comando porta un incremento v: pressione + v/.05*.01 inHg (gain .05), limiti 28.10..31.00; dietro PNT_298R, stesso comando (una sola regolazione, dichiarato) | 29.92 | 29.92 |
 | 300 | G_RESET | SYS | 3300 | B | 1 premuto | 0 | 0 |
 
-**Armamento (CK-08), sensore lato pilota (CK-11)**
+**Armamento, sensore lato pilota**
 
 | Arg | ID | Disp. | Com. | Tipo | Posizioni | Freddo | Caldo |
 |---|---|---|---|---|---|---|---|
@@ -232,7 +231,7 @@ Dispositivi: SYS = SYSTEMS, NAV = NAVCOM, WPN = WEAPON_SYSTEM, CM = COUNTERMEASU
 | 246 | EMER_REL | WPN | 3246 | B | STORES EMER REL, 1 premuto | 0 | 0 |
 | 247 | EMER_JETT | WPN | 3247 | P | EMER ST JETT, corsa 0.076 m [8-4]. Oggetto `Emer_jettison` | 0 | 0 |
 
-**Luci (CK-12, CK-13)**
+**Luci**
 
 | Arg | ID | Disp. | Com. | Tipo | Posizioni | Freddo | Caldo |
 |---|---|---|---|---|---|---|---|
@@ -251,7 +250,7 @@ Dispositivi: SYS = SYSTEMS, NAV = NAVCOM, WPN = WEAPON_SYSTEM, CM = COUNTERMEASU
 | 339 | R_INSTR | SYS | 3339 | K | posto dietro, INST PANEL | 0 | 0 |
 | 288 | R_LTS_TEST | SYS | 3288 | B | WARN LTS TEST posteriore | 0 | 0 |
 
-**Visore di mira (CPT-01)**
+**Visore di mira**
 
 | Arg | ID | Disp. | Com. | Tipo | Posizioni | Freddo | Caldo |
 |---|---|---|---|---|---|---|---|
@@ -270,7 +269,7 @@ Dispositivi: SYS = SYSTEMS, NAV = NAVCOM, WPN = WEAPON_SYSTEM, CM = COUNTERMEASU
 | 364 | CM_INIT_F | CM | 3364 | B | INITIATE FLARE (in alto); Empty esterno, asse 0; dietro PNT_364R | 0 | 0 |
 | 365 | CM_INIT_CJ | CM | 3365 | S3 | -1 CHF, +1 JMR; leva figlia di 364, asse 1; dietro PNT_365R | 0 | 0 |
 
-**Posto dietro, sensore (CK-11)**
+**Posto dietro, sensore**
 
 | Arg | ID | Disp. | Com. | Tipo | Posizioni | Freddo | Caldo |
 |---|---|---|---|---|---|---|---|
@@ -302,7 +301,7 @@ Dispositivi: SYS = SYSTEMS, NAV = NAVCOM, WPN = WEAPON_SYSTEM, CM = COUNTERMEASU
 | 327 | CODE_3 | FLIR | 3327 | R10 | passo .1 | .8 | .8 |
 | 328 | CODE_4 | FLIR | 3328 | R10 | passo .1 | .8 | .8 |
 
-**TACAN e UHF (CK-10)**
+**TACAN e UHF**
 
 | Arg | ID | Disp. | Com. | Tipo | Posizioni | Freddo | Caldo |
 |---|---|---|---|---|---|---|---|
@@ -319,7 +318,7 @@ Dispositivi: SYS = SYSTEMS, NAV = NAVCOM, WPN = WEAPON_SYSTEM, CM = COUNTERMEASU
 | 323 | UHF_VOL | NAV | 3323 | K | 0..1 | .5 | .5 |
 | 324 | UHF_SQ | NAV | 3324 | T2 | 1 ON, 0 OFF | 0 | 0 |
 
-**Minori (CK-15): per ultimi. "nf" = nessuna funzione, l'hint finisce con "(no function)"**
+**Minori: per ultimi. "nf" = nessuna funzione, l'hint finisce con "(no function)"**
 
 | Arg | ID | Disp. | Com. | Tipo | Posizioni | Freddo | Caldo |
 |---|---|---|---|---|---|---|---|
@@ -347,51 +346,51 @@ Eccezione: `BARO` pubblica `OV10_BARO` in inHg e non `OV10_SW_BARO`.
 
 ### 3.3 Strumenti e luci nuovi (`gauge()` in `mainpanel_init.lua`)
 
-| Arg | Parametro | Campo | Scrive | Significato | Voce |
-|---|---|---|---|---|---|
-| 38, 87 | OV10_DOOR_FR, _FL | 0..0.9 | DLL | porte davanti, destra e sinistra: stessi numeri e valori dell'esterno | EXT-07 |
-| 426, 427 | OV10_DOOR_RR, _RL | 0..0.9 | DLL | porte dietro, destra e sinistra | EXT-07 |
-| 108 | OV10_VOLT | 0..1 | DLL | voltmetro, V/30 (barra primaria) | CK-09 |
-| 109 | OV10_AMP | 0..1 | DLL | amperometro, 0..400 A (scala STIMA), generatore scelto da AM_SEL | CK-09 |
-| 116 | OV10_OAT | 0..1 | DLL | aria esterna, (T+70)/110, T in C | CK-09 |
-| 117 | OV10_GMAX | 0..1 | DLL | lancetta massima, (g+4)/14 | CK-09 |
-| 122 | OV10_BDHI_1 | 0..1 | NAV | lancetta 1 (ADF), relativa alla prua, 0..360 | CK-10 |
-| 123 | OV10_BDHI_2 | 0..1 | NAV | lancetta 2 (TACAN), relativa | CK-10 |
-| 124 | OV10_CLK_H | 0..1 | NAV | ore (la lancetta esiste gia') | CK-09 |
-| 125 | OV10_CLK_M | 0..1 | NAV | minuti (esiste gia') | CK-09 |
-| 127 | OV10_GMIN | 0..1 | DLL | lancetta minima | CK-09 |
-| 131 | OV10_BDHI_FLAG | 0..1 | NAV | 1 = distanza valida, bandierina scostata | CK-10 |
-| 142 | OV10_NWS | 0..1 | DLL | pulsante STEER dell'impugnatura (`Grip_nws`, esiste gia') | CK-06 |
-| 290-293 | OV10_BARO_D1..D4 | 0..1 | NAV | tamburi della pressione, dalla cifra piu' alta. Servono entrambi i posti | CK-09 |
-| 301-303 | OV10_DME_1..3 | 0..1 | NAV | distanza TACAN, centinaia, decine, unita' (nmi) | CK-10 |
-| 304-306 | OV10_TCN_D1..D3 | 0..1 | NAV | canale, centinaia, decine, unita' | CK-10 |
-| 311-315 | OV10_UHF_D1..D5 | 0..1 | NAV | frequenza, 5 cifre | CK-10 |
-| 320 | OV10_UHF_CH | 0..1 | NAV | finestrella del canale preselezionato, (n-1)/19 | CK-10 |
-| 330 | OV10_LT_CONS | 0..1 | DLL | EMISSIVE: console davanti | CK-12 |
-| 331 | OV10_LT_INST | 0..1 | DLL | EMISSIVE: strumenti motore e scritte | CK-12 |
-| 332 | OV10_LT_FLT | 0..1 | DLL | EMISSIVE: strumenti di volo | CK-12 |
-| 333 | OV10_LT_FLOOD | 0..1 | DLL | LIGHT_POWER: riflettori rossi | CK-12 |
-| 334 | OV10_LT_HIGH | 0..1 | DLL | LIGHT_POWER: luci bianche | CK-12 |
-| 335 | OV10_LT_RCONS | 0..1 | DLL | EMISSIVE: console dietro, FLIR, laser | CK-12 |
-| 336 | OV10_LT_RINST | 0..1 | DLL | EMISSIVE: strumenti dietro | CK-12 |
-| 340 | OV10_IDX_SLOW | 0..1 | DLL | indicatore d'avvicinamento, lampada alta (ordine STIMA) | CK-09 |
-| 341 | OV10_IDX_ON | 0..1 | DLL | lampada centrale | CK-09 |
-| 342 | OV10_IDX_FAST | 0..1 | DLL | lampada bassa | CK-09 |
-| 345 | OV10_RALT_BUG | 0..1 | DLL | indice della quota minima, stessa scala dell'arg 107 | CK-15 |
-| 351-353 | OV10_MILS_1..3 | 0..1 | FLIR | contatore MILS posteriore | CK-11 |
+| Arg | Parametro | Campo | Scrive | Significato |
+|---|---|---|---|---|
+| 38, 87 | OV10_DOOR_FR, _FL | 0..0.9 | DLL | porte davanti, destra e sinistra: stessi numeri e valori dell'esterno |
+| 426, 427 | OV10_DOOR_RR, _RL | 0..0.9 | DLL | porte dietro, destra e sinistra |
+| 108 | OV10_VOLT | 0..1 | DLL | voltmetro, V/30 (barra primaria) |
+| 109 | OV10_AMP | 0..1 | DLL | amperometro, 0..400 A (scala STIMA), generatore scelto da AM_SEL |
+| 116 | OV10_OAT | 0..1 | DLL | aria esterna, (T+70)/110, T in C |
+| 117 | OV10_GMAX | 0..1 | DLL | lancetta massima, (g+4)/14 |
+| 122 | OV10_BDHI_1 | 0..1 | NAV | lancetta 1 (ADF), relativa alla prua, 0..360 |
+| 123 | OV10_BDHI_2 | 0..1 | NAV | lancetta 2 (TACAN), relativa |
+| 124 | OV10_CLK_H | 0..1 | NAV | ore (la lancetta esiste gia') |
+| 125 | OV10_CLK_M | 0..1 | NAV | minuti (esiste gia') |
+| 127 | OV10_GMIN | 0..1 | DLL | lancetta minima |
+| 131 | OV10_BDHI_FLAG | 0..1 | NAV | 1 = distanza valida, bandierina scostata |
+| 142 | OV10_NWS | 0..1 | DLL | pulsante STEER dell'impugnatura (`Grip_nws`, esiste gia') |
+| 290-293 | OV10_BARO_D1..D4 | 0..1 | NAV | tamburi della pressione, dalla cifra piu' alta. Servono entrambi i posti |
+| 301-303 | OV10_DME_1..3 | 0..1 | NAV | distanza TACAN, centinaia, decine, unita' (nmi) |
+| 304-306 | OV10_TCN_D1..D3 | 0..1 | NAV | canale, centinaia, decine, unita' |
+| 311-315 | OV10_UHF_D1..D5 | 0..1 | NAV | frequenza, 5 cifre |
+| 320 | OV10_UHF_CH | 0..1 | NAV | finestrella del canale preselezionato, (n-1)/19 |
+| 330 | OV10_LT_CONS | 0..1 | DLL | EMISSIVE: console davanti |
+| 331 | OV10_LT_INST | 0..1 | DLL | EMISSIVE: strumenti motore e scritte |
+| 332 | OV10_LT_FLT | 0..1 | DLL | EMISSIVE: strumenti di volo |
+| 333 | OV10_LT_FLOOD | 0..1 | DLL | LIGHT_POWER: riflettori rossi |
+| 334 | OV10_LT_HIGH | 0..1 | DLL | LIGHT_POWER: luci bianche |
+| 335 | OV10_LT_RCONS | 0..1 | DLL | EMISSIVE: console dietro, FLIR, laser |
+| 336 | OV10_LT_RINST | 0..1 | DLL | EMISSIVE: strumenti dietro |
+| 340 | OV10_IDX_SLOW | 0..1 | DLL | indicatore d'avvicinamento, lampada alta (ordine STIMA) |
+| 341 | OV10_IDX_ON | 0..1 | DLL | lampada centrale |
+| 342 | OV10_IDX_FAST | 0..1 | DLL | lampada bassa |
+| 345 | OV10_RALT_BUG | 0..1 | DLL | indice della quota minima, stessa scala dell'arg 107 |
+| 351-353 | OV10_MILS_1..3 | 0..1 | FLIR | contatore MILS posteriore |
 | 409 | OV10_COMP_ANN | -1..1 | DLL | annunciatore della bussola: +1 = indice sul +, la rosa segna troppo. Serve l'EDM con la parte mobile (blender/scripts/cockpit_controls.py, `ringlet`) | bussola |
-| 384 | OV10_SLIP | -1..1 | DLL | palline dello sbandamento (cruscotto, mirino, posto dietro): +1 = a destra, 14 gradi di verticale apparente | CPT-01 |
-| 354 | OV10_STBY_COMP | 0..1 | DLL | rosa della bussola di riserva, prua magnetica 0..360, cogli errori di virata e d'accelerazione | CPT-01 |
-| 366-371 | OV10_CM_D1..D6 | 0..1 | CM | PAYLOADS REMAINING: CHF, FLR, JMR, due cifre ciascuno | EXT-08 |
-| 378 | OV10_ADI_FLAG | 0..1 | DLL | bandierina OFF dell'orizzonte, 1 = visibile | CK-04 |
-| 379 | OV10_RALT_FLAG | 0..1 | DLL | bandierina del radar altimetro, 1 = visibile | CK-15 |
-| 380 | OV10_AOA_FLAG | 0..1 | DLL | bandierina dell'indicatore AOA, 1 = visibile | CK-09 |
-| 381 | OV10_L_RALT | 0..1 | DLL | EMISSIVE: spia LOW del radar altimetro | CK-15 |
-| 382 | OV10_LT_SCOMP | 0..1 | DLL | EMISSIVE: luce rossa della bussola di riserva, da STBY_COMP (260) [1-37] | CPT-01 |
-| 388-395 | OV10_L_NOTRDY, _COOL, _RCVR, _OTEMP, _SERVO, _PSFAIL, _BIT, _SYSGO | 0..1 | FLIR | EMISSIVE: spie del pannello FLIR [8-9, 8-10] | CK-11 |
-| 396 | OV10_L_LRDF | 0..1 | FLIR | EMISSIVE: LRD FAIL del pannello laser [8-13] | CK-11 |
-| 397-404 | OV10_L_DES, _LOWP, _CODEF, _RNGF, _TST, _TOFF, _TON, _TGO | 0..1 | FLIR | EMISSIVE: LRD CODE GENERATOR [8-15] | CK-11 |
-| 405, 406 | OV10_L_STAT, OV10_L_STAT_P | 0..1 | FLIR | EMISSIVE: STATUS verde dello schermo dell'osservatore e del pilota [8-10, 8-12] | CK-11 |
+| 384 | OV10_SLIP | -1..1 | DLL | palline dello sbandamento (cruscotto, mirino, posto dietro): +1 = a destra, 14 gradi di verticale apparente |
+| 354 | OV10_STBY_COMP | 0..1 | DLL | rosa della bussola di riserva, prua magnetica 0..360, cogli errori di virata e d'accelerazione |
+| 366-371 | OV10_CM_D1..D6 | 0..1 | CM | PAYLOADS REMAINING: CHF, FLR, JMR, due cifre ciascuno |
+| 378 | OV10_ADI_FLAG | 0..1 | DLL | bandierina OFF dell'orizzonte, 1 = visibile |
+| 379 | OV10_RALT_FLAG | 0..1 | DLL | bandierina del radar altimetro, 1 = visibile |
+| 380 | OV10_AOA_FLAG | 0..1 | DLL | bandierina dell'indicatore AOA, 1 = visibile |
+| 381 | OV10_L_RALT | 0..1 | DLL | EMISSIVE: spia LOW del radar altimetro |
+| 382 | OV10_LT_SCOMP | 0..1 | DLL | EMISSIVE: luce rossa della bussola di riserva, da STBY_COMP (260) [1-37] |
+| 388-395 | OV10_L_NOTRDY, _COOL, _RCVR, _OTEMP, _SERVO, _PSFAIL, _BIT, _SYSGO | 0..1 | FLIR | EMISSIVE: spie del pannello FLIR [8-9, 8-10] |
+| 396 | OV10_L_LRDF | 0..1 | FLIR | EMISSIVE: LRD FAIL del pannello laser [8-13] |
+| 397-404 | OV10_L_DES, _LOWP, _CODEF, _RNGF, _TST, _TOFF, _TON, _TGO | 0..1 | FLIR | EMISSIVE: LRD CODE GENERATOR [8-15] |
+| 405, 406 | OV10_L_STAT, OV10_L_STAT_P | 0..1 | FLIR | EMISSIVE: STATUS verde dello schermo dell'osservatore e del pilota [8-10, 8-12] |
 
 Riservati: 294-297 (altimetro posteriore con regolazione propria, oggi non si fa), 299, 337 (luce di servizio), 372, 373. Primo numero libero: vedi in fondo.
 Connettori senza argomento, solo per le pagine: `PNT_SIGHT_CENTER`, `PNT_SIGHT_DOWN`, `PNT_SIGHT_RIGHT` (visore), piu' i nove `PNT_FLIR_*` e
@@ -404,7 +403,7 @@ Connettori senza argomento, solo per le pagine: `PNT_SIGHT_CENTER`, `PNT_SIGHT_D
 | 100, 101, 102, 179 | OV10_ASI (40..400 kt), ALT100, ALT1000, ALT10K | 0..1 |
 | 103, 104, 105, 106, 107 | OV10_VSI (+-6000 ft/min), ADI_PITCH, ADI_BANK, HSI, RALT | -1..1 le prime tre, poi 0..1 |
 | 110-115 | OV10_TQ_L/R, RPM_L/R (0..120 %), EGT_L/R (0..1200 C) | 0..1 |
-| 118, 119, 120 | OV10_OIL_L/R (0..200 psi), OV10_FUEL (oggi 0..1600 lb; con CK-07 0..1800 lb, STIMA, scala e DLL insieme) | 0..1 |
+| 118, 119, 120 | OV10_OIL_L/R (0..200 psi), OV10_FUEL (oggi 0..1600 lb; previsto 0..1800 lb, STIMA, scala e DLL insieme) | 0..1 |
 | 121, 126, 128, 129, 139 | OV10_TURN, OV10_G ((g+4)/14), OV10_FLAPS, OV10_AOA (0..30 unita'), OV10_TRIM_E | TURN e TRIM_E -1..1 |
 | 132-135, 138 | OV10_STICK_PITCH/ROLL, THROTTLE_L/R, PEDALS (qui si somma il tremito dell'avviso di stallo) | |
 | 140, 141, 143-147 | OV10_TRIGGER, PICKLE, HAT_PITCH, HAT_ROLL, BRAKE_L, BRAKE_R, OV10_FLIR_FIRE | |
@@ -434,7 +433,7 @@ Connettori senza argomento, solo per le pagine: `PNT_SIGHT_CENTER`, `PNT_SIGHT_D
 | iCommand 74, 75, assi 2001-2006, 2101, 2112, 2113 | DLL | DLL |
 | iCommandPlaneEject | DCS; si aggiunge solo l'assegnazione `defaultDeviceAssignmentFor("plane_eject")` | DCS |
 
-### 4.2 Tasti nuovi (sostituiscono i numeri diversi proposti in CK-06, CK-08, CK-13, DCS-03, DCS-09)
+### 4.2 Tasti nuovi
 
 | N. | `Keys.` | Gestore | Effetto |
 |---|---|---|---|
@@ -487,7 +486,7 @@ Connettori senza argomento, solo per le pagine: `PNT_SIGHT_CENTER`, `PNT_SIGHT_D
 | 10116 | StickHide | SYS | nasconde o mostra le due barre -> 590, 591 |
 | 10117 | ReverseToggle | SYS | inversione a scatto: manda alla DLL 10003, alla pressione dopo (o al distacco) 10004. Comando nostro mandato con `dispatch_action`: DA PROVARE in DCS |
 
-Assi (joystick, dispositivo SYSTEMS): **10090** `CondAxis`, **10091** `CondAxisL`, **10092** `CondAxisR`, -1 (avanti) = T.O./LAND, +1 = NORMAL FLIGHT; non arrivano mai a FUEL SHUT-OFF. Assi del FLIR (joystick, dispositivo FLIR): **10114** `FlirSlewAxisH`, + a destra, e **10115** `FlirSlewAxisV`, -1 (avanti) = in su. I dispositivi li ascoltano tutti (`listen_command`) e li leggono solo con `axis_value(comando, valore)` di `switches.lua`: alla DLL arrivano come **dispositivo + 0.25 + x/8**, e cosi' anche alla Lua (dedotto dal volo del 28/12/2026: a levetta ferma la torretta correva a comando pieno, 20 gradi/s; da confermare con le righe `OV-10 ASSE` di dcs.log); un valore entro -1..1 vale com'e'. Primo libero: **10107**, tranne 10110-10117. Il registro degli ingressi della DLL copre 10000-10199. Combinazioni gia' controllate libere (DCS-03): `L` ExtLtsMaster, `S` tenuto
+Assi (joystick, dispositivo SYSTEMS): **10090** `CondAxis`, **10091** `CondAxisL`, **10092** `CondAxisR`, -1 (avanti) = T.O./LAND, +1 = NORMAL FLIGHT; non arrivano mai a FUEL SHUT-OFF. Assi del FLIR (joystick, dispositivo FLIR): **10114** `FlirSlewAxisH`, + a destra, e **10115** `FlirSlewAxisV`, -1 (avanti) = in su. I dispositivi li ascoltano tutti (`listen_command`) e li leggono solo con `axis_value(comando, valore)` di `switches.lua`: alla DLL arrivano come **dispositivo + 0.25 + x/8**, e cosi' anche alla Lua (dedotto dal volo del 28/12/2026: a levetta ferma la torretta correva a comando pieno, 20 gradi/s; da confermare con le righe `OV-10 ASSE` di dcs.log); un valore entro -1..1 vale com'e'. Primo libero: **10107**, tranne 10110-10117. Il registro degli ingressi della DLL copre 10000-10199. Combinazioni gia' controllate libere: `L` ExtLtsMaster, `S` tenuto
 SteerOn/SteerOff, `RCtrl+B` ParkingBrake, `LCtrl+C` Canopy, `LAlt+LShift+L` LTS TEST (oggi `LAlt+L`, in conflitto con la torcia dei tasti comuni).
 Ogni tasto nuovo va in tastiera e joystick. Chi: DCS scrive `Input`, ABITACOLO `command_defs.lua` e i dispositivi, VOLO la DLL.
 Un `Keys.X` assente in `command_defs.lua` diventa nil nei profili: chi arriva per primo fra DCS e ABITACOLO vi copia **l'intera** tabella 4.2.
@@ -561,7 +560,7 @@ La DLL cerca i parametri **per nome e per ID**, una volta sola; se una maniglia 
 
 ## 6. Conflitti fra gli ordini di lavoro: decisione e meta' di ciascuno
 
-**6.1 Luci esterne (DCS-07, EXT-02, CK-13).** ABITACOLO: interruttori 214, 252, 253, 254 e loro tasti. VOLO: calcolo e scrittura di 190-197, 200, 208 in
+**6.1 Luci esterne.** ABITACOLO: interruttori 214, 252, 253, 254 e loro tasti. VOLO: calcolo e scrittura di 190-197, 200, 208 in
 `ed_fm_set_draw_args_v2`. ASPETTO: per ogni lampada tre cose nell'EDM sullo stesso argomento: vetro emissivo, alone (Fake Omni o Fake Spot) e luce vera (Omni o Spot), costruiti
 all'esportazione da `blender/scripts/exterior_lights.py` sui vetri misurati. DCS: `lights_data` solo con `argumentlight` e `argnatostrobelight`, per l'IA. **Rivisto il 28/12**: prima
 era il contrario (niente luci nell'EDM, `omnilight` nel Lua), ma `lights_data` per l'aereo del giocatore non disegna niente e di notte si vedevano solo i vetri, come puntini.
@@ -571,48 +570,48 @@ Le luci vere non fanno ombra: la portata si ferma prima dell'abitacolo. Controll
 Logica [1-35, 1-37, FO-2]: tutto richiede SEC e EXT_MASTER >= 0; faro solo con EXT_MASTER = +1, **senza condizione sul carrello**. Le tre luci d'avvicinamento fanno
 eccezione: barra PRI, carrello giu' e bloccato, WOW 0, accese anche con EXT_MASTER = -1, attenuate quando e' >= 0.
 
-**6.2 Luci interne (CK-12).** Calcola la DLL, non un dispositivo LIGHTS. CONSOLES, INSTRUMENTS e FLT INSTR su MAIN; FLOOD e HIGH INTENSITY su PRI.
+**6.2 Luci interne.** Calcola la DLL, non un dispositivo LIGHTS. CONSOLES, INSTRUMENTS e FLT INSTR su MAIN; FLOOD e HIGH INTENSITY su PRI.
 STBY COMPASS su MAIN (STIMA: FO-2 elenca solo "instrument lights").
 
-**6.3 Tettuccio (DCS-11, EXT-07, CK-15).** Una porta per argomento: 38 e 87 davanti (destra, sinistra), 426 e 427 dietro (destra, sinistra). ASPETTO: geometria esterna; il nome `Canopy` deve restare su un oggetto; le parti nuove si chiamano
+**6.3 Tettuccio.** Una porta per argomento: 38 e 87 davanti (destra, sinistra), 426 e 427 dietro (destra, sinistra). ASPETTO: geometria esterna; il nome `Canopy` deve restare su un oggetto; le parti nuove si chiamano
 `CanopyDoor_*` e vanno in `HIDE_IN_COCKPIT` con l'Empty padre per il 114. VOLO: stato da `Keys.Canopy`, 0..0.9, solo a terra e a bassa velocita', scrive 38 e OV10_CANOPY.
 ABITACOLO: porta interna su 38, se si fa; le maniglie 347-350 aprono ognuna la sua porta. DCS: `Door0` con Open, Close e un Bailout vuoto, `Door1` uguale per il secondo uomo. **Nessuno sgancio del tettuccio**: i sedili
 sfondano i pannelli superiori [1-41]. La spia DOOR OPEN e' il portellone di carico [5-14]: **mai** collegata al tettuccio. Accesa quando il portellone non e' tutto chiuso (`cargo.pos` > 0).
 
-**6.4 Avviamento (FM-11, CK-05).** Una sola macchina a stati nella DLL: struttura di CK-05 corretta, numeri di giri, temperatura e olio da FM-11. VOLO la scrive e la
+**6.4 Avviamento.** Una sola macchina a stati nella DLL: con giri, temperatura e olio. VOLO la scrive e la
 prova; ABITACOLO fa la sequenza da tasto in `systems.lua`, che muove le leve vere: BATTERY 0, START_L, a 10 % COND_L .667, generatore in linea, INST_PWR +1, **attesa di
 `OV10_AMP` < 0.25 (100 A) [3-9]**, oppure di un amperometro fermo entro 1 A/s e sotto 200 A (ricarica del picco finita: deroga STIMA), poi il destro. I giri si leggono da `OV10_RPM_L/R`; "generatore in linea" = `OV10_BUS_MON` a 1 per il sinistro, giri >= 50 % per il destro.
 Prima dell'attesa AM_SEL va a 1 (L), altrimenti si legge l'altro generatore. L'attesa dura al massimo 60 s (STIMA), poi si prosegue: ricarica della batteria e
-FLIR (carichi STIMA di CK-09) possono tenere la corrente sopra 100 A e la sequenza non finirebbe mai. Ogni 5 s un messaggio dice a che punto e' e quanto manca; alla fine, a terra, si chiudono le porte. Dopo l'arresto dei due motori da tasto SYS riporta a freddo travaso, luci, INST PWR e BATTERY [3-16]. Spegnimento: COND a .333 a terra (con OV10_SW_PROPS = 1 fino a eliche ferme), a 0 in volo. Elica in bandiera a terra (OV10_PROP = 2): prima AIR START su CRANK per 4 s. A fine avviamento OV10_SW_PROPS = 1 finche' OV10_PROP lascia 1, piu' 1.5 s: libera i blocchi. Avviamento premuto durante l'arresto: aspetta che l'elica si fermi. ABORT da solo non toglie il carburante principale. In partenza a caldo impostare `lit` = vero.
+FLIR (carichi STIMA) possono tenere la corrente sopra 100 A e la sequenza non finirebbe mai. Ogni 5 s un messaggio dice a che punto e' e quanto manca; alla fine, a terra, si chiudono le porte. Dopo l'arresto dei due motori da tasto SYS riporta a freddo travaso, luci, INST PWR e BATTERY [3-16]. Spegnimento: COND a .333 a terra (con OV10_SW_PROPS = 1 fino a eliche ferme), a 0 in volo. Elica in bandiera a terra (OV10_PROP = 2): prima AIR START su CRANK per 4 s. A fine avviamento OV10_SW_PROPS = 1 finche' OV10_PROP lascia 1, piu' 1.5 s: libera i blocchi. Avviamento premuto durante l'arresto: aspetta che l'elica si fermi. ABORT da solo non toglie il carburante principale. In partenza a caldo impostare `lit` = vero.
 
-**6.5 Sterzo (FM-14, CK-06, DCS-03, DCS-12).** ASPETTO: nodo arg 2. DCS: `arg_wheel_yaw` e tasti. VOLO: `SteerOn/Off`, WHEEL_YAW, SELF_ATTITUDE, OV10_NWS.
+**6.5 Sterzo.** ASPETTO: nodo arg 2. DCS: `arg_wheel_yaw` e tasti. VOLO: `SteerOn/Off`, WHEEL_YAW, SELF_ATTITUDE, OV10_NWS.
 Nascita: `NWS_NEEDS_BUTTON = 0`, sterzo coi pedali fino a 25 kt (sotto 20 riprende); `SteerMode` passa al modo vero (pulsante tenuto, WOW sinistro, PRI). L'effetto di SELF_ATTITUDE e'
 DA PROVARE: per questo il modo vero non e' il predefinito. WHEEL_YAW = 0 con carrello non del tutto giu'.
 
-**6.6 Freno di parcheggio (DCS-03, CK-06).** Pressione intrappolata: maniglia tirata con i pedali premuti (> 0.3, STIMA), freno = max(pedale, intrappolata); la libera un
+**6.6 Freno di parcheggio.** Pressione intrappolata: maniglia tirata con i pedali premuti (> 0.3, STIMA), freno = max(pedale, intrappolata); la libera un
 pedale che, dopo essere stato rilasciato, supera quella pressione [1-33]. Logica DLL, maniglia SYS. Nascita a freddo: inserito.
 
-**6.7 Avviso di stallo (FM-15, DCS-13, CK).** Un solo segnale dalla DLL, `cl_ratio` > 0.90, spento con WOW, barra PRI, attivo anche con WARN LTS: muove 138, `OV10_SHAKER`
+**6.7 Avviso di stallo.** Un solo segnale dalla DLL, `cl_ratio` > 0.90, spento con WOW, barra PRI, attivo anche con WARN LTS: muove 138, `OV10_SHAKER`
 (suono) e lo scuotimento. Il buffet e' un'altra cosa e ha soglie proprie (0.85 a 1 g, 0.57 da 2 g). Nessun secondo calcolo in Lua.
 
-**6.8 Contromisure (DCS-15, EXT-08).** ASPETTO: moduli nelle travi, alla posizione del cap. 7. DCS: `passivCounterm` 60 in tutto, 30/30 (STIMA), `chaff_flare_dispenser`, tasti.
+**6.8 Contromisure.** ASPETTO: moduli nelle travi, alla posizione del cap. 7. DCS: `passivCounterm` 60 in tutto, 30/30 (STIMA), `chaff_flare_dispenser`, tasti.
 ABITACOLO: `countermeasures.lua` con `drop_chaff(1,n)` e `drop_flare(1,n)`, `n` da 0, e i comandi 360-365. Alimentazione PRI [7-17]. FLARE SALVO solo in volo.
 
-**6.9 Mirino (CPT-01).** ABITACOLO: mirino e bussola di riserva **quadrata** nell'EDM interno, tre `PNT_SIGHT_*`, pagina `COLLIMATOR` in MILLYRADIANS, spenta senza `OV10_BUS_MON` [FO-2: gunsight sul MONITOR]. ASPETTO: toglie i pezzi
+**6.9 Mirino.** ABITACOLO: mirino e bussola di riserva **quadrata** nell'EDM interno, tre `PNT_SIGHT_*`, pagina `COLLIMATOR` in MILLYRADIANS, spenta senza `OV10_BUS_MON` [FO-2: gunsight sul MONITOR]. ASPETTO: toglie i pezzi
 `Cp_sight_*` attuali dall'esterno e ne mette uno semplice, nascosto dal 114. Prima i tasti 10080-10083, poi le manopole.
 
-**6.10 Carburante esterno (CK-07, DCS-02).** Interruttori OFF a freddo, ON a caldo (scelta di comodita', dichiarata: il manuale li vuole OFF prima dell'avviamento e
+**6.10 Carburante esterno.** Interruttori OFF a freddo, ON a caldo (scelta di comodita', dichiarata: il manuale li vuole OFF prima dell'avviamento e
 all'atterraggio). Presenza del serbatoio da `OV10_TANK_*`; massa e travaso solo nella DLL.
 
-**6.11 Armamento (CK-08, DCS-09).** `OV10_BUS_ARM` obbligatoria per cannoni e sganci normali. FIRE = razzi, gondole, SUU-25; DROP = qualunque carico, lanciatori vuoti compresi [8-3, 8-4].
+**6.11 Armamento.** `OV10_BUS_ARM` obbligatoria per cannoni e sganci normali. FIRE = razzi, gondole, SUU-25; DROP = qualunque carico, lanciatori vuoti compresi [8-3, 8-4].
 **Quale manuale vale (27/12)**: dove il NATOPS del 1982 e il TACMAN NWP 55-6 del 1992 si contraddicono prevale il 1992, app. A (LAU-10 in fuoco dagli sponsoni, niente LAU-61 sulle ali, AIM-9 con AFC-90, GPU-2/A solo su 2 e 4). Tabella in `reference/carichi_ov10d_1992.md`.
 BOMB ARM su SAFE: la bomba cade inerte; su TAIL si arma solo la CBU-55, Mk 81 e Mk 82 cadono inerti (spoletta nel naso) [TACMAN 1-1, 4-35]. RIPPLE/SINGLE dei lanciatori col comando **10093** `RocketMode`, solo a terra; 40 ms fra i razzi, 95 per il LAU-10. **STORES EMER REL (246)**: tutte e sette, solo in volo, barra BAT.
-**EMER ST JETT (247)**: stazioni 1, 2, 4, 5, meccanica, **anche a terra** e senza corrente: NATOPS [5-14] lo dice esplicitamente e prevale su CK-08 che citava [1-32].
+**EMER ST JETT (247)**: stazioni 1, 2, 4, 5, meccanica, **anche a terra** e senza corrente: NATOPS [5-14] lo dice esplicitamente e prevale su [1-32].
 **Bombe in emergenza (29/12)**, per 246 e 247: armate (`launch_station`, una ogni 0.05 s) solo con `OV10_BUS_ARM` viva e BOMB ARM che le arma, come sopra [TACMAN 1-1, 1-5; NATOPS 8-1]; se no inerti (`emergency_jettison`), come tutti gli altri carichi. Ordine di sgancio:
 6, 7, 1, 5, 2, 4, 3; con una CBU-55 sulla 2 o sulla 4: 6, 7, 1, 5, 3, 2, 4 [NATOPS 1-65, 1-66; STIMA per la Mk 82 e le ali].
 Nella vista di oggi, senza elementi cliccabili, `StationNext` e `StationMode` devono bastare a selezionare le stazioni, `GunsReady` e `BombArm` ad armare.
 
-**6.12 Massa e carrello (DCS-01, DCS-02, DCS-10, poi FM-05, FM-06).** DCS e VOLO consegnano insieme: M_empty 4560 kg; attesi 5315 kg in piazzola. Il carrello (VOLO calcola, ASPETTO
+**6.12 Massa e carrello.** DCS e VOLO consegnano insieme: M_empty 4560 kg; attesi 5315 kg in piazzola. Il carrello (VOLO calcola, ASPETTO
 costruisce, DCS scrive il Lua) si sposta in **una sola consegna** con gli stessi numeri in `gear.py`, `make_collision.py`, `OV-10D.lua`, `Suspension.lua`: x 2.82 e -0.729,
 y = -(1.90 + cedimento) con il cedimento ricalcolato alla massa nuova; corsa della ruota 0.420 m (ruotino) e 0.442 m (principali), non quella dell'ammortizzatore [NR70H-570].
 Assi in `gear.py`: s 2.18 e 5.729. Si aggiorna anche `tools/check_gear.py`. Se manca una parte, non si muove nulla.
@@ -621,14 +620,14 @@ Assi in `gear.py`: s 2.18 e 5.729. Si aggiorna anche `tools/check_gear.py`. Se m
 
 ## 7. Posizioni condivise fra 3D e Lua
 
-Assi: P(s, y, h) del 3D -> DCS x = 5.00 - s, y = h - 1.90, z = -y (sinistra = z negativa). **Il 3D pubblica, il Lua copia**; `tools/check_positions.py` (DCS-19) confronta a 1 cm.
+Assi: P(s, y, h) del 3D -> DCS x = 5.00 - s, y = h - 1.90, z = -y (sinistra = z negativa). **Il 3D pubblica, il Lua copia**; `tools/check_positions.py` confronta a 1 cm.
 "Oggi" = valori gia' coerenti; gli altri si cambiano nella stessa consegna del pezzo 3D.
 
 | Che cosa | DCS {x, y, z} | Pubblica | Stato |
 |---|---|---|---|
 | Cannoni | {1.40, -0.875, -+0.845}, {1.40, -0.820, -+0.725} | ASPETTO, `CONN_Gun_*` | oggi |
 | Stazioni 1-5 | {.020,-1.100,-.90} {.160,-1.050,-.46} {0,-1.040,0} {.160,-1.050,.46} {.020,-1.100,.90} | ASPETTO, `CONN_Pylon_*` | oggi |
-| Stazioni 6, 7 (ali) | {-0.05, 0.05, -+4.216} | ASPETTO, `CONN_WingPylon_*` | nuovo, W.S. 166 (EXT-06); oggi -+3.30 |
+| Stazioni 6, 7 (ali) | {-0.05, 0.05, -+4.216} | ASPETTO, `CONN_WingPylon_*` | nuovo, W.S. 166; oggi -+3.30 |
 | Scarichi | {-0.56, 0.06, -+2.775} | ASPETTO | bocca posteriore del soppressore infrarosso, diametro equivalente 0.264 (`nacelle.py`, NOZZLE) |
 | Luci d'estremita' alare | {0.35, 0.62, -+6.03} | ASPETTO, sul tondo dell'estremita' sopra la linea media | 29/12 [155494 n. 52, 89; +-3 cm] |
 | Luce di coda, **solo deriva sinistra** | {-7.20, 2.37, -2.20} | ASPETTO | nuovo [fig. 1-1 n. 52] |
@@ -643,7 +642,7 @@ Assi: P(s, y, h) del 3D -> DCS x = 5.00 - s, y = h - 1.90, z = -y (sinistra = z 
 **Lanciatori ALE-39, disaccordo risolto misurando** `reference/manuals/natops_ov10d/pages/p015.png` (fig. 1-1 foglio 2, n. 55, trave sinistra). Scala orizzontale 117.6 px/m fra
 piano dell'elica (s 3.80) e luce di coda (s 12.20): griglia dei tubi centrata a s 7.78, larga 0.23 e alta 0.27 m, cornice larga 0.37 m. In altezza la figura non e' in scala con
 il modello, quindi vale la quota **relativa alla trave**: centro al 48 % sotto il dorso, cioe' h 2.21 con le sezioni di `BOOM` (dorso 2.537, ventre 1.862 a s 7.78). Fianco a
-2.20 + 0.27. Ha ragione DCS-15 sulla stazione ed EXT-08 sulla quota. Errore +-0.03 m. Direzione {0, -0.3, -+1} (STIMA).
+2.20 + 0.27. Errore +-0.03 m. Direzione {0, -0.3, -+1} (STIMA).
 
 ## 8. Da non fare, o per ultimo
 
@@ -660,14 +659,14 @@ il modello, quindi vale la quota **relativa alla trave**: centro al 48 % sotto i
 | Coppia e fattore P con segno non provato | no finche' non c'e' una prova | un segno sbagliato rovina il volo di oggi |
 | Radio UHF vera (dispositivi 7-9) | ultima, dietro un interruttore spento | un dispositivo a meta' toglie il menu radio che con `comm.lua` funziona; prima solo cifre e manopole |
 | Ritorno di forza (FFB) | dietro un interruttore spento | il trim conterebbe due volte |
-| Danni strutturali di FM-18, seconda parte | dopo DCS-06 | dipende dalle celle di danno |
+| Danni strutturali, seconda parte | dopo le celle di danno | dipende dalle celle di danno |
 | Portellone di carico, spilli dei sedili, specchi veri | se avanza tempo | nessun effetto sul volo; gli specchi costano una seconda resa |
 | Tergicristallo, RAM AIR, CKPT AIR, IFF, HF, KY-28, ICS, FM, ossigeno | movibili solo dopo tutto il resto, "(no function)" | nessuna simulazione dietro; quelli senza numero in 3.2 restano disegnati |
 | Comandi posteriori 270-287, 325-328, 338, 339 | dopo quelli davanti | oggi il giocatore non puo' sedersi dietro (`OV-10D.lua:146`, `can_be_playable = false`), cambiarlo e' DA PROVARE; FLIR_CMD e LASER_ENABLE bastano al pilota |
 
 ## 9. Regole di consegna e aggiunte
 
-- Ordine: CK-03 (pannelli ridisegnati), CK-01 (oggetti e connettori), CK-02 (Lua). Senza questi tre nessun comando si muove; la DLL puo' nascere prima, provata con `OV10_SW_*` finti.
+- Ordine: pannelli ridisegnati, oggetti e connettori, Lua. Senza questi tre nessun comando si muove; la DLL puo' nascere prima, provata con `OV10_SW_*` finti.
 - `tools/check_clicks.py` deve fallire su: elemento senza connettore e viceversa, scala 1, argomento con `gauge()` e con elemento, comando diverso da 3000 + arg, tasto gestito in due posti,
   numero assente da questo file.
 - Le righe segnate DA PROVARE vanno dette a chi fa le prove in DCS da chi le realizza.
@@ -784,7 +783,7 @@ Modello del 27/12 (`blender/scripts/exterior_parts.py`). Posizioni DCS (x, y, z)
 - 38 porte destre (`CanopyDoor_R_front_open`, `CanopyDoor_R_rear_open`): 0 chiuse, 0.9 = 80 gradi [STIMA], fermo da 0.9 a 1. Stesso argomento nell'EDM
   dell'abitacolo, dove le chiusure `Canopy_lock_*R` seguono la porta. Vetro, telaio e aste hanno il 114; animati sono i vuoti.
 - `external_model_canopy_arg = 38` e il gauge `CANOPY` sono in `mainpanel_init.lua`; 2, 38, 120 e 123 in `net_animation`.
-- **Posizioni finali per il Lua (27/12, dopo EXT-11/12/13)**: nessuna e' cambiata, valgono la tabella del cap. 7 e le righe qui sopra. Rimisurate sul blend:
+- **Posizioni finali per il Lua (27/12)**: nessuna e' cambiata, valgono la tabella del cap. 7 e le righe qui sopra. Rimisurate sul blend:
   cannoni {1.400, -0.820, -/+0.725} e {1.400, -0.875, -/+0.845}, stazioni {0.020, -1.100, -/+0.900} {0.160, -1.050, -/+0.460} {0, -1.040, 0}, ali {-0.050, 0.050, -/+4.216}.
 - 50 e 472: Empty `Crew_front` e `Crew_rear` (visibili -1..0.5), creati da `export_edm.py`; le figure `Pilot_front` e `Pilot_rear` sotto portano il 114.
   In `OV-10D.lua`: `pilot_body_arg` = 50 e 472, e i due numeri in `net_animation` (32 voci, lista piena).
@@ -832,7 +831,7 @@ Modello del 27/12 (`blender/scripts/exterior_parts.py`). Posizioni DCS (x, y, z)
   col peso sulle ruote e sotto 1 m/s. Smontato: **437** = 1, **86** resta a 1 (per DCS il vano e' aperto), DOOR OPEN accesa [STIMA], niente imbardata, scuotimento ne' danni ai flap, limite 300 KIAS [TACMAN 10-99].
   Resistenza, peso e baricentro del portellone: NON TROVATI, quindi nessun effetto. Il 437 nasconde il vuoto `CargoDoor_off` (`export_edm.py`); da `_lod3` (oltre 1000 m) e nelle collisioni il portellone resta.
   Parametri: **OV10_DOOR_OFF** [DLL] 0/1, letto da `flir.lua` (FLIR tutto spento, OV10_FLIR_TAG = 7) e `systems.lua` (avviso); **OV10_PROP_DOOR_OFF** [`systems.lua`] = casella `CargoDoorRemoved`, che la DLL prende
-  anche da `ed_fm_set_property_numeric` se DCS la manda (DA VERIFICARE: righe PROPRIETA' nel registro). `deployable` guarda `CargoBayGates` (86): che DCS lanci dal menu e' DA PROVARE (scenario `l_recon`).
+  anche da `ed_fm_set_property_numeric` se DCS la manda (DA VERIFICARE: righe PROPRIETA' nel registro). `deployable` guarda `CargoBayGates` (86): che DCS lanci dal menu e' DA PROVARE (scenario `l_lancio`).
   Riletto nei file di DCS: il menu (`RadioCommandDialogsPanel.lua:1102-1155`) offre Disembark ogni volta che c'e' una squadra a bordo e chiama `unit:disembarking(id)`; in Lua nessun controllo di portellone,
   quota o velocita', decide il motore. Nel motore il paracadute dei soldati esiste (nomi in `bin/Transport.dll`: `procStartParachuting`, `waParachute`), le condizioni non si leggono. C-130J e CH-47F hanno lo stesso
   `out_door.cargo_generic` con `deployable`; in piu' dichiarano `unit_block` (ingombro di un paracadutista: 0.76 x 0.775 e 0.706 x 0.74 m), che noi abbiamo dal 28/12 (0.50 x 0.38 m, STIMA, DA PROVARE): senza, a terra si imbarca lo stesso, ma se in volo non esce

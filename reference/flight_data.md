@@ -6,7 +6,7 @@ Raccolta di dati pubblici e citabili sul North American Rockwell OV-10A. Ricerca
 
 - Ogni numero ha la sua fonte. Nessun valore è inventato o interpolato.
 - **P** = fonte primaria (manuale di volo, rapporto NASA/DTIC, dati del costruttore, scheda di museo ufficiale). **S** = fonte secondaria (siti, libri divulgativi, manuali di simulatori).
-- "Derivato" = calcolato da me a partire da valori citati; il calcolo è scritto nelle note.
+- "Derivato" = calcolato a partire da valori citati; il calcolo è scritto nelle note.
 - "Lettura da grafico" = valore letto a occhio su un diagramma, quindi approssimato.
 - Raccolta fatta prima di leggere i manuali NATOPS. I dati "da manuale" di questa pagina vengono dalle pagine del manuale reale riprodotte nel manuale AzurPoly (fonte F6): valori letti, nessuna figura copiata. I dati presi dopo dai NATOPS NAVAIR 01-60GCB-1 e 01-OV10D-1 stanno nel codice e in `fm/README.md`, con il numero di pagina, e dove non concordano prevalgono.
 

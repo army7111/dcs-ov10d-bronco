@@ -43,7 +43,7 @@ local function scoppio(a, n, kg)
 end
 -- truppe: sonda dell'imbarco. Le funzioni sono quelle del menu radio di DCS (Config/Common/Descent.lua, RadioCommandDialogsPanel.lua); solo getDescentCapacity e'
 -- documentata per le missioni (wiki Hoggit), le altre possono non esserci: ogni risposta va nel registro. a.fa: "guarda", "imbarca" o "sbarca"
--- Lancio (l_recon): a.quando = { sopra_m, sotto_kt, vs_max } aspetta 3 s di volo livellato a quella quota sul suolo e sotto quella velocita' al suolo, al massimo a.entro secondi;
+-- Lancio (l_lancio): a.quando = { sopra_m, sotto_kt, vs_max } aspetta 3 s di volo livellato a quella quota sul suolo e sotto quella velocita' al suolo, al massimo a.entro secondi;
 -- a.poi = secondi dopo i quali si riguarda. Dopo lo sbarco: "in aria" = oltre 5 m dal suolo e 20 m dall'aereo, "a terra vivi" = sotto 5 m con vita e nessuno piu' a bordo (chi e' a bordo DCS lo tiene a quota zero sotto l'aereo);
 -- "col paracadute" = visti scendere fra 2 e 12 m/s [STIMA] fra due sguardi in aria: chi e' ancora a bordo resta in quota, chi cade senza paracadute va piu' svelto
 local function chiama(o, f, ...)
@@ -107,9 +107,9 @@ local function lancio(a)
 		for _, s in ipairs(a.poi or {}) do timer.scheduleFunction(function() local ok, err = pcall(truppe, { fa = 'guarda', lancio = true }); if not ok then dico('ERRORE', 'truppe', err) end end, nil, t + s) end
 	else timer.scheduleFunction(function() local ok, err = pcall(lancio, a); if not ok then dico('ERRORE', 'lancio', err) end end, nil, t + .5) end
 end
--- ------------------------------------------------------------------ prove del lancio di uomini (l_recon_*)
+-- ------------------------------------------------------------------ prove del lancio di uomini (l_lancio_*)
 -- "segui": ogni 2 s lo stato di ogni uomo; una riga UOMO a ogni cambio e ogni 10 s in aria, alla fine una riga ESITO a testa. "a bordo" lo dice DCS (coalition.getDescentsOnBoard):
--- a bordo il punto dell'uomo resta dove e' salito, a terra e vivo [l_recon, 28/12], percio' la posizione da sola non prova niente
+-- a bordo il punto dell'uomo resta dove e' salito, a terra e vivo [l_lancio, 28/12], percio' la posizione da sola non prova niente
 local function esiste(o) return o and prova(o.isExist, o) end
 local function suolo(p) return prova(land.getHeight, { x = p.x, y = p.z }) or 0 end
 local acqua = { [2] = 'acqua bassa', [3] = 'acqua' }                -- land.SurfaceType
@@ -143,7 +143,7 @@ local function guarda_uomo(k, q, sopra)                             -- k = nome,
 	local w
 	if st == 'in aria' and s.st == 'in aria' and t > s.t then
 		w = (s.p.y - p.y) / (t - s.t); s.max = math.max(s.max, w)
-		if w >= 2 and w <= 12 then s.giu, s.n = s.giu + w, s.n + 1 end      -- discesa da paracadute: STIMA, come in l_recon
+		if w >= 2 and w <= 12 then s.giu, s.n = s.giu + w, s.n + 1 end      -- discesa da paracadute: STIMA, come in l_lancio
 	end
 	if st ~= s.st then
 		if st == 'in aria' then s.uscita, s.t_uscita = p, t end

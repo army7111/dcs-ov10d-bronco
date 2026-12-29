@@ -1,5 +1,5 @@
 {
- "nome": "l_recon_tutto",
+ "nome": "l_lancio_tutto",
  "descr": "Lancio di uomini, tutte le strade in un volo: due squadre e cinque chiamate a due quote sull'aereo del giocatore, piu' C-17A e OV-10D dell'IA col compito di lancio e un CH-47F dell'IA come confronto. Da lanciare con la variante 1",
  "facoltativo": true,
  "partenza": "terra",
@@ -117,7 +117,7 @@
      "disembarking"
     ]
    ],
-   "nota": "stessa chiamata e stessa quota di l_recon, poi con openRamp, poi l'altro soldato"
+   "nota": "stessa chiamata e stessa quota di l_lancio, poi con openRamp, poi l'altro soldato"
   },
   {
    "tipo": "prova_lancio",

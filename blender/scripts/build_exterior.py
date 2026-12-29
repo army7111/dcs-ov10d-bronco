@@ -60,7 +60,7 @@ def P(s, y, h):
     return Vector((ORIGIN_S - s, y, h - ORIGIN_H))
 
 
-# Figure dei piloti: tolte il 15/12 su richiesta (troppo rozze). Rimettere a True quando ci sara' un modello decente.
+# Figure dei piloti: spente, il modello e' troppo rozzo. Rimettere a True quando ce ne sara' uno migliore.
 WITH_PILOTS = False
 WITH_SEAT_MODEL = True                       # sedili LW-3B da blender/import (mount_seat.py)
 WITH_CREW_MODEL = True                       # pilota e osservatore da blender/import (mount_pilot.py)

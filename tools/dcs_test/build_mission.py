@@ -202,9 +202,9 @@ def riserve(s):
                         "".join(f'a_cockpit_perform_clickable_action({d.get("disp", 3)}, {n}, {x:.4g}, ""); ' for n, x, *_ in d["leve"])))
     return out
 
-# ---- prove del lancio di uomini (l_recon_*): squadre in piu' e aerei dell'IA che lanciano, coi campi letti nelle missioni ufficiali e in Scripts/GeneratedTasks/modules/one_plane_airborn_4sq_blue.lua
+# ---- prove del lancio di uomini (l_lancio_*): squadre in piu' e aerei dell'IA che lanciano, coi campi letti nelle missioni ufficiali e in Scripts/GeneratedTasks/modules/one_plane_airborn_4sq_blue.lua
 def lungo_pista(avanti, destra):
-    """punto (nord, est) in metri dalla SOGLIA lungo la prua della pista: la' il terreno e' piano, 5-20 m [telemetria di l_recon, 28/12]"""
+    """punto (nord, est) in metri dalla SOGLIA lungo la prua della pista: la' il terreno e' piano, 5-20 m [telemetria di l_lancio, 28/12]"""
     h = math.radians(PRUA_PISTA); return SOGLIA[0] + avanti * math.cos(h) - destra * math.sin(h), SOGLIA[1] + avanti * math.sin(h) + destra * math.cos(h)
 
 def squadra(q, nome, gid, uid, x, y, prua, sale=None, tardi=False):
@@ -240,7 +240,7 @@ def uomini(s):
     return [dict(gruppo=g, mezzo=m, nomi=[f"{g}{i + 1}" for i in range(n)]) for g, m, n in l]
 
 # ---- poligono di misura delle armi (arm_*): poligono.lua accodato a missione.lua
-TIPI = dict(fanteria="Soldier M4", camion="Ural-375", blindato="BTR-80", carro="T-72B", edificio=dict(type="Small house 1A", shape_name="domik1a", category="Fortifications"))      # nomi letti nelle missioni ufficiali; i primi quattro gia' visti in DCS (l_recon_paracadute, s_mezzi)
+TIPI = dict(fanteria="Soldier M4", camion="Ural-375", blindato="BTR-80", carro="T-72B", edificio=dict(type="Small house 1A", shape_name="domik1a", category="Fortifications"))      # nomi letti nelle missioni ufficiali; i primi quattro gia' visti in DCS (l_lancio_paracadute, s_mezzi)
 def poligono(s):
     """campo "poligono": raggi (m), anello (tipi su ogni raggio), minimo (raggio minimo per tipo), anticipo_s (bersagli posati quanti s prima dell'arrivo), lento (m/s: solo sotto questa velocita'), letture (s),
     mire [{avanti_m, destra_m, reticolo} | {unita}] dalla partenza lungo la prua, riferimento [{t, kg, avanti_m, destra_m, attesa_s, raggi}], senza [numeri dei lanci senza bersagli attorno, per una foto pulita], ripiego (tappeto se i sottomunizionamenti non si vedono), altri (unita' da misurare), cerca (armi vicine all'aereo anche senza S_EVENT_SHOT)"""

@@ -103,7 +103,7 @@ Keys = {
 -- Comandi delle levette (contratto, 3.2 e 4.3): 3000 + argomento dell'abitacolo, scritti per esteso. Vanno al dispositivo indicato in
 -- controls.lua; la DLL non li legge (il valore le arriva dal parametro OV10_SW_<ID>). Il lato a molla di S+, S- e S3 usa 3400 + argomento (SPRING in controls.lua).
 device_commands = {
-	-- Avviamento, elettrico (CK-02..05)
+	-- Avviamento, elettrico
 	AIR_START_L  = 3200,
 	AIR_START_R  = 3201,
 	START_L      = 3202,
@@ -114,7 +114,7 @@ device_commands = {
 	GEN_R        = 3207,
 	GUARD_AIR_L  = 3208,
 	GUARD_AIR_R  = 3209,
-	-- Leve, carrello, flap, trim (CK-06)
+	-- Leve, carrello, flap, trim
 	GEAR         = 3130,
 	COND_L       = 3136,
 	COND_R       = 3137,
@@ -130,7 +130,7 @@ device_commands = {
 	FLAP         = 3222,
 	STICK_HIDE_F = 3590,
 	STICK_HIDE_R = 3591,
-	-- Carburante (CK-07)
+	-- Carburante
 	XFER_L       = 3223,
 	XFER_C       = 3224,
 	XFER_R       = 3225,
@@ -147,7 +147,7 @@ device_commands = {
 	RALT_TEST    = 3425,
 	BARO         = 3298,
 	G_RESET      = 3300,
-	-- Armamento (CK-08), sensore lato pilota (CK-11)
+	-- Armamento, sensore lato pilota
 	MASTER_ARM   = 3233,
 	LASER_ENABLE = 3234,
 	FLIR_CMD     = 3235,
@@ -163,7 +163,7 @@ device_commands = {
 	STA_RW       = 3245,
 	EMER_REL     = 3246,
 	EMER_JETT    = 3247,
-	-- Luci (CK-12, CK-13)
+	-- Luci
 	EXT_MASTER   = 3214,
 	ANTI_COLL    = 3252,
 	FORM         = 3253,
@@ -178,7 +178,7 @@ device_commands = {
 	R_CONSOLES   = 3338,
 	R_INSTR      = 3339,
 	R_LTS_TEST   = 3288,
-	-- Visore di mira (CPT-01)
+	-- Visore di mira
 	SIGHT_DEPR   = 3355,
 	SIGHT_BRT    = 3356,
 	SIGHT_FIL    = 3357,
@@ -189,7 +189,7 @@ device_commands = {
 	CM_JMR       = 3363,
 	CM_INIT_F    = 3364,
 	CM_INIT_CJ   = 3365,
-	-- Posto dietro, sensore (CK-11)
+	-- Posto dietro, sensore
 	FLIR_MODE    = 3270,
 	FLIR_FOV     = 3271,
 	FLIR_POL     = 3272,
@@ -217,7 +217,7 @@ device_commands = {
 	CODE_2       = 3326,
 	CODE_3       = 3327,
 	CODE_4       = 3328,
-	-- TACAN e UHF (CK-10)
+	-- TACAN e UHF
 	TCN_TENS     = 3307,
 	TCN_UNITS    = 3308,
 	TCN_FUNC     = 3309,
@@ -300,7 +300,7 @@ device_commands = {
 	IFF_ANT      = 3586,
 	IFF_EMER_G   = 3587,
 	IFF_EMER     = 3588,
-	-- Minori (CK-15): per ultimi. "nf" = nessuna funzione, l'hint finisce con "(no function)"
+	-- Minori: per ultimi. "nf" = nessuna funzione, l'hint finisce con "(no function)"
 	AM_SEL       = 3248,
 	BLEED_L      = 3249,
 	BLEED_R      = 3250,

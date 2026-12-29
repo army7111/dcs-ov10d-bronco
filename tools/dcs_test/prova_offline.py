@@ -81,13 +81,13 @@ local nave = { getName = function() return 'OV10TEST' end, getTypeName = functio
 W.vita = 1
 -- eiezione FINTA: due uomini, due eventi, poi DCS non da' piu' i dati dell'aereo (come da morto). Che DCS vero faccia cosi' lo dice solo x_eiezione
 W.espulsi = function() for _ = 1, 2 do W.ascolto:onEvent({ id = 6, initiator = nave }) end W.morto = true end
--- truppe: solo per esercitare la sonda di l_truppe e l_recon. Il lancio e' FINTO: in aria i soldati scendono a 5.5 m/s dal punto del lancio; che DCS vero li lanci si vede solo in DCS. Una funzione manca apposta (checkOpenRamp); che DCS le abbia davvero NON e' dimostrato qui
+-- truppe: solo per esercitare la sonda di l_truppe e l_lancio. Il lancio e' FINTO: in aria i soldati scendono a 5.5 m/s dal punto del lancio; che DCS vero li lanci si vede solo in DCS. Una funzione manca apposta (checkOpenRamp); che DCS le abbia davvero NON e' dimostrato qui
 W.bordo = 0
 nave.getObjectID = function() return 77 end; nave.getDrawArgumentValue = function(_, n) return M['a' .. n] or 0 end; nave.getDescentCapacity = function() return 6 end; nave.disembarking = function(_, id) assert(id == 5); if LANCIO == 'niente' and M.y > 50 then return end; W.bordo = 0; if M.y > 50 then W.lancio = { t = W.t, x = M.x, y = M.y, z = M.z } end end; nave.getVelocity = function() return { x = M.tas * math.cos(M.pru), y = M.vs, z = M.tas * math.sin(M.pru) } end; nave.getDescentOnBoard = function() return W.bordo, 0 end
 local function quanti() for _, p in ipairs(mission.coalition.blue.country) do for _, g in ipairs(p.vehicle and p.vehicle.group or {}) do if g.name == 'TRUPPE' then return #g.units end end end return 0 end
 local function lanciati()
     local l, r = W.lancio, {}; if not l then return r end
-    local giu = ({ caduta = 45, a_terra = 1e9 })[LANCIO] or 5.5            -- LANCIO, i lanci andati male che l_recon deve bocciare: niente, a_terra, caduta, a_bordo (tolti dal conto ma ancora sull'aereo)
+    local giu = ({ caduta = 45, a_terra = 1e9 })[LANCIO] or 5.5            -- LANCIO, i lanci andati male che l_lancio deve bocciare: niente, a_terra, caduta, a_bordo (tolti dal conto ma ancora sull'aereo)
     if LANCIO == 'caduta' and l.y - giu * (W.t - l.t) < 20 then return r end
     for i = 1, quanti() do r[i] = { getName = function() return 'TRUPPE' .. i end, getPoint = function() if LANCIO == 'a_bordo' then return { x = M.x - 30, y = M.y, z = M.z } end return { x = l.x + 5 * i, y = math.max(20, l.y - giu * (W.t - l.t)), z = l.z } end, getLife = function() return 1 end } end
     return r
@@ -99,7 +99,7 @@ ME = { land = { getHeight = function() return 20 end }, Group = { getByName = fu
     pcall = pcall, pairs = pairs, ipairs = ipairs, tostring = tostring, select = select, string = string, table = table, math = math, type = type }
 local function giro() for i = #agg, 1, -1 do if agg[i]() then table.remove(agg, i) end end end
 function menu() giro() end
--- prove del lancio di uomini (l_recon_tutto, _corto, _paracadute): un mondo a parte, messo solo se lo script ha l'azione "segui", cosi' le altre prove non cambiano.
+-- prove del lancio di uomini (l_lancio_tutto, _corto, _paracadute): un mondo a parte, messo solo se lo script ha l'azione "segui", cosi' le altre prove non cambiano.
 -- FINTO quanto l'altro: LANCIO = 'riesce' fa uscire col paracadute chi lo chiede; senza, in volo dal giocatore non esce nessuno (come in DCS il 28/12) e lancia solo il C-17A. Non dice che cosa fara' DCS
 local function uomini_finti()
     local G, U, su, VENTO = {}, {}, LANCIO == 'riesce', mission.weather.wind.atGround
@@ -419,9 +419,9 @@ def finto_eseguibile(arg):
     lib, cb = carica_dll(saved, os.environ["OV10_FINTO_DLL"]); f = Finto(saved, lib, cb=cb, via=os.environ.get("OV10_FINTO_VIA", "menu"), riga=riga); print(f.gioca((saved / "Scripts/Hooks/ov10_autotest.lua").read_text(encoding="utf-8")))
 
 ARMI = r"^ERR evento S_EVENT_SHO|^\?\?  \S+ a fine "
-AMMESSI = {"f_zu23": r"S_EVENT_HIT|celle colpite: 0", "g_eventi": "PROVA tipo", "i_armi": ARMI, "arm_cannoni": ARMI, "m_storiche": ARMI, "l_truppe": "checkOpenRamp", "l_recon": "checkOpenRamp", "n_coda": "celle colpite: 3",
-           "l_recon_tutto": r"SQUADRA_CH47\|disembarking|ESITO\|(PARA_OV10|TRUPPE|PARA_AKS)1", "l_recon_corto": r"disembarking\|USCITI|ESITO\|PARA_OV101", "l_recon_paracadute": r"ESITO\|PARA_OV101",
-           "q_turbolenza": "scosse: ny", "i_gpu2": ARMI + "|MANIGLIA_JETT", **{n: ARMI for n in ("vampa_giorno", "vampa_notte", "mil_cannoni", "mil_gondole", "mil_razzi_10", "mil_razzi_30")}, "arm_em_armata": "MANIGLIA_JETT", "arm_em_sicura": "MANIGLIA_JETT", "mil_foto": "MIRINO_265", "mil_mira": "MIRINO_265",
+AMMESSI = {"f_zu23": r"S_EVENT_HIT|celle colpite: 0", "g_eventi": "PROVA tipo", "i_armi": ARMI, "arm_cannoni": ARMI, "m_storiche": ARMI, "l_truppe": "checkOpenRamp", "l_lancio": "checkOpenRamp", "n_coda": "celle colpite: 3",
+           "l_lancio_tutto": r"SQUADRA_CH47\|disembarking|ESITO\|(PARA_OV10|TRUPPE|PARA_AKS)1", "l_lancio_corto": r"disembarking\|USCITI|ESITO\|PARA_OV101", "l_lancio_paracadute": r"ESITO\|PARA_OV101",
+           "q_turbolenza": "scosse: ny", "i_gpu2": ARMI + "|MANIGLIA_JETT", **{n: ARMI for n in ("vampa_giorno", "vampa_notte", "mil_cannoni", "mil_pod", "mil_razzi_10", "mil_razzi_30")}, "arm_em_armata": "MANIGLIA_JETT", "arm_em_sicura": "MANIGLIA_JETT", "mil_foto": "MIRINO_265", "mil_mira": "MIRINO_265",
            "k_schianto_8_ala_persa": r"DISTRUTTO|S_EVENT_CRASH|contatto_vs", "x_eiezione": "S_EVENT_EJECTION", "x_eiezione_volo": "S_EVENT_EJECTION", "y_traverso": "scarto_corsa_m", "z_completa": "aereo perso|righe di telemetria", **{n: r"evento RADIO\|" for n in ("v_radio_facile",)}}      # gli ERR attesi nel finto DCS, uno per uno
 
 
@@ -460,23 +460,23 @@ def main():
             import effetti; e = effetti.leggi(out); foto = sum(len(q["foto_scoppio"]["a_s"]) for q in s["passi"] if q.get("foto_scoppio")); fatte = len(list(out.glob("*.png")))
             ok((e["bersagli"] or e["raffiche"]) and not e["avvisi"] and fatte == foto, "poligono", f.stem, len(e["scoppi"]), "scoppi,", len(e["bersagli"]), "bersagli,", len(e["raffiche"]), "raffiche, foto", fatte, "su", foto, *e["avvisi"][:3])
         ok(not male_qui, "rapporto", f.stem, "uscita", rc, "(gli ZU-23 nel finto DCS non sparano: ERR atteso)" if f.stem == "f_zu23" else "(la variabile d'ambiente la mette run.ps1: ERR atteso)" if f.stem == "g_eventi" else "")      # n_coda: l'esplosione finta non arriva alla deriva sinistra; in DCS vero 7 su 7
-    # l_recon_corto finisce prima che tocchino terra, per restare nei tempi
-    for n, q, vuole, mai in (("l_recon_tutto", "riesce", ("|ESITO|TRUPPE1|LANCIATO_VIVO", "|ESITO|PARA_AKS1|LANCIATO_VIVO", "|ESITO|PARA_OV101|LANCIATO_VIVO", "|DOPO|IA_CH47|SQUADRA_CH47|disembarking|USCITI"), "RIMASTO_A_BORDO"),
-                             ("l_recon_corto", "riesce", ("|ESITO|TRUPPE3|ANCORA_IN_ARIA_COL_PARACADUTE", "|DOPO|OV10TEST|TRUPPE|disembarking|USCITI"), "RIMASTO_A_BORDO"), ("l_recon_paracadute", "caduta", ("|ESITO|PARA1|CADUTO_SENZA_PARACADUTE", "|ESITO|PARA3|CADUTO_SENZA_PARACADUTE"), "|ESITO|PARA1|LANCIATO_VIVO"),
+    # l_lancio_corto finisce prima che tocchino terra, per restare nei tempi
+    for n, q, vuole, mai in (("l_lancio_tutto", "riesce", ("|ESITO|TRUPPE1|LANCIATO_VIVO", "|ESITO|PARA_AKS1|LANCIATO_VIVO", "|ESITO|PARA_OV101|LANCIATO_VIVO", "|DOPO|IA_CH47|SQUADRA_CH47|disembarking|USCITI"), "RIMASTO_A_BORDO"),
+                             ("l_lancio_corto", "riesce", ("|ESITO|TRUPPE3|ANCORA_IN_ARIA_COL_PARACADUTE", "|DOPO|OV10TEST|TRUPPE|disembarking|USCITI"), "RIMASTO_A_BORDO"), ("l_lancio_paracadute", "caduta", ("|ESITO|PARA1|CADUTO_SENZA_PARACADUTE", "|ESITO|PARA3|CADUTO_SENZA_PARACADUTE"), "|ESITO|PARA1|LANCIATO_VIVO"),
                              ("arm_cbu55", "niente", ("|SENZA_FIGLI|C01", "|RIPIEGO|C01", "|BERSAGLIO|C01"), "|FIGLIO|")):      # sottomunizionamenti invisibili: il tappeto di riserva
         if a and n not in a: continue                       # le stesse prove in un mondo dove il lancio riesce (o il paracadute non si apre): il verdetto per ogni uomo deve cambiare
         f = QUI / f"scenari/{n}.json"; s = bm.leggi(f); out = tmp / "uscita" / f"{n}_{q}"; out.mkdir(parents=True); shutil.copy(f, out / "scenario.json"); bm.scrivi_consegna(s, bm.scrivi_miz(s, tmp / "miz"), saved / "ov10_collaudo", out, 600)
         r = Finto(saved, lib, cb=cb, lancio=q, abitacolo=n.startswith("arm_")).gioca(gancio); shutil.copy(saved / "Logs/dcs.log", out); shutil.rmtree(saved / "ScreenShots", ignore_errors=True)
         x = (out / "dcs.log").read_text(encoding="utf-8"); ok(r == "uscito" and all(v in x for v in vuole) and mai not in x and "|ERRORE|" not in x, n, "nel mondo finto", q, [v for v in vuole if v not in x], re.findall(r"\|ERRORE\|.*", x)[:2])
-    if not a or "l_recon" in a:                             # le attese di l_recon devono accorgersi di un lancio andato male
-        f = QUI / "scenari/l_recon.json"
+    if not a or "l_lancio" in a:                             # le attese di l_lancio devono accorgersi di un lancio andato male
+        f = QUI / "scenari/l_lancio.json"
         for q, vuole in (("niente", "a bordo 0"), ("a_terra", "in aria 3"), ("caduta", "col paracadute 3"), ("a_bordo", "col paracadute 3")):
-            s = bm.leggi(f); out = tmp / "uscita" / f"l_recon_{q}"; out.mkdir(parents=True); shutil.copy(f, out / "scenario.json"); bm.scrivi_consegna(s, bm.scrivi_miz(s, tmp / "miz"), saved / "ov10_collaudo", out, 600)
+            s = bm.leggi(f); out = tmp / "uscita" / f"l_lancio_{q}"; out.mkdir(parents=True); shutil.copy(f, out / "scenario.json"); bm.scrivi_consegna(s, bm.scrivi_miz(s, tmp / "miz"), saved / "ov10_collaudo", out, 600)
             r = Finto(saved, lib, cb=cb, lancio=q).gioca(gancio)
             for x in (saved / "Logs").glob("*.log"): shutil.copy(x, out)
             shutil.rmtree(saved / "ScreenShots", ignore_errors=True)
             with contextlib.redirect_stdout(io.StringIO()): report.rapporto(out)
-            e = [x for x in (out / "rapporto.txt").read_text(encoding="utf-8").splitlines() if x.startswith("ERR")]; ok(r == "uscito" and any(vuole in x for x in e), "l_recon boccia il lancio finto", q, "ERR:", len(e))
+            e = [x for x in (out / "rapporto.txt").read_text(encoding="utf-8").splitlines() if x.startswith("ERR")]; ok(r == "uscito" and any(vuole in x for x in e), "l_lancio boccia il lancio finto", q, "ERR:", len(e))
     if ps:
         shutil.rmtree(saved / "ov10_collaudo", ignore_errors=True)
         pw = lambda *q, **e: subprocess.run(["pwsh", "-NoProfile", "-File", str(QUI / "run.ps1"), *q], capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "USERPROFILE": str(salvataggi.parent), **e})

@@ -4,9 +4,9 @@ Compilata il 28/12/2026. Appunti a parole nostre. Le foto si guardano ai link, n
 
 **Sigle delle fonti**
 
-- **D** = NATOPS OV-10D 1982, `manuals/natops_ov10d/pages/pNNN.png`. **A** = NATOPS OV-10A 1980, `manuals/natops/pages/pNNN.png`.
+- **D** = NATOPS OV-10D 1982 (pNNN = pagina del PDF). **A** = NATOPS OV-10A 1980, stesso modo.
 - **T** = manuale tattico 1992, par. 10.13 (testo OCR).
-- **MIS** = misura mia sul disegno. **LET** = lettura mia di un disegno senza quote. **DED** = deduzione. **STIMA** = scelta mia.
+- **MIS** = misura presa sul disegno. **LET** = lettura di un disegno senza quote. **DED** = deduzione. **STIMA** = scelta senza una fonte.
 - **F1...F9** = foto, elenco in fondo. Nessuna mostra l'interno di un OV-10D dei Marines in servizio.
 - Allestimento: **N** = normale (portellone montato), **P** = lancio, **N+P** = tutti e due.
 - s = stazione del modello in metri; soglia a s 6.62. Sinistra e destra dell'aereo, guardando avanti.

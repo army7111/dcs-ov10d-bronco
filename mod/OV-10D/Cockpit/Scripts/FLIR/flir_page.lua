@@ -138,7 +138,7 @@ lines("el_scale", elv)
 lines("el_index", { { 0, 0 }, { 0.07, 0.03 }, { 0.07, 0.03 }, { 0.07, -0.03 }, { 0.07, -0.03 }, { 0, 0 } },
       { "OV10_FLIR_EL" }, { { "move_up_down_using_parameter", 2, EL_K * HALF_W } }, { EL_X + 0.06, EL_0, 0 })
 
--- ------------------------------------------------------------ aiuti nostri, non dell'apparato (richiesta del pilota, 28/12/2026): modo in corso, e tempo che manca
+-- ------------------------------------------------------------ aiuti della mod, che l'apparato vero non ha: modo in corso, e tempo che manca
 -- alla fine di COOLING. Non dipendono da VIDEO: si leggono anche a MODE su STBY, quando lo schermo per il resto e' spento
 local function note(name, text, x, y, align, controllers, extra)
 	local e = CreateElement "ceStringPoly"
