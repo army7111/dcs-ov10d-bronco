@@ -154,6 +154,12 @@ L’elenco completo dei comandi è nel [capitolo 12](12_tasti.md).
 
 Per aggiornare usa `OV-10D_Updater.exe`: sostituisce la cartella intera e non tocca i tasti assegnati. La versione di prima resta in `OV-10D_Aggiorna`, accanto a `Mods`.
 
+La pagina `Livree` dello stesso programma mostra quelle del catalogo: `Installa` le mette in DCS, `Togli` le sposta nel Cestino. Con `+` ne aggiungi una che hai già. Si vedono dal prossimo avvio di DCS.
+
+![La pagina delle livree](../img/02_livree_it.jpg)
+
+Per dipingerne una c’è un kit, nella cartella `livree` del progetto su GitHub.
+
 A mano: cancella `OV-10D-Open` e copia la cartella nuova. Non mescolare le due versioni.
 
 Fino alla 0.2.0 la mod si chiamava `OV-10A-Open`. L’updater toglie quella cartella e riporta tasti e livree sul nome nuovo. Se fai a mano, cancellala tu, perché con due copie DCS carica due Bronco. Poi copia il contenuto di `Config\Input\OV-10A-Open` dentro `Config\Input\OV-10D-Open`, creandola se non c’è. Le livree che avevi messo dentro la mod vanno salvate prima. Nelle missioni che avevi salvato, rimetti l’aereo.

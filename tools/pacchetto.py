@@ -1,6 +1,8 @@
 """Pacchetto per chi prova la mod: uno zip con la mod pulita, due missioni, istruzioni, schede di prova e licenze. Accanto, l'updater (tools/updater) appena compilato.
 
-    python -X utf8 tools/pacchetto.py [--out CARTELLA]
+    python -X utf8 tools/pacchetto.py [--out CARTELLA] [--dll-di PACCHETTO_DI_PRIMA.zip]
+
+--dll-di: se il codice delle DLL non e' cambiato, riprende quelle del pacchetto indicato, gia' volate in DCS, invece di compilarle.
 
 La versione e' sempre quella di entry.lua, la stessa che legge l'updater: l'etichetta della release su GitHub deve essere v<versione>.
 
@@ -22,8 +24,19 @@ def dll(script, out):
     assert r.returncode == 0 and out.exists(), r.stdout + r.stderr
 
 
+def dll_di_prima(z, out):
+    """solo se in fm/ e avionics/ non e' cambiato niente da quando quel pacchetto e' stato fatto"""
+    assert not git("status", "--porcelain", "--", "fm", "avionics"), "fm/ o avionics/ hanno modifiche non registrate"
+    ultima = datetime.datetime.fromtimestamp(int(git("log", "-1", "--format=%ct", "--", "fm/src", "fm/build.ps1", "avionics/src", "avionics/build.ps1")))
+    with zipfile.ZipFile(z) as f:
+        for n in ("OV10D_FM.dll", "OV10_AV.dll"):
+            i = next(x for x in f.infolist() if x.filename.endswith("/bin/" + n)); fatta = datetime.datetime(*i.date_time)
+            assert fatta > ultima, f"{n} e' del {fatta}, il codice del {ultima}: va ricompilata e rivolata"
+            (out / n).write_bytes(f.read(i)); print(n, "ripresa da", pathlib.Path(z).name, hashlib.sha256(f.read(i)).hexdigest()[:16])
+
+
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("--out", default=str(pathlib.Path.home() / "Downloads")); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("--out", default=str(pathlib.Path.home() / "Downloads")); a.add_argument("--dll-di"); a = a.parse_args()
     sigla = re.search(r'(?m)^\s*version\s*=\s*"([^"]+)"', (MOD / "entry.lua").read_text(encoding="utf-8"))[1]
     vietate = parole.carica()                                      # subito: senza elenco non si comincia nemmeno
     sporchi = [r for r in git("status", "--porcelain", "--", "mod", "fm/src", "avionics/src").splitlines()]
@@ -36,7 +49,8 @@ def main():
         for f in git("ls-files", "mod/OV-10D").splitlines():
             d = mod / pathlib.Path(f).relative_to("mod/OV-10D"); d.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(RAD / f, d)
         c = mod / "Cockpit/Scripts/controls.lua"; t = c.read_bytes().decode("utf-8"); t, n = re.subn(r"(?m)^OV10_DEBUG = true\b", "OV10_DEBUG = false", t); assert n == 1, "OV10_DEBUG non trovato"; c.write_bytes(t.encode("utf-8"))
-        for s, f in (("fm/build.ps1", "OV10D_FM.dll"), ("avionics/build.ps1", "OV10_AV.dll")): (mod / "bin" / f).unlink(missing_ok=True); dll(s, mod / "bin" / f)
+        for s, f in (("fm/build.ps1", "OV10D_FM.dll"), ("avionics/build.ps1", "OV10_AV.dll")): (mod / "bin" / f).unlink(missing_ok=True); a.dll_di or dll(s, mod / "bin" / f)
+        if a.dll_di: dll_di_prima(a.dll_di, mod / "bin")
         for p in (False, True): missione_completa.scrivi(base / "Missioni", p)
         for f in ("LEGGIMI.txt", "SCHEDA_DI_PROVA.txt", "SCHEDA_DI_PROVA_EN.txt"):            # BOM e a capo di Windows: li apre bene anche il Blocco note vecchio
             t = (RAD / "tools/tester" / f).read_text(encoding="utf-8").replace("@VERSIONE@", versione); assert "@" not in t

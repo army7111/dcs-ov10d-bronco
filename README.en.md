@@ -29,11 +29,13 @@ You need Windows with DCS World 2.9, and about 3 GB of free space. The missions 
 
 That is all: you never have to come back to GitHub. To update, open the same program and press `Update`. Your bindings and other mods are left alone.
 
+The `Liveries` page of the same program installs and removes liveries with one click. Want to make one? There is a [kit](livree/README.md#paint-a-livery-for-the-ov-10d).
+
 ![The updater](tools/updater/finestra.png)
 
 It is not signed, so Windows may warn you. The [code is open](tools/updater/README.md#english): that page says what it does, what it does not do, and how to check that the file comes from this source.
 
-**By hand:** download `OV-10D_Bronco_<version>.zip`, extract it and copy the `OV-10D-Open` folder from the zip to `Saved Games\DCS\Mods\aircraft` (on some PCs the first folder is called `DCS.openbeta`). Opening it must show `entry.lua` straight away.
+**By hand:** if you already have a version, delete its folder first. Download `OV-10D_Bronco_<version>.zip`, extract it and copy the `OV-10D-Open` folder from the zip to `Saved Games\DCS\Mods\aircraft` (on some PCs the first folder is called `DCS.openbeta`). Opening it must show `entry.lua` straight away.
 
 In DCS the aircraft is called `OV-10D Bronco (open)`. Check your axes before flying, and read the [installation chapter](docs/manuale/en/02_installation.md) if something goes wrong.
 To remove the mod, just delete the folder.

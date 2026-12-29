@@ -3,6 +3,7 @@
 //
 //	Finestra:         doppio clic
 //	Senza finestra:   OV-10D_Updater.exe -silenzioso [-prova] [-cartella "...\Saved Games\DCS"] [-forza] [file.zip]
+//	Livree:           OV-10D_Updater.exe -silenzioso -livree | -livrea nome-o-zip-o-cartella | -togli cartella
 //
 // Codici d'uscita: 0 fatto, 10 gia' aggiornata, 2 GitHub non raggiungibile, 3 DCS aperto, 4 file non valido, 5 cartella da non toccare, 1 altro errore.
 package main
@@ -28,6 +29,8 @@ type opzioni struct {
 	cartella, zip            string
 	prova, forza, silenzioso bool
 	riavviato                bool
+	livrea, togli            string
+	livree                   bool
 	// solo per tools/check_updater.py
 	api, savedGames, guasto, foto string
 	processi                      []string
@@ -56,6 +59,7 @@ type lavoro struct {
 	note   []string
 	codice int
 	esito  string
+	dopo   func() // lo chiama la finestra, a lavoro finito
 }
 
 func nuovoLavoro(o *opzioni, rel *release) *lavoro {
@@ -191,6 +195,7 @@ func (l *lavoro) faiInstalla(dcs string) (string, error) {
 			if err != nil {
 				l.nota(err.Error())
 			}
+			l.aggiornaLivree(dcs)
 			if finita {
 				l.codice = 0
 				return t("fatto", versioneQui(dcs)), nil
@@ -228,6 +233,7 @@ func (l *lavoro) faiInstalla(dcs string) (string, error) {
 	if err := l.installa(dcs, i); err != nil {
 		return "", err
 	}
+	l.aggiornaLivree(dcs)
 	return t("fatto", i.versione), nil
 }
 
@@ -300,13 +306,16 @@ func (l *lavoro) tornaMe() {
 	l.nota(t("nonme"))
 }
 
-// riavvia con gli stessi argomenti e con la cartella scelta nella finestra.
-func riavvia(dcs string) *exec.Cmd {
+// riavvia con gli stessi argomenti, con la cartella scelta nella finestra e col file che vi e' stato lasciato sopra.
+func riavvia(dcs, poi string) *exec.Cmd {
 	io, _ := os.Executable()
 	n := len(os.Args) - flag.NArg()
 	x := append([]string{"-riavviato"}, os.Args[1:n]...)
 	if dcs != "" { // dopo le altre opzioni, cosi' vince lei, e prima dello zip trascinato
 		x = append(x, "-cartella", dcs)
+	}
+	if poi != "" {
+		x = append(x, "-zip", poi)
 	}
 	c := exec.Command(io, append(x, os.Args[n:]...)...)
 	c.Stdout, c.Stderr = os.Stdout, os.Stderr
@@ -335,6 +344,9 @@ func main() {
 	flag.StringVar(&o.api, "api", "", "solo per le prove: http://127.0.0.1:PORTA")
 	flag.StringVar(&o.savedGames, "savedgames", "", "solo per le prove")
 	flag.StringVar(&o.guasto, "guasto", "", "solo per le prove")
+	flag.StringVar(&o.livrea, "livrea", "", "installa una livrea: il suo nome nel catalogo, uno zip o una cartella")
+	flag.StringVar(&o.togli, "togli", "", "sposta nel Cestino la livrea con questo nome di cartella")
+	flag.BoolVar(&o.livree, "livree", false, "elenca le livree; con la finestra, apre quella pagina")
 	flag.StringVar(&o.foto, "foto", "", "solo per le prove: disegna la finestra in un PNG")
 	flag.StringVar(&processi, "processi", "DCS,DCS_server", "solo per le prove")
 	flag.Parse()
@@ -369,6 +381,9 @@ func main() {
 			}
 			o.cartella = c[0]
 		}
+		if o.livrea != "" || o.togli != "" || o.livree {
+			return w.soloLivree(o.cartella)
+		}
 		if o.zip == "" && !o.prova {
 			if err := w.di(t("controllo"), -1); err != nil {
 				return "", err
@@ -381,7 +396,7 @@ func main() {
 				return "", err
 			}
 			if w.aggiornaMe() {
-				c := riavvia(o.cartella)
+				c := riavvia(o.cartella, "")
 				if c.Run(); c.ProcessState != nil {
 					os.Exit(c.ProcessState.ExitCode())
 				}

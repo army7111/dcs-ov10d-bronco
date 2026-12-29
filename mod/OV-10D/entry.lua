@@ -14,7 +14,7 @@ declare_plugin(self_ID, {
 	displayName   = _("OV-10D Bronco (open)"),
 	fileMenuName  = _("OV-10D (open)"),
 	shortName     = "OV-10D",                                                        -- nome in Instant Action, Mission e Training
-	version       = "0.3.0",
+	version       = "0.3.1",
 	state         = "installed",
 	developerName = "OV-10D open source project",
 	info          = _("North American Rockwell OV-10D Bronco (NOS). Open source: modello, texture e modello di volo scritti da zero."),

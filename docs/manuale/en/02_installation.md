@@ -154,6 +154,12 @@ The full list of commands is in [chapter 12](12_controls.md).
 
 To update, use `OV-10D_Updater.exe`: it replaces the whole folder and leaves your assigned keys alone. The previous version stays in `OV-10D_Aggiorna`, next to `Mods`.
 
+The `Liveries` page of the same program shows the ones in the catalogue: `Install` puts them in DCS, `Remove` moves them to the Recycle Bin. With `+` you add one you already have. They show up the next time DCS starts.
+
+![The liveries page](../img/02_livree_en.jpg)
+
+To paint one, there is a kit in the `livree` folder of the project on GitHub.
+
 By hand: delete `OV-10D-Open` and copy the new folder. Do not mix the two versions.
 
 Up to 0.2.0 the mod was called `OV-10A-Open`. The updater removes that folder and carries your keys and liveries over to the new name. By hand, delete it yourself, because with two copies DCS loads two Broncos. Then copy the contents of `Config\Input\OV-10A-Open` into `Config\Input\OV-10D-Open`, creating it if missing. Save any liveries you had put inside the mod first. In missions you had saved, place the aircraft again.

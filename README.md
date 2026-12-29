@@ -29,11 +29,13 @@ Serve Windows con DCS World 2.9, e circa 3 GB liberi. Le missioni usano la mappa
 
 Fatto: su GitHub non devi più tornare. Per aggiornare apri lo stesso programma e premi `Aggiorna`. Tasti assegnati e altre mod non si toccano.
 
+Nella pagina `Livree` dello stesso programma installi e togli le livree con un clic. Vuoi farne una? C'è il [kit](livree/README.md).
+
 ![L'updater](tools/updater/finestra.png)
 
 Non è firmato, quindi Windows può avvisarti. Il [codice è aperto](tools/updater/README.md): lì c'è scritto che cosa fa, che cosa non fa, e come verificare che il file venga da questo sorgente.
 
-**A mano:** scarica `OV-10D_Bronco_<versione>.zip`, estrailo e copia la cartella `OV-10D-Open` dello zip in `Saved Games\DCS\Mods\aircraft` (su alcuni PC la prima cartella si chiama `DCS.openbeta`). Aprendola devi vedere subito `entry.lua`.
+**A mano:** se c'è già una versione, cancella prima la sua cartella. Scarica `OV-10D_Bronco_<versione>.zip`, estrailo e copia la cartella `OV-10D-Open` dello zip in `Saved Games\DCS\Mods\aircraft` (su alcuni PC la prima cartella si chiama `DCS.openbeta`). Aprendola devi vedere subito `entry.lua`.
 
 In DCS l'aereo si chiama `OV-10D Bronco (open)`. Prima di volare controlla gli assi, e leggi il [capitolo sull'installazione](docs/manuale/it/02_installazione.md) se qualcosa non va.
 Per togliere la mod basta cancellare la cartella.

@@ -1,0 +1,73 @@
+{
+ "nome": "r_livree",
+ "descr": "Livree: la nostra dal campo \"livrea\" (cartella in Saved Games/Liveries/OV-10D-Open o nella mod), il gregario con quella grigia della mod",
+ "facoltativo": true,
+ "partenza": "aria",
+ "quota_ft": 3000,
+ "kt": 150,
+ "carburante_kg": 600,
+ "limite_s": 70,
+ "livrea": "fantasia-open-01",
+ "gregario": {
+  "avanti_m": 0,
+  "destra_m": 60,
+  "livrea": "Grigio uniforme"
+ },
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 150
+  },
+  {
+   "fase": "assesta",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 150,
+   "quota": "nuova"
+  },
+  {
+   "fase": "foto1",
+   "durata": 10,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "tre_quarti_sx",
+    "tre_quarti_dx",
+    "sinistra"
+   ]
+  },
+  {
+   "fase": "foto2",
+   "durata": 10,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "sopra",
+    "sotto",
+    "dietro"
+   ]
+  },
+  {
+   "fase": "foto3",
+   "durata": 10,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "gregario_sx",
+    "tre_quarti_lontano",
+    "cabina"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "fase": "foto2",
+   "campo": "rollio",
+   "stat": "max_assoluto",
+   "max": 10,
+   "fonte": "STIMA: vola dritto mentre si guarda"
+  }
+ ]
+}

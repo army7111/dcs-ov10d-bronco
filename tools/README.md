@@ -41,7 +41,7 @@ Si lanciano con `python -X utf8 tools/NOME.py`. Uscita 1 se qualcosa non va.
 
 ## Chi crea i file
 
-`make_dds` (texture), `make_images` (interfaccia), `make_sounds`, `make_missions`, `make_kneeboard`, `make_manual`, `make_manual_figures`, `make_manual_photos`. Ogni script dice in testa come si usa.
+`make_dds` (texture), `make_images` (interfaccia), `make_sounds`, `make_missions`, `make_kneeboard`, `make_manual`, `make_manual_figures`, `make_manual_photos`, `kit_livree` (kit per chi dipinge livree: pagina in `livree/`, zip da allegare a una release). Ogni script dice in testa come si usa.
 
 **Rifare le immagini dopo una modifica al modello**, in quest'ordine: `blender/scripts/render_photos.py` (rendering per README e manuale), `render_ui.py` e `make_images` (interfaccia di DCS), `render_damage.py -- medio_0.5 ala_staccata`,
 `make_manual_photos --rendering`, `make_manual_figures`, `strip_png`. Le foto prese in DCS vogliono i voli del collaudo: `make_manual_photos --elenco` dice quali scenari e quali file, poi `make_manual_photos --dcs` le ritaglia.

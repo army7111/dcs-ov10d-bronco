@@ -1,0 +1,89 @@
+OV-10D BRONCO - KIT PER DIPINGERE LIVREE                    (English below)
+https://github.com/army7111/dcs-ov10d-bronco/tree/main/livree
+
+CHE COSA C'E'
+  PSD\             le tre tavole a livelli, 4096 x 4096
+  Guida\           l'aereo e le tavole a colori, coi nomi dei pezzi
+  La_mia_livrea\   i tre PNG di partenza, usati anche dal modello di Blender
+  Blender\         il modello da dipingere (.blend per Blender 4.5, .glb per altri programmi)
+  Esempio\         una livrea finita, di fantasia
+  description.lua  modello per chi installa a mano
+
+I 5 PASSI (Photoshop, GIMP, Krita, Photopea)
+  1. Guarda le immagini in Guida: ogni pezzo ha lo stesso colore e numero sull'aereo e sulla
+     tavola. A = OV10_Paint, B = OV10_Paint_B, C = OV10_Paint_C.
+  2. Apri un PSD e riempi il livello 1 col tuo colore.
+  3. Disegna sul livello 3. I livelli 9 e 10 (linee e nomi) si accendono per orientarsi.
+  4. Spegni 9 e 10 ed esporta in PNG, 4096 x 4096, con lo stesso nome del PSD, in una cartella
+     col nome della livrea. Bastano anche una o due tavole.
+  5. Apri OV-10D_Updater.exe, sezione Livree, e trascina la cartella sulla finestra.
+  Il livello 8 copre gomme, interni ed eliche: lascialo acceso e sopra al tuo disegno.
+  Mimetica (2) e insegne (7) dei Marines sono spente: accendile se ti servono.
+  Niente e' specchiato: sinistra e destra si dipingono separatamente.
+
+CON BLENDER
+  1. Apri Blender\OV-10D_livrea.blend e scegli in alto la linguetta Texture Paint. Non spostare le
+     cartelle del kit.
+  2. Dipingi: il pennello passa da un pezzo all'altro.
+  3. Nel riquadro della tavola, a sinistra: Image > Save All Images. Salvare il .blend non basta.
+  4. Copia la cartella La_mia_livrea, dalle il nome della livrea e trascinala sull'updater.
+  Il pennello copre anche giunti e scritte: per riaverli incolla il disegno nel PSD, livello 3.
+
+MANDARLA AGLI ALTRI
+  Fai uno zip della cartella coi PNG: chi lo riceve lo trascina sulla sezione Livree dell'updater,
+  che serve anche a toglierla. Il kit invece non e' nell'updater.
+
+A MANO
+  Converti i PNG in DDS (BC1/DXT1, con le mipmap) e mettili, insieme a description.lua
+  modificato coi tuoi nomi, in  Saved Games\DCS\Liveries\OV-10D-Open\<nome della livrea>
+
+LICENZA
+  CC BY-SA 4.0, come i modelli e le texture del progetto. Se pubblichi una livrea fatta col kit
+  cita "OV-10D Bronco open source, github.com/army7111/dcs-ov10d-bronco" e usa la stessa licenza.
+  Progetto indipendente, non fatto ne' approvato da Eagle Dynamics.
+
+
+==============================================================================================
+OV-10D BRONCO - LIVERY PAINTING KIT
+
+WHAT IS INSIDE
+  PSD\             the three layered sheets, 4096 x 4096
+  Guida\           the aircraft and the sheets in colour, with the part names
+  La_mia_livrea\   the three starting PNG files ("my livery"), also used by the Blender model
+  Blender\         the model to paint (.blend for Blender 4.5, .glb for other programs)
+  Esempio\         a finished, fictional example
+  description.lua  template for installing by hand
+
+THE 5 STEPS (Photoshop, GIMP, Krita, Photopea)
+  1. Look at the pictures in Guida: each part has the same colour and number on the aircraft and
+     on the sheet. A = OV10_Paint, B = OV10_Paint_B, C = OV10_Paint_C.
+  2. Open a PSD and fill layer 1 with your colour.
+  3. Draw on layer 3. Turn on layers 9 and 10 (lines and names) to find your way.
+  4. Turn off 9 and 10 and export to PNG, 4096 x 4096, with the same name as the PSD, into a
+     folder named after your livery. One or two sheets are enough.
+  5. Open OV-10D_Updater.exe, Liveries section, and drag the folder onto the window.
+  Layer 8 covers tyres, interiors and propellers: keep it on, above your drawing.
+  The Marines' camouflage (2) and insignia (7) are off: turn them on if you need them.
+  Nothing is mirrored: left and right are painted separately.
+
+WITH BLENDER
+  1. Open Blender\OV-10D_livrea.blend and pick the Texture Paint tab at the top. Do not move the kit
+     folders.
+  2. Paint: the brush runs across the parts.
+  3. In the sheet's pane, on the left: Image > Save All Images. Saving the .blend is not enough.
+  4. Copy the La_mia_livrea folder, name it after your livery and drag it onto the updater.
+  The brush also covers joints and stencils: to get them back, paste your drawing into the PSD,
+  layer 3.
+
+SENDING IT TO OTHERS
+  Zip the folder with the PNG files: whoever gets it drags the zip onto the Liveries section of the
+  updater, which can also remove it. The kit itself is not in the updater.
+
+BY HAND
+  Convert the PNG files to DDS (BC1/DXT1, with mipmaps) and put them, with description.lua edited
+  with your names, in  Saved Games\DCS\Liveries\OV-10D-Open\<livery name>
+
+LICENCE
+  CC BY-SA 4.0, like the project's models and textures. If you publish a livery made with the kit,
+  credit "OV-10D Bronco open source, github.com/army7111/dcs-ov10d-bronco" and use the same licence.
+  Independent project, not made or endorsed by Eagle Dynamics.

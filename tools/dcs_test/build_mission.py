@@ -258,7 +258,7 @@ def missione(s):
     if "finale_m" in s: h = math.radians(PRUA_PISTA); x, y = SOGLIA[0] - s["finale_m"] * math.cos(h), SOGLIA[1] - s["finale_m"] * math.sin(h)      # in volo sul prolungamento della pista 03 di Krymsk
     p1 = punto(x, y, 13 if terra else quota, 0 if terra else v, ETA_locked=True)
     if terra: p1.update(type="TakeOff", action="From Runway", airdromeId=KRYMSK)   # From Runway: motori accesi
-    unit = dict(alt=p1["alt"], alt_type="BARO", livery_id="USMC mimetica" if "tipo" not in s else "", skill="Player", speed=p1["speed"], type=s.get("tipo", TIPO), unitId=1, psi=-h, heading=h, onboard_num="010", x=x, y=y, name=NOME,
+    unit = dict(alt=p1["alt"], alt_type="BARO", livery_id=s.get("livrea", "USMC mimetica" if "tipo" not in s else ""), skill="Player", speed=p1["speed"], type=s.get("tipo", TIPO), unitId=1, psi=-h, heading=h, onboard_num="010", x=x, y=y, name=NOME,
                 payload=dict(pylons={int(k): dict(CLSID=v, **({"settings": s["spoletta"]} if "spoletta" in s else {})) for k, v in s.get("carichi", {}).items()}, fuel=s.get("carburante_kg", 600), flare=s.get("bengala", 0), chaff=s.get("chaff", 0), gun=100), callsign={1: 1, 2: 1, 3: 1, "name": "Enfield11"})
     if s.get("proprieta"): unit["AddPropAircraft"] = s["proprieta"]                # caselle dell'editor (AddPropAircraft di OV-10D.lua)
     aereo = dict(modulation=0, tasks={}, radioSet=False, task="CAS", uncontrolled=False, route=dict(points=[p1, punto(x + lung * math.cos(h), y + lung * math.sin(h), quota, v)]),
@@ -284,7 +284,7 @@ def missione(s):
     for k, q in enumerate(s.get("ia", [])): aereo_ia(q, k, paese)
     if s.get("gregario"):                                 # un aereo dell'IA nella stessa direzione e alla stessa velocita': {"avanti_m", "destra_m"}. Per guardarlo (luci, livrea), non vola in formazione
         q = s["gregario"]; gx, gy = x + q["avanti_m"] * math.cos(h) - q["destra_m"] * math.sin(h), y + q["avanti_m"] * math.sin(h) + q["destra_m"] * math.cos(h)
-        u = dict(alt=quota, alt_type="BARO", livery_id="USMC mimetica", skill="High", speed=v, type=TIPO, unitId=390, psi=-h, heading=h, onboard_num="011", x=gx, y=gy, name="GREGARIO", payload=dict(pylons={}, fuel=600, flare=0, chaff=0, gun=100), callsign={1: 2, 2: 1, 3: 1, "name": "Springfield11"})
+        u = dict(alt=quota, alt_type="BARO", livery_id=s["gregario"].get("livrea", "USMC mimetica"), skill="High", speed=v, type=TIPO, unitId=390, psi=-h, heading=h, onboard_num="011", x=gx, y=gy, name="GREGARIO", payload=dict(pylons={}, fuel=600, flare=0, chaff=0, gun=100), callsign={1: 2, 2: 1, 3: 1, "name": "Springfield11"})
         paese(2).setdefault("plane", dict(group=[]))["group"].append(dict(modulation=0, tasks={}, radioSet=False, task="Nothing", uncontrolled=False, route=dict(points=[punto(gx, gy, quota, v, ETA_locked=True), punto(gx + 60000 * math.cos(h), gy + 60000 * math.sin(h), quota, v)]), groupId=90, hidden=False, units=[u], x=gx, y=gy, name="GREGARIO", communication=True, start_time=0, frequency=251))
     if s.get("truppe"):                                   # squadra blu ferma dietro la coda, col compito EmbarkToTransport (campi letti nelle missioni ufficiali del Mi-8 e del CH-47F)
         q = s["truppe"]; d = q.get("dietro_m", 25); ax, ay, h = (*SOGLIA, math.radians(PRUA_PISTA)) if terra else (x, y, h); tx, ty = ax - d * math.cos(h), ay - d * math.sin(h)

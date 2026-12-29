@@ -28,6 +28,21 @@ func utf16(s string) *uint16 {
 	return p
 }
 
+func utf16s(s string) []uint16 {
+	p, _ := syscall.UTF16FromString(strings.ReplaceAll(s, "\x00", ""))
+	return p
+}
+
+// daPagina legge un testo scritto con i caratteri di Windows (0) o con quelli vecchi di MS-DOS (1).
+func daPagina(s string, pagina uintptr) string {
+	if s == "" {
+		return s
+	}
+	b, q := []byte(s), make([]uint16, len(s)+1)
+	n, _, _ := kernel32.NewProc("MultiByteToWideChar").Call(pagina, 0, uintptr(unsafe.Pointer(&b[0])), uintptr(len(b)), uintptr(unsafe.Pointer(&q[0])), uintptr(len(q)))
+	return syscall.UTF16ToString(q[:n])
+}
+
 type guid struct {
 	a    uint32
 	b, c uint16

@@ -11,7 +11,7 @@ This mod brings it to DCS World, built from scratch: the 3D model, the cockpit, 
 > - You fly from the front seat. You can hop into the back with `2`, but another player cannot join you there.
 > - The condition levers are the one new thing to learn: `T.O./LAND` for take-off and landing, `NORMAL FLIGHT` for everything else.
 > - Of the 202 cockpit controls, 158 really work, 16 work in part, 16 only with SRS and 12 only move.
-> - This is a test release, version 0.3.0. Its known limits are listed here and in chapter 13.
+> - This is a test release, version 0.3.1. Its known limits are listed here and in chapter 13.
 
 <!-- Do not write the control count by hand: python -X utf8 tools/count_controls.py --scrivi rewrites the line above, the Italian one and the 01_stato figures. -->
 
@@ -87,7 +87,7 @@ In the back you have the large FLIR screen, the sensor controls and basic flight
 
 ## Liveries, tasks and loadouts
 
-There are two liveries: the three-tone Marine Corps camouflage and a plain grey.
+The mod has two liveries: the three-tone Marine Corps camouflage and a plain grey. You can install others from the `Liveries` page of the updater.
 
 In the mission editor the aircraft accepts five tasks: airborne forward air controller, reconnaissance, close air support, ground attack and transport. The 12 historical loadouts are ready to use; see [chapter 8](08_weapons.md).
 

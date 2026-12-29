@@ -2,6 +2,12 @@
 
 Riassunto; dalla 0.3.0 il testo completo è nella pagina di ogni [release](https://github.com/army7111/dcs-ov10d-bronco/releases). / Summary; from 0.3.0 on, the full text is on each release page.
 
+## 0.3.1
+
+- Updater: pagina `Livree`, per installare e togliere con un clic quelle del catalogo o aggiungerne una propria. / *Updater: a `Liveries` page to install and remove those in the catalogue with one click, or add your own.*
+- [Kit per dipingere livree](livree/README.md), a parte: PSD a livelli, modello per Blender, guida ed esempio. / *Separate [livery painting kit](livree/README.md): layered PSDs, Blender model, guide and example.*
+- L'aereo non cambia. / *The aircraft is unchanged.*
+
 ## 0.3.0 — 29/12/2026
 
 - **Cartella e nome interno dell'aereo passano da `OV-10A-Open` a `OV-10D-Open`.** L'updater toglie la cartella vecchia e riporta i tasti. Nelle missioni salvate col nome vecchio l'aereo va rimesso. / *Folder and internal name change from `OV-10A-Open` to `OV-10D-Open`. The updater removes the old folder and carries the bindings over. In missions saved with the old name the aircraft must be placed again.*

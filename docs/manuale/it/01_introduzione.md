@@ -11,7 +11,7 @@ Questa mod lo porta in DCS World scritto da zero: modello 3D, abitacolo, modello
 > - Voli tu al posto davanti. Al posto dietro puoi passare con `2`, ma non può salirci un altro giocatore.
 > - Le leve di condizione sono la cosa nuova da imparare: `T.O./LAND` per decollare e atterrare, `NORMAL FLIGHT` per tutto il resto.
 > - Dei 202 comandi dell’abitacolo, 158 funzionano davvero, 16 in parte, 16 solo con SRS, 12 si muovono soltanto.
-> - È una versione di prova, la 0.3.0. I limiti noti sono scritti qui e nel capitolo 13.
+> - È una versione di prova, la 0.3.1. I limiti noti sono scritti qui e nel capitolo 13.
 
 <!-- Il conteggio dei comandi non si scrive a mano: python -X utf8 tools/count_controls.py --scrivi rifà la riga qui sopra, quella inglese e le figure 01_stato. -->
 
@@ -87,7 +87,7 @@ Dietro trovi lo schermo grande del FLIR, i comandi del sensore e gli strumenti d
 
 ## Livree, compiti e carichi
 
-Ci sono due livree: la mimetica a tre toni dei Marines e un grigio uniforme.
+Nella mod ci sono due livree: la mimetica a tre toni dei Marines e un grigio uniforme. Altre si installano dalla pagina `Livree` dell’updater.
 
 Nell’editor di missione l’aereo accetta cinque compiti: controllore aereo avanzato, ricognizione, appoggio ravvicinato, attacco al suolo e trasporto. Trovi già pronti 12 carichi storici, descritti nel [capitolo 8](08_armamento.md).
 

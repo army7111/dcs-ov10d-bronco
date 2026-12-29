@@ -3,6 +3,7 @@ package main
 // La finestra. Fondo, riquadri e pulsanti li disegna questo file (con i bordi lisci), i testi li scrive Windows.
 
 import (
+	"archive/zip"
 	"bytes"
 	_ "embed"
 	"image"
@@ -14,6 +15,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"syscall"
 	"unsafe"
@@ -35,9 +37,13 @@ var (
 	cRosso  = color.RGBA{238, 122, 96, 255}
 	cScuro  = color.RGBA{27, 30, 25, 255}
 	cSpento = color.RGBA{54, 60, 49, 255}
+	cBarra  = color.RGBA{20, 22, 18, 255}
 )
 
-const largo, alto = 720, 620 // a 96 punti per pollice
+const (
+	lato        = 172      // la barra a sinistra
+	largo, alto = 720, 680 // la pagina, a 96 punti per pollice
+)
 
 const (
 	idVai = 100 + iota
@@ -45,18 +51,23 @@ const (
 	idCambia
 	idSorgente
 	idNote
+	idPagMod
+	idPagLiv
+	idPiu
+	idSchede = 1000 // da qui in su i pulsanti delle schede
 )
 
 type pulsante struct {
-	h        uintptr
-	id       int
-	x, y     int
-	w, a     int
-	testo    string
-	come     int // 0 pieno, 1 contorno, 2 collegamento
-	sopra    bool
-	spento   bool
-	nascosto bool
+	h      uintptr
+	id     int
+	x, y   int
+	w, a   int
+	testo  string
+	come   int // 0 pieno, 1 contorno, 2 collegamento, 3 voce della barra a sinistra
+	sopra  bool
+	spento bool
+	scelto bool // la pagina aperta
+	scheda bool // sta su una scheda, non sul fondo
 }
 
 type app struct {
@@ -83,6 +94,12 @@ type app struct {
 	controlla bool // il pulsante grande ripete il controllo
 	codice    int
 	guasto    string // perche' l'ultimo controllo non e' riuscito
+	icona     uintptr
+	poi       string // un file lasciato mentre si faceva altro
+	ultimo    string // com'e' finita l'ultima installazione della mod
+	coloreU   color.RGBA
+	dillo     bool // da dire anche nella pagina delle livree
+	galleria
 }
 
 var a *app
@@ -151,7 +168,7 @@ func finestra(o *opzioni) int {
 	const stile = 0x00CA0000 | 0x02000000 // titolo, menu di sistema, riduci a icona; i controlli non si ridisegnano sotto
 	var utile rett                        // lo schermo senza la barra delle applicazioni
 	misura := func() (int, int) {
-		r := rett{0, 0, int32(a.px(largo)), int32(a.px(alto))}
+		r := rett{0, 0, int32(a.px(lato + largo)), int32(a.px(alto))}
 		u("AdjustWindowRectEx", uintptr(unsafe.Pointer(&r)), stile, 0, 0)
 		return int(r.r - r.l), int(r.b - r.t)
 	}
@@ -166,7 +183,8 @@ func finestra(o *opzioni) int {
 	c.size = uint32(unsafe.Sizeof(c))
 	u("RegisterClassExW", uintptr(unsafe.Pointer(&c)))
 	x, y := int(utile.l)+max((int(utile.r-utile.l)-w)/2, 0), int(utile.t)+max((int(utile.b-utile.t)-h)/2, 0)
-	if o.foto != "" {
+	nascosta := o.foto != "" || o.guasto == "fuori schermo"
+	if nascosta {
 		x, y = -20000, -20000
 	}
 	a.h = u("CreateWindowExW", 0, uintptr(unsafe.Pointer(c.name)), uintptr(unsafe.Pointer(utf16(t("titolo")))), stile, uintptr(x), uintptr(y), uintptr(w), uintptr(h), 0, 0, inst, 0)
@@ -185,12 +203,12 @@ func finestra(o *opzioni) int {
 	if len(a.cartelle) > 0 {
 		a.dcs = a.cartelle[0]
 	}
-	if o.foto != "" {
+	if nascosta {
 		u("ShowWindow", a.h, 4) // senza prendere il fuoco
 	} else {
 		u("ShowWindow", a.h, 1)
 	}
-	shell32.NewProc("DragAcceptFiles").Call(a.h, 1)
+	a.poi, o.zip = o.zip, ""
 	a.avvia("controlla")
 	u("SetTimer", a.h, 1, 60, 0)
 	var m msg
@@ -235,16 +253,23 @@ func (a *app) prepara(inst uintptr) {
 		b.h = u("CreateWindowExW", 0, uintptr(unsafe.Pointer(utf16("BUTTON"))), uintptr(unsafe.Pointer(utf16(testo))), 0x5001000B, uintptr(a.px(x)), uintptr(a.px(y)), uintptr(a.px(w)), uintptr(a.px(h)), a.h, uintptr(id), inst, 0) // disegnato da noi, raggiungibile col tasto Tab
 		a.puls = append(a.puls, b)
 	}
-	p(idVai, 24, 560, 190, 40, t("installa"), 0)
-	p(idChiudi, largo-24-120, 560, 120, 40, t("chiudi"), 1)
-	p(idCambia, largo-36-80, 285, 80, 26, t("cambia"), 2)
-	p(idSorgente, 232, 566, 320, 28, t("sorgente"), 2)
+	p(idVai, lato+24, 620, 190, 40, t("installa"), 0)
+	p(idChiudi, lato+largo-24-120, 620, 120, 40, t("chiudi"), 1)
+	p(idCambia, lato+largo-36-80, 285, 80, 26, t("cambia"), 2)
+	p(idSorgente, lato+232, 626, 320, 28, t("sorgente"), 2)
 	// dopo i pulsanti, cosi' il primo Tab va su quelli
-	x, y, w, h := a.px(36), a.px(352), a.px(largo-72), a.px(132)
+	x, y, w, h := a.px(lato+36), a.px(352), a.px(largo-72), a.px(192)
 	a.note = u("CreateWindowExW", 0, uintptr(unsafe.Pointer(utf16("EDIT"))), 0, 0x50200804|0x00010000, uintptr(x), uintptr(y), uintptr(w), uintptr(h), a.h, idNote, inst, 0) // figlio visibile, piu' righe, sola lettura, scorrimento
 	u("SendMessageW", a.note, 0x30, a.font["testo"], 1)
 	uxtheme := syscall.NewLazyDLL("uxtheme.dll").NewProc("SetWindowTheme")
 	uxtheme.Call(a.note, uintptr(unsafe.Pointer(utf16("DarkMode_Explorer"))), 0)
+	a.preparaGalleria(inst)
+	uxtheme.Call(a.schermo, uintptr(unsafe.Pointer(utf16("DarkMode_Explorer"))), 0)
+	p(idPiu, lato+largo-24-40, 30, 40, 36, "+", 1)
+	p(idPagMod, 14, 196, lato-28, 42, t("pagmod"), 3)
+	p(idPagLiv, 14, 244, lato-28, 42, t("pagliv"), 3)
+	a.icona = u("LoadImageW", inst, 1, 1, uintptr(a.px(96)), uintptr(a.px(96)), 0)
+	a.vai(0)
 }
 
 func (a *app) pulsante(id int) *pulsante {
@@ -306,16 +331,14 @@ func eventi(h, m, w, l uintptr) uintptr {
 			g("SetTextColor", w, colorref(cTesto))
 			g("SetBkColor", w, colorref(cCarta))
 			return a.pennello
-		case 0x20: // WM_SETCURSOR: la mano sui pulsanti
-			for _, p := range a.puls {
-				if sopra := p.h == w; sopra != p.sopra {
-					p.sopra = sopra
-					u("InvalidateRect", p.h, 0, 0)
-				}
-				if p.h == w && !p.spento {
-					u("SetCursor", u("LoadCursorW", 0, 32649))
-					return 1
-				}
+		case 0x20: // WM_SETCURSOR
+			if a.mano(w) {
+				return 1
+			}
+		case 0x20A: // WM_MOUSEWHEEL: la rotella girata fuori dalla galleria
+			if a.pagina == 1 {
+				a.rotella(w)
+				return 0
 			}
 		case 0x28: // WM_NEXTDLGCTL: Tab premuto dentro il riquadro delle novita'
 			if l&0xffff != 0 {
@@ -329,6 +352,9 @@ func eventi(h, m, w, l uintptr) uintptr {
 				a.comando(int(w & 0xffff))
 			}
 			return 0
+		case 0x8001: // e' arrivata qualche foto del catalogo
+			a.prendiFoto()
+			return 0
 		case 0x113: // WM_TIMER
 			a.orologio()
 			return 0
@@ -336,8 +362,8 @@ func eventi(h, m, w, l uintptr) uintptr {
 			var b [2048]uint16
 			shell32.NewProc("DragQueryFileW").Call(w, 0, uintptr(unsafe.Pointer(&b[0])), uintptr(len(b)))
 			shell32.NewProc("DragFinish").Call(w)
-			if f := syscall.UTF16ToString(b[:]); a.lav == nil && strings.EqualFold(filepath.Ext(f), ".zip") {
-				a.daZip(f)
+			if f := syscall.UTF16ToString(b[:]); f != "" {
+				a.lasciato(f)
 			}
 			return 0
 		case 0x10: // WM_CLOSE: prima finisce o annulla, poi si chiude da sola
@@ -356,19 +382,39 @@ func eventi(h, m, w, l uintptr) uintptr {
 	return u("DefWindowProcW", h, m, w, l)
 }
 
+// mano: il puntatore sui pulsanti, che intanto si schiariscono.
+func (a *app) mano(w uintptr) bool {
+	for _, p := range a.puls {
+		if sopra := p.h == w; sopra != p.sopra {
+			p.sopra = sopra
+			u("InvalidateRect", p.h, 0, 0)
+		}
+	}
+	for _, p := range a.puls {
+		if p.h == w && !p.spento {
+			u("SetCursor", u("LoadCursorW", 0, 32649))
+			return true
+		}
+	}
+	return false
+}
+
 func (a *app) comando(id int) {
 	if id == 1 { // il tasto Invio vale per il pulsante scelto con Tab; se non ce n'e' uno, per quello grande
 		id = idVai
+		if a.pagina == 1 {
+			id = 0
+		}
 		h := u("GetFocus")
 		for _, p := range a.puls {
-			if p.h == h && !p.spento {
+			if p.h == h && !p.spento && u("IsWindowVisible", h) != 0 {
 				id = p.id
 			}
 		}
 	}
 	switch id {
 	case idVai:
-		if a.lav != nil {
+		if a.lav != nil || a.pagina != 0 {
 			return
 		}
 		if a.controlla {
@@ -389,6 +435,20 @@ func (a *app) comando(id int) {
 		}
 	case idSorgente:
 		apri(sorgente)
+	case idPagMod:
+		a.vai(0)
+	case idPagLiv:
+		a.vai(1)
+	case idPiu:
+		if a.lav == nil {
+			if f := a.scegliFile(); f != "" {
+				a.lasciato(f)
+			}
+		}
+	default:
+		if id >= idSchede {
+			a.premuta(id - idSchede)
+		}
 	}
 }
 
@@ -421,7 +481,7 @@ func (a *app) scegliCartella() {
 	} else {
 		return
 	}
-	a.scelta = a.dcs
+	a.scelta, a.letta, a.ultimo = a.dcs, false, ""
 	a.mostra()
 }
 
@@ -454,18 +514,27 @@ func (a *app) avvia(azione string) {
 	l := nuovoLavoro(a.o, a.rel)
 	a.lav, a.azione, a.fatto, a.perc, a.controlla = l, azione, make(chan struct{}), -1, false
 	annulla, h := a.pulsante(idChiudi), u("GetFocus")
-	if h == a.pulsante(idVai).h || h == a.pulsante(idCambia).h { // un pulsante spento perderebbe la tastiera
-		u("SetFocus", annulla.h)
+	for _, p := range a.puls { // un pulsante spento perderebbe la tastiera
+		if p.h == h && (p.id == idVai || p.id == idCambia || p.id == idPiu || p.id >= idSchede) {
+			u("SetFocus", annulla.h)
+		}
 	}
+	if azione != "livree" {
+		a.ultimo, a.dillo = "", false
+	}
+	shell32.NewProc("DragAcceptFiles").Call(a.h, b2u(azione == "controlla" || azione == "livree" && a.legge)) // mentre si installa Windows mostra il divieto
 	a.metti(idVai, a.pulsante(idVai).testo, true)
 	a.metti(idCambia, t("cambia"), true)
 	a.metti(idChiudi, t("annulla"), false)
-	dcs, fatto := a.dcs, a.fatto
+	a.spegniSchede(true)
+	dcs, fatto, cosa := a.dcs, a.fatto, a.cosa
 	go func() {
 		defer close(fatto)
 		l.esegui(func() (string, error) {
 			if azione == "installa" {
 				return l.faiInstalla(dcs)
+			} else if azione == "livree" {
+				return cosa(l, dcs)
 			}
 			if err := l.di(t("controllo"), -1); err != nil {
 				return "", err
@@ -514,21 +583,37 @@ func (a *app) orologio() {
 func (a *app) finito() {
 	l := a.lav
 	a.lav, a.perc, a.codice = nil, -2, l.codice
-	if a.chiudi && (l.esito == t("annullato") || (l.codice == 0 && len(l.note) == 0) || a.azione == "controlla") {
+	if a.chiudi && (l.esito == t("annullato") || (l.codice == 0 && len(l.note) == 0) || a.azione == "controlla" || a.legge) {
 		u("DestroyWindow", a.h)
 		return
 	}
 	a.chiudi = false // e' andato storto qualcosa: prima si legge
 	defer func() {
-		if h := u("GetFocus"); (h == 0 || h == a.pulsante(idChiudi).h) && !a.pulsante(idVai).spento && u("GetForegroundWindow") == a.h {
-			u("SetFocus", a.pulsante(idVai).h)
+		id := []int{idVai, idPiu}[a.pagina] // mai un pulsante dell'altra pagina, che non si vede
+		if h := u("GetFocus"); (h == 0 || h == a.pulsante(idChiudi).h) && a.lav == nil && !a.pulsante(id).spento && u("GetForegroundWindow") == a.h {
+			u("SetFocus", a.pulsante(id).h)
 		}
 	}()
+	if l.esito == t("annullato") { // Annulla vale anche per quello che aspettava
+		a.poi = ""
+	}
+	shell32.NewProc("DragAcceptFiles").Call(a.h, 1)
 	a.metti(idCambia, t("cambia"), false)
 	a.metti(idChiudi, t("chiudi"), false)
+	a.spegniSchede(false)
+	if a.azione == "livree" {
+		a.finitaLivrea(l)
+		return
+	}
+	defer func() { // chi ha gia' aperto le livree, mentre si controllava o installava
+		if a.lav == nil && a.pagina == 1 {
+			a.leggiGalleria()
+		}
+	}()
+	a.letta = false
 	if a.azione == "controlla" {
 		if l.codice == 0 && l.esito == "riavvia" {
-			if riavvia(a.scelta).Start() == nil {
+			if riavvia(a.scelta, a.poi).Start() == nil {
 				u("DestroyWindow", a.h)
 				return
 			}
@@ -541,9 +626,13 @@ func (a *app) finito() {
 		} else {
 			a.scriviNote(strings.Join(append(l.note, novita(a.rel.Note)), "\n\n"))
 		}
-		if z := a.o.zip; z != "" {
-			a.o.zip = ""
-			a.daZip(z)
+		apri := a.o.livree
+		a.o.livree = false // una volta sola
+		if f := a.poi; f != "" {
+			a.poi = ""
+			a.lasciato(f)
+		} else if apri {
+			a.vai(1)
 		} else if a.o.foto != "" {
 			a.fotografa()
 		}
@@ -559,6 +648,7 @@ func (a *app) finito() {
 		a.perc = 100
 	}
 	a.di(l.esito, c)
+	a.ultimo, a.coloreU, a.dillo = l.esito, c, a.pagina == 1
 	a.scriviNote(strings.Join(append([]string{l.esito}, l.note...), "\n\n"))
 }
 
@@ -628,6 +718,38 @@ func (a *app) mostra() {
 	}
 }
 
+// lasciato: un file trascinato sulla finestra o sul programma. La mod, oppure una livrea.
+func (a *app) lasciato(f string) {
+	if a.lav != nil { // si guarda appena finito
+		a.poi = f
+		return
+	}
+	if sembraMod(f) {
+		a.vai(0)
+		a.daZip(f)
+		return
+	}
+	a.vai(1)
+	if a.lav != nil { // legge il catalogo: subito dopo tocca alla livrea
+		a.poi = f
+		return
+	}
+	a.metteLivrea(f)
+}
+
+// sembraMod: lo zip della mod si riconosce anche se e' rovinato, cosi' si dice la cosa giusta.
+func sembraMod(f string) bool {
+	if !strings.EqualFold(filepath.Ext(f), ".zip") {
+		return false
+	}
+	z, err := zip.OpenReader(f)
+	if err != nil {
+		return reZipMod.MatchString(filepath.Base(f))
+	}
+	defer z.Close()
+	return slices.ContainsFunc(z.File, func(x *zip.File) bool { return reZipMod2.MatchString(voce(x)) })
+}
+
 func (a *app) daZip(f string) {
 	if a.dcs == "" {
 		a.di(t("nocartella"), cRosso)
@@ -647,9 +769,11 @@ func (a *app) daZip(f string) {
 }
 
 var (
-	reTitoli = regexp.MustCompile(`(?m)^#+\s*`)
-	rePunti  = regexp.MustCompile(`(?m)^(\s*)- `)
-	reLink   = regexp.MustCompile(`\[([^\]]+)\]\((https?://[^)]+)\)`)
+	reZipMod  = regexp.MustCompile(`(?i)^OV-10[AD]_Bronco`)
+	reZipMod2 = regexp.MustCompile(`(?i)(^|/)OV-10[AD]-Open/entry\.lua$`)
+	reTitoli  = regexp.MustCompile(`(?m)^#+\s*`)
+	rePunti   = regexp.MustCompile(`(?m)^(\s*)- `)
+	reLink    = regexp.MustCompile(`\[([^\]]+)\]\((https?://[^)]+)\)`)
 )
 
 // novita: il testo della release e' Markdown con prima l'italiano e poi "## English". Si tiene la lingua giusta e si tolgono i segni.
@@ -713,6 +837,7 @@ func tondo(im *image.RGBA, x, y, w, h, raggio float64, c color.RGBA) {
 
 func (a *app) carta(im *image.RGBA, x, y, w, h int) {
 	s := a.scala
+	x += lato
 	tondo(im, float64(x)*s, float64(y)*s, float64(w)*s, float64(h)*s, 9*s, cBordo)
 	tondo(im, float64(x)*s+1, float64(y)*s+1, float64(w)*s-2, float64(h)*s-2, 9*s-1, cCarta)
 }
@@ -743,39 +868,63 @@ func dipingi(dc uintptr, im *image.RGBA, testi func(dc uintptr)) {
 const (
 	unaRiga  = 0x20 | 0x800 // SINGLELINE, NOPREFIX
 	centrato = 0x1 | 0x4 | 0x20 | 0x800
-	aCapo    = 0x10 | 0x800 | 0x8000 // WORDBREAK, NOPREFIX, END_ELLIPSIS
-	percorso = unaRiga | 0xC000      // PATH_ELLIPSIS, END_ELLIPSIS
+	aCapo    = 0x10 | 0x800 | 0x8000 | 0x2000 // WORDBREAK, NOPREFIX, END_ELLIPSIS, EDITCONTROL: senza l'ultimo i puntini non si vedono
+	percorso = unaRiga | 0xC000               // PATH_ELLIPSIS, END_ELLIPSIS
 )
 
 func (a *app) scrivi(dc uintptr, s, font string, c color.RGBA, x, y, w, h int, come uintptr) {
-	r := rett{int32(a.px(x)), int32(a.px(y)), int32(a.px(x + w)), int32(a.px(y + h))}
+	r := rett{int32(a.px(lato + x)), int32(a.px(y)), int32(a.px(lato + x + w)), int32(a.px(y + h))}
+	a.testo(dc, s, font, c, r, come)
+}
+
+func (a *app) testo(dc uintptr, s, font string, c color.RGBA, r rett, come uintptr) {
 	p, _ := syscall.UTF16FromString(strings.ReplaceAll(s, "\x00", ""))
 	g("SelectObject", dc, a.font[font])
 	g("SetTextColor", dc, colorref(c))
 	u("DrawTextW", dc, uintptr(unsafe.Pointer(&p[0])), uintptr(len(p)-1), uintptr(unsafe.Pointer(&r)), come)
 }
 
+// barra: piena fin dove si e' arrivati, o un tratto che scorre.
+func (a *app) barra(im *image.RGBA) {
+	s := a.scala
+	if a.perc > -2 {
+		x, w := (lato+24)*s, float64(largo-48)*s
+		tondo(im, x, 602*s, w, 6*s, 3*s, cSpento)
+		if a.perc >= 0 {
+			tondo(im, x, 602*s, max(w*float64(a.perc)/100, 6*s), 6*s, 3*s, cAmbra)
+		} else {
+			f := .5 - .5*math.Cos(float64(a.onda)/14)
+			tondo(im, x+f*w*.78, 602*s, w*.22, 6*s, 3*s, cAmbra)
+		}
+	}
+}
+
 func (a *app) disegna(dc uintptr) {
-	im := image.NewRGBA(image.Rect(0, 0, a.px(largo), a.px(alto)))
+	im := image.NewRGBA(image.Rect(0, 0, a.px(lato+largo), a.px(alto)))
 	draw.Draw(im, im.Bounds(), image.NewUniform(cFondo), image.Point{}, draw.Src)
+	draw.Draw(im, image.Rect(0, 0, a.px(lato), a.px(alto)), image.NewUniform(cBarra), image.Point{}, draw.Src)
+	a.barra(im)
+	if a.pagina == 1 {
+		a.disegnaTestataLivree(im)
+		dipingi(dc, im, func(dc uintptr) {
+			a.disegnaLato(dc)
+			a.scrivi(dc, t("pagliv"), "titolo", cTesto, 26, 26, 300, 40, unaRiga)
+			a.scrivi(dc, t("livquante", a.quante), "testo", cTesto, 330, 38, largo-330-80, 20, unaRiga|0x2)
+			s, c := a.statoL, a.coloreL
+			if a.lav != nil {
+				s, c = a.stato, a.colore
+			}
+			a.scrivi(dc, s, "testo", c, 26, 561, largo-52, 38, aCapo)
+		})
+		return
+	}
 	if a.testata != nil {
-		draw.Draw(im, a.testata.Bounds(), a.testata, image.Point{}, draw.Src)
+		draw.Draw(im, a.testata.Bounds().Add(image.Pt(a.px(lato), 0)), a.testata, image.Point{}, draw.Src)
 	}
 	meta := (largo - 48 - 16) / 2
 	a.carta(im, 24, 204, meta, 64)
 	a.carta(im, 24+meta+16, 204, meta, 64)
-	a.carta(im, 24, 322, largo-48, 172)
-	s := a.scala
-	if a.perc > -2 { // la barra: piena fin dove si e' arrivati, o un tratto che scorre
-		x, w := 24*s, float64(largo-48)*s
-		tondo(im, x, 542*s, w, 6*s, 3*s, cSpento)
-		if a.perc >= 0 {
-			tondo(im, x, 542*s, max(w*float64(a.perc)/100, 6*s), 6*s, 3*s, cAmbra)
-		} else {
-			f := .5 - .5*math.Cos(float64(a.onda)/14)
-			tondo(im, x+f*w*.78, 542*s, w*.22, 6*s, 3*s, cAmbra)
-		}
-	}
+	a.carta(im, 24, 322, largo-48, 232)
 	ora, v := "", ""
 	if a.dcs != "" {
 		ora = versioneQui(a.dcs)
@@ -798,6 +947,7 @@ func (a *app) disegna(dc uintptr) {
 		}
 	}
 	dipingi(dc, im, func(dc uintptr) {
+		a.disegnaLato(dc)
 		a.scrivi(dc, "OV-10D BRONCO", "titolo", cTesto, 26, 48, 420, 40, unaRiga)
 		a.scrivi(dc, t("sotto"), "testo", color.RGBA{232, 206, 170, 255}, 27, 92, 260, 60, aCapo)
 		a.scrivi(dc, t("installata"), "piccolo", cTenue, 40, 213, meta-32, 18, unaRiga)
@@ -807,7 +957,7 @@ func (a *app) disegna(dc uintptr) {
 		a.scrivi(dc, t("cartella"), "piccolo", cTenue, 26, 290, 110, 20, unaRiga)
 		a.scrivi(dc, a.dcs, "piccolo", cTesto, 136, 290, largo-136-124, 20, percorso)
 		a.scrivi(dc, t("novita"), "piccolo", cTenue, 40, 329, 300, 18, unaRiga)
-		a.scrivi(dc, a.stato, "testo", a.colore, 26, 501, largo-52, 38, aCapo)
+		a.scrivi(dc, a.stato, "testo", a.colore, 26, 561, largo-52, 38, aCapo)
 	})
 }
 
@@ -818,7 +968,19 @@ func (a *app) disegnaPulsante(d *drawitem) {
 	}
 	w, h := int(d.r.r-d.r.l), int(d.r.b-d.r.t)
 	im := image.NewRGBA(image.Rect(0, 0, w, h))
-	draw.Draw(im, im.Bounds(), image.NewUniform(cFondo), image.Point{}, draw.Src)
+	sfondo := cFondo
+	if p.scheda {
+		sfondo = cCarta
+	} else if p.come == 3 {
+		sfondo = cBarra
+	}
+	draw.Draw(im, im.Bounds(), image.NewUniform(sfondo), image.Point{}, draw.Src)
+	if p.id == idPiu { // sta sull'immagine in alto
+		tutta := image.NewRGBA(image.Rect(0, 0, a.px(lato+largo), a.px(schermoY)))
+		draw.Draw(tutta, tutta.Rect, image.NewUniform(cFondo), image.Point{}, draw.Src)
+		a.disegnaTestataLivree(tutta)
+		draw.Draw(im, im.Rect, tutta, image.Pt(a.px(p.x), a.px(p.y)), draw.Src)
+	}
 	giu, fuoco := d.stato&1 != 0, d.stato&0x10 != 0 && d.stato&0x200 == 0 // premuto; scelto con la tastiera
 	fondo, testo, font := cAmbra, cScuro, "pulsante"
 	schiarisci := func(c color.RGBA, n int) color.RGBA {
@@ -827,6 +989,11 @@ func (a *app) disegnaPulsante(d *drawitem) {
 	}
 	if p.come == 1 {
 		fondo, testo = cCarta, cTesto
+		if p.scheda {
+			fondo = cSpento
+		}
+	} else if p.come == 3 && !p.scelto {
+		fondo, testo = cBarra, cTesto
 	}
 	if p.spento {
 		fondo, testo = cSpento, color.RGBA{120, 126, 110, 255}
@@ -852,7 +1019,7 @@ func (a *app) disegnaPulsante(d *drawitem) {
 	}
 	if fuoco && !p.spento {
 		c := cTesto
-		if p.come == 0 {
+		if p.come == 0 || p.scelto {
 			c = cScuro
 		}
 		tondo(im, 3*s, H-5*s, W-6*s, 2*s, s, c)
@@ -865,6 +1032,8 @@ func (a *app) disegnaPulsante(d *drawitem) {
 		come := uintptr(centrato)
 		if p.id == idCambia {
 			come = 0x2 | 0x4 | 0x20 | 0x800
+		} else if p.come == 3 {
+			come, r.l = 0x4|0x20|0x800, int32(a.px(16))
 		}
 		u("DrawTextW", dc, uintptr(unsafe.Pointer(&q[0])), uintptr(len(q)-1), uintptr(unsafe.Pointer(&r)), come)
 	})
@@ -874,7 +1043,7 @@ func (a *app) disegnaPulsante(d *drawitem) {
 func (a *app) fotografa() {
 	u("UpdateWindow", a.h)
 	u("RedrawWindow", a.h, 0, 0, 0x181) // tutto, subito, anche i controlli
-	w, h := a.px(largo), a.px(alto)
+	w, h := a.px(lato+largo), a.px(alto)
 	schermo := u("GetDC", 0)
 	bi := bitmapinfo{size: 40, w: int32(w), h: int32(-h), piani: 1, bit: 32}
 	var bit unsafe.Pointer
@@ -890,6 +1059,9 @@ func (a *app) fotografa() {
 	if f, err := os.Create(a.o.foto); err == nil && ok != 0 {
 		png.Encode(f, im)
 		f.Close()
+	}
+	if a.pagina == 1 {
+		a.stato = a.statoL
 	}
 	os.Stdout.WriteString(a.stato + "\n")
 	u("DestroyWindow", a.h)

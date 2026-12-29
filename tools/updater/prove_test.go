@@ -1,6 +1,11 @@
 package main
 
-import "testing"
+import (
+	"flag"
+	"os"
+	"slices"
+	"testing"
+)
 
 func TestVersioni(t *testing.T) {
 	for _, x := range []struct {
@@ -29,5 +34,16 @@ func TestSchermi(t *testing.T) {
 		if w > int(x[0]) || h > int(x[1]-48*x[2]) || a.scala < .7 {
 			t.Error(x, w, h, a.scala)
 		}
+	}
+}
+
+// Un file lasciato sulla finestra mentre il programma si aggiorna deve arrivare a quello nuovo.
+func TestRiavvia(t *testing.T) {
+	prima := os.Args
+	defer func() { os.Args = prima }()
+	os.Args = append(os.Args[:1:1], os.Args[1:len(os.Args)-flag.NArg()]...)
+	x := riavvia(`C:\DCS`, `C:\Bella.zip`).Args
+	if i := slices.Index(x, "-zip"); i < 0 || x[i+1] != `C:\Bella.zip` || slices.Contains(riavvia("", "").Args, "-zip") {
+		t.Error(x)
 	}
 }
