@@ -347,7 +347,7 @@ The `IFF` light means that the mode 4 codes are lost or the IFF has failed: see 
 
 ## Sources
 
-- How the systems work: the mod’s code, version 0.3.1.
+- How the systems work: the mod’s code, version 0.3.2.
 - Engine limits, starter times and electrical system: NAVAIR 01-OV10D-1, pages 1-19 to 1-31, 1-59 to 1-61, foldout FO-2.
 - Hot-day torque: NAVAIR 01-OV10D-1, fig. 11-10, page 11-15.
 - Start, rpm, thrust and damper curves: bench test of the flight model.

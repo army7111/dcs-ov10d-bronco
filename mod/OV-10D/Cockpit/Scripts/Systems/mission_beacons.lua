@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): fari TACAN della missione su navi e mezzi (portaerei, Tarawa, stazioni campali). Restituisce la lista { ch, call, at(t) }.
+-- OV-10D Bronco: fari TACAN della missione su navi e mezzi (portaerei, Tarawa, stazioni campali). Restituisce la lista { ch, call, at(t) }.
 -- Il ricevitore TACAN di DCS (avTACAN_ARN118) una mod non lo puo' creare ("Failed to create instance ... by unknown reason", prova z_tacan_nave del 29/12/2026) e a Lua DCS non da' la
 -- posizione delle altre unita': si legge il file della missione, con la stessa funzione usata da Scripts/Aircrafts/_Common/Cockpit/tools.lua, e la nave si segue lungo la sua rotta.
 -- LIMITI: una nave spostata, creata o dirottata da uno script o da un trigger, o affondata, resta dove la vuole la rotta del file. Aerocisterne escluse: volano in circuito, e il loro

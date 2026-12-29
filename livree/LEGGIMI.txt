@@ -38,8 +38,8 @@ A MANO
   modificato coi tuoi nomi, in  Saved Games\DCS\Liveries\OV-10D-Open\<nome della livrea>
 
 LICENZA
-  CC BY-SA 4.0, come i modelli e le texture del progetto. Se pubblichi una livrea fatta col kit
-  cita "OV-10D Bronco open source, github.com/army7111/dcs-ov10d-bronco" e usa la stessa licenza.
+  CC BY-NC-SA 4.0, come tutto il progetto. Se pubblichi una livrea fatta col kit, cita
+  "OV-10D Bronco, github.com/army7111/dcs-ov10d-bronco" e usa la stessa licenza. Non si vende.
   Progetto indipendente, non fatto ne' approvato da Eagle Dynamics.
 
 
@@ -84,6 +84,6 @@ BY HAND
   with your names, in  Saved Games\DCS\Liveries\OV-10D-Open\<livery name>
 
 LICENCE
-  CC BY-SA 4.0, like the project's models and textures. If you publish a livery made with the kit,
-  credit "OV-10D Bronco open source, github.com/army7111/dcs-ov10d-bronco" and use the same licence.
+  CC BY-NC-SA 4.0, like the whole project. If you publish a livery made with the kit, credit
+  "OV-10D Bronco, github.com/army7111/dcs-ov10d-bronco" and use the same licence. Not for sale.
   Independent project, not made or endorsed by Eagle Dynamics.

@@ -7,7 +7,7 @@ Italiano qui sotto. English version: scroll down to "ENGLISH".
 ITALIANO
 ========
 
-Mod gratuita e open source, ancora in prova. È stata provata su pochissimi PC,
+Mod gratuita, ancora in prova. È stata provata su pochissimi PC,
 quasi solo con voli automatici: qualcosa non funzionerà. Se ce lo scrivi, ci
 aiuti.
 
@@ -91,7 +91,7 @@ Una segnalazione per problema. Allega:
 
 LICENZA
 -------
-Codice GPL 3.0 o successiva; modelli, texture, suoni e manuali CC BY-SA 4.0.
+CC BY-NC-SA 4.0: puoi modificarla e ripubblicarla gratis citandola, non venderla.
 Dettagli nella cartella  Licenza . Progetto indipendente, non affiliato a Eagle
 Dynamics. Solo per il gioco, mai per volare davvero.
 
@@ -100,7 +100,7 @@ Dynamics. Solo per il gioco, mai per volare davvero.
 ENGLISH
 ========
 
-A free, open source mod, still being tested. It has been tried on very few PCs,
+A free mod, still being tested. It has been tried on very few PCs,
 almost only with automated flights: something will not work. Telling us helps.
 
 You need Windows with DCS World 2.9 and about 3 GB of free space. The missions
@@ -185,6 +185,6 @@ One report per problem. Please attach:
 
 LICENCE
 -------
-Code GPL 3.0 or later; models, textures, sounds and manuals CC BY-SA 4.0.
+CC BY-NC-SA 4.0: change it and republish it for free with credit, never sell it.
 Details in the  Licenza  folder. Independent project, not affiliated with Eagle
 Dynamics. For the game only, never for real flying.

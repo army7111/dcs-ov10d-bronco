@@ -96,6 +96,6 @@ bg = sky(2880, 2880, (96, 128, 160), (204, 204, 196)); paste(bg, fit(load("volo_
 bg = sky(512, 512, (78, 96, 80), (54, 66, 56)); paste(bg, fit(load("fronte"), 440, 300), 256, 250); bg.save(ME / "briefing-map-default.png")
 logo = Image.new("RGBA", (256, 128)); dr = ImageDraw.Draw(logo)
 dr.text((128, 52), "OV-10D", font=font(62), fill=(235, 235, 235, 255), anchor="mm")
-dr.text((128, 102), "BRONCO  open source", font=font(19), fill=(190, 200, 160, 255), anchor="mm")
+dr.text((128, 102), "BRONCO", font=font(19), fill=(190, 200, 160, 255), anchor="mm")
 logo.save(ME / "MainMenulogo.png")
 print("immagini scritte:", ", ".join(p.relative_to(MOD).as_posix() for d in (GUI, ENC, SKIN) for p in sorted(d.rglob("*.png"))))

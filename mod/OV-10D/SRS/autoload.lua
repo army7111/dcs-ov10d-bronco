@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): radio, interfono e IFF per DCS-SimpleRadio Standalone (SRS). Lo carica SRS da solo, a ogni missione, con il meccanismo per le mod
+-- OV-10D Bronco: radio, interfono e IFF per DCS-SimpleRadio Standalone (SRS). Lo carica SRS da solo, a ogni missione, con il meccanismo per le mod
 -- (Mods/aircraft/<cartella>/SRS/autoload.lua): niente da copiare. Argomenti e dispositivi: reference/dcs/07_contratto.md, "Aggiunte RADIO" e "Aggiunte IFF".
 -- FONTE: NATOPS NAVAIR 01-OV10D-1, 7-2..7-9, 7-12..7-16 e FO-2. Provato con SRS 2.4.1.0 senza DCS: tools/check_srs.py.
 --

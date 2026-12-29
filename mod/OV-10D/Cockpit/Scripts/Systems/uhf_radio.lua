@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): radio AN/ARC-51, solo con UHF_REAL = true in controls.lua. Il dispositivo e' di DCS (avUHF_ARC_164): qui ci sono
+-- OV-10D Bronco: radio AN/ARC-51, solo con UHF_REAL = true in controls.lua. Il dispositivo e' di DCS (avUHF_ARC_164): qui ci sono
 -- solo i dati dell'apparato. Le manopole le legge Systems/uhf_panel.lua, la corrente la da' fm/src/radio.cpp.
 -- FONTI: Uh-1H UHF_ARC_51/UHF_Radio.lua:9-29 (dati fisici dell'ARC-51 di ED), banda e passo NATOPS NAVAIR 01-OV10D-1, 7-5.
 dofile(LockOn_Options.common_script_path .. "Radio.lua")

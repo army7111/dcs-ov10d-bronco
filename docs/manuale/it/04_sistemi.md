@@ -347,7 +347,7 @@ La spia `IFF` segnala che i codici del modo 4 sono andati persi o che l’IFF è
 
 ## Fonti
 
-- Funzionamento degli impianti: il codice della mod, versione 0.3.1.
+- Funzionamento degli impianti: il codice della mod, versione 0.3.2.
 - Limiti dei motori, tempi del motorino e impianto elettrico: NAVAIR 01-OV10D-1, da pag. 1-19 a 1-31, da 1-59 a 1-61, tavola FO-2.
 - Coppia con il caldo: NAVAIR 01-OV10D-1, fig. 11-10, pag. 11-15.
 - Curve di avviamento, giri, spinta e smorzatore: prova al banco del modello di volo.

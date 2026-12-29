@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): suoni in cabina. Legge solo parametri della DLL e degli altri dispositivi (contratto, cap. 5).
+-- OV-10D Bronco: suoni in cabina. Legge solo parametri della DLL e degli altri dispositivi (contratto, cap. 5).
 -- Onde e sdef li scrive tools/make_sounds.py. Volumi e curve sono STIME, da tarare in DCS.
 local dev = GetSelf()
 local DT = 0.05

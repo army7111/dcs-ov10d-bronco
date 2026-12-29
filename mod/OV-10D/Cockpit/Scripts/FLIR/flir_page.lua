@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): simbologia dello schermo video del sensore.
+-- OV-10D Bronco: simbologia dello schermo video del sensore.
 -- NATOPS NAVAIR 01-OV10D-1, Sezione VIII: reticolo al centro (linea di mira del sensore e del laser), riquadro
 -- dell'inseguitore che all'aggancio diventa quattro punti, scala di azimut in alto (180..0..180) e di elevazione a
 -- sinistra (15, 0, 30, 60, 84). Sul video il manuale non descrive scritte: modo e distanza stanno sui pannelli. Quelle in fondo al file sono aiuti nostri.

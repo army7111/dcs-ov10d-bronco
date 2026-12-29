@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): carichi storici per l'editor di missione. Fonti in reference/armamento_storico.md; la divisione esatta fra le stazioni, dove la fonte
+-- OV-10D Bronco: carichi storici per l'editor di missione. Fonti in reference/armamento_storico.md; la divisione esatta fra le stazioni, dove la fonte
 -- non la dice, e' una STIMA. "fuel max NN%" nel nome: col carburante interno pieno si passano i 14444 lb [NATOPS 1-64] e un carico pronto non puo' portarsi il carburante;
 -- composizioni e percentuali le controlla tools/check_carichi.py. DCS legge da solo questa cartella (me_loadoututils.lua).
 -- Spoletta delle Mk 81 e Mk 82: naso M904E4 a 8 s, coda chiusa: si armano solo con BOMB ARM su NOSE & TAIL. Gli 8 s sono quelli dell'OV-10D dei Marines per lo sgancio con richiamata a 2-3 g [TACMAN 4-49, 4-79, 4-80]; la spoletta

@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): comandi da joystick, tutti senza pulsante assegnato. L'elenco e' in ../comandi.lua.
+-- OV-10D Bronco: comandi da joystick, tutti senza pulsante assegnato. L'elenco e' in ../comandi.lua.
 local res = external_profile("Config/Input/Aircrafts/common_joystick_binding.lua")
 
 local ours = external_profile(folder .. "../comandi.lua")

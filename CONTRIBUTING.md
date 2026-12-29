@@ -39,7 +39,7 @@ Il ramo `main` di GitHub non è quello in cui si lavora. Lo sviluppo avviene in 
 
 ### Licenza
 
-Quello che mandi esce con le stesse licenze del progetto: codice GPL-3.0-or-later, modelli, texture, suoni e documenti CC BY-SA 4.0. Mandando una PR dichiari che il lavoro è tuo, o che la sua licenza lo permette.
+Quello che mandi esce con la stessa licenza del progetto, CC BY-NC-SA 4.0: si può usare, modificare e ripubblicare gratis, non vendere. Mandando una PR dichiari che il lavoro è tuo, o che la sua licenza lo permette.
 
 ---
 
@@ -80,4 +80,4 @@ The `main` branch on GitHub is not where the work happens. Development takes pla
 
 ### Licence
 
-What you send is released under the project's licences: code GPL-3.0-or-later; models, textures, sounds and documents CC BY-SA 4.0. By sending a PR you state that the work is yours, or that its licence allows this.
+What you send is released under the project's licence, CC BY-NC-SA 4.0: free to use, change and republish, not to sell. By sending a PR you state that the work is yours, or that its licence allows this.

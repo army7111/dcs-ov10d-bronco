@@ -1,5 +1,5 @@
--- OV-10D Bronco (open source) - dichiarazione del modulo per DCS World.
--- Scritto da zero per questo progetto. Codice GPL-3.0-or-later, modelli e texture CC-BY-SA-4.0.
+-- OV-10D Bronco - dichiarazione del modulo per DCS World.
+-- Scritto da zero per questo progetto. Licenza CC-BY-NC-SA-4.0: vedi LICENSE.md.
 -- Provato in DCS 2.9; quello che manca o resta da verificare e' in REALISMO.md.
 local self_ID = "OV-10D Bronco (open source)"
 
@@ -14,10 +14,10 @@ declare_plugin(self_ID, {
 	displayName   = _("OV-10D Bronco (open)"),
 	fileMenuName  = _("OV-10D (open)"),
 	shortName     = "OV-10D",                                                        -- nome in Instant Action, Mission e Training
-	version       = "0.3.1",
+	version       = "0.3.2",
 	state         = "installed",
-	developerName = "OV-10D open source project",
-	info          = _("North American Rockwell OV-10D Bronco (NOS). Open source: modello, texture e modello di volo scritti da zero."),
+	developerName = "OV-10D Bronco project",
+	info          = _("North American Rockwell OV-10D Bronco (NOS). Mod gratuita: modello, texture e modello di volo scritti da zero."),
 	binaries      = binaries,
 	InputProfiles = { ["OV-10D-Open"] = current_mod_path .. '/Input/OV-10D' },
 	Skins         = { { name = _("OV-10D (open)"), dir = "Skins/1" } },

@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): radio VHF-FM n. 1 AN/ARC-54 (due testate) e n. 2 AN/ARC-131, HF AN/ARC-120. NATOPS NAVAIR 01-OV10D-1, 7-6..7-9.
+-- OV-10D Bronco: radio VHF-FM n. 1 AN/ARC-54 (due testate) e n. 2 AN/ARC-131, HF AN/ARC-120. NATOPS NAVAIR 01-OV10D-1, 7-6..7-9.
 -- Lo carica navcom.lua. Muove sempre cifre e spie TAKE CMD; le radio di DCS le comanda solo con FMHF_REAL = true in controls.lua. DA PROVARE in DCS.
 --
 -- LIMITI

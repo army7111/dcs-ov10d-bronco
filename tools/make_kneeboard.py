@@ -262,7 +262,7 @@ def stampa(pdf, uscita, toc, titolo):
             if dest < 0: dest = d.resolve_link(v.get("uri") or "#" + v.get("nameddest", ""))[0][0]
             o[0].insert_link({"kind": pymupdf.LINK_GOTO, "from": pymupdf.Rect(dove.x0 + q.x0 * k, dove.y0 + q.y0 * k, dove.x0 + q.x1 * k, dove.y0 + q.y1 * k), "page": dest, "to": pymupdf.Point(0, 0)}); n += 1
         assert n == len(d) - 1, ("collegamenti dell'indice", n)
-        o.set_toc(toc); o.set_metadata({"title": f"OV-10D Bronco - {titolo}", "author": "OV-10D Bronco (open source)"})
+        o.set_toc(toc); o.set_metadata({"title": f"OV-10D Bronco - {titolo}", "author": "OV-10D Bronco"})
         o.save(uscita, garbage=4, deflate=True)
 
 

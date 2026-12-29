@@ -8,7 +8,7 @@ Qui trovi il significato delle sigle, i limiti della mod, l’origine dei numeri
 > - [Glossario](#glossario): le sigle dei pannelli, in ordine alfabetico.
 > - [Limiti noti](#limiti-noti): semplificazioni e differenze dall’aereo vero.
 > - [Che cosa è stato provato](#che-cosa-è-stato-provato): in DCS, al banco, o non ancora.
-> - [Licenza](#licenza): codice e modelli sono aperti.
+> - [Licenza](#licenza): la mod è gratuita e modificabile, ma non si può vendere.
 
 ## Glossario
 
@@ -157,12 +157,9 @@ Le immagini mostrano la mod, in DCS o nel programma di modellazione. Alcune sono
 
 ## Licenza
 
-| Che cosa | Licenza |
-|---|---|
-| Codice | GPL-3.0 o successiva |
-| Modelli, texture, suoni, questo manuale | CC BY-SA 4.0 |
+Codice, modelli, texture, suoni e questo manuale sono sotto licenza Creative Commons BY-NC-SA 4.0: attribuzione, non commerciale, condividi allo stesso modo.
 
-In breve: puoi usare la mod, modificarla e distribuirla. Devi indicare da dove viene e lasciare aperto quello che ne ricavi.
+In breve: puoi usare la mod, modificarla e distribuirla gratis. Devi indicare da dove viene e usare la stessa licenza per quello che ne ricavi. Non puoi venderla, nemmeno modificata.
 
 L’ordine delle interfacce usate per l’immagine del FLIR è descritto dal progetto pubblico DCS-Avionics di P. Jarosz, con licenza GPL-3.0.
 

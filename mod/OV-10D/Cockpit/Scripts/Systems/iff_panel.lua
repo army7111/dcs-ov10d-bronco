@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): trasponditore IFF-SIF AN/APX-64(V), pannello del pilota, EMERGENCY IFF dell'osservatore. NATOPS NAVAIR 01-OV10D-1, 7-12..7-16; 1-46 per l'eiezione.
+-- OV-10D Bronco: trasponditore IFF-SIF AN/APX-64(V), pannello del pilota, EMERGENCY IFF dell'osservatore. NATOPS NAVAIR 01-OV10D-1, 7-12..7-16; 1-46 per l'eiezione.
 -- Lo carica navcom.lua. In DCS il trasponditore non esiste fuori dalla cabina: qui si fa la logica del pannello, e chi la vede e' SRS (SRS/autoload.lua, parametri OV10_IFF_*).
 --
 -- LIMITI

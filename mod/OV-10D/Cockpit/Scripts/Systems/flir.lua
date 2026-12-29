@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): sensore notturno AN/AAS-37 (FLIR + telemetro/designatore laser).
+-- OV-10D Bronco: sensore notturno AN/AAS-37 (FLIR + telemetro/designatore laser).
 -- Fonte: NATOPS NAVAIR 01-OV10D-1, Sezione VIII (reference/natops_ov10d_aircraft.md, parte B6).
 --
 -- Dal manuale: modi OFF / STBY / MANTRK / CPTRTRK / POS / FWD, limiti della torretta (200 gradi a sinistra e a destra,

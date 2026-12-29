@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): elenco unico dei comandi dell'abitacolo, copiato dal contratto (reference/dcs/07_contratto.md, 3.2).
+-- OV-10D Bronco: elenco unico dei comandi dell'abitacolo, copiato dal contratto (reference/dcs/07_contratto.md, 3.2).
 -- Lo usano clickabledata.lua (elementi) e Systems/switches.lua (stato di nascita, parametri OV10_SW_<ID>). Controllo: tools/check_cockpit.py.
 -- { argomento, ID, dispositivo, tipo, valore a freddo, valore a caldo, scritta }. Comando = 3000 + argomento, connettore = PNT_<argomento>.
 -- Tipi: T2 due posizioni; T3 -1/0/+1; S3 molla dai due lati; S+ molla solo da +1; S- solo da -1; R selettore a n posizioni di passo step;

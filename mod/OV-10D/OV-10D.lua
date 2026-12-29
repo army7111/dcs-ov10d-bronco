@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source) - definizione dell'aereo per DCS World.
+-- OV-10D Bronco - definizione dell'aereo per DCS World.
 -- Il nome interno e' "OV-10D-Open" ("OV-10A-Open" fino alla 0.2.0): finisce nelle missioni salvate e nei profili dei comandi, non va piu' cambiato.
 -- Fonti dei numeri in reference/flight_data.md. Dove e' scritto STIMA il valore non viene da un documento.
 -- I campi "per l'IA" servono solo agli aerei pilotati dal computer; il giocatore usa il modello di volo esterno (fm/).

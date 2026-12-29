@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): TACAN AN/ARN-52, indicatore BDHI, cifre e comandi delle radio, interfono, pressione dell'altimetro, orologio.
+-- OV-10D Bronco: TACAN AN/ARN-52, indicatore BDHI, cifre e comandi delle radio, interfono, pressione dell'altimetro, orologio.
 -- NATOPS NAVAIR 01-OV10D-1: TACAN 7-10..7-12, BDHI 7-12, UHF 7-5, altimetro 7-15, FO-2 per le barre.
 --
 -- LIMITI DI QUESTA VERSIONE

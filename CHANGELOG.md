@@ -1,6 +1,12 @@
 # Novità / Changes
 
-Riassunto; dalla 0.3.0 il testo completo è nella pagina di ogni [release](https://github.com/army7111/dcs-ov10d-bronco/releases). / Summary; from 0.3.0 on, the full text is on each release page.
+Riassunto; dalla 0.3.2 il testo completo è nella pagina di ogni [release](https://github.com/army7111/dcs-ov10d-bronco/releases). / Summary; from 0.3.2 on, the full text is on each release page.
+
+## 0.3.2 — 29/12/2026
+
+- **Nuova licenza per tutto il progetto: [CC BY-NC-SA 4.0](LICENSE.md).** La mod si può usare, modificare e ripubblicare gratis, ma non vendere. / ***New licence for the whole project: [CC BY-NC-SA 4.0](LICENSE.md).** The mod may be used, changed and republished for free, but not sold.*
+- Manuale italiano rivisto; dati corretti nelle due lingue. / *Italian manual revised; data corrected in both languages.*
+- L'aereo non cambia. / *The aircraft is unchanged.*
 
 ## 0.3.1 — 29/12/2026
 

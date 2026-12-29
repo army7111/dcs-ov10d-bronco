@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): indicatore LASER RANGE del pannello laser dell'osservatore.
+-- OV-10D Bronco: indicatore LASER RANGE del pannello laser dell'osservatore.
 dofile(LockOn_Options.common_script_path .. "devices_defs.lua")
 indicator_type = indicator_types.COMMON
 purposes       = { render_purpose.GENERAL }

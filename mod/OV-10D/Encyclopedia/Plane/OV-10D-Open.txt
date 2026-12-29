@@ -33,4 +33,4 @@ Only stores that Broncos are known to have carried in service
 
 The OV-10D is the night observation version of the Bronco: twin booms, a high wing in the propeller wash and a cargo bay behind the two crew seats. The longer nose carries a turret with an infrared camera and a laser; the observer in the rear seat points it and tracks targets, while the pilot sees the same picture on his own screen. Reversible propellers and large flaps allow short landings. In place of the older versions' lower-powered engines it has 1040 shp turboprops with exhausts that hide the infrared signature.
 
-This module is an open source project: model, textures, sounds and flight model are made from scratch. Figures from NATOPS NAVAIR 01-OV10D-1.
+This module is a free community project: model, textures, sounds and flight model are made from scratch. Figures from NATOPS NAVAIR 01-OV10D-1.

@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): mirino ottico a riflessione, immagine all'infinito [NATOPS 8-1].
+-- OV-10D Bronco: mirino ottico a riflessione, immagine all'infinito [NATOPS 8-1].
 dofile(LockOn_Options.common_script_path .. "devices_defs.lua")
 indicator_type = indicator_types.COLLIMATOR
 purposes       = { render_purpose.GENERAL, render_purpose.HUD_ONLY_VIEW }

@@ -6,8 +6,8 @@ var lingua = 1 // 0 italiano, 1 inglese
 
 var testi = map[string][2]string{
 	"titolo":        {"OV-10D Bronco - Aggiornamento", "OV-10D Bronco - Updater"},
-	"sotto":         {"per DCS World\nGratuito, codice aperto", "for DCS World\nFree, open source"},
-	"sorgente":      {"Codice aperto: guarda che cosa fa", "Open source: see what it does"},
+	"sotto":         {"per DCS World\nGratuito, codice aperto", "for DCS World\nFree, source code public"},
+	"sorgente":      {"Codice aperto: guarda che cosa fa", "Public source: see what it does"},
 	"cambia":        {"Cambia", "Change"},
 	"altra":         {"Scegli un'altra cartella...", "Choose another folder..."},
 	"cartella":      {"Cartella di DCS", "DCS folder"},

@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): dati comuni delle due radio VHF-FM, caricati da fm1_radio.lua (AN/ARC-54) e fm2_radio.lua (AN/ARC-131) con NAME gia' scritto.
+-- OV-10D Bronco: dati comuni delle due radio VHF-FM, caricati da fm1_radio.lua (AN/ARC-54) e fm2_radio.lua (AN/ARC-131) con NAME gia' scritto.
 -- Il dispositivo e' di DCS (avDefaultLuaRadio, device_init.lua); manopole, banda, corrente e volume li da' Systems/fm_hf_panel.lua.
 -- FONTI: banda e passo NATOPS NAVAIR 01-OV10D-1, 7-6; numeri fisici dell'ARC-131 di ED, Uh-1H VHF_ARC_131/FM_Radio.lua:9-27. Per l'ARC-54 valgono gli stessi [STIMA].
 dofile(LockOn_Options.common_script_path .. "Radio.lua")

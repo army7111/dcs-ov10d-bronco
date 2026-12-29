@@ -73,7 +73,7 @@ Usa solo la libreria standard di Go, senza altri pezzi. Dove guardare:
 | `prove_test.go` | piccole prove su versioni, proxy e schermi bassi |
 | `grafica/` | come nascono icona e testata, dal nostro modello 3D |
 
-Senza finestra: `OV-10D_Updater.exe -silenzioso`, con `-prova` per vedere solo che cosa farebbe. Per le livree: `-livree` le elenca, `-livrea nome` ne installa una, `-togli cartella` la toglie. Le prove automatiche sono in `tools/check_updater.py`. Codice GPL-3.0-or-later.
+Senza finestra: `OV-10D_Updater.exe -silenzioso`, con `-prova` per vedere solo che cosa farebbe. Per le livree: `-livree` le elenca, `-livrea nome` ne installa una, `-togli cartella` la toglie. Le prove automatiche sono in `tools/check_updater.py`. Licenza CC BY-NC-SA 4.0.
 
 ## English
 
@@ -87,4 +87,4 @@ Installs the OV-10D Bronco mod and keeps it up to date. Download it once; after 
 
 **Windows does not recognise it**: the program has no paid digital signature, so SmartScreen may warn about an unknown publisher. Before you decide, compare `Get-FileHash .\OV-10D_Updater.exe` with the checksum on the release page. If your antivirus blocks it, do not disable it: install by hand from the zip and [report it](https://github.com/army7111/dcs-ov10d-bronco/issues).
 
-**Check that it comes from this source**: the build is reproducible. With the Go version in `go.mod`, `pwsh -File tools/updater/compila.ps1` gives everyone the same file, byte for byte. GitHub repeats the test at every release: see [Actions](https://github.com/army7111/dcs-ov10d-bronco/actions/workflows/updater.yml). It only uses the Go standard library. No window: `OV-10D_Updater.exe -silenzioso -lingua en`; add `-prova` for a dry run. GPL-3.0-or-later.
+**Check that it comes from this source**: the build is reproducible. With the Go version in `go.mod`, `pwsh -File tools/updater/compila.ps1` gives everyone the same file, byte for byte. GitHub repeats the test at every release: see [Actions](https://github.com/army7111/dcs-ov10d-bronco/actions/workflows/updater.yml). It only uses the Go standard library. No window: `OV-10D_Updater.exe -silenzioso -lingua en`; add `-prova` for a dry run. Licence: CC BY-NC-SA 4.0.

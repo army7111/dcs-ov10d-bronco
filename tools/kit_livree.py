@@ -566,7 +566,7 @@ def impacchetta(out, kit):
     testi = ROOT / "livree"
     (kit / "LEGGIMI.txt").write_text((testi / "LEGGIMI.txt").read_text(encoding="utf-8"), encoding="utf-8", newline="\r\n")
     shutil.copyfile(testi / "description.lua", kit / "description.lua")
-    shutil.copyfile(ROOT / "LICENSES/CC-BY-SA-4.0.txt", kit / "LICENZA_CC-BY-SA-4.0.txt")
+    shutil.copyfile(ROOT / "LICENSES/CC-BY-NC-SA-4.0.txt", kit / "LICENZA_CC-BY-NC-SA-4.0.txt")
     vietate, file = parole.carica(), sorted(f for f in kit.rglob("*") if f.is_file())
     for f in file:
         t = parole.cerca(f.read_bytes(), vietate)

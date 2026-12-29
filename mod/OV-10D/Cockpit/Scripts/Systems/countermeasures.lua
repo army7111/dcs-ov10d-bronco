@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): lanciatore AN/ALE-39 [NATOPS NAVAIR 01-OV10D-1, 7-16..7-20].
+-- OV-10D Bronco: lanciatore AN/ALE-39 [NATOPS NAVAIR 01-OV10D-1, 7-16..7-20].
 -- Pannello del pilota: POWER / FLARE SALVO, modi CHF, FLR, JMR, contatori PAYLOADS REMAINING, interruttore INITIATE in entrambi i posti.
 -- Il programmatore sta nel vano del carrello destro e si regola a terra: qui i valori sono fissi, scelti fra le posizioni stampate [STIMA].
 -- Carico: 30 chaff e 30 flare (OV-10D.lua) in quattro sezioni; una sezione di flare per trave, quindi M e G ne lanciano due insieme [STIMA].

@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): quale radio vede il menu delle comunicazioni di DCS (tasto \). Non gira nell'abitacolo ma nel menu: lo carica l'ultimo blocco di comm.lua.
+-- OV-10D Bronco: quale radio vede il menu delle comunicazioni di DCS (tasto \). Non gira nell'abitacolo ma nel menu: lo carica l'ultimo blocco di comm.lua.
 -- Con le comunicazioni facilitate il menu (Scripts/UI/RadioCommandDialogPanel/RadioCommandDialogsPanel.lua:202-300) prende la prima radio della banda giusta, nell'ordine
 -- casuale di pairs() e senza chiedere se e' accesa: a radio tutte spente, o con la sola UHF, sceglieva la HF (volo del 28/12/2026).
 -- Qui una radio ha AM e FM, cioe' puo' trasmettere, solo se e' accesa e se e' quella scelta con ICS_XMIT [ND 7-4]. Con ICS su INT nessuna.

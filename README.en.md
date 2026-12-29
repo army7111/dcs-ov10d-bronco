@@ -2,7 +2,7 @@
 
 [Italiano](README.md) · [Download](https://github.com/army7111/dcs-ov10d-bronco/releases) · [Report a problem](https://github.com/army7111/dcs-ov10d-bronco/issues) · [Changes](CHANGELOG.md)
 
-A Marine OV-10D Bronco to fly in DCS World: free, open source and built **from scratch**, with no files taken from other mods or from Eagle Dynamics. It is made out of passion, for the community.
+A Marine OV-10D Bronco to fly in DCS World: free, with its source open to everyone, and built **from scratch**, with no files taken from other mods or from Eagle Dynamics. It is made out of passion, for the community.
 
 ![Banking (render of the model)](blender/renders/esterno/virata.jpg)
 
@@ -82,7 +82,7 @@ The repository is large: `git clone --depth 1` fetches only the latest version. 
 
 ## Licence and trademarks
 
-Code: GPL-3.0-or-later. Models, textures, sounds and documents: CC BY-SA 4.0. Details are in [LICENSE.md](LICENSE.md).
+The whole project is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). You may use it, change it and publish your version for free, crediting this project and under the same licence. You may not sell it, not even modified. Details are in [LICENSE.md](LICENSE.md).
 
 THIS MATERIAL IS NOT MADE OR SUPPORTED BY EAGLE DYNAMICS SA.
 

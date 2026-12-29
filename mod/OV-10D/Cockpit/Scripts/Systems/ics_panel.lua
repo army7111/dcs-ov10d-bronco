@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): pannello ICS C-6533 del pilota, NATOPS NAVAIR 01-OV10D-1, 7-2..7-4 e figura 7-4. Lo carica navcom.lua, prima di uhf_panel.lua e fm_hf_panel.lua.
+-- OV-10D Bronco: pannello ICS C-6533 del pilota, NATOPS NAVAIR 01-OV10D-1, 7-2..7-4 e figura 7-4. Lo carica navcom.lua, prima di uhf_panel.lua e fm_hf_panel.lua.
 -- Decide su quale radio si trasmette (ICS_XMIT) e quanto si sente ogni apparato; radio_link() lega le manopole di un apparato alla sua radio di DCS.
 -- Alla UHF corrente e volume li passa il modello di volo (fm/src/radio.cpp), perche' DCS non li fa dare da Lua; FM e HF li prendono da qui, tranne il silenziamento, che DCS accetta solo dopo una chiamata che da Lua manca. La scelta la fa per tutte il modello di volo.
 -- Ogni metodo si cerca prima di chiamarlo e dcs.log dice com'e' andata.

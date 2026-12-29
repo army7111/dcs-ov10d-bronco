@@ -25,9 +25,15 @@ def dll(script, out):
 
 
 def dll_di_prima(z, out):
-    """solo se in fm/ e avionics/ non e' cambiato niente da quando quel pacchetto e' stato fatto"""
+    """solo se da quando quel pacchetto e' stato fatto il codice in fm/ e avionics/ e' lo stesso: le righe di solo commento non contano"""
     assert not git("status", "--porcelain", "--", "fm", "avionics"), "fm/ o avionics/ hanno modifiche non registrate"
-    ultima = datetime.datetime.fromtimestamp(int(git("log", "-1", "--format=%ct", "--", "fm/src", "fm/build.ps1", "avionics/src", "avionics/build.ps1")))
+    dove = ("fm/src", "fm/build.ps1", "avionics/src", "avionics/build.ps1")
+    def codice(c): return {f: [r for r in git("show", f"{c}:{f}").splitlines() if not r.lstrip().startswith("//")] for f in git("ls-tree", "-r", "--name-only", c, "--", *dove).splitlines()}
+    ora = codice("HEAD"); ultima = None
+    for r in git("log", "--format=%H %ct", "--", *dove).splitlines():              # si torna indietro finche' il codice e' quello di adesso
+        c, s = r.split()
+        if codice(c) != ora: break
+        ultima = datetime.datetime.fromtimestamp(int(s))
     with zipfile.ZipFile(z) as f:
         for n in ("OV10D_FM.dll", "OV10_AV.dll"):
             i = next(x for x in f.infolist() if x.filename.endswith("/bin/" + n)); fatta = datetime.datetime(*i.date_time)

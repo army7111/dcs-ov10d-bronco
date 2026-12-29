@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): armamento [NATOPS NAVAIR 01-OV10D-1, 8-1..8-5; contratto, 6.11].
+-- OV-10D Bronco: armamento [NATOPS NAVAIR 01-OV10D-1, 8-1..8-5; contratto, 6.11].
 -- Grilletto = M60C degli sponson, con INTL GUNS su READY. Pulsante di sgancio = tutte le stazioni selezionate: su FIRE razzi, bengala, SUU-11, GPU-2/A e AIM-9, su DROP
 -- bombe e serbatoi. Entrambi vogliono la barra ARMAMENT: MASTER ARM su ON e maniglia del carrello su.
 -- STORES EMER REL: tutte e sette, solo in volo, barra BATTERY. EMER ST JETT: stazioni 1, 2, 4, 5, a mano, anche a terra e senza corrente.

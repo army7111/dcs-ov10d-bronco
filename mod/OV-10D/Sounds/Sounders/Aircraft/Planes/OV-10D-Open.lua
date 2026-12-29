@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): suoni esterni. Plane.lua e' di DCS (plane:new, onUpdate, host); qui solo i due motori.
+-- OV-10D Bronco: suoni esterni. Plane.lua e' di DCS (plane:new, onUpdate, host); qui solo i due motori.
 dofile("Aircraft/Planes/Plane.lua")
 dofile("Aircraft/Engines/OV10_T76.lua")
 

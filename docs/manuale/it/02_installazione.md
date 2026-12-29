@@ -168,5 +168,5 @@ Per togliere la mod basta cancellare la cartella. I comandi che hai assegnato re
 
 ## Fonti
 
-- Nomi degli assi, zone delle corse, opzioni: file di comando e modello di volo della mod, versione 0.3.1.
+- Nomi degli assi, zone delle corse, opzioni: file di comando e modello di volo della mod, versione 0.3.2.
 - Posizioni delle leve di condizione: NAVAIR 01-OV10D-1, sezione 1.

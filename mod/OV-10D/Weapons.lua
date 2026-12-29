@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): carichi che DCS non ha di serie.
+-- OV-10D Bronco: carichi che DCS non ha di serie.
 -- Fonti: pesi da NWP 55-6-OV10A/D 1992, app. A (reference/carichi_ov10d_1992.md) e, dove detto, NATOPS NAVAIR 01-OV10D-1 1982; uso reale in reference/armamento_storico.md.
 -- Modelli 3D: blender/scripts/build_stores.py (li' le fonti delle misure).
 -- Cx_pil serve solo agli aerei dell'IA: il giocatore usa l'indice di resistenza in Cockpit/Scripts/Systems/weapon_system.lua.

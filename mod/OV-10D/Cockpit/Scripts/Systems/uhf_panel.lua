@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): dalle manopole del pannello UHF AN/ARC-51 alla radio di DCS. NATOPS NAVAIR 01-OV10D-1, 7-5 e 7-6.
+-- OV-10D Bronco: dalle manopole del pannello UHF AN/ARC-51 alla radio di DCS. NATOPS NAVAIR 01-OV10D-1, 7-5 e 7-6.
 -- Lo carica navcom.lua, solo con UHF_REAL = true in controls.lua: il dispositivo della radio (Systems/uhf_radio.lua) non esegue update().
 -- Qui si legge OV10_SW_UHF_* e si sintonizza la radio; corrente, volume e interfono passano da Systems/ics_panel.lua.
 -- PROVATO IN DCS il 28/12/2026: la torre risponde sulla sua frequenza (scenario v_radio_volo).

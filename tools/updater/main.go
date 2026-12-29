@@ -1,5 +1,5 @@
 // OV-10D Bronco per DCS World: controlla su GitHub se c'e' una versione nuova della mod e la installa.
-// Codice GPL-3.0-or-later. Solo libreria standard di Go; non chiede password, non vuole permessi da amministratore, non manda dati a nessuno.
+// Licenza CC-BY-NC-SA-4.0. Solo libreria standard di Go; non chiede password, non vuole permessi da amministratore, non manda dati a nessuno.
 //
 //	Finestra:         doppio clic
 //	Senza finestra:   OV-10D_Updater.exe -silenzioso [-prova] [-cartella "...\Saved Games\DCS"] [-forza] [file.zip]

@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): reticolo del mirino ottico.
+-- OV-10D Bronco: reticolo del mirino ottico.
 -- NATOPS NAVAIR 01-OV10D-1, 8-1: punto centrale di 2 mil, anelli da 50 e 100 mil divisi in quadranti, linee cardinali di tratti e
 -- spazi alternati da 10 mil, abbassamento da 0 a 270 mil inclinando il vetro. Luminosita' e spento sulla stessa manopola.
 -- 50 e 100 sono diametri: il manuale tattico da' anelli a 25 e 50 mil dal punto e linee che finiscono a 55 [TACMAN 1-5, fig. 1-4].

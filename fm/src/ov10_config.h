@@ -1,4 +1,4 @@
-// OV-10 Bronco (open source): impostazioni di compilazione.
+// OV-10 Bronco: impostazioni di compilazione.
 //
 // OV10_DEBUG e' l'unico interruttore della diagnosi: a 1 il modello di volo scrive il registro
 //   %USERPROFILE%\Saved Games\DCS.openbeta\Logs\ov10_fm_debug.log   (o DCS\Logs, se la prima cartella non c'e')

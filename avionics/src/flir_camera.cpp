@@ -1,4 +1,4 @@
-// OV-10D Bronco (open source): immagine vera del sensore FLIR sugli schermi della cabina. GPL-3.0-or-later.
+// OV-10D Bronco: immagine vera del sensore FLIR sugli schermi della cabina. CC-BY-NC-SA-4.0.
 //
 // COSA FA. Registra in DCS uno schermo di cabina, "OV10FlirCamera", uguale al ccIndicator di serie ma con una telecamera propria:
 // DCS riprende il mondo dalla torretta e scrive l'immagine nel render target dichiarato da FLIR/cam_init.lua; le pagine Lua la mostrano.

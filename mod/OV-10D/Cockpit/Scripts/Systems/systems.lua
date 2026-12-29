@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): inoltra al modello di volo le leve dei pannelli e fa la sequenza d'avviamento da tasto.
+-- OV-10D Bronco: inoltra al modello di volo le leve dei pannelli e fa la sequenza d'avviamento da tasto.
 -- Nessuna logica d'impianto qui: la calcola la DLL dai parametri OV10_SW_<ID> (contratto, cap. 1, 4 e 6.4).
 dofile(LockOn_Options.script_path .. "command_defs.lua")
 dofile(LockOn_Options.script_path .. "Systems/switches.lua")

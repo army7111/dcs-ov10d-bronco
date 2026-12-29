@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): impianto elettrico di DCS (avSimpleElectricSystem), solo con UHF_REAL o FMHF_REAL (controls.lua). Serve soltanto ad alimentare
+-- OV-10D Bronco: impianto elettrico di DCS (avSimpleElectricSystem), solo con UHF_REAL o FMHF_REAL (controls.lua). Serve soltanto ad alimentare
 -- radio e interfono di DCS: le radio le collega alla barra in c.c. numero 1 il modello di volo (fm/src/radio.cpp).
 -- La corrente vera la calcola il modello di volo: qui si ricopia la barra SECONDARIA in c.c. da OV10_BUS_SEC [NATOPS 7-5, FO-2].
 -- La HF sta sulla MONITOR, che c'e' solo quando c'e' la SECONDARIA: la spegne prima fm_hf_panel.lua.

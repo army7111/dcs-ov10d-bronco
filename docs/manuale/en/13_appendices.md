@@ -8,7 +8,7 @@ What an abbreviation means, what the mod does not do, where the numbers come fro
 > - [Glossary](#glossary): the panel abbreviations, in alphabetical order.
 > - [Known limits](#known-limits): simplifications and differences from the real aircraft, in plain words.
 > - [What has been tested](#what-has-been-tested): in DCS, on the bench, or not yet.
-> - [Licence](#licence): code and models are open.
+> - [Licence](#licence): the mod is free to use and change, but not to sell.
 
 ## Glossary
 
@@ -157,12 +157,9 @@ The screenshots show the mod, in DCS or in our modelling program. Some have been
 
 ## Licence
 
-| Item | Licence |
-|---|---|
-| Code | GPL-3.0 or later |
-| Models, textures, sounds, this manual | CC BY-SA 4.0 |
+The code, models, textures, sounds and this manual are licensed under Creative Commons BY-NC-SA 4.0: attribution, non-commercial, share alike.
 
-In short: you may use it, change it and pass it on. You must say where it comes from and keep open whatever you make from it.
+In short: you may use the mod, change it and pass it on for free. You must say where it comes from and use the same licence for whatever you make from it. You may not sell it, not even modified.
 
 The order of the interfaces used for the FLIR picture is described by the public DCS-Avionics project by P. Jarosz, under the GPL-3.0 licence.
 

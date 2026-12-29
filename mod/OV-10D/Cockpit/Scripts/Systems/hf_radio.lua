@@ -1,4 +1,4 @@
--- OV-10D Bronco (open source): radio HF AN/ARC-120, solo con FMHF_REAL = true in controls.lua. Il dispositivo e' di DCS (avDefaultLuaRadio,
+-- OV-10D Bronco: radio HF AN/ARC-120, solo con FMHF_REAL = true in controls.lua. Il dispositivo e' di DCS (avDefaultLuaRadio,
 -- device_init.lua); manopole, banda, corrente e volume li da' Systems/fm_hf_panel.lua. DCS ha solo AM e FM: USB e LSB restano AM.
 -- FONTI: banda e passo NATOPS NAVAIR 01-OV10D-1, 7-9. Numeri fisici: nessun dato dell'ARC-120, si usano quelli della HF di ED
 -- (AH-64D Radio/HF_Radio.lua:9-49, AN/ARC-220) [STIMA], potenza compresa.
