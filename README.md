@@ -2,67 +2,66 @@
 
 [English](README.en.md) · [Scarica](https://github.com/army7111/dcs-ov10d-bronco/releases) · [Segnala un problema](https://github.com/army7111/dcs-ov10d-bronco/issues) · [Novità](CHANGELOG.md)
 
-Mod gratuita e open source: un OV-10D Bronco dei Marines da pilotare in DCS World, costruito **da zero**. Nessun file viene da altre mod o da Eagle Dynamics.
+Un OV-10D Bronco dei Marines da pilotare in DCS World: gratuito, open source e costruito **da zero**, senza file presi da altre mod o da Eagle Dynamics. È un progetto fatto per passione e per la community.
 
 ![In virata (rendering del modello)](blender/renders/amici/3_virata.jpg)
 
-**A che punto è: versione di prova.** Si vola, si combatte e si atterra, ma mancano delle cose e qualcosa non funzionerà. È stata provata su pochissimi PC, con DCS 2.9.34,
-in gran parte con voli automatici. I [limiti](#limiti-noti) sono scritti qui sotto.
+**È una versione di prova.** Si vola, si combatte e si atterra, ma alcune cose mancano e altre non funzioneranno. Finora è stata provata su pochissimi PC, con DCS 2.9.34 e in gran parte con voli automatici. Prima di scaricarla dai un'occhiata ai [limiti noti](#limiti-noti).
 
 ## Che cosa c'è
 
-- **Modello di volo** nostro, in C++, tarato sui dati dei manuali dell'aereo: stallo progressivo, soffio delle eliche, due turboelica T76 con inversione, danni e avarie.
-- **Abitacolo cliccabile** per pilota e osservatore: tasti `1` e `2`. Dei 202 comandi 158 funzionano; gli altri in parte, solo con SRS, o si muovono e basta.
-- **Sensore AN/AAS-37**: torretta con immagine infrarossa, inseguitore e distanza laser.
-- **Armi portate davvero dal Bronco**, ognuna con la sua fonte in [`reference/armamento_storico.md`](reference/armamento_storico.md): quattro M60C, razzi, bombe, contenitori di cannoni, AIM-9, bengala.
+- **Modello di volo** in C++, tarato sui manuali dell'aereo: stallo progressivo, flusso delle eliche, due turboeliche T76 con inversione di spinta, danni e avarie.
+- **Abitacolo cliccabile** per pilota e osservatore (tasti `1` e `2`). Dei 202 comandi, 158 funzionano; gli altri solo in parte o solo con SRS, oppure si muovono senza effetto.
+- **Sensore FLIR AN/AAS-37**: torretta a infrarossi con inseguitore e telemetro laser.
+- **Armi che il Bronco ha portato davvero**: quattro mitragliatrici M60C, razzi, bombe, pod con mitragliatrici o cannone, AIM-9 e bengala. Per ognuna è indicata [la fonte](reference/armamento_storico.md).
 - **Radio** UHF, FM e HF, TACAN, ADF e IFF, con supporto per SRS.
-- **Sette missioni** sul Caucaso, kneeboard, manuale di volo e checklist in italiano e in inglese.
+- **Sette missioni** nel Caucaso, kneeboard, manuale di volo e checklist in italiano e in inglese.
 
 ![Il posto del pilota (rendering del modello)](blender/renders/amici/5_abitacolo.jpg)
 
-## Installare
+## Installazione
 
-Serve Windows con DCS World 2.9, e circa 3 GB liberi. Le missioni usano la mappa Caucaso, gratuita.
+Servono Windows, DCS World 2.9 e circa 3 GB liberi. La mappa del Caucaso, usata dalle missioni, è gratuita.
 
-1. Dalla pagina [Releases](https://github.com/army7111/dcs-ov10d-bronco/releases/latest) scarica `OV-10D_Updater.exe`.
+1. Scarica `OV-10D_Updater.exe` dalla [pagina delle release](https://github.com/army7111/dcs-ov10d-bronco/releases/latest).
 2. Chiudi DCS, apri il programma e premi `Installa`.
 
-Fatto: su GitHub non devi più tornare. Per aggiornare apri lo stesso programma e premi `Aggiorna`. Tasti assegnati e altre mod non si toccano.
+Per aggiornare la mod riapri lo stesso programma e premi `Aggiorna`: non serve tornare su GitHub. I tasti assegnati e le altre mod non vengono toccati.
 
-Nella pagina `Livree` dello stesso programma installi e togli le livree con un clic. Vuoi farne una? C'è il [kit](livree/README.md).
+Dalla pagina `Livree` puoi installare e togliere quelle disponibili. Se vuoi dipingerne una, c'è un [kit](livree/README.md).
 
 ![L'updater](tools/updater/finestra.png)
 
-Non è firmato, quindi Windows può avvisarti. Il [codice è aperto](tools/updater/README.md): lì c'è scritto che cosa fa, che cosa non fa, e come verificare che il file venga da questo sorgente.
+Il programma non è firmato, quindi Windows potrebbe avvisarti. Se vuoi controllarlo prima di aprirlo, [qui](tools/updater/README.md) trovi il codice, che cosa fa e che cosa non fa, e come verificare che l'eseguibile venga da questi sorgenti.
 
-**A mano:** se c'è già una versione, cancella prima la sua cartella. Scarica `OV-10D_Bronco_<versione>.zip`, estrailo e copia la cartella `OV-10D-Open` dello zip in `Saved Games\DCS\Mods\aircraft` (su alcuni PC la prima cartella si chiama `DCS.openbeta`). Aprendola devi vedere subito `entry.lua`.
+Se preferisci installare a mano, i passaggi sono nel [capitolo 2 del manuale](docs/manuale/it/02_installazione.md#a-mano). Serve lo zip della release, non la cartella `mod/OV-10D` di questo repository: quella è la versione di sviluppo e scrive log diagnostici.
 
-In DCS l'aereo si chiama `OV-10D Bronco (open)`. Prima di volare controlla gli assi, e leggi il [capitolo sull'installazione](docs/manuale/it/02_installazione.md) se qualcosa non va.
-Per togliere la mod basta cancellare la cartella.
+In DCS l'aereo si chiama `OV-10D Bronco (open)`. Prima del primo volo controlla gli assi: le leve di condizione e i freni, per esempio, vanno assegnati a mano.
 
-> Non copiare `mod/OV-10D` da questa repo per giocare: è la versione di sviluppo, che scrive registri di diagnosi.
+Per togliere la mod cancella `Saved Games\DCS\Mods\aircraft\OV-10D-Open` (su alcuni PC `DCS` è `DCS.openbeta`). I tasti assegnati e le livree aggiunte restano dove sono.
 
 ## Manuali
 
-- [Manuale di volo (PDF)](mod/OV-10D/Doc/OV-10D_Manuale_IT.pdf) e [checklist A5 da stampare (PDF)](mod/OV-10D/Doc/OV-10D_Checklist_A5_IT.pdf). Sono anche nello zip, nella cartella `Doc`.
-- In gioco: kneeboard di sei pagine, `RShift + K`.
+- [Manuale di volo (PDF)](mod/OV-10D/Doc/OV-10D_Manuale_IT.pdf) e [checklist A5 da stampare (PDF)](mod/OV-10D/Doc/OV-10D_Checklist_A5_IT.pdf). Sono anche nella cartella `Doc` della mod.
+- In gioco c'è un kneeboard di sei pagine: `RShift + K`.
 
 ## Limiti noti
 
-- Il multigiocatore non è stato provato. Il posto dell'osservatore non può essere occupato da un secondo giocatore.
-- Il laser misura la distanza come se il terreno fosse piano e non illumina bersagli per le armi. L'inseguitore aggancia un punto del terreno, non un oggetto.
-- L'immagine del FLIR usa interfacce di DCS non documentate: un aggiornamento del gioco può spegnerla. Si può escludere, e resta la simbologia.
-- Con un motore solo l'aereo va meglio del vero.
-- Il lancio di paracadutisti in volo non funziona. A terra i soldati salgono e scendono.
-- L'IFF lo vede solo SRS, perché DCS non ha un trasponditore.
-- Una parte dei dati è stimata: nel codice è marcata `STIMA`.
+- Il multiplayer non è stato provato. Un secondo giocatore non può occupare il posto dell'osservatore.
+- Il laser misura la distanza come se il terreno fosse piatto e non illumina bersagli per le armi. L'inseguitore resta fisso su un punto del terreno, non su un oggetto: se un veicolo si muove, esce dal reticolo.
+- L'immagine del FLIR usa funzioni di DCS non documentate: un aggiornamento del gioco potrebbe farla sparire. Si può disattivare, e la simbologia resta visibile.
+- Con un solo motore l'aereo è più generoso di quello vero: per esempio, arriva a una quota più alta.
+- Il lancio dei paracadutisti in volo non funziona ancora. A terra i soldati salgono e scendono.
+- I codici dell'IFF li vede solo SRS, perché DCS non simula il transponder.
+- Una parte dei dati è stimata: nel codice è contrassegnata con `STIMA`.
 
-L'elenco completo, voce per voce, è in [REALISMO.md](REALISMO.md); quello per chi vola è nel [capitolo 13 del manuale](docs/manuale/it/13_appendici.md#limiti-noti).
+L'elenco completo è in [REALISMO.md](REALISMO.md); i limiti che contano in volo sono nel [capitolo 13 del manuale](docs/manuale/it/13_appendici.md#limiti-noti).
 
-## Segnalare un problema
+## Segnalazioni
 
-Apri una [segnalazione](https://github.com/army7111/dcs-ov10d-bronco/issues), in italiano o in inglese: una per problema, con le versioni della mod e di DCS e il file `Saved Games\DCS\Logs\dcs.log`.
-Il registro può contenere il tuo nome utente di Windows: controllalo prima. Per i problemi di sicurezza vedi [SECURITY.md](SECURITY.md).
+Se trovi un problema, segnalalo: mi aiuta molto. Apri una [segnalazione](https://github.com/army7111/dcs-ov10d-bronco/issues) per ogni problema, in italiano o in inglese, con le versioni della mod e di DCS e con il file `Saved Games\DCS\Logs\dcs.log`. Controllalo prima di allegarlo: può contenere il tuo nome utente di Windows.
+
+Per i problemi di sicurezza c'è [SECURITY.md](SECURITY.md).
 
 ## Per chi sviluppa
 
@@ -72,17 +71,18 @@ Il registro può contenere il tuo nome utente di Windows: controllalo prima. Per
 | `fm/` | modello di volo in C++ e banco di prova ([README](fm/README.md)) |
 | `avionics/` | immagine del FLIR in C++, DLL separata |
 | `blender/` | modello esterno e abitacolo, con gli script che li generano |
-| `tools/` | controlli, suoni, manuale, missioni, pacchetto ([README](tools/README.md)) |
+| `tools/` | strumenti per verifiche, suoni, manuale, missioni e pacchetto ([README](tools/README.md)) |
 | `docs/` | sorgenti del manuale e [guida alla compilazione](docs/COMPILARE.md) |
 | `reference/` | appunti tecnici e [fonti](reference/README.md) |
 
-La repo è grande: `git clone --depth 1` scarica solo l'ultima versione. Per contribuire leggi [CONTRIBUTING.md](CONTRIBUTING.md).
-Il modello di volo si compila anche nella variante `OV-10A`, con `fm/build.ps1 -Variant A`.
+I contributi sono benvenuti. Le regole sono in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Il repository è grande: `git clone --depth 1` scarica solo l'ultima versione. Il modello di volo si compila anche nella variante `OV-10A`, con `fm/build.ps1 -Variant A`.
 
 ## Licenza e marchi
 
-Codice GPL-3.0-or-later; modelli, texture, suoni e documenti CC BY-SA 4.0; alcuni pezzi CC BY 4.0. Dettagli in [LICENSE.md](LICENSE.md).
+Codice: GPL-3.0-or-later. Modelli, texture, suoni e documenti: CC BY-SA 4.0. Alcuni componenti: CC BY 4.0. I dettagli sono in [LICENSE.md](LICENSE.md).
 
 THIS MATERIAL IS NOT MADE OR SUPPORTED BY EAGLE DYNAMICS SA.
-DCS World è un marchio di Eagle Dynamics SA. Nomi e marchi di Boeing, North American, Rockwell e U.S. Marine Corps sono dei rispettivi titolari e servono solo a descrivere
-l'aereo storico. Progetto indipendente, senza affiliazione né approvazione da parte loro. Solo per simulazione, mai per volare davvero.
+
+DCS World è un marchio di Eagle Dynamics SA. Nomi e marchi di Boeing, North American, Rockwell e U.S. Marine Corps appartengono ai rispettivi titolari e servono solo a descrivere l'aereo storico. Questo è un progetto indipendente, non affiliato ai titolari né approvato da loro. Serve solo per la simulazione: non usarlo mai come riferimento per pilotare un aereo vero.
