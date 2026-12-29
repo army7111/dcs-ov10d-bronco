@@ -8,8 +8,8 @@ What the aircraft can do, at what speeds, and what happens if you overdo it. The
 > - Climb: **130 knots**. Cruise at 10,000 feet: **160**. Top level speed: **259**, clean at 10,000 lb, at sea level.
 > - Gear and flaps 20 below **158** knots, flaps 40 below **130**. Never above **350**.
 > - Weight matters: from 10,000 to 14,000 lb the stall goes up by 15 knots.
-> - On one engine: **110 knots at least** (130 at 14,000 lb), flaps up, stores gone.
-> - Up to **+4.5 g** in a straight pull, **3.6 g** if you roll at the same time.
+> - On one engine: **110 knots at least** (130 at 14,000 lb), flaps up. If you do not climb, jettison the stores.
+> - Up to **+4.5 g** in a straight pull, **3.6 g** if you roll at the same time. Above 13,000 lb the first limit drops: 4.2 g at 14,000.
 
 ## Speeds
 
@@ -53,7 +53,7 @@ Knots indicated. Use the row for your weight, or the next heavier one if you are
 - **With a flap missing** the aircraft rolls to that side. Slow down gently and hold it level with the stick.
 
 > **NOTE**
-> Real limits, estimated damage thresholds. Everything is repaired on the ground; with DCS invulnerability nothing happens. In DCS the autopilot lost an outer flap at 195 knots with flaps 20 and at 161 with flaps 40, and in a dive the outer wings and the elevator. Repair and invulnerability, for this damage, have not been tested in DCS yet.
+> Real limits, estimated damage thresholds. Everything is repaired on the ground; with DCS invulnerability nothing happens. In DCS the autopilot used for testing (the mod does not have one) lost an outer flap at 195 knots with flaps 20 and at 161 with flaps 40, and in a dive the outer wings and the elevator. Repair and invulnerability, for this damage, have not been tested in DCS yet.
 
 ## Stall
 
@@ -74,7 +74,7 @@ Knots indicated, engines at idle, measured in the mod. The figures of the real m
 
 - **Before:** the pedals shake about 4 knots above the stall.
 - **During:** the nose drops. At idle the wings stay almost level.
-- **Get out:** stick forward, power up, wings level. Clean, you lose about 85 feet.
+- **Get out:** stick forward, power up, wings level. On the bench, at 10,000 lb, this costs about 85 feet clean and about 100 with flaps 40.
 
 > **WARNING**
 > Holding the stick back with power and flaps 40 rolls the aircraft over. Let go, and on the bench it recovers within 3.5 seconds.
@@ -96,9 +96,9 @@ At 60 degrees of bank you are at 2 g: at 10,000 lb clean, the stall goes from 84
 > **WARNING**
 > If you leave the flaps down, the recovery dive takes you past their limit speed. At 11,500 lb or more an outer flap comes off, above all at 40; at 10,000 lb you get close.
 
-On the bench one turn costs about 460 feet and the aircraft stops turning in less than one turn. Getting back to level flight takes, from the start of the recovery, 1,500 to 1,750 feet after three turns and about 3,200 after six or more: the real manual says about 2,500. With one engine at full power it comes out later.
+On the bench one turn costs about 460 feet and the aircraft stops turning in less than one turn. Getting back to level flight takes, from the start of the recovery, 1,500 to 1,750 feet after three turns and 3,050 to 3,200 after six or more: the real manual says about 2,500, without saying after how many turns. With one engine at full power it comes out later.
 
-In DCS the autopilot flew an upright spin of six turns and an inverted one of three: it comes out in less than one turn. To get back to level flight, pulling 2.5 g, it used about 3,400 feet from the first and 3,700 from the second. Keep a margin.
+In DCS the test autopilot flew an upright spin of six turns and an inverted one of three: it comes out in less than one turn. To get back to level flight, pulling 2.5 g, it used about 3,400 feet from the first and 3,700 from the second. Keep a margin.
 
 ## How many g
 
@@ -232,7 +232,7 @@ Touching down does not remove the thrust: with the power levers fully back the p
 | 14,000 | 511 | 540 | 370 | 355 |
 
 > **WARNING**
-> With wings level at full power and 10,000 lb you run out of pedal at about 82 knots without flaps and 78 with flaps 20: almost at the stall. In DCS the autopilot found 82 and 77. Below that the aircraft yaws and rolls over. Reduce the good engine and lower the nose.
+> With wings level at full power and 10,000 lb, the minimum control speed is 81 knots without flaps and 77 with flaps 20. Without flaps the stall comes first, with the pedal almost at its stop; with flaps 20 the pedal runs out first. In DCS the test autopilot found 82 and 77, measured without the airspeed indicator’s position error. Below that the aircraft yaws and rolls over. Reduce the good engine and lower the nose.
 
 ### No engines
 
@@ -278,11 +278,11 @@ The mod is compared with the charts in the real manual. Almost everywhere it is 
 | Landing without reverse, flaps 20 | +39-51% | +80% |
 | One-engine ceiling, 10,000 lb | 17,200 ft | 15,100 ft |
 | Glide with no engines, per 5,000 ft | 7.0 miles | 8.2 miles |
-| Minimum control speed, 10,000 lb | 80-82 knots | 84 knots |
+| Minimum control speed with wings level, 10,000 lb | 81 knots | 84 knots |
 | Speed at which the wing can pull 4.5 g | 174 knots | about 155 knots |
 
 > **NOTE**
-> Flown in DCS by the autopilot: spins, one-engine minimum speeds, roll, full pedal, trim, tail slide, engines at negative g, damage from too many g and from too much speed. The figures match the bench, except the feet needed to recover from a spin, which are more in DCS.
+> Flown in DCS by the test autopilot: spins, one-engine minimum speeds, roll, full pedal, trim, tail slide, engines at negative g, damage from too many g and from too much speed. The figures match the bench. After the same number of turns, recovering from a spin takes about 10% more height in DCS.
 >
 > Bench-tested only: top speed, shaking beyond the limits and before the stall, control lag, overheated brakes.
 

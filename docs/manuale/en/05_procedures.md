@@ -91,7 +91,7 @@ Cold start 2: first engine
 At 10 % rpm: condition lever .. NORMAL FLIGHT
 Light-off within 15 s: EGT .. RISING
 EGT peak, for 1 s .. MAX 815 °C
-At 50 %: `START IGN` light .. OUT
+At 50 %: `START IGN ON` light .. OUT
 Ground idle .. 65 %
 `INST PWR` .. INV NO.1
 `BOOST PUMP`, `INST PWR` and that engine’s `GEN` lights .. OUT
@@ -113,7 +113,7 @@ Ground idle .. 65 %
 #### What you see, and why
 
 - **As soon as you press `START`** the voltmeter drops to zero and some lights go out. This is normal: the starter takes everything the battery has.
-- **At 10%** the `START IGN` light comes on. Move the condition lever now: it is what opens the fuel.
+- **At 10%** the `START IGN ON` light comes on. Move the condition lever now: it is what opens the fuel.
 - **After light-off** the temperature climbs to about 700 °C and then falls back.
 - **At 50%** the starter drops out, the generator comes on line and the voltmeter goes to 28 V.
 - **When you set `INST PWR` to `INV NO.1`** the indicated temperature jumps by about 200 °C. Nothing is wrong: without AC power the gauge reads the exhaust, with it the gauge reads the turbine.
@@ -322,11 +322,11 @@ Brakes, `PARK` handle .. IN
 
 ![The pattern, with speed and configuration at each point](../img/05_circuito_en.svg){.larga}
 
-The altitudes and the base-leg speed in the drawing are convenient values of our own (estimate). The final approach speeds come from the tables below.
+The altitudes and the base-leg speed in the drawing are convenient values of our own (estimate). The final approach speeds come from the tables below. The 120 knots downwind are what the real manual gives for touch-and-goes.
 
 ![Gear and flaps down](../img/05_configura.jpg)
 
-The `WHEELS` light flashes if the wheels are not locked down, a condition lever is at `T.O./LAND`, and the power levers are below half travel or the flaps past 30°. If you see it, do not continue. With the levers at `NORMAL FLIGHT` it gives no warning: always check the three gear windows.
+The `WHEELS` light flashes if the wheels are not locked down, a condition lever is at `T.O./LAND`, and the power levers are below half travel or the flaps at 30° or more. If you see it, do not continue. With the levers at `NORMAL FLIGHT` it gives no warning: always check the three gear windows.
 
 > **NOTE**
 > Wheels first, then the last 20 degrees of flap. On the real aircraft the gear is not moved with the flaps at 40; in the mod doing so breaks nothing.
@@ -338,7 +338,7 @@ Normal landing
 Sink rate at touchdown .. MAX 600 ft/min
 Nose wheel .. DOWN
 Below 100 knots: reverse `LAlt + R` .. FULL
-With outside air above 37 °C, wait for .. 75 kt
+With outside air above 37.8 °C, wait for .. 75 kt
 Brakes, at 13,000 lb below .. 60 kt
 Clear of the runway: flaps `LShift + F` .. UP
 Condition levers `LAlt + P` .. NORMAL FLIGHT
@@ -478,7 +478,7 @@ Combat area: `EXT LTS MASTER` .. OFF
 | N. | Control | What it lights |
 |---|---|---|
 | 1 | `FLT INSTR` | The flight instruments. |
-| 2 | `INSTRUMENTS` | The other instruments. When on, it dims the amber lights. |
+| 2 | `INSTRUMENTS` | The other instruments. When on, it dims the amber and green lights. |
 | 3 | `CONSOLES` | The side panels. It also sets the red floodlights. |
 | 4 | `FLOOD` | The red floodlights on the panel: `BRT`, `OFF`, `DIM`. |
 | 5 | `HIGH INTENSITY` | The strong white light. |
@@ -492,7 +492,7 @@ Combat area: `EXT LTS MASTER` .. OFF
 
 Red light preserves your night vision. White light is there for when a flash has dazzled you, or for reading a chart.
 
-`LCtrl + LAlt + L` moves the first three knobs together: off, 35%, 70%, full. With the instrument lights on, the amber lights are dimmed; the red ones are not.
+`LCtrl + LAlt + L` moves the first three knobs together: off, 35%, 70%, full. With the instrument lights on, the amber and green lights are dimmed; the red ones are not.
 
 > **NOTE**
 > We have tested the lights at night in flight in DCS. Night take-off and landing on the landing light alone have not been tested yet.

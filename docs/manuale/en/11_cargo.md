@@ -29,7 +29,7 @@ The cargo door is the tail of the fuselage: it swings sideways in one piece, at 
 
 ![How much fits](../img/11_capienza_en.svg){.larga}
 
-The real aircraft could carry much more, up to 3200 pounds. The mod’s limit is lower: six men at 100 kg, the weight per head used by the DCS editor.
+The real aircraft could carry much more, up to 3200 pounds. The mod’s limit is lower: 600 kg, that is six men at 100 kg, the weight per head the DCS editor uses in its sums. In the game a soldier weighs 90, so six men come to 540 kg.
 
 ## Opening and closing the cargo door
 
@@ -107,6 +107,8 @@ It takes about 15 seconds (estimate): the door first opens, then disappears. The
 The `DOOR OPEN` light stays on (estimate). Weight, centre of gravity and drag without the door do not change in the mod: we found no data.
 
 > **NOTE**
+> In the mod the drop team is three paratroopers, by choice: the tactical manual gives four plus a safety man.
+>
 > The OV-10D of this mod probably did not drop paratroopers. Its manual speaks only of cargo. The procedure comes from the 1992 tactical manual, which covers the OV-10A and OV-10D and has the FLIR cables stowed on the modernised aircraft, usually called D+. If the drop comes to the mod, it will be a liberty we take.
 
 ## Weight and take-off
@@ -148,4 +150,4 @@ After a cold start you find the doors already open. The automatic start closes t
 - Carrying troops: NAVAIR 01-60GCB-1, for the OV-10A, page 1-4.
 - FLIR in the cargo door: NAVAIR 01-OV10D-1, pages 1-25, 1-27 and 8-7.
 - Dropping paratroopers: NWP 55-6-OV10A/D of 1992, pages 10-95 to 10-100.
-- Times, door speed limits and capacity: code of mod version 0.1.0.
+- Times, door speed limits and capacity: code of mod version 0.3.1. Weight of the soldiers: DCS test and mission editor.

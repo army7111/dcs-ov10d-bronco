@@ -17,7 +17,7 @@
   - tabella: ["Che cosa spara che cosa", "What fires what"]
     colonne: [["Comando", "Control"], ["Stazione su", "Station on"], ["Parte", "Releases"]]
     righe:
-    - [["Grilletto {TriggerOn}", "Trigger {TriggerOn}"], ["qualsiasi", "any"], ["M60 degli sponson", "sponson M60s"]]
+    - [["Grilletto {TriggerOn}", "Trigger {TriggerOn}"], ["qualsiasi", "any"], ["M60 degli sponsoni", "sponson M60s"]]
     - [["Sgancio {PickleOn}", "Release {PickleOn}"], "`FIRE`", ["razzi, SUU-11, GPU-2/A, SUU-25, AIM-9", "rockets, SUU-11, GPU-2/A, SUU-25, AIM-9"]]
     - [["Sgancio {PickleOn}", "Release {PickleOn}"], "`DROP`", ["bombe, serbatoi, lanciatori", "bombs, tanks, launchers"]]
   - attenzione: ["Finito l'attacco: `MSTR ARM` {MasterArm} su `OFF`.", "When the attack is over: `MSTR ARM` {MasterArm} to `OFF`."]
@@ -29,7 +29,7 @@
   fonte: "NAVAIR 01-OV10D-1, 8-1, 8-3; cadenza e colpi dal codice della mod"
   blocchi:
   - disegno: mirino
-  - lista: ["M60C, quattro negli sponson", "M60C, four in the sponsons"]
+  - lista: ["M60C, quattro negli sponsoni", "M60C, four in the sponsons"]
     voci:
     - ["`MSTR ARM` {MasterArm}", "`MSTR ARM` {MasterArm}", "ON"]
     - ["Mirino (a 30° e 2000 ft: 15)", "Gunsight (at 30° and 2000 ft: 15)", "10 mil"]
@@ -38,15 +38,15 @@
     - ["Fine: `INTL GUNS`", "When done: `INTL GUNS`", "SAFE"]
   - nota: ["500 colpi per arma, circa 54 secondi di fuoco. Basta un lato su `READY` e sparano tutte e quattro: è un limite di DCS.",
            "500 rounds per gun, about 54 seconds of fire. One side on `READY` fires all four: a DCS limitation."]
-  - lista: ["SUU-11 minigun e GPU-2/A da 20 mm", "SUU-11 minigun and 20 mm GPU-2/A pods"]
+  - lista: ["Pod SUU-11 e GPU-2/A da 20 mm", "SUU-11 minigun and 20 mm GPU-2/A pods"]
     voci:
     - ["`MSTR ARM` {MasterArm}", "`MSTR ARM` {MasterArm}", "ON"]
     - ["Mirino (a 30° e 2000 ft: 15)", "Gunsight (at 30° and 2000 ft: 15)", "10 mil"]
-    - ["Stazione della gondola {StationMode}", "Pod station {StationMode}", "FIRE"]
+    - ["Stazione del pod {StationMode}", "Pod station {StationMode}", "FIRE"]
     - ["`BOMB ARM` {BombArm}, solo GPU-2/A", "`BOMB ARM` {BombArm}, GPU-2/A only", "SAFE"]
     - ["Pulsante di sgancio {PickleOn}", "Release button {PickleOn}", "TIENI PREMUTO", "HOLD"]
     - ["Fine: stazione", "When done: station", "SAFE"]
-  - nota: ["SUU-11 1500 colpi, GPU-2/A 300 (24 secondi). Tutte le gondole su `FIRE` sparano insieme.", "SUU-11 1500 rounds, GPU-2/A 300 (24 seconds). All pods on `FIRE` shoot together."]
+  - nota: ["SUU-11 1500 colpi, GPU-2/A 300 (24 secondi). Tutti i pod su `FIRE` sparano insieme.", "SUU-11 1500 rounds, GPU-2/A 300 (24 seconds). All pods on `FIRE` shoot together."]
 
 - id: armi_razzi
   scheda: armi

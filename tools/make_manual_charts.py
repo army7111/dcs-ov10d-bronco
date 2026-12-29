@@ -117,7 +117,7 @@ class Lang:
     flaps = property(lambda s: s("flap", "flaps"))
 
 def stallo(L):
-    F = Fig("06_stallo", L.lang, 5.4, L("Stallo: conta il peso, contano i flap, conta la potenza", "Stall: weight, flaps and power all matter"), L("Volo dritto a 1 g, livello del mare. Cerchi: manuale vero.", "Straight flight at 1 g, sea level. Circles: real manual."))
+    F = Fig("06_stallo", L.lang, 5.4, L("Stallo: dipende da peso, flap e potenza", "Stall: weight, flaps and power all matter"), L("Volo dritto a 1 g, livello del mare. Cerchi: manuale vero.", "Straight flight at 1 g, sea level. Circles: real manual."))
     for i, f in enumerate((0, 20, 40)):
         a = F.ax(.7 + 3.12 * i, .65, 2.85, 3.35); _, w, off, on, gd = pick("stall", f); w = w / 1000
         a.set_ylim(28, 117); a.set_xlim(7.8, 15.2); a.set_xticks([8, 10, 12, 14]); a.set_title(f"FLAP {f}°", fontsize=15, color=G, **BH)
@@ -135,7 +135,7 @@ def stallo(L):
     F.save()
 
 def stallo_virata(L):
-    F = Fig("06_stallo_virata", L.lang, 5.0, L("Più stringi, prima stalli", "The harder you pull, the sooner it stalls"), L("Motori al minimo, 10 000 lb, livello del mare.", "Engines at idle, 10,000 lb, sea level."))
+    F = Fig("06_stallo_virata", L.lang, 5.0, L("Più stringi la virata, prima arriva lo stallo", "The harder you pull, the sooner it stalls"), L("Motori al minimo, 10 000 lb, livello del mare.", "Engines at idle, 10,000 lb, sea level."))
     a = F.ax(.8, .75, 6.2, 3.15); _, _, n, s, b = pick("stall_n", 10000, 0)
     a.fill_between(n, s, b, color=S1, alpha=.30, lw=0); a.plot(n, b, color=S2, lw=1.6, ls=DOT); a.plot(n, s, color=S3)
     for f, c in ((20, S2), (40, S1)): _, _, m, v, _ = pick("stall_n", 10000, f); a.plot(m, v, color=c); lab(a, m[-1] + .05, v[-1] - (0 if f == 20 else 5), f"{L.flaps} {f}°")
@@ -166,7 +166,7 @@ def inviluppo_g(L):
 
 def velocita_massima(L):
     v = {di: pick("vmax", 10000, di)[2:] for di in (50, 100, 150)}; top = f"{v[50][1][0]:.0f}"
-    F = Fig("06_velocita_massima", L.lang, 4.7, L(f"Velocità massima: {top} nodi, e i carichi costano", f"Top speed: {top} knots, and stores cost speed"), L("Volo livellato, potenza militare, 10 000 lb. Velocità vera (KTAS). Cerchi: manuale vero.", "Level flight, military power, 10,000 lb. True airspeed (KTAS). Circles: real manual."))
+    F = Fig("06_velocita_massima", L.lang, 4.7, L(f"Velocità massima: {top} nodi, meno con i carichi", f"Top speed: {top} knots, and stores cost speed"), L("Volo livellato, potenza militare, 10 000 lb. Velocità vera (KTAS). Cerchi: manuale vero.", "Level flight, military power, 10,000 lb. True airspeed (KTAS). Circles: real manual."))
     a = F.ax(.95, .65, 6.1, 2.95); b = F.side(7.5, .65, 2.2, 2.95, L("Indice di resistenza (DI)", "Drag index (DI)"))
     for k, (di, c, t) in enumerate(((50, S3, L("aereo pulito", "clean aircraft")), (100, S2, L("carico medio", "medium load")), (150, S1, L("carico pesante", "heavy load")))):
         h, q = v[di]; m = h <= 28000; a.plot(q[m], h[m] / 1000, color=c); lab(a, np.interp(13, h / 1000, q) - 2.5, 13, f"DI {di}", ha="right"); y = .70 - k * .27
@@ -209,7 +209,7 @@ def atterraggio(L):
     F.save()
 
 def un_motore(L):
-    F = Fig("06_un_motore", L.lang, 4.8, L("Con un motore solo: 110 nodi e giù i carichi", "On one engine: 110 knots, and drop the stores"), L("Elica ferma in bandiera, aereo pulito, potenza militare, livello del mare. Cerchi: manuale vero.", "Dead propeller feathered, clean aircraft, military power, sea level. Circles: real manual."))
+    F = Fig("06_un_motore", L.lang, 4.8, L("Con un motore solo: 110 nodi, carichi sganciati", "On one engine: 110 knots, and drop the stores"), L("Elica ferma in bandiera, aereo pulito, potenza militare, livello del mare. Cerchi: manuale vero.", "Dead propeller feathered, clean aircraft, military power, sea level. Circles: real manual."))
     a = F.ax(.95, .65, 6.0, 3.05); a.axhline(0, color=T, lw=1.2)
     for w, c in ((10000, S1), (12000, S2), (14000, S3)):
         _, v, r = pick("se_climb", w); vmc = pick("se_pedal", w, 0, 0)[3].min(); k = v >= vmc; a.plot(v[k], r[k], color=c); a.plot(v[k][0], r[k][0], "o", ms=8, color=R, mec=PAN, mew=1.5, zorder=8, clip_on=False); i = r.argmax(); dot(a, v[i], r[i])
@@ -236,7 +236,7 @@ def resistenza(L):
     a.set_ylim(0, 3700); L.thousands(a.yaxis); b.set_ylim(0, 12); F.save()
 
 def crociera(L):
-    F = Fig("06_crociera", L.lang, 4.8, L("Crociera: sali e vai piano", "Cruise: climb and slow down"), L("Miglia nautiche ogni 100 lb di carburante, due motori, aereo pulito.", "Nautical miles per 100 lb of fuel, two engines, clean aircraft."))
+    F = Fig("06_crociera", L.lang, 4.8, L("Crociera: in quota e a bassa velocità consumi meno", "Cruise: climb and slow down"), L("Miglia nautiche ogni 100 lb di carburante, due motori, aereo pulito.", "Nautical miles per 100 lb of fuel, two engines, clean aircraft."))
     for j, w in enumerate((10000, 14000)):
         a = F.ax(.8 + 4.65 * j, .65, 4.25, 2.95); a.set_title(L.n(w) + " lb", fontsize=15, color=G, **BH)
         for ft, c in ((0, S1), (10000, S2), (20000, S3)):

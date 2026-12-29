@@ -16,7 +16,7 @@
 
 ![The radio panel as you find it in a running aircraft: `T/R`, `MAN`, 305.00, channel 1.](../img/07_uhf.jpg){.larga}
 
-The radio is on the instrument panel, in front of the pilot. With the engines off, battery power is enough: on the ground the landing gear handle is down, so the `SECONDARY` bus is live. The buses are explained in [Systems](04_systems.md).
+The radio is on the instrument panel, in front of the pilot. With the engines off, battery power is enough: on the ground the landing gear handle is down, so the `SECONDARY` bus is live. Use in a cold aircraft has not been tested in DCS yet. The buses are explained in [Systems](04_systems.md).
 
 | N. | Control | Positions | What it does |
 |---|---|---|---|
@@ -43,7 +43,7 @@ MHz units .. AS REQUIRED
 Decimals .. AS REQUIRED
 Window .. READ BACK FREQUENCY
 VOL .. AS DESIRED
-# Krymsk tower, in our test: 253.00
+# Krymsk tower, in the DCS test: 253.00
 ```
 
 ![The radio tuned to 253.00, during the DCS test.](../img/07_radio_nel_cruscotto.jpg)
@@ -341,7 +341,7 @@ The Morse ident repeats every 30 seconds. It tells you that you have the right s
 
 ![TACAN range against altitude (estimate).](../img/07_portata_en.svg){.larga}
 
-The higher you climb, the farther you receive: the mod works out how far the radio horizon reaches (estimate). The mod ignores mountains: down in a valley the real signal would fade sooner.
+The higher you climb, the farther you receive: the mod works out how far the radio horizon reaches (estimate). Beyond 300 nautical miles you receive nothing in any case. The mod ignores mountains: down in a valley the real signal would fade sooner.
 
 When the signal goes, TACAN remembers the bearing for 5 seconds and the distance for 10. A tight turn does not lose it at once. When the signal returns, locking takes about 3 seconds (estimate).
 

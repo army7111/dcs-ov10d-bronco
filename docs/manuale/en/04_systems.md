@@ -6,8 +6,8 @@ How the systems work in this mod, and what they do when you touch them. This cha
 
 > **AT A GLANCE**
 > - The **power lever** sets power. The **condition lever** sets propeller rpm.
-> - In `T.O./LAND` rpm stays near 100% even with the power levers back: that is correct. Read power on the torque gauges.
-> - Started by hand and the power levers give no thrust? The propellers are on the start locks: hold `LAlt + R` for a moment.
+> - In `T.O./LAND` rpm stays between 96 and 101% even with the power levers back: that is correct. Read power on the torque gauges.
+> - Started by hand and the power levers give no thrust? The propellers are on the start locks: move the power lever slightly forward and hold `LAlt + R` for a moment.
 > - External tanks do not empty by themselves: check that `EXT FUEL TRANS` is `ON`.
 > - Hydraulics move the gear, the flaps and the nose wheel. Brakes and flight controls do without.
 
@@ -35,7 +35,7 @@ This is the lever that surprises jet pilots. It has four positions.
 
 | No. | Position | Fuel | What happens | When |
 |---|---|---|---|---|
-| 1 | `T.O./LAND` | open | Fixed rpm, close to 100%. Thrust comes at once; with power off the propeller brakes. | Take-off and landing |
+| 1 | `T.O./LAND` | open | Fixed rpm, close to 100% (about 96% at idle, stationary). Thrust comes at once; with power off the propeller brakes. | Take-off and landing |
 | 2 | `NORMAL FLIGHT` | open | Rpm follows the power lever, from 79 to 101%. Ground idle is 65%. | Climb, cruise, taxi |
 | 3 | `FUEL SHUT-OFF` | closed | Cuts the fuel only: the engine stops. | Shutdown on the ground |
 | 4 | `FEATHER` | closed | Cuts the fuel and turns the blades edge-on to the wind in 2 seconds. | Engine lost in flight |
@@ -118,9 +118,10 @@ The starter burns out after about 2 minutes of near-continuous use (estimate). T
 | Continuous | 1034 | 2625 | no limit |
 | Military | 1108 | 3282 | 30 min |
 | Transient | 1129 | 3348 | TIT 1 min, torque 45 s |
-| Starting | 815 | – | never exceed |
+| Starting | 815 (EGT) | – | 1 s |
 
 - **Rpm:** 101% with no limit, up to 103% for 1 minute, up to 105% for 5 seconds.
+- **During a start** the limit is on exhaust gas temperature (EGT): below 50% rpm that is what the gauge shows.
 - **`TIT` light,** with a tone: on at 1125 °C.
 - **`TOR` light:** on at 3282 lb·ft.
 - **Oil:** 48 to 120 psi. In the mod you will see 58 psi at idle and 100 at full rpm.
@@ -178,7 +179,7 @@ The centre station can also carry a 230-gallon tank. Internal capacity is 1,622 
 
 ### External tank transfer
 
-1. After take-off check that `EXT FUEL TRANS` is `ON`. It is already on after an automatic start, with engines running or in the air; after a manual start you switch it on yourself: left `LAlt + 1`, centre `LAlt + 2`, right `LAlt + 3`.
+1. After take-off check that `EXT FUEL TRANS` is `ON`. It is already on after an automatic start, or if you begin the mission with engines running or in the air; after a manual start you switch it on yourself: left `LAlt + 1`, centre `LAlt + 2`, right `LAlt + 3`.
 2. Check: with `GAGE SEL` at `INT` the gauge stays full.
 3. The `AUX FUEL` light comes on when fuel stops flowing: tank empty, or internal tanks still full.
 4. When the tank is empty, or before landing, go back to `OFF`.
@@ -194,7 +195,7 @@ The centre station can also carry a 230-gallon tank. Internal capacity is 1,622 
 | `INT` | All internal tanks | about 1,750, and about 50 when empty |
 | `CTR EXT` | Centre external tank | depends on the tank |
 
-The `INT` reading is slightly off on purpose, like the real one. There is no reading for the wing tanks: the `AUX FUEL` light tells you.
+The `INT` reading is slightly off on purpose, like the real one: it shows 1,750 lb when full, but 1,622 are usable. There is no reading for the external wing tanks: when they are empty, the `AUX FUEL` light tells you.
 
 > **WARNING**
 > `FUEL LOW` comes on with 220 lb in the centre tank. `FUEL FEED` with 50 lb: the engines are about to stop.
@@ -234,7 +235,7 @@ The gear takes 7 seconds to come down and 10 to go up. Its limit is 158 knots. B
 
 ### Brakes and steering
 
-- **Brakes:** `W`. Hard use heats them, and hot brakes lose grip, down to 40% (estimate).
+- **Brakes:** `W`. Hard use heats them, and the hotter they get the less they hold: at worst 40% of the force is left (estimate).
 - **Parking brake:** press the brakes, `RCtrl + B`, release the brakes. To let it off, press the brakes hard.
 - **Nose wheel:** follows the pedals, 55° when stopped and less with speed. Above about 25 knots it castors freely; it returns to the pedals below 20.
 - **Steering like the real aircraft:** `LShift + S`. From then on the nose wheel steers only with `S` held.
@@ -334,7 +335,7 @@ On VMO-2's OV-10Ds, in the mid eighties, the pilot wore them to see the terrain 
 | 13 | `AUX FUEL` | Transfer on, but no fuel flowing |
 | 14 | `DOOR OPEN` | Cargo door open |
 
-The `IFF` light means that the mode 4 codes are lost or the IFF has failed: see [chapter 7](07_radio_navigation.md#mode-4). `HYD PUMP` and `HYD PRESS` are elsewhere on the panel and are explained under hydraulics.
+The `IFF` light means that the mode 4 codes are lost or the IFF has failed: see [chapter 7](07_radio_navigation.md#mode-4). `HYD PUMP` and `HYD PRESS` are on the pedestal and are explained under hydraulics.
 
 ## What is simplified
 
@@ -346,7 +347,7 @@ The `IFF` light means that the mode 4 codes are lost or the IFF has failed: see 
 
 ## Sources
 
-- How the systems work: the mod’s code, version 0.1.0.
+- How the systems work: the mod’s code, version 0.3.1.
 - Engine limits, starter times and electrical system: NAVAIR 01-OV10D-1, pages 1-19 to 1-31, 1-59 to 1-61, foldout FO-2.
 - Hot-day torque: NAVAIR 01-OV10D-1, fig. 11-10, page 11-15.
 - Start, rpm, thrust and damper curves: bench test of the flight model.

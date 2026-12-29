@@ -128,8 +128,8 @@
     - ["Carrello e flap", "Gear and flaps", "SU", "UP"]
     - ["Rotazione ferma: pedali", "Rotation stopped: pedals", "AL CENTRO", "NEUTRAL"]
     - ["Richiama piano", "Pull out gently", "SOTTO 4.5 g", "BELOW 4.5 g"]
-  - attenzione: ["La vite volontaria è vietata. Per tornare livellati servono fra 1500 e 1750 ft dopo tre giri, circa 3400 dopo sei; il manuale vero dice circa 2500.",
-                 "Intentional spins are prohibited. Getting back to level flight takes 1500 to 1750 ft after three turns, about 3400 after six; the real manual says about 2500."]
+  - attenzione: ["La vite volontaria è vietata. Per tornare livellati servono fra 1500 e 1750 ft dopo tre giri (al banco), circa 3400 dopo sei (in DCS); il manuale vero dice circa 2500.",
+                 "Intentional spins are prohibited. Getting back to level flight takes 1500 to 1750 ft after three turns (bench), about 3400 after six (in DCS); the real manual says about 2500."]
 
 - id: un_motore
   scheda: limiti

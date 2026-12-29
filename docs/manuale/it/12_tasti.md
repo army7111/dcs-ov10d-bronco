@@ -118,7 +118,7 @@ La L e la R davanti a `Shift`, `Ctrl` e `Alt` vogliono dire sinistro e destro: n
 |---|---|---|
 | `M` | MSTR ARM switch - ON/OFF | `MASTER ARM` su `ON` o `OFF`. |
 | `LAlt + M` | GUNS switches, both - READY/SAFE | Prepara o mette in sicura le mitragliatrici dei due lati insieme. |
-| `Space` | Trigger (sponson guns) | Spara con le mitragliatrici degli sponson. Vuole `MASTER ARM` acceso, carrello su e un lato su `READY`. |
+| `Space` | Trigger (sponson guns) | Spara con le mitragliatrici degli sponsoni. Richiede `MASTER ARM` acceso, carrello su e un lato su `READY`. |
 | `RAlt + Space` | Stores Release Button (rockets on FIRE, bombs on DROP stations) | Lancia dalle stazioni su `FIRE` e sgancia da quelle su `DROP`. |
 | `N` | Station selector: next station | Passa alla stazione successiva e ne scrive lo stato a schermo. Non cambia l’interruttore. |
 | `LShift + N` | Station selector: SAFE / DROP / FIRE | Cambia l’interruttore della stazione scelta: `SAFE`, `DROP`, `FIRE`. |
@@ -185,7 +185,7 @@ Questi vengono dall’elenco comune di DCS e sono uguali per tutti gli aerei che
 
 | Tasto | Comando nel gioco | Che cosa fa |
 |---|---|---|
-| `RShift + K` | Kneeboard ON/OFF | Apre e chiude il kneeboard con il riassunto delle procedure. |
+| `RShift + K` | Kneeboard ON/OFF | Apre e chiude la kneeboard con il riassunto delle procedure. |
 | `K` | Kneeboard glance view | La mostra finché tieni premuto. |
 | `]` | Kneeboard Next Page | Pagina seguente. |
 | `[` | Kneeboard Previous Page | Pagina precedente. |
@@ -520,4 +520,4 @@ Modi, codici e identificazione.
 
 - `Input/OV-10D/comandi.lua`, elenco dei comandi della mod.
 - `Input/OV-10D/joystick/default.lua`, assi.
-- Elenco comune dei comandi di DCS World, per i tasti del kneeboard e del mouse.
+- Elenco comune dei comandi di DCS World, per i tasti della kneeboard e del mouse.

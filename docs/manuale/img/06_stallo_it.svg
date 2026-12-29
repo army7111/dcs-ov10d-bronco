@@ -6265,7 +6265,7 @@ z
 " style="fill: #34463a"/>
   </g>
   <g id="text_34">
-   <!-- Stallo: conta il peso, contano i flap, conta la potenza -->
+   <!-- Stallo: dipende da peso, flap e potenza -->
    <g style="fill: #34463a" transform="translate(21.6 30.904219) scale(0.21 -0.21)">
     <defs>
      <path id="Bahnschrift-53" d="M 1928 -47 
@@ -6416,52 +6416,35 @@ L 1059 2624
 L 391 2624 
 z
 " transform="scale(0.015625)"/>
-     <path id="Bahnschrift-63" d="M 1809 -47 
-Q 1141 -47 773 322 
-Q 406 691 406 1363 
-L 406 1897 
-Q 406 2563 773 2927 
-Q 1141 3291 1809 3291 
-Q 2191 3291 2497 3156 
-Q 2803 3022 2984 2772 
-L 2984 2772 
-L 2525 2359 
-L 2525 2359 
-Q 2391 2516 2206 2600 
-Q 2022 2684 1819 2684 
-Q 1450 2684 1247 2478 
-Q 1044 2272 1044 1897 
-L 1044 1363 
-Q 1044 978 1247 768 
-Q 1450 559 1819 559 
-Q 2022 559 2206 650 
-Q 2391 741 2525 906 
-L 2525 906 
-L 2984 463 
-L 2984 463 
-Q 2803 219 2495 86 
-Q 2188 -47 1809 -47 
+     <path id="Bahnschrift-64" d="M 2344 0 
+L 2344 4544 
+L 2981 4544 
+L 2981 0 
+L 2344 0 
 z
-" transform="scale(0.015625)"/>
-     <path id="Bahnschrift-6e" d="M 500 0 
-L 500 3244 
-L 1138 3244 
-L 1138 0 
-L 500 0 
-z
-M 2469 0 
-L 2469 1966 
-Q 2469 2309 2292 2496 
-Q 2116 2684 1791 2684 
-Q 1478 2684 1308 2518 
-Q 1138 2353 1138 2053 
-L 1072 2678 
-Q 1222 2972 1464 3131 
-Q 1706 3291 2000 3291 
-Q 2528 3291 2817 2945 
-Q 3106 2600 3106 1969 
-L 3106 0 
-L 2469 0 
+M 1528 -56 
+Q 991 -56 698 289 
+Q 406 634 406 1263 
+L 406 1978 
+Q 406 2609 692 2954 
+Q 978 3300 1497 3300 
+Q 1784 3300 2023 3150 
+Q 2263 3000 2409 2728 
+L 2344 2066 
+Q 2344 2272 2269 2419 
+Q 2194 2566 2051 2642 
+Q 1909 2719 1706 2719 
+Q 1391 2719 1217 2522 
+Q 1044 2325 1044 1969 
+L 1044 1263 
+Q 1044 909 1217 717 
+Q 1391 525 1706 525 
+Q 1909 525 2051 604 
+Q 2194 684 2269 834 
+Q 2344 984 2344 1194 
+L 2388 509 
+Q 2300 291 2086 117 
+Q 1872 -56 1528 -56 
 z
 " transform="scale(0.015625)"/>
      <path id="Bahnschrift-69" d="M 500 3906 
@@ -6535,6 +6518,27 @@ L 2972 438
 L 2972 438 
 Q 2731 206 2431 79 
 Q 2131 -47 1828 -47 
+z
+" transform="scale(0.015625)"/>
+     <path id="Bahnschrift-6e" d="M 500 0 
+L 500 3244 
+L 1138 3244 
+L 1138 0 
+L 500 0 
+z
+M 2469 0 
+L 2469 1966 
+Q 2469 2309 2292 2496 
+Q 2116 2684 1791 2684 
+Q 1478 2684 1308 2518 
+Q 1138 2353 1138 2053 
+L 1072 2678 
+Q 1222 2972 1464 3131 
+Q 1706 3291 2000 3291 
+Q 2528 3291 2817 2945 
+Q 3106 2600 3106 1969 
+L 3106 0 
+L 2469 0 
 z
 " transform="scale(0.015625)"/>
      <path id="Bahnschrift-73" d="M 1647 -47 
@@ -6624,53 +6628,37 @@ z
     <use xlink:href="#Bahnschrift-6f" transform="translate(205.322266 0)"/>
     <use xlink:href="#Bahnschrift-3a" transform="translate(259.814453 0)"/>
     <use xlink:href="#Bahnschrift-20" transform="translate(282.470703 0)"/>
-    <use xlink:href="#Bahnschrift-63" transform="translate(309.326172 0)"/>
-    <use xlink:href="#Bahnschrift-6f" transform="translate(359.130859 0)"/>
-    <use xlink:href="#Bahnschrift-6e" transform="translate(413.623047 0)"/>
-    <use xlink:href="#Bahnschrift-74" transform="translate(469.482422 0)"/>
-    <use xlink:href="#Bahnschrift-61" transform="translate(502.099609 0)"/>
-    <use xlink:href="#Bahnschrift-20" transform="translate(555.322266 0)"/>
-    <use xlink:href="#Bahnschrift-69" transform="translate(582.177734 0)"/>
-    <use xlink:href="#Bahnschrift-6c" transform="translate(607.275391 0)"/>
-    <use xlink:href="#Bahnschrift-20" transform="translate(636.230469 0)"/>
-    <use xlink:href="#Bahnschrift-70" transform="translate(663.085938 0)"/>
-    <use xlink:href="#Bahnschrift-65" transform="translate(717.480469 0)"/>
-    <use xlink:href="#Bahnschrift-73" transform="translate(771.09375 0)"/>
-    <use xlink:href="#Bahnschrift-6f" transform="translate(822.949219 0)"/>
-    <use xlink:href="#Bahnschrift-2c" transform="translate(877.441406 0)"/>
-    <use xlink:href="#Bahnschrift-20" transform="translate(900.097656 0)"/>
-    <use xlink:href="#Bahnschrift-63" transform="translate(926.953125 0)"/>
-    <use xlink:href="#Bahnschrift-6f" transform="translate(976.757812 0)"/>
-    <use xlink:href="#Bahnschrift-6e" transform="translate(1031.25 0)"/>
-    <use xlink:href="#Bahnschrift-74" transform="translate(1087.109375 0)"/>
-    <use xlink:href="#Bahnschrift-61" transform="translate(1119.726562 0)"/>
-    <use xlink:href="#Bahnschrift-6e" transform="translate(1172.949219 0)"/>
-    <use xlink:href="#Bahnschrift-6f" transform="translate(1228.808594 0)"/>
-    <use xlink:href="#Bahnschrift-20" transform="translate(1283.300781 0)"/>
-    <use xlink:href="#Bahnschrift-69" transform="translate(1310.15625 0)"/>
-    <use xlink:href="#Bahnschrift-20" transform="translate(1335.253906 0)"/>
-    <use xlink:href="#Bahnschrift-66" transform="translate(1362.109375 0)"/>
-    <use xlink:href="#Bahnschrift-6c" transform="translate(1393.798828 0)"/>
-    <use xlink:href="#Bahnschrift-61" transform="translate(1422.753906 0)"/>
-    <use xlink:href="#Bahnschrift-70" transform="translate(1475.976562 0)"/>
-    <use xlink:href="#Bahnschrift-2c" transform="translate(1530.371094 0)"/>
-    <use xlink:href="#Bahnschrift-20" transform="translate(1553.027344 0)"/>
-    <use xlink:href="#Bahnschrift-63" transform="translate(1579.882812 0)"/>
-    <use xlink:href="#Bahnschrift-6f" transform="translate(1629.6875 0)"/>
-    <use xlink:href="#Bahnschrift-6e" transform="translate(1684.179688 0)"/>
-    <use xlink:href="#Bahnschrift-74" transform="translate(1740.039062 0)"/>
-    <use xlink:href="#Bahnschrift-61" transform="translate(1772.65625 0)"/>
-    <use xlink:href="#Bahnschrift-20" transform="translate(1825.878906 0)"/>
-    <use xlink:href="#Bahnschrift-6c" transform="translate(1852.734375 0)"/>
-    <use xlink:href="#Bahnschrift-61" transform="translate(1881.689453 0)"/>
-    <use xlink:href="#Bahnschrift-20" transform="translate(1934.912109 0)"/>
-    <use xlink:href="#Bahnschrift-70" transform="translate(1961.767578 0)"/>
-    <use xlink:href="#Bahnschrift-6f" transform="translate(2016.162109 0)"/>
-    <use xlink:href="#Bahnschrift-74" transform="translate(2070.654297 0)"/>
-    <use xlink:href="#Bahnschrift-65" transform="translate(2103.271484 0)"/>
-    <use xlink:href="#Bahnschrift-6e" transform="translate(2156.884766 0)"/>
-    <use xlink:href="#Bahnschrift-7a" transform="translate(2212.744141 0)"/>
-    <use xlink:href="#Bahnschrift-61" transform="translate(2262.207031 0)"/>
+    <use xlink:href="#Bahnschrift-64" transform="translate(309.326172 0)"/>
+    <use xlink:href="#Bahnschrift-69" transform="translate(363.232422 0)"/>
+    <use xlink:href="#Bahnschrift-70" transform="translate(388.330078 0)"/>
+    <use xlink:href="#Bahnschrift-65" transform="translate(442.724609 0)"/>
+    <use xlink:href="#Bahnschrift-6e" transform="translate(496.337891 0)"/>
+    <use xlink:href="#Bahnschrift-64" transform="translate(552.197266 0)"/>
+    <use xlink:href="#Bahnschrift-65" transform="translate(606.103516 0)"/>
+    <use xlink:href="#Bahnschrift-20" transform="translate(659.716797 0)"/>
+    <use xlink:href="#Bahnschrift-64" transform="translate(686.572266 0)"/>
+    <use xlink:href="#Bahnschrift-61" transform="translate(740.478516 0)"/>
+    <use xlink:href="#Bahnschrift-20" transform="translate(793.701172 0)"/>
+    <use xlink:href="#Bahnschrift-70" transform="translate(820.556641 0)"/>
+    <use xlink:href="#Bahnschrift-65" transform="translate(874.951172 0)"/>
+    <use xlink:href="#Bahnschrift-73" transform="translate(928.564453 0)"/>
+    <use xlink:href="#Bahnschrift-6f" transform="translate(980.419922 0)"/>
+    <use xlink:href="#Bahnschrift-2c" transform="translate(1034.912109 0)"/>
+    <use xlink:href="#Bahnschrift-20" transform="translate(1057.568359 0)"/>
+    <use xlink:href="#Bahnschrift-66" transform="translate(1084.423828 0)"/>
+    <use xlink:href="#Bahnschrift-6c" transform="translate(1116.113281 0)"/>
+    <use xlink:href="#Bahnschrift-61" transform="translate(1145.068359 0)"/>
+    <use xlink:href="#Bahnschrift-70" transform="translate(1198.291016 0)"/>
+    <use xlink:href="#Bahnschrift-20" transform="translate(1252.685547 0)"/>
+    <use xlink:href="#Bahnschrift-65" transform="translate(1279.541016 0)"/>
+    <use xlink:href="#Bahnschrift-20" transform="translate(1333.154297 0)"/>
+    <use xlink:href="#Bahnschrift-70" transform="translate(1360.009766 0)"/>
+    <use xlink:href="#Bahnschrift-6f" transform="translate(1414.404297 0)"/>
+    <use xlink:href="#Bahnschrift-74" transform="translate(1468.896484 0)"/>
+    <use xlink:href="#Bahnschrift-65" transform="translate(1501.513672 0)"/>
+    <use xlink:href="#Bahnschrift-6e" transform="translate(1555.126953 0)"/>
+    <use xlink:href="#Bahnschrift-7a" transform="translate(1610.986328 0)"/>
+    <use xlink:href="#Bahnschrift-61" transform="translate(1660.449219 0)"/>
    </g>
   </g>
   <g id="text_35">

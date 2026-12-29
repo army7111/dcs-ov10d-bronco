@@ -17,7 +17,7 @@ The only unusual item is the pair of condition levers: with a spare axis you can
 
 1. From the project’s `Releases` page on GitHub, download `OV-10D_Updater.exe`.
 2. Close DCS and open the program. It finds the DCS folder by itself; press `Change` to pick another one.
-3. Press `Install`. It copies the two test missions too.
+3. Press `Install`. It also puts two test missions, `OV10_PRIMO_VOLO` and `OV10_PROVA_COMPLETA`, in the DCS `Missions` folder. The [ready-made missions](#ready-made-missions) are already inside the mod.
 4. Start DCS.
 
 ![The updater has found a new version](../img/02_updater_en.jpg)
@@ -168,5 +168,5 @@ To remove the mod, just delete the folder. The controls you assigned stay in the
 
 ## Sources
 
-- Axis names, travel zones, options: the mod’s input files and flight model, version 0.1.0.
+- Axis names, travel zones, options: the mod’s input files and flight model, version 0.3.1.
 - Condition lever positions: NAVAIR 01-OV10D-1, section 1.

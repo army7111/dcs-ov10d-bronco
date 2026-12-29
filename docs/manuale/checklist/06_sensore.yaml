@@ -63,7 +63,7 @@
     - ["Distanza, in metri", "Range, in metres", "LEGGI", "READ"]
     - ["Fine: `LASER` e `LASER ENABLE`", "When done: `LASER` and `LASER ENABLE`", "OFF"]
   - disegno: laser
-  - attenzione: ["Il laser della mod misura e basta: non guida bombe né missili, e il codice impostato non lo legge nessuno.",
+  - attenzione: ["Il laser della mod misura soltanto la distanza: non guida bombe né missili, e il codice impostato non ha effetto.",
                  "The mod's laser only measures: it guides no bomb or missile, and nothing reads the code you set."]
   - nota: ["La distanza è giusta sul terreno piano. In collina sbaglia. Massimo 9999 m.",
            "Range is right over flat ground. Over hills it is wrong. Maximum 9999 m."]

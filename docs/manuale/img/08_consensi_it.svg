@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300">
 <rect width="1000" height="300" rx="14" fill="#ECEAE0"/>
-<text x="28.0" y="38.0" font-size="24" text-anchor="start" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">Perché l&#x27;arma parte (o non parte)</text>
+<text x="28.0" y="38.0" font-size="24" text-anchor="start" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">Che cosa serve per sparare o sganciare</text>
 <rect x="24.0" y="70.0" width="172.0" height="118.0" rx="12" fill="#fff" stroke="#34463A" stroke-width="3" />
 <text x="110.0" y="102.0" font-size="19" text-anchor="middle" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">CARRELLO</text>
 <text x="110.0" y="136.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">maniglia SU</text>
@@ -27,6 +27,6 @@
 <text x="886.0" y="136.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">grilletto o</text>
 <text x="886.0" y="158.5" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">pulsante</text>
 <rect x="24.0" y="206.0" width="960.0" height="72.0" rx="10" fill="#fff" stroke="#C98A00" stroke-width="2.5" />
-<text x="504.0" y="234.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">Manca un anello? Non parte niente. A terra, con il carrello giù, le armi sono sempre isolate.</text>
-<text x="504.0" y="262.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">Fanno eccezione gli sganci d&#x27;emergenza, che hanno una strada loro.</text>
+<text x="504.0" y="234.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">Se manca un consenso non parte niente. A terra, con il carrello giù, le armi sono sempre isolate.</text>
+<text x="504.0" y="262.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">Fanno eccezione gli sganci d&#x27;emergenza, che seguono una via separata.</text>
 </svg>

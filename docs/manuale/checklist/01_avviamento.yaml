@@ -39,7 +39,7 @@
     - ["Al 10 % dei giri: leva di condizione", "At 10 % rpm: condition lever", "NORMAL FLIGHT"]
     - ["Accensione entro 15 s: EGT", "Light-off within 15 s: EGT", "SALE", "RISING"]
     - ["Picco della EGT, per 1 s", "EGT peak, for 1 s", "MAX 815 °C"]
-    - ["Al 50 %: spia `START IGN`", "At 50 %: `START IGN` light", "SPENTA", "OUT"]
+    - ["Al 50 %: spia `START IGN ON`", "At 50 %: `START IGN ON` light", "SPENTA", "OUT"]
     - ["Minimo a terra", "Ground idle", "65 %"]
     - ["`INST PWR`", "`INST PWR`", "INV NO.1"]
     - ["Spie `BOOST PUMP`, `GEN`, `INST PWR`", "`BOOST PUMP`, `GEN`, `INST PWR` lights", "SPENTE", "OUT"]
@@ -67,7 +67,7 @@
   - lista: ["Accendi il resto", "Switch on the rest"]
     voci:
     - ["UHF e `TACAN`", "UHF and `TACAN`", "T/R"]
-    - ["Radaraltimetro, scalda in 3 min", "Radar altimeter, 3 min warm-up", "ON"]
+    - ["Radar altimetro, scalda in 3 min", "Radar altimeter, 3 min warm-up", "ON"]
     - ["`FLIR MODE`, raffredda in 8 min {FlirModeNext}", "`FLIR MODE`, 8 min to cool {FlirModeNext}", "STBY"]
     - ["`ANTI COLLISION` {AntiColl}", "`ANTI COLLISION` {AntiColl}", "ON"]
     - ["`EXT LTS MASTER` {ExtLtsMaster}", "`EXT LTS MASTER` {ExtLtsMaster}", "EXT LTS"]
@@ -83,7 +83,7 @@
     - ["Tutti e due i motori", "Both engines", iCommandEnginesStart]
     - ["Solo il sinistro", "Left only", iCommandLeftEngineStart]
     - ["Solo il destro", "Right only", iCommandRightEngineStart]
-  - nota: ["Fa da solo: batteria, motori, inverter, blocchi delle eliche, travasi, smorzatore d'imbardata, radaraltimetro, luci esterne. Aspetta il messaggio di fine avviamento.",
+  - nota: ["Fa da solo: batteria, motori, invertitore, blocchi delle eliche, travasi, smorzatore d'imbardata, radar altimetro, luci esterne. Aspetta il messaggio di fine avviamento.",
            "Done for you: battery, engines, inverter, propeller locks, fuel transfer, yaw damper, radar altimeter, exterior lights. Wait for the end-of-start message."]
   - lista: ["Restano a te", "Left for you to do"]
     voci:
@@ -121,7 +121,7 @@
     - ["Per rallentare: inversione {ReverseOn}", "To slow down: reverse {ReverseOn}", "PREFERITA", "PREFERRED"]
     - ["Inversione da fermo", "Reverse while stopped", "MAX 1 min"]
   - disegno: sterzo
-  - nota: ["Lo sterzo segue i pedali fino a circa 25 nodi; sopra, il ruotino è libero e torna ai pedali sotto 20. Con {SteerMode} lo vuoi solo a pulsante premuto {SteerOn}, come sull'aereo vero.",
+  - nota: ["Lo sterzo segue i pedali fino a circa 25 nodi; sopra, il ruotino è libero e torna ai pedali sotto 20. Dopo {SteerMode} lo sterzo funziona solo mentre tieni premuto {SteerOn}, come sull'aereo vero.",
            "Steering follows the pedals up to about 25 knots; above that the nose wheel castors, and it returns to the pedals below 20. Press {SteerMode} to have it only while the button {SteerOn} is held, as on the real aircraft."]
 
 - id: prima_decollo

@@ -39,7 +39,7 @@ One engine at a time
 At 10 % rpm: condition lever .. NORMAL FLIGHT
 Light-off within 15 s: EGT .. RISING
 EGT peak, for 1 s .. MAX 815 °C
-At 50 %: `START IGN` light .. OUT
+At 50 %: `START IGN ON` light .. OUT
 Ground idle .. 65 %
 `INST PWR` .. INV NO.1
 `BOOST PUMP`, `GEN`, `INST PWR` lights .. OUT
@@ -314,7 +314,7 @@ Final and roll-out
 Sink rate at touchdown .. MAX 600 ft/min
 Nose wheel .. DOWN
 Below 100 knots: reverse `LAlt + R` .. FULL
-With outside air above 37 °C, wait for .. 75 kt
+With outside air above 37.8 °C, wait for .. 75 kt
 Brakes, at 13,000 lb below .. 60 kt
 Clear of the runway: flaps `LShift + F` .. UP
 Condition levers `LAlt + P` .. NORMAL FLIGHT
@@ -549,7 +549,7 @@ Pull out gently .. BELOW 4.5 g
 ```
 
 > **WARNING**
-> Intentional spins are prohibited. Getting back to level flight takes 1500 to 1750 ft after three turns, about 3400 after six; the real manual says about 2500.
+> Intentional spins are prohibited. Getting back to level flight takes 1500 to 1750 ft after three turns (bench), about 3400 after six (in DCS); the real manual says about 2500.
 
 <!-- NAVAIR 01-OV10D-1, 4-3 - 4-7, fig. 4-1 -->
 

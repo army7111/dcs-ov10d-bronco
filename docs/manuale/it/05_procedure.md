@@ -2,20 +2,20 @@
 
 ![Parcheggiato, con le porte aperte](../img/05_apertura.jpg){.apertura}
 
-Dal primo interruttore allo spegnimento, nell’ordine in cui le userai. Ogni procedura ha una lista da seguire e, sotto, il perché.
+Qui trovi le procedure nell’ordine in cui le userai, dal primo interruttore allo spegnimento. Ognuna ha una lista da seguire e, sotto, le spiegazioni.
 
 In volo la kneeboard ne mostra un riassunto in 6 pagine: aprila con `RShift + K`. Le liste complete, da stampare, sono nel PDF A5 della cartella `Doc`.
 
 > **IN BREVE**
-> - Hai fretta? `RShift + Home` avvia tutto da solo e, a terra, chiude anche le porte.
-> - Avviamento a mano: `START`, al 10% dei giri leva di condizione su `NORMAL FLIGHT`, poi sblocca le eliche con un colpo d’inversione.
+> - Se hai fretta, `RShift + Home` avvia tutto da solo e, a terra, chiude anche le porte.
+> - Avviamento a mano: premi `START`, al 10% dei giri porta la leva di condizione su `NORMAL FLIGHT`, poi sblocca le eliche con un colpo d’inversione.
 > - Decollo e atterraggio: sempre con le leve di condizione su `T.O./LAND`.
 > - Carrello sotto 158 nodi, flap 20 sotto 158, flap 40 sotto 130.
 > - Inversione solo a terra, sotto 100 nodi e in `T.O./LAND`.
 
 ## Avviamento automatico
 
-È la via più breve. L’aereo muove da solo leve e interruttori, un motore dopo l’altro.
+È il modo più rapido: l’aereo muove da solo leve e interruttori e avvia un motore dopo l’altro.
 
 ```checklist
 Avviamento automatico
@@ -23,7 +23,7 @@ Avviamento automatico
 Tutti e due i motori .. `RShift + Home`
 Solo il sinistro .. `RAlt + Home`
 Solo il destro .. `RCtrl + Home`
-# Fa da solo: batteria, motori, inverter, blocchi delle eliche, travasi, smorzatore d’imbardata, radaraltimetro, luci esterne. Aspetta il messaggio di fine avviamento.
+# Fa da solo: batteria, motori, invertitore, blocchi delle eliche, travasi, smorzatore d’imbardata, radar altimetro, luci esterne. Aspetta il messaggio di fine avviamento.
 ## Restano a te
 Giri dei due motori .. 65 %
 Spie `GEN`, `INST PWR`, `BOOST PUMP` .. SPENTE
@@ -42,21 +42,21 @@ Sinistro / destro .. `RAlt + End` / `RCtrl + End`
 1. Premi `RShift + Home` una volta.
 2. Leggi i messaggi: `Starting engine No. 1`, poi `No. 2`.
 3. Aspetta `Engine start complete`.
-4. Fai quello che la lista lascia a te.
+4. Completa le voci che la lista lascia a te.
 
-La sequenza aspetta che la batteria si riprenda prima del secondo motore. Se un motore non arriva al 10% dei giri entro 15 secondi, o al 52% nel minuto dopo, la interrompe e chiude il carburante. Per fermarla tu, premi `RShift + End`.
+Prima del secondo motore la sequenza aspetta che la batteria si riprenda. Se un motore non arriva al 10% dei giri entro 15 secondi, o al 52% nel minuto dopo, la sequenza si interrompe e chiude il carburante. Per fermarla tu, premi `RShift + End`.
 
 > **NOTA**
-> Se hai un asse per le leve di condizione, comanda lui appena la leva lascia `FUEL SHUT-OFF`, cioè al 10% dei giri. Tienilo su `NORMAL FLIGHT`.
+> Se hai un asse per le leve di condizione, è l’asse a comandare appena la leva lascia `FUEL SHUT-OFF`, cioè al 10% dei giri. Tienilo su `NORMAL FLIGHT`.
 
 ## Avviamento a freddo
 
-Tre passi: controlli, primo motore, secondo motore. La prima volta tienili davanti; alla terza li farai a memoria.
+L’avviamento si fa in tre passi: controlli, primo motore, secondo motore. Le prime volte tieni le liste davanti; dopo un po’ le farai a memoria.
 
 ![Come si muovono giri e temperatura in un avviamento riuscito](../img/05_avviamento_it.svg){.larga}
 
 > **NOTA**
-> L’avviamento, a mano e automatico, è provato al banco. In DCS abbiamo provato solo a spegnere e riaccendere un motore con i tasti, a terra. Se qualcosa non torna con quello che leggi qui, segnalalo.
+> L’avviamento, a mano e automatico, è stato provato al banco. In DCS sono stati provati solo lo spegnimento e la riaccensione di un motore con i tasti, a terra. Se qualcosa non corrisponde a quello che leggi qui, segnalalo.
 
 ### Prima di dare corrente
 
@@ -91,7 +91,7 @@ A freddo 2: primo motore
 Al 10 % dei giri: leva di condizione .. NORMAL FLIGHT
 Accensione entro 15 s: EGT .. SALE
 Picco della EGT, per 1 s .. MAX 815 °C
-Al 50 %: spia `START IGN` .. SPENTA
+Al 50 %: spia `START IGN ON` .. SPENTA
 Minimo a terra .. 65 %
 `INST PWR` .. INV NO.1
 Spie `BOOST PUMP`, `INST PWR` e `GEN` di quel motore .. SPENTE
@@ -99,7 +99,7 @@ Spie `BOOST PUMP`, `INST PWR` e `GEN` di quel motore .. SPENTE
 ```
 
 > **ATTENZIONE**
-> Non si accende entro 15 s, o i giri si fermano sotto il 50 %: leva di condizione `FUEL SHUT-OFF`, poi `START` su `ABORT`.
+> Se il motore non si accende entro 15 s, o i giri si fermano sotto il 50 %: leva di condizione su `FUEL SHUT-OFF`, poi `START` su `ABORT`.
 
 ![Quattro momenti da riconoscere sugli strumenti dei motori. Nel tondo in alto a destra, il voltmetro](../img/05_strumenti_it.jpg){.larga}
 
@@ -112,14 +112,14 @@ Spie `BOOST PUMP`, `INST PWR` e `GEN` di quel motore .. SPENTE
 
 #### Che cosa vedi, e perché
 
-- **Appena premi `START`** il voltmetro va a zero e alcune spie si spengono. È normale: lo spunto prende tutta la batteria.
-- **Al 10%** la spia `START IGN` si accende. Sposta ora la leva di condizione: è lei che apre il carburante.
+- **Appena premi `START`** il voltmetro va a zero e alcune spie si spengono. È normale: allo spunto il motorino assorbe tutta la batteria.
+- **Al 10%** la spia `START IGN ON` si accende. Sposta ora la leva di condizione, che apre il carburante.
 - **Dopo l’accensione** la temperatura sale fino a circa 700 °C e poi scende.
-- **Al 50%** l’avviatore si stacca, il generatore entra e il voltmetro va a 28 V.
-- **Quando metti `INST PWR` su `INV NO.1`** la temperatura indicata sale di circa 200 °C in un colpo. Non è un guasto: senza corrente alternata lo strumento legge lo scarico, con la corrente legge la turbina.
+- **Al 50%** il motorino si stacca, il generatore entra in linea e il voltmetro va a 28 V.
+- **Quando metti `INST PWR` su `INV NO.1`** la temperatura indicata sale di colpo di circa 200 °C. Non è un guasto: senza corrente alternata lo strumento legge lo scarico, con la corrente legge la turbina.
 
 > **SUGGERIMENTO**
-> Se dimentichi la leva di condizione, il motore si ferma intorno al 20% dei giri. Se non c’è fiamma entro 15 secondi interrompi e ricomincia.
+> Se dimentichi la leva di condizione, i giri si fermano intorno al 20%. Se il motore non si accende entro 15 secondi, interrompi e ricomincia.
 
 ### Secondo motore
 
@@ -134,7 +134,7 @@ Minimo; spie `GEN` .. 65 %; SPENTE
 Manette poco avanti, poi inversione `LAlt + R` per un attimo .. ELICHE LIBERE
 ## Accendi il resto
 UHF e `TACAN` .. T/R
-Radaraltimetro, scalda in 3 min .. ON
+Radar altimetro, scalda in 3 min .. ON
 `FLIR MODE`, raffredda in 8 min `RCtrl + F` .. STBY
 `ANTI COLLISION` `LCtrl + L` .. ON
 `EXT LTS MASTER`, tasto `L` .. EXT LTS
@@ -148,9 +148,9 @@ Altimetro .. REGOLATO
 
 ![I blocchi di avviamento: l'elica sinistra vista da sopra, con una pala di punta e il muso a destra. 1: sul blocco, pale piatte, nessuna spinta. 2: un attimo d'inversione. 3: libera, l'elica tira](../img/05_blocchi.jpg){.larga}
 
-A motore fermo due fermi tengono le pale quasi piatte, così l’elica gira con poco sforzo. A motori accesi vanno tolti: porta le manette a circa un quarto della corsa, tieni `LAlt + R` per un attimo e lascia.
+A motore spento due blocchi tengono le pale quasi piatte, così all’avviamento l’elica gira con poco sforzo. A motori accesi le pale vanno liberate: porta le manette a circa un quarto della corsa, tieni premuto `LAlt + R` per un attimo e lascia.
 
-L’avviamento automatico lo fa per te. Quello a mano no. Se te ne scordi, il messaggio arriva solo quando porti le manette oltre un quarto della corsa.
+L’avviamento automatico lo fa da solo; dopo quello a mano devi pensarci tu. Se te ne dimentichi, il messaggio arriva solo quando porti le manette oltre un quarto della corsa.
 
 ## Rullaggio
 
@@ -167,10 +167,10 @@ Freni, un tocco .. PROVATI
 Sterzo, con i pedali .. PROVATO
 Per rallentare: inversione `LAlt + R` .. PREFERITA
 Inversione da fermo .. MAX 1 min
-# Lo sterzo segue i pedali fino a circa 25 nodi; sopra, il ruotino è libero e torna ai pedali sotto 20. Con `LShift + S` lo vuoi solo a pulsante premuto `S`, come sull’aereo vero.
+# Lo sterzo segue i pedali fino a circa 25 nodi; sopra, il ruotino è libero e torna ai pedali sotto 20. Dopo `LShift + S` lo sterzo funziona solo mentre tieni premuto `S`, come sull’aereo vero.
 ```
 
-Con le leve su `NORMAL FLIGHT` i giri sono bassi e l’aereo è docile. Se accelera troppo non tenere i freni: usa un po’ d’inversione. I freni caldi frenano meno.
+Con le leve su `NORMAL FLIGHT` i giri sono bassi e l’aereo è docile. Se accelera troppo non tenere premuti i freni, che da caldi frenano meno: usa un po’ d’inversione.
 
 ![Al parcheggio, con le eliche in moto](../img/05_parcheggio.jpg)
 
@@ -204,7 +204,7 @@ TIT / coppia, entro .. 1108 °C / 3282
 A 5 nodi meno della velocità di decollo .. TIRA
 Salita positiva: carrello `G` .. SU
 Sopra 110 nodi: flap `LShift + F` .. UP
-Tutto dentro prima di .. 158 kt
+Carrello e flap dentro prima di .. 158 kt
 # 3282 è il limite, non il valore da aspettarsi: a 15 °C al mare la coppia piena è 2525.
 # Vento al traverso: 20 nodi al massimo.
 ```
@@ -219,7 +219,7 @@ Tutto dentro prima di .. 158 kt
 | 13 000 | 108 | 98 |
 | 14 000 | 113 | 106 |
 
-Le eliche girano in versi opposti: con i due motori alla pari l’aereo corre dritto. In una prova in DCS, 11 000 libbre e flap 20: stacco a 85 nodi dopo 837 piedi, 50 piedi di quota a 1461 piedi dall’inizio della corsa.
+Le eliche girano in versi opposti: con i due motori alla pari l’aereo corre dritto. In una prova in DCS, con 11 000 libbre e flap 20, l’aereo si è staccato a 85 nodi dopo 837 piedi ed è arrivato a 50 piedi di quota a 1461 piedi dall’inizio della corsa.
 
 ![Appena staccato, con il carrello ancora fuori](../img/05_stacco.jpg)
 
@@ -256,9 +256,9 @@ Carrello su, poi flap sopra .. 110 kt
 
 ![Decollo normale e decollo corto a confronto, dalle prove al banco](../img/05_decollo_it.svg){.larga}
 
-Il guadagno viene dall’aria delle eliche sull’ala: più potenza, più portanza. Per questo i motori vanno al massimo prima di lasciare i freni.
+Il guadagno viene dal flusso delle eliche sull’ala: più potenza, più portanza. Per questo i motori vanno portati al massimo prima di lasciare i freni.
 
-Il prezzo è il margine. Sotto la velocità minima con un motore, un’avaria non si recupera. Usalo solo quando la pista lo chiede.
+In cambio il margine si riduce: sotto la velocità minima con un motore, un’avaria non si recupera. Usa il decollo corto solo quando la pista lo richiede.
 
 ## Salita e crociera
 
@@ -302,7 +302,7 @@ Bussola: `COMPASS` .. SLAVED
 | Consumo militare, lb/h | 1218 | 934 |
 | Consumo continuo, lb/h | 1033 | 788 |
 
-`NORMAL FLIGHT` abbassa i giri quando riduci potenza: meno rumore, meno consumo, meno freno dalle eliche. Se devi rallentare in fretta torna a `T.O./LAND`: in DCS, a manette indietro, passare da 170 a 120 nodi ha richiesto 23 secondi invece di 42.
+`NORMAL FLIGHT` abbassa i giri quando riduci la potenza: l’aereo fa meno rumore, consuma meno e le eliche frenano meno. Se devi rallentare in fretta torna a `T.O./LAND`: in DCS, con le manette indietro, per passare da 170 a 120 nodi sono serviti 23 secondi invece di 42.
 
 Le tabelle complete di autonomia sono nel [capitolo 6](06_volo.md#crociera).
 
@@ -322,14 +322,14 @@ Freni, maniglia `PARK` .. DENTRO
 
 ![Il circuito, con velocità e configurazione in ogni punto](../img/05_circuito_it.svg){.larga}
 
-Le quote e la velocità in base del disegno sono valori comodi scelti da noi (stima). Le velocità in finale vengono dalle tabelle qui sotto.
+Le quote e la velocità in base del disegno sono valori comodi scelti per la mod (stima). Le velocità in finale vengono dalle tabelle qui sotto. I 120 nodi in sottovento sono quelli che il manuale vero dà per i touch-and-go.
 
 ![Carrello e flap fuori](../img/05_configura.jpg)
 
-La spia `WHEELS` lampeggia se le ruote non sono bloccate giù, una leva di condizione è su `T.O./LAND` e hai le manette sotto metà corsa o i flap oltre 30°. Se la vedi, non continuare. Con le leve su `NORMAL FLIGHT` non avvisa: guarda sempre le tre finestrelle del carrello.
+La spia `WHEELS` lampeggia se le ruote non sono bloccate giù, una leva di condizione è su `T.O./LAND` e hai le manette sotto metà corsa o i flap a 30° o più. Se la vedi, non continuare. Con le leve su `NORMAL FLIGHT` non avvisa: guarda sempre le tre finestrelle del carrello.
 
 > **NOTA**
-> Prima le ruote, poi gli ultimi 20 gradi di flap. Sull’aereo vero il carrello non si muove con i flap a 40; nella mod farlo non rompe niente.
+> Abbassa prima il carrello, poi gli ultimi 20 gradi di flap. Sull’aereo vero il carrello non si muove con i flap a 40; nella mod, se lo fai, non si rompe niente.
 
 ## Atterraggio normale
 
@@ -338,7 +338,7 @@ Atterraggio normale
 Discesa al contatto .. MAX 600 ft/min
 Ruotino a terra .. GIÙ
 Sotto 100 nodi: inversione `LAlt + R` .. PIENA
-Sopra 37 °C di aria esterna, aspetta .. 75 kt
+Sopra 37,8 °C di aria esterna, aspetta .. 75 kt
 Freni, a 13 000 lb sotto .. 60 kt
 Fuori pista: flap `LShift + F` .. UP
 Leve di condizione `LAlt + P` .. NORMAL FLIGHT
@@ -359,7 +359,7 @@ Leve di condizione `LAlt + P` .. NORMAL FLIGHT
 
 ![A sinistra dello schermo del FLIR, in alto: 1, l'indicatore d'avvicinamento, qui su "giusto". Sul cruscotto: 2, l'angolo d'attacco in unità, qui 15](../img/05_angolo.jpg)
 
-L’indicatore dice se sei lento o veloce senza guardare l’anemometro, a qualunque peso. Si accende in volo a carrello bloccato giù. Il cerchio in mezzo vuol dire: tieni così.
+L’indicatore ti dice se sei lento o veloce a qualunque peso, senza guardare l’anemometro. Si accende in volo, con il carrello bloccato giù. Se vedi il cerchio al centro, tieni così.
 
 | Acceso | Angolo (stima) | Che cosa fai |
 |---|---|---|
@@ -371,7 +371,7 @@ L’indicatore dice se sei lento o veloce senza guardare l’anemometro, a qualu
 
 ![La corsa con l’inversione](../img/05_corsa.jpg)
 
-Non serve cercare il tocco morbido: il carrello è fatto per piste corte e rotte. Tieni l’assetto, lascia che l’aereo si posi, poi abbassa il muso.
+Non serve cercare il contatto morbido: il carrello è fatto per piste corte e dissestate. Mantieni l’assetto, lascia che l’aereo si posi, poi abbassa il muso.
 
 **Con vento al traverso** usa flap 20 e la velocità più alta della tabella. Tieni l’ala sopravvento un po’ bassa e il muso in asse con il pedale. In DCS, con 15 nodi al traverso, sono bastati circa 6 decimi di pedale e 4 decimi di barra.
 
@@ -402,13 +402,13 @@ Freni sotto 60 nodi .. PREMI
 | 13 000 | 92 | 86 |
 
 > **ATTENZIONE**
-> Il flusso delle eliche tiene su l’aereo. Se togli potenza di colpo vicino a terra, cade: riduci poco alla volta.
+> Il flusso delle eliche sostiene l’aereo. Se togli potenza di colpo vicino a terra, l’aereo cade: riducila poco alla volta.
 
 ![Quanta pista serve, dalle prove in DCS](../img/05_corsa_atterraggio_it.svg){.larga}
 
-In finale la potenza regola la discesa e il muso regola la velocità. Sembra al contrario, ma a questa velocità funziona così.
+In finale la potenza regola la discesa e il muso regola la velocità. I ruoli sembrano invertiti, ma a questa velocità funziona così.
 
-Al contatto non tirare subito l’inversione. Prima il ruotino a terra, poi inversione piena. Tieni dritto coi pedali e, se non bastano, col freno di un lato: sopra i 20 nodi il ruotino è libero.
+Al contatto non inserire subito l’inversione: prima porta a terra il ruotino, poi dai inversione piena. Tieni l’aereo dritto con i pedali e, se non bastano, con il freno di un solo lato: sopra i 20 nodi il ruotino è libero.
 
 ## Riattaccata
 
@@ -426,7 +426,7 @@ Per rifare il circuito, sottovento a .. 120 kt
 > **ATTENZIONE**
 > Leve di condizione sempre in `T.O./LAND` fino a 1000 ft dal suolo.
 
-Decidi presto e muovi le manette senza strappi. Con flap 40 l’aereo sale ma accelera poco: ritirali un passo alla volta.
+Decidi presto e muovi le manette senza strappi. Con flap 40 l’aereo sale ma accelera poco: ritira i flap uno scatto alla volta.
 
 ## Spegnimento
 
@@ -447,9 +447,9 @@ Porte `LCtrl + C` .. APERTE
 ```
 
 > **ATTENZIONE**
-> A terra non fermare i motori con `FEATHER`: l’elica resta in bandiera e il prossimo avviamento a mano si blocca al 45 %. Succede lo stesso se salti l’inversione. Rimedia il tasto d’avviamento, che toglie la bandiera da solo.
+> A terra non fermare i motori con `FEATHER`: l’elica resta in bandiera e il prossimo avviamento a mano si blocca al 45 %. Succede lo stesso se salti l’inversione. Per rimediare usa l’avviamento automatico, che toglie la bandiera da solo.
 
-L’inversione durante lo spegnimento non serve a frenare. Riporta le pale sui blocchi, pronte per l’avviamento seguente.
+L’inversione durante lo spegnimento non serve a frenare: riporta le pale sui blocchi, pronte per l’avviamento successivo.
 
 ## Notte
 
@@ -478,24 +478,24 @@ Zona di combattimento: `EXT LTS MASTER` .. OFF
 | N. | Comando | Che cosa accende |
 |---|---|---|
 | 1 | `FLT INSTR` | Gli strumenti di volo. |
-| 2 | `INSTRUMENTS` | Gli altri strumenti. Accesa, attenua le spie ambra. |
+| 2 | `INSTRUMENTS` | Gli altri strumenti. Accesa, attenua le spie ambra e verdi. |
 | 3 | `CONSOLES` | I pannelli laterali. Regola anche i fari rossi. |
 | 4 | `FLOOD` | I fari rossi sul pannello: `BRT`, `OFF`, `DIM`. |
 | 5 | `HIGH INTENSITY` | La luce bianca forte. |
 | 6 | `STBY COMPASS` | La bussola di riserva. |
 | 7 | `INDEXER` | Luminosità dell'indicatore d'avvicinamento: `MDM`, `DIM`. |
-| 8 | `BRT` | Lo schermo del FLIR: giù fin quasi al nero. |
+| 8 | `BRT` | Lo schermo del FLIR. Al minimo è quasi nero. |
 
 ![Luce rossa piena](../img/05_notte.jpg)
 
 ![Luce bianca di `HIGH INTENSITY`](../img/05_notte_forte.jpg)
 
-La luce rossa lascia agli occhi l’adattamento al buio. Quella bianca serve se un lampo ti ha abbagliato, o per leggere una carta.
+La luce rossa conserva l’adattamento degli occhi al buio. Quella bianca serve se un lampo ti ha abbagliato, o per leggere una carta.
 
-`LCtrl + LAlt + L` muove insieme le prime tre manopole: spente, 35%, 70%, piene. Con le luci degli strumenti accese le spie ambra si abbassano; le rosse no.
+`LCtrl + LAlt + L` muove insieme le prime tre manopole: spente, 35%, 70%, piene. Con le luci degli strumenti accese le spie ambra e verdi si abbassano; le rosse no.
 
 > **NOTA**
-> In DCS abbiamo provato le luci di notte in volo. Decollo e atterraggio notturni con il solo faro non sono ancora stati provati.
+> In DCS le luci sono state provate di notte, in volo. Decollo e atterraggio notturni con il solo faro non sono ancora stati provati.
 
 ## Pioggia
 
@@ -515,7 +515,7 @@ Poi `WIPER` .. OFF
 ```
 
 > **NOTA**
-> Sull’aereo vero il tergicristallo non si usa sul vetro asciutto né oltre 200 nodi. Nella mod non si rovina niente, ma tieni l’abitudine giusta.
+> Sull’aereo vero il tergicristallo non si usa sul vetro asciutto né oltre 200 nodi. Nella mod non si rovina niente, ma conviene prendere l’abitudine giusta.
 
 ![La racchetta pulisce solo il pannello centrale. A: a riposo, a destra del pilota. B: l'altro capo della corsa. Accanto, i due interruttori](../img/05_tergicristallo.jpg){.larga}
 
@@ -533,7 +533,7 @@ Poi `WIPER` .. OFF
 
 Quando smette di piovere usa sempre `PARK`, poi `OFF`.
 
-Le gocce sul vetro dipendono dalle opzioni grafiche di DCS. Su quest’aereo non le abbiamo ancora verificate.
+Le gocce sul vetro dipendono dalle opzioni grafiche di DCS. Su quest’aereo non sono ancora state verificate.
 
 ## Fonti
 

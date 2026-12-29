@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 722" width="1000" height="722">
 <rect width="1000" height="722" rx="14" fill="#ECEAE0"/>
 <text x="28.0" y="40.0" font-size="24" text-anchor="start" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">Le sette stazioni, viste da davanti</text>
-<text x="28.0" y="68.0" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">L&#x27;aereo ti guarda: la sua sinistra è alla tua destra.</text>
+<text x="28.0" y="68.0" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">Vista frontale: la sinistra dell&#x27;aereo è alla tua destra.</text>
 <path d="M365.0 204.0 L365.0 82.0" fill="none" stroke="#34463A" stroke-width="7.0" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M635.0 204.0 L635.0 82.0" fill="none" stroke="#34463A" stroke-width="7.0" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M362.0 82.0 L638.0 82.0" fill="none" stroke="#34463A" stroke-width="8.0" stroke-linejoin="round" stroke-linecap="round" />

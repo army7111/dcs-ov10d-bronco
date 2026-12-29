@@ -2,14 +2,14 @@
 
 ![Fuoco nella gondola sinistra](../img/10_apertura.jpg){.apertura}
 
-Tutto quello che trovi qui succede davvero nella mod: per un colpo ricevuto, per un errore tuo o per un guasto messo dall’editor di missione.
+Le emergenze di questo capitolo possono capitare nella mod per un colpo ricevuto, per un tuo errore o per un guasto impostato nell’editor di missione.
 
-Prima vola l’aereo. Poi leggi la spia. Poi tocca una leva sola, quella giusta.
+Prima vola l’aereo, poi leggi la spia, infine muovi una leva sola: quella giusta.
 
 > **IN BREVE**
 > - `FIRE` accesa: leva di condizione su `FEATHER`, poi `FUEL EMERG SHUT OFF` dello stesso lato. Non ci sono estintori.
 > - Motore fermo: potenza all’altro, pedale, bandiera, 120 nodi.
-> - Un generatore basta per tutto. Senza nessuno dei due hai circa 20 minuti di batteria (stima).
+> - Un generatore basta per tutto. Se li perdi tutti e due hai circa 20 minuti di batteria (stima).
 > - Carrello senza pressione: maniglia giù, sotto 120 nodi, e aspetta.
 > - Per lanciarti: `LCtrl + E` tre volte.
 
@@ -41,7 +41,7 @@ Prima vola l’aereo. Poi leggi la spia. Poi tocca una leva sola, quella giusta.
 
 ## Incendio
 
-**Lo riconosci da:** spia rossa `FIRE` e fumo dalla gondola. Sull’aereo vero, a volte, anche fumo in cabina.
+**Lo riconosci da:** spia rossa `FIRE` e fumo dalla gondola. Sull’aereo vero, a volte, c’è anche fumo in cabina.
 
 ```checklist
 Spia `FIRE` in volo
@@ -54,15 +54,15 @@ Se non si spegne .. ABBANDONA
 ```
 
 > **ATTENZIONE**
-> Non ci sono estintori. Solo `FUEL EMERG SHUT OFF` chiude il carburante che alimenta il fuoco, e vuole la corrente: usalo prima di spegnere la batteria.
+> Non ci sono estintori. Solo `FUEL EMERG SHUT OFF` chiude il carburante che alimenta il fuoco, e ha bisogno di corrente: usalo prima di spegnere la batteria.
 
 ![Che cosa succede se aspetti](../img/10_incendio_it.svg){.larga}
 
-La leva di condizione chiude il carburante al motore. `FUEL EMERG SHUT OFF` lo chiude più a monte, ed è quello che affama il fuoco. Servono tutti e due.
+La leva di condizione chiude il carburante al motore. `FUEL EMERG SHUT OFF` lo chiude più a monte, così l’incendio non è più alimentato. Servono tutti e due.
 
-Il fuoco può non spegnersi comunque. Se dopo la procedura la spia resta accesa, preparati a lanciarti. Prima perdi il motore, poi l’ala.
+Anche così il fuoco può non spegnersi. Se dopo la procedura la spia resta accesa, preparati a lanciarti: prima perdi il motore, poi l’ala.
 
-Il carrello giù protegge la gomma, che altrimenti scoppia dentro la gondola in fiamme.
+Abbassare il carrello protegge la gomma, che altrimenti scoppia dentro la gondola in fiamme.
 
 ### Fumo in cabina e fuoco a terra
 
@@ -78,9 +78,9 @@ Leve di condizione .. FUEL SHUT-OFF
 ```
 
 > **NOTA**
-> La lista del fumo è quella dell’aereo vero. La mod calcola il fumo in cabina, ma per ora non lo mostra: non lo vedi entrare né uscire.
+> La checklist del fumo è quella dell’aereo vero. La mod calcola il fumo in cabina, ma per ora non lo mostra: non lo vedi né entrare né uscire.
 
-A terra, dopo la lista, apri le porte con `LCtrl + C`.
+A terra, dopo la checklist, apri le porte con `LCtrl + C`.
 
 ## Avaria di un motore
 
@@ -101,9 +101,9 @@ Carichi, se non sali `LCtrl + LShift + J` .. SGANCIA
 > **ATTENZIONE**
 > Durante la corsa di decollo: manette indietro, freni, inversione con poca forza. In aria sotto 120 nodi: muso giù, sali dritto fino a 1000 ft.
 
-![Un motore solo: che cosa tieni e quanto veloce](../img/10_un_motore_it.svg){.larga}
+![Un motore solo: che cosa fare e a quale velocità](../img/10_un_motore_it.svg){.larga}
 
-L’elica di un motore fermo frena molto. Un dispositivo automatico la porta subito verso la bandiera, ma non del tutto: finisci tu con la leva. In due secondi è ferma.
+L’elica di un motore fermo frena molto. Un dispositivo automatico la porta subito verso la bandiera, ma non del tutto: completa tu il movimento con la leva di condizione. In due secondi l’elica è ferma.
 
 ![L’elica sinistra ferma in bandiera](../img/10_elica_ferma.jpg)
 
@@ -136,13 +136,13 @@ Inversione, con poca forza .. PEDALI PRONTI
 | 13 000 | 123 | 115 | 125 |
 | 14 000 | 125 | 119 | 130 |
 
-La **blue line** è la velocità che fa salire di più con un motore solo. Se un motore si ferma al decollo: carrello su, elica in bandiera, e tieni quella velocità. Con i flap a 20 sali meno: alzali sopra i 110 kt e passa alla prima colonna.
+La **blue line** è la velocità a cui si sale di più con un motore solo. Se un motore si ferma al decollo: carrello su, elica in bandiera e tieni la blue line. Con flap 20 sali meno: ritirali sopra i 110 kt e passa alla prima colonna.
 
-Lascia il carrello per ultimo: con carrello e flap fuori la salita è poca. Decidi di atterrare e non cambiare idea sotto i 300 piedi. Al banco, con 10 000 libbre, una riattaccata iniziata a 300 piedi ne ha persi 77.
+Abbassa il carrello per ultimo: con carrello e flap fuori si sale poco. Una volta deciso di atterrare, non cambiare idea sotto i 300 piedi. Al banco, a 10 000 libbre, in una riattaccata iniziata a 300 piedi l’aereo ne ha persi 77.
 
 ## Riavviare in volo
 
-Solo se il motore si è spento senza danni e senza fuoco.
+Riavvia solo se il motore si è spento senza danni e senza fuoco.
 
 ```checklist
 Riavviamento in volo
@@ -165,7 +165,7 @@ Motore destro .. `RCtrl + Home`
 > **ATTENZIONE**
 > Mai riaccendere un motore che ha preso fuoco. Con le leve su `FEATHER` il motore non parte. Sopra 20 000 piedi non si riaccende: scendi prima.
 
-Il modo più semplice è il tasto: apre la guardia, aspetta che l’elica giri e muove la leva per te. A mano, al banco, la fiamma arriva dopo 2-3 secondi e in circa 16 il motore è di nuovo oltre il 50% dei giri.
+Il modo più semplice è usare il tasto, che apre la guardia, aspetta che l’elica giri e muove la leva per te. Nelle prove al banco, a mano, la fiamma arriva dopo 2-3 secondi e in circa 16 il motore supera di nuovo il 50% dei giri.
 
 ## Guasto elettrico
 
@@ -195,7 +195,7 @@ Orizzonte e strumenti .. TORNANO
 | TACAN | luci esterne |
 | armi e smorzatore | strumenti (`INV NO.1`) |
 
-Quale barra alimenta che cosa è spiegato nel [capitolo 4](04_sistemi.md#sistema-elettrico).
+Il [capitolo 4](04_sistemi.md#sistema-elettrico) spiega quali utenze alimenta ogni barra.
 
 Abbassare la maniglia del carrello ha lo stesso effetto di `BATTERY` su `EMERG`: riaccende le utenze secondarie. Se perdi il secondo invertitore, metti `TACAN PWR` su `ALT` per riavere il TACAN.
 
@@ -203,7 +203,7 @@ Abbassare la maniglia del carrello ha lo stesso effetto di `BATTERY` su `EMERG`:
 
 **Lo riconosci da:** spia `HYD PRESS` mentre muovi carrello, flap o ruotino.
 
-L’idraulica muove solo tre cose: carrello, flap e sterzo. Barra, pedali e freni funzionano sempre.
+L’impianto idraulico muove solo carrello, flap e sterzo. Barra, pedali e freni funzionano sempre.
 
 ```checklist
 Avaria idraulica e flap
@@ -222,7 +222,7 @@ Tempo per 40 gradi, fino a .. 60 s
 ```
 
 > **ATTENZIONE**
-> Riattaccata: per ritirarli tieni `ALT FLAPS` su `UP`. Il carrello invece non rientra più.
+> In riattaccata, per ritirare i flap tieni `ALT FLAPS` su `UP`. Il carrello invece non rientra più.
 
 ## Il carrello non esce
 
@@ -241,7 +241,7 @@ Dritto con pedali e freni .. PRONTI
 Pista più lunga che puoi .. SCEGLI
 ```
 
-Senza pressione la velocità decide tutto. Rallenta sotto 120 nodi, resta livellato e dagli il tempo di scendere: circa 7 secondi (stima).
+Senza pressione conta soprattutto la velocità. Rallenta sotto 120 nodi, resta livellato e lascia al carrello il tempo di scendere: circa 7 secondi (stima).
 
 > **ATTENZIONE**
 > Dopo l’uscita per gravità il carrello non rientra più. In caso di riattaccata volerai con le ruote fuori.
@@ -266,17 +266,17 @@ Restano meno di .. 50 lb
 Atterra o abbandona con i motori accesi .. SUBITO
 ```
 
-I serbatoi si richiudono da soli se il foro è piccolo, ma ci mettono un paio di minuti (stima). Se continuano a perdere, l’ala più leggera sale: correggi con il trim di rollio.
+I serbatoi si richiudono da soli se il foro è piccolo, ma ci mettono un paio di minuti (stima). Se la perdita continua, l’ala più leggera sale: correggi con il trim di rollio.
 
 ## Troppi g
 
 ![Quanti g regge l’aereo secondo il peso](../img/10_carico_g_it.svg){.larga}
 
-La struttura avvisa. Prima scricchiola, poi l’ala resta storta e l’aereo tira da una parte. Oltre, un’ala esterna si stacca. Con un rollio in corso i margini calano di un quinto.
+La struttura avvisa prima di cedere: scricchiola, poi un’ala resta storta e l’aereo tira da una parte. Ancora oltre, un’ala esterna si stacca. Se stai rollando, i margini calano di un quinto.
 
 ![Ala esterna persa](../img/10_ala_persa.jpg)
 
-Se l’aereo tira da una parte dopo una richiamata, non tirare più. Rallenta e rientra con virate dolci.
+Se dopo una richiamata l’aereo tira da una parte, non caricare altri g. Rallenta e rientra con virate dolci.
 
 ## Stallo e vite
 
@@ -305,13 +305,13 @@ Richiama piano .. SOTTO 4.5 g
 ```
 
 > **ATTENZIONE**
-> La vite volontaria è vietata. Per tornare livellati servono fra 1500 e 1750 ft dopo tre giri, circa 3400 dopo sei. Il manuale vero dice circa 2500.
+> La vite volontaria è vietata. Per tornare livellati, al banco servono fra 1500 e 1750 ft dopo tre giri e fra 3050 e 3200 dopo sei; in DCS, dopo sei giri, circa 3400. Il manuale vero dice circa 2500.
 
-Prima dello stallo la pedaliera trema e la cellula vibra. Rilascia la barra subito e perderai circa 100 piedi.
+Prima dello stallo la pedaliera trema e la cellula vibra. Rilascia subito la barra: al banco, a 10 000 lb, si perdono circa 85 piedi con l’aereo pulito e circa 100 con flap 40.
 
 ## Danni in combattimento
 
-I colpi arrivano a un pezzo preciso: motori, serbatoi, cavi dei comandi, ali, coda, strumenti.
+I colpi danneggiano pezzi precisi: motori, serbatoi, cavi dei comandi, ali, coda, strumenti.
 
 | Che cosa è colpito | Come te ne accorgi | Che cosa fai |
 |---|---|---|
@@ -330,9 +330,9 @@ I colpi arrivano a un pezzo preciso: motori, serbatoi, cavi dei comandi, ali, co
 
 ![Il moncone di un’ala](../img/10_moncone.jpg)
 
-**Prova di controllo.** Prima di atterrare con un danno sali, se puoi, e metti carrello e flap. Rallenta poco alla volta finché i comandi rispondono appena. Aggiungi 10 nodi: quella è la tua velocità in finale.
+**Prova di controllo.** Prima di atterrare con un aereo danneggiato sali, se puoi, ed estrai carrello e flap. Rallenta poco alla volta finché i comandi rispondono appena, poi aggiungi 10 nodi: è la tua velocità in finale.
 
-A terra, la riparazione di DCS rimette tutto a nuovo.
+A terra la riparazione di DCS rimette tutto a nuovo.
 
 ## Portellone aperto in volo
 
@@ -346,13 +346,13 @@ Avvicinamento e atterraggio .. FLAP 0
 Fermo, a terra: `RAlt + C` .. CHIUSO
 ```
 
-I flap possono urtare il portellone. Se devi per forza abbassarli, il flap interno sinistro può restare danneggiato (stima).
+I flap possono urtare il portellone. Se sei costretto ad abbassarli, quello interno sinistro può restare danneggiato (stima).
 
 ## Sganciare i carichi
 
-`LCtrl + LShift + J` lascia cadere tutto quello che è appeso tranne gli AIM-9 e i GPU-2/A, solo in volo. `LCtrl + LAlt + J` tira la maniglia che libera le stazioni sotto le gobbe, GPU-2/A compresi. Metti prima `BOMB ARM` su `SAFE`, o le bombe possono cadere armate. Con i serbatoi resta livellato e sotto 150 nodi.
+`LCtrl + LShift + J` funziona solo in volo e sgancia tutti i carichi tranne gli AIM-9 e i GPU-2/A. `LCtrl + LAlt + J` tira la maniglia che libera le stazioni sotto gli sponsoni, GPU-2/A compresi. Metti prima `BOMB ARM` su `SAFE`, altrimenti le bombe possono cadere armate. Se sganci i serbatoi, resta livellato e sotto 150 nodi.
 
-I particolari sono nel [capitolo 8](08_armamento.md).
+I dettagli sono nel [capitolo 8](08_armamento.md).
 
 ## Lanciarsi
 
@@ -370,9 +370,9 @@ Zona sotto di te .. LIBERA
 ```
 
 > **ATTENZIONE**
-> Decidi presto. In picchiata o rovescio serve molta più quota: a 60° di picchiata centinaia di piedi, a volo livellato poche decine.
+> Decidi presto. In picchiata o rovescio serve molta più quota: a 60° di picchiata centinaia di piedi, in volo livellato poche decine.
 
-![La sequenza](../img/10_lancio_it.svg){.larga}
+![La sequenza di eiezione](../img/10_lancio_it.svg){.larga}
 
 Non aspettare l’ultimo momento: ogni secondo in picchiata ti toglie la quota che ti serve.
 
@@ -383,20 +383,20 @@ Non aspettare l’ultimo momento: ogni secondo in picchiata ti toglie la quota c
 | Fuori dalla cabina, sotto 10 000 ft e 200 kt | Il paracadute si apre subito |
 | Fuori dalla cabina, più in alto o più veloce | Il paracadute aspetta 2 s |
 
-Saltare fuori senza il sedile non si può: il paracadute è montato lì.
+Non si può saltare fuori senza il sedile, perché il paracadute è montato lì.
 
 > **NOTA**
-> Tieni premuto `LCtrl` e batti `E` tre volte in fretta. Se batti piano DCS non lo conta.
+> Tieni premuto `LCtrl` e batti `E` tre volte in fretta. Se sei troppo lento, DCS non riconosce il comando.
 >
-> In DCS abbiamo provato il lancio da fermo sulla pista e a 1500 ft e 150 kt. Il vetro sopra la testa si rompe, il sedile parte con il suo razzo, poi l’uomo si stacca e scende appeso al paracadute. Esce solo il pilota e l’osservatore resta a bordo: DCS fa lo stesso con gli altri due biposto che abbiamo provato, C-101 e MB-339.
+> In DCS il lancio è stato provato da fermo sulla pista e a 1500 ft e 150 kt. Il vetro sopra la testa si rompe, il sedile parte con il suo razzo, poi il pilota si stacca e scende appeso al paracadute. Esce solo il pilota e l’osservatore resta a bordo: DCS fa lo stesso con gli altri due biposto provati, C-101 e MB-339.
 >
-> Che cosa manca nella mod: le spine di sicurezza e la maniglia da tirare con il mouse. Anche il lancio del solo osservatore non c’è.
+> Nella mod mancano le spine di sicurezza, la maniglia da tirare con il mouse e il lancio del solo osservatore.
 
 ## Allenarsi
 
-Nell’editor di missione l’aereo ha 32 guasti da programmare: motori, olio, incendi, perdite, generatori, invertitori, idraulica, flap, sterzo, cavi, strumenti, radio, IFF e sensore. Scegline uno, dagli un orario e una probabilità, poi vola come se niente fosse.
+Nell’editor di missione puoi programmare 32 guasti: motori, olio, incendi, perdite, generatori, invertitori, idraulica, flap, sterzo, cavi, strumenti, radio, IFF e sensore. Scegline uno, imposta un orario e una probabilità, poi vola come al solito.
 
-Di questi 32, in DCS ne abbiamo provati due: l’incendio del motore sinistro e la perdita di carburante a sinistra. Abbiamo provato anche i danni alle ali e alla coda. Tutto il resto, per ora, è solo provato al banco o da provare.
+Di questi 32, in DCS ne sono stati provati due: l’incendio del motore sinistro e la perdita di carburante a sinistra. Sono stati provati anche i danni alle ali e alla coda. Tutto il resto, per ora, è stato provato solo al banco o è ancora da provare.
 
 ## Fonti
 

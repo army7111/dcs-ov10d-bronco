@@ -53,7 +53,7 @@ Due lingue, stessa struttura: `it/NN_nome.md` e `en/NN_nome.md`, con gli stessi 
 | blocco delimitato da tre apici inversi e la parola `checklist` | lista di procedura: prima riga il titolo, poi `azione .. POSIZIONE`; una riga che comincia con `#` e' una nota |
 | `![didascalia](../img/x.jpg){.larga}` | figura a tutta larghezza; senza segno meta' pagina, `{.piccola}` un terzo |
 
-## Tavoletta (kneeboard)
+## Kneeboard
 Le checklist hanno **una fonte sola**: `docs/manuale/checklist/*.yaml` o equivalente in Python, nelle due lingue. Da li' nascono le pagine in gioco, i riquadri `checklist` del capitolo 05 e 10 e una versione da stampare in A5.
 
 ## Strumenti e pannelli: solo immagini vere (vale piu' di ogni altra riga sull'aspetto)

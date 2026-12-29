@@ -153,6 +153,7 @@ The figures apply to the mod: an 11,500 lb aircraft, flaps up, no wind, wings le
 |---|---|---|---|---|
 | M60C, SUU-11, GPU-2/A | 10° | 200 knots | 500 ft | **10** |
 | | 20° | 220 knots | 1000 ft | **10** |
+| | 30° | 240 knots | 1500 ft | **10** |
 | | 30° | 240 knots | 2000 ft | **15** |
 | 2.75" rockets, M151 and M156 | 10° | 200 knots | 1000 ft | **40** |
 | | 20° | 220 knots | 2000 ft | **35** |
@@ -247,7 +248,7 @@ We tried it in DCS with the test autopilot, with these very numbers: the bomb la
 | Altitude | How far below | Mk 82, 265 mils |
 |---|---|---|
 | 1.5 times the release altitude | a little over one third | at 5200 ft, about 100 mils |
-| 1.25 times | one quarter | at 4400 ft, about 65 mils. The top cross reaches the target at about 4150 ft |
+| 1.25 times | one quarter | at 4400 ft, about 65 mils. The top cross, at the top of the outer circle, reaches the target at about 4150 ft |
 | release altitude | nothing | at 3500 ft, on the target |
 
 This holds with the nose steady at 29-30°: if you are steeper, the dot sits lower. If at 1.5 times it is already closer, it will arrive early: lower the nose a little, or break off and go round again.
@@ -347,7 +348,7 @@ MSTR ARM .. OFF
 > **NOTE**
 > One side at `READY` is enough for all four to fire. This is a DCS limit: on the real aircraft each switch controls its own side.
 
-The manual wants bursts of 1.5 seconds, 5 at most, and no more than 125 rounds: beyond that the barrel wears. You fire from 3000 feet and closer, in a 30-degree dive. In the mod the barrels do not heat up and do not jam.
+The manual wants bursts of about 1.5 seconds, 5 seconds at most, and no more than 125 rounds: beyond that the barrel wears. In a 30-degree dive you fire within 3000 feet of the target. In the mod the barrels do not heat up and do not jam.
 
 ## Rockets
 
@@ -433,7 +434,7 @@ BOMB ARM .. SAFE
 MSTR ARM .. OFF
 ```
 
-One bomb falls from every station at `DROP`, 0.05 seconds apart (estimate). Wings first, then from the outside in: 1, 5, 2, 4, 3. With a CBU-55 on 2 or 4, station 3 goes before them. The order is documented for the Mk 81 and the CBU-55; for the rest it is an estimate.
+One bomb falls from every station at `DROP`, 0.05 seconds apart (estimate; about 0.06 measured in DCS). The order is from the outside in: 1, 5, 2, 4, 3. With a CBU-55 on 2 or 4, station 3 goes before them. No bombs can be loaded under the wings: if you have tanks or launchers there at `DROP`, they fall first. The order is documented for the Mk 81 and the CBU-55; for the rest it is an estimate.
 
 To drop just one, put just one station at `DROP`. The manual wants Mk 81s and Mk 82s released one or two at a time, CBU-55s one at a time.
 
@@ -485,7 +486,7 @@ Wing station .. SAFE
 MSTR ARM .. OFF
 ```
 
-- Each press launches one missile only, the left one first (estimate).
+- Each press launches one missile only, the left one first. Tests in DCS confirm it for the mod; for the real aircraft the order is an estimate.
 - The missile leaves even without a lock. Wait for the tone.
 - You hear the tone in the headset only with the gear up, `MSTR ARM` at `ON` and the wing station at `FIRE`. On the ICS panel the `MSL` knob must be pulled (it already is at start); turn it to set the volume.
 - Seeker cooling is not simulated: on the real aircraft it goes on at least 1 minute before launch. The missile panel, with `SELECT`, `TONE VOL` and `COOLANT`, is missing too.
@@ -550,7 +551,7 @@ With either control the bombs fall **armed** if all three of these are true:
 - gear up and one generator on line;
 - `BOMB ARM` at `NOSE & TAIL`; for the CBU-55, `TAIL` is enough.
 
-They leave one at a time, 0.05 seconds apart (estimate). If one is missing they fall inert, all together: that is what happens when you pull the handle without power. All other stores always fall inert.
+They leave one at a time, 0.05 seconds apart (estimate; about 0.06 in DCS). If one is missing they fall inert, all together: that is what happens when you pull the handle without power. All other stores always fall inert.
 
 > **TIP**
 > Only want to get lighter? `BOMB ARM` to `SAFE` first, then jettison.

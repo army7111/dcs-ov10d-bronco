@@ -43,7 +43,7 @@ Per togliere la mod cancella `Saved Games\DCS\Mods\aircraft\OV-10D-Open` (su alc
 ## Manuali
 
 - [Manuale di volo (PDF)](mod/OV-10D/Doc/OV-10D_Manuale_IT.pdf) e [checklist A5 da stampare (PDF)](mod/OV-10D/Doc/OV-10D_Checklist_A5_IT.pdf). Sono anche nella cartella `Doc` della mod.
-- In gioco c'è un kneeboard di sei pagine: `RShift + K`.
+- In gioco c'è una kneeboard di sei pagine: `RShift + K`.
 
 ## Limiti noti
 

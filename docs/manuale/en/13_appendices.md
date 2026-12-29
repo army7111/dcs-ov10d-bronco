@@ -88,13 +88,13 @@ We would rather tell you ourselves than have you find out.
 | Item | Real aircraft | Mod |
 |---|---|---|
 | Single-engine ceiling, 10,000 lb | 15,100 ft | 17,200 ft |
-| Single-engine ceiling, 12,000 lb | 10,700 ft | 11,950 ft |
-| VMC at 10,000, 12,000 and 14,000 lb | 84 / 91 / 99 kt | 80 / 88 / 96 kt |
+| Single-engine ceiling, 12,000 lb | 10,700 ft | 12,000 ft |
+| VMC with flaps 0 and wings level, 10,000, 12,000 and 14,000 lb | 84 / 91 / 99 kt | 81 / 89 / 97 kt |
 | Glide with both feathered, per 5000 ft | 8.2 nm | 6.8-7.0 nm |
-| Take-off roll with flaps 0 | charts | 14-20% shorter |
+| Take-off roll with flaps 0, 10,000 to 14,000 lb | charts | 14-16% shorter |
 | Landing without reverse, flaps 20 | 80% longer | 39-51% longer |
 
-These are bench figures. In DCS, at 11,000 pounds with flaps 40, landing on the brakes alone took 1351 feet against 737 with reverse: almost twice as long. On the real aircraft the roll grows by 50%.
+These are bench figures. In DCS, at 11,000 pounds with flaps 40, landing on the brakes alone took 1351 feet against 736 with reverse: almost twice as long. On the real aircraft, with flaps 40, the roll grows by 50%.
 
 **Simplifications**
 
@@ -161,7 +161,6 @@ The screenshots show the mod, in DCS or in our modelling program. Some have been
 |---|---|
 | Code | GPL-3.0 or later |
 | Models, textures, sounds, this manual | CC BY-SA 4.0 |
-| Pilot, seats, levers, pedals and stick grip | CC BY 4.0, see `LICENSE.md` |
 
 In short: you may use it, change it and pass it on. You must say where it comes from and keep open whatever you make from it.
 

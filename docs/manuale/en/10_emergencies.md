@@ -305,9 +305,9 @@ Pull out gently .. BELOW 4.5 g
 ```
 
 > **WARNING**
-> Intentional spins are prohibited. Getting back to level flight takes 1500 to 1750 ft after three turns and about 3400 after six. The real manual says about 2500.
+> Intentional spins are prohibited. Getting back to level flight takes, on the bench, 1500 to 1750 ft after three turns and 3050 to 3200 after six; in DCS, after six turns, about 3400. The real manual says about 2500.
 
-Before the stall the pedals shake and the airframe buffets. Ease the stick forward at once and you will lose about 100 feet.
+Before the stall the pedals shake and the airframe buffets. Ease the stick forward at once: on the bench, at 10,000 lb, you lose about 85 feet clean and about 100 with flaps 40.
 
 ## Combat damage
 

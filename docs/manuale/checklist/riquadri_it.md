@@ -39,7 +39,7 @@ Un motore alla volta
 Al 10 % dei giri: leva di condizione .. NORMAL FLIGHT
 Accensione entro 15 s: EGT .. SALE
 Picco della EGT, per 1 s .. MAX 815 °C
-Al 50 %: spia `START IGN` .. SPENTA
+Al 50 %: spia `START IGN ON` .. SPENTA
 Minimo a terra .. 65 %
 `INST PWR` .. INV NO.1
 Spie `BOOST PUMP`, `GEN`, `INST PWR` .. SPENTE
@@ -72,7 +72,7 @@ Manette poco avanti, poi inversione `LAlt + R` per un attimo .. ELICHE LIBERE
 ```checklist
 Accendi il resto
 UHF e `TACAN` .. T/R
-Radaraltimetro, scalda in 3 min .. ON
+Radar altimetro, scalda in 3 min .. ON
 `FLIR MODE`, raffredda in 8 min `RCtrl + F` .. STBY
 `ANTI COLLISION` `LCtrl + L` .. ON
 `EXT LTS MASTER` `L` .. EXT LTS
@@ -92,7 +92,7 @@ Solo il destro .. RCtrl + Home
 ```
 
 > **NOTA**
-> Fa da solo: batteria, motori, inverter, blocchi delle eliche, travasi, smorzatore d'imbardata, radaraltimetro, luci esterne. Aspetta il messaggio di fine avviamento.
+> Fa da solo: batteria, motori, invertitore, blocchi delle eliche, travasi, smorzatore d'imbardata, radar altimetro, luci esterne. Aspetta il messaggio di fine avviamento.
 
 ```checklist
 Restano a te
@@ -134,7 +134,7 @@ Inversione da fermo .. MAX 1 min
 ```
 
 > **NOTA**
-> Lo sterzo segue i pedali fino a circa 25 nodi; sopra, il ruotino è libero e torna ai pedali sotto 20. Con `LShift + S` lo vuoi solo a pulsante premuto `S`, come sull'aereo vero.
+> Lo sterzo segue i pedali fino a circa 25 nodi; sopra, il ruotino è libero e torna ai pedali sotto 20. Dopo `LShift + S` lo sterzo funziona solo mentre tieni premuto `S`, come sull'aereo vero.
 
 <!-- NAVAIR 01-OV10D-1, 1-62, 3-11 -->
 
@@ -171,7 +171,7 @@ TIT / coppia, entro .. 1108 °C / 3282
 A 5 nodi meno della velocità di decollo .. TIRA
 Salita positiva: carrello `G` .. SU
 Sopra 110 nodi: flap `LShift + F` .. UP
-Tutto dentro prima di .. 158 kt
+Carrello e flap dentro prima di .. 158 kt
 ```
 
 **Velocità di decollo, KIAS**
@@ -314,7 +314,7 @@ Finale e corsa
 Discesa al contatto .. MAX 600 ft/min
 Ruotino a terra .. GIÙ
 Sotto 100 nodi: inversione `LAlt + R` .. PIENA
-Sopra 37 °C di aria esterna, aspetta .. 75 kt
+Sopra 37.8 °C di aria esterna, aspetta .. 75 kt
 Freni, a 13 000 lb sotto .. 60 kt
 Fuori pista: flap `LShift + F` .. UP
 Leve di condizione `LAlt + P` .. NORMAL FLIGHT
@@ -549,7 +549,7 @@ Richiama piano .. SOTTO 4.5 g
 ```
 
 > **ATTENZIONE**
-> La vite volontaria è vietata. Per tornare livellati servono fra 1500 e 1750 ft dopo tre giri, circa 3400 dopo sei; il manuale vero dice circa 2500.
+> La vite volontaria è vietata. Per tornare livellati servono fra 1500 e 1750 ft dopo tre giri (al banco), circa 3400 dopo sei (in DCS); il manuale vero dice circa 2500.
 
 <!-- NAVAIR 01-OV10D-1, 4-3 - 4-7, fig. 4-1 -->
 
@@ -599,7 +599,7 @@ Mirino, depressione `RAlt + O` `RCtrl + O` .. 0-270 mil
 
 | Comando | Stazione su | Parte |
 |---|---|---|
-| Grilletto `Space` | qualsiasi | M60 degli sponson |
+| Grilletto `Space` | qualsiasi | M60 degli sponsoni |
 | Sgancio `RAlt + Space` | `FIRE` | razzi, SUU-11, GPU-2/A, SUU-25, AIM-9 |
 | Sgancio `RAlt + Space` | `DROP` | bombe, serbatoi, lanciatori |
 
@@ -612,7 +612,7 @@ Mirino, depressione `RAlt + O` `RCtrl + O` .. 0-270 mil
 ## Cannoni: M60C, SUU-11, GPU-2/A
 
 ```checklist
-M60C, quattro negli sponson
+M60C, quattro negli sponsoni
 `MSTR ARM` `M` .. ON
 Mirino (a 30° e 2000 ft: 15) .. 10 mil
 `INTL GUNS` LH e RH `LAlt + M` .. READY
@@ -624,17 +624,17 @@ Fine: `INTL GUNS` .. SAFE
 > 500 colpi per arma, circa 54 secondi di fuoco. Basta un lato su `READY` e sparano tutte e quattro: è un limite di DCS.
 
 ```checklist
-SUU-11 minigun e GPU-2/A da 20 mm
+Pod SUU-11 e GPU-2/A da 20 mm
 `MSTR ARM` `M` .. ON
 Mirino (a 30° e 2000 ft: 15) .. 10 mil
-Stazione della gondola `LShift + N` .. FIRE
+Stazione del pod `LShift + N` .. FIRE
 `BOMB ARM` `B`, solo GPU-2/A .. SAFE
 Pulsante di sgancio `RAlt + Space` .. TIENI PREMUTO
 Fine: stazione .. SAFE
 ```
 
 > **NOTA**
-> SUU-11 1500 colpi, GPU-2/A 300 (24 secondi). Tutte le gondole su `FIRE` sparano insieme.
+> SUU-11 1500 colpi, GPU-2/A 300 (24 secondi). Tutti i pod su `FIRE` sparano insieme.
 
 <!-- NAVAIR 01-OV10D-1, 8-1, 8-3; cadenza e colpi dal codice della mod -->
 
@@ -883,7 +883,7 @@ Fine: `LASER` e `LASER ENABLE` .. OFF
 ```
 
 > **ATTENZIONE**
-> Il laser della mod misura e basta: non guida bombe né missili, e il codice impostato non lo legge nessuno.
+> Il laser della mod misura soltanto la distanza: non guida bombe né missili, e il codice impostato non ha effetto.
 
 > **NOTA**
 > La distanza è giusta sul terreno piano. In collina sbaglia. Massimo 9999 m.
@@ -958,7 +958,7 @@ Bussola
 ```
 
 > **NOTA**
-> Se si ferma l'inverter 2, l'interruttore `TACAN` `NORM`/`ALT` va su `ALT`.
+> Se si ferma l'invertitore 2, l'interruttore `TACAN` `NORM`/`ALT` va su `ALT`.
 
 <!-- NAVAIR 01-OV10D-1, 7-1, 7-10 - 7-12 -->
 

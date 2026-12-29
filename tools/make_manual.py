@@ -751,7 +751,7 @@ SPIEGA = {
     "YAW DAMPER switch - ON/OFF": ("Smorzatore d’imbardata, acceso o spento.", "Yaw damper, on or off."),
     "MSTR ARM switch - ON/OFF": ("`MASTER ARM` su `ON` o `OFF`.", "`MASTER ARM` to `ON` or `OFF`."),
     "GUNS switches, both - READY/SAFE": ("Prepara o mette in sicura le mitragliatrici dei due lati insieme.", "Readies or safes the guns on both sides together."),
-    "Trigger (sponson guns)": ("Spara con le mitragliatrici degli sponson. Vuole `MASTER ARM` acceso, carrello su e un lato su `READY`.", "Fires the sponson guns. Needs `MASTER ARM` on, gear up and one side at `READY`."),
+    "Trigger (sponson guns)": ("Spara con le mitragliatrici degli sponsoni. Richiede `MASTER ARM` acceso, carrello su e un lato su `READY`.", "Fires the sponson guns. Needs `MASTER ARM` on, gear up and one side at `READY`."),
     "Stores Release Button (rockets on FIRE, bombs on DROP stations)": ("Lancia dalle stazioni su `FIRE` e sgancia da quelle su `DROP`.", "Fires from stations set to `FIRE` and releases from those set to `DROP`."),
     "Station selector: next station": ("Passa alla stazione successiva e ne scrive lo stato a schermo. Non cambia l’interruttore.", "Steps to the next station and shows its state on screen. It does not move the switch."),
     "Station selector: SAFE / DROP / FIRE": ("Cambia l’interruttore della stazione scelta: `SAFE`, `DROP`, `FIRE`.", "Moves the switch of the chosen station: `SAFE`, `DROP`, `FIRE`."),
@@ -807,7 +807,7 @@ ASSI = {
     "Wheel Brake Right": ("Freno della ruota destra.", "Right wheel brake."),
 }
 COMUNI = {      # pochi comandi di DCS, dal suo elenco comune: si stampano solo se ci sono davvero
-    "Kneeboard ON/OFF": ("Apre e chiude il kneeboard con il riassunto delle procedure.", "Opens and closes the kneeboard with the quick reference pages."),
+    "Kneeboard ON/OFF": ("Apre e chiude la kneeboard con il riassunto delle procedure.", "Opens and closes the kneeboard with the quick reference pages."),
     "Kneeboard glance view": ("La mostra finché tieni premuto.", "Shows it while held."),
     "Kneeboard Next Page": ("Pagina seguente.", "Next page."),
     "Kneeboard Previous Page": ("Pagina precedente.", "Previous page."),
@@ -861,7 +861,7 @@ TESTO12 = {
         pann_n="> **SUGGERIMENTO**\n> Per una levetta vera a due posizioni guarda nella colonna del joystick, categoria `Special For Joystick`: le voci con `(special)` danno la prima posizione quando chiudi la levetta e la seconda quando la apri.",
         molla="La scritta *(molla)* segna le posizioni che valgono solo finché tieni premuto.",
         th=("Tasto", "Comando nel gioco", "Che cosa fa"), th2=("Comando nel gioco", "Che cosa fa"), th3=("Comando nel gioco", "Posizioni"), m="*(molla)*", passi="da `0 %` a `100 %`, a passi di 25", fig="12_tastiera_it.svg",
-        fonti="Fonti", fonti_t="- `Input/OV-10D/comandi.lua`, elenco dei comandi della mod.\n- `Input/OV-10D/joystick/default.lua`, assi.\n- Elenco comune dei comandi di DCS World, per i tasti del kneeboard e del mouse."),
+        fonti="Fonti", fonti_t="- `Input/OV-10D/comandi.lua`, elenco dei comandi della mod.\n- `Input/OV-10D/joystick/default.lua`, assi.\n- Elenco comune dei comandi di DCS World, per i tasti della kneeboard e del mouse."),
     "en": dict(
         titolo="Keys and controls",
         guida="This chapter is generated from the same file DCS reads, so keys and names are the ones you see in the game. Look for these names in the controls screen.",
@@ -1057,7 +1057,7 @@ VOCI[:] = [
     ("Mk-81, Mk-82", r"Mk[- ]?8[12]", "Mk-81, Mk-82", r"Mk[- ]?8[12]"), ("Mirino", r"\bmirin", "Gunsight", r"gunsight"), ("Mitragliatrici M60C", r"mitraglia|M60", "M60C guns", r"\bM60|machine gun|\bguns\b"), ("Motori", r"\bmotor[ei]\b", "Engines", r"\bengines?\b"), ("Motore solo, volo con un", r"(un|con un|solo) motore( solo)?\b|monomotor", "Single-engine flight", r"(single|one)[- ]engine"),
     ("Notte", r"\bnott", "Night", r"\bnight"), ("Olio", r"\bolio\b", "Oil", r"\boil\b"), ("Ossigeno", r"ossigen", "Oxygen", r"oxygen"), ("Osservatore, posto dell’", r"osservator|posto dietro|posto posteriore", "Observer’s seat", r"observer|rear seat"), ("Pesi", r"\bpes[oi]\b", "Weights", r"\bweights?\b"), ("Pioggia, tergicristallo", r"pioggia|tergicristall", "Rain, wiper", r"\brain|wiper"),
     ("Pitot, riscaldamento del", r"\bpitot", "Pitot heat", r"\bpitot"), ("Porte del tettuccio", r"\bport[ae]\b(?! (la|il|le|i|a|su|gi))|tettucci", "Canopy doors", r"canopy|side door"), ("Portellone di carico", r"portellon", "Cargo door", r"cargo door"), ("Prestazioni", r"prestazion", "Performance", r"performance"), ("Prova delle spie", r"prova (delle )?(spie|luci)", "Lights test", r"light(s)? test|test the (warning )?lights"),
-    ("Radaraltimetro", r"radar ?altimetr", "Radar altimeter", r"radar altimeter"), ("Radio FM", r"\bFM\b", "FM radio", r"\bFM\b"), ("Radio UHF", r"\bUHF\b", "UHF radio", r"\bUHF\b"), ("Razzi", r"\brazz[oi]", "Rockets", r"\brockets?\b"), ("Rullaggio", r"\brull(agg|ar|a\b)", "Taxiing", r"\btaxi"), ("Salita", r"\bsalita", "Climb", r"\bclimb"),
+    ("Radar altimetro", r"radar ?altimetr", "Radar altimeter", r"radar altimeter"), ("Radio FM", r"\bFM\b", "FM radio", r"\bFM\b"), ("Radio UHF", r"\bUHF\b", "UHF radio", r"\bUHF\b"), ("Razzi", r"\brazz[oi]", "Rockets", r"\brockets?\b"), ("Rullaggio", r"\brull(agg|ar|a\b)", "Taxiing", r"\btaxi"), ("Salita", r"\bsalita", "Climb", r"\bclimb"),
     ("Serbatoi esterni", r"serbato\w+ (estern|alar|central|sganciabil)", "External tanks", r"(external|drop|wing|cent(re|er)line) (fuel )?tanks?"), ("Sgancio d’emergenza", r"sganci\w* (d.|di )emergenza|STORES EMER|EMER ST", "Emergency jettison", r"jettison|emergency release|STORES EMER"), ("Smorzatore d’imbardata", r"smorzator", "Yaw damper", r"yaw damp"),
     ("Spegnimento", r"spegniment", "Shutdown", r"shut ?down"), ("Spie", r"\bspi[ae]\b", "Warning lights", r"(warning|caution|advisory) (light|lamp)"), ("SRS, SimpleRadio", r"\bSRS\b", "SRS, SimpleRadio", r"\bSRS\b"), ("Stallo", r"\bstall", "Stall", r"\bstall"), ("Sterzo del ruotino", r"\bsterz|ruotin", "Nose wheel steering", r"steer"), ("SUU-11", r"SUU-11", "SUU-11", r"SUU-11"), ("SUU-25", r"SUU-25", "SUU-25", r"SUU-25"),
     ("TACAN", r"\bTACAN\b", "TACAN", r"\bTACAN\b"), ("Kneeboard", r"kneeboard", "Kneeboard", r"kneeboard"), ("TIT", r"\bTIT\b", "TIT", r"\bTIT\b"), ("Torretta del sensore", r"torrett", "Sensor turret", r"turret"), ("Traverso, vento al", r"travers", "Crosswind", r"cross ?wind"), ("Trim", r"\btrim\b", "Trim", r"\btrim"), ("Truppe", r"\btrupp|\bsoldat|paracadut", "Troops", r"\btroops?\b|\bparatroop"), ("Turbolenza", r"turbolenz", "Turbulence", r"turbulen"),

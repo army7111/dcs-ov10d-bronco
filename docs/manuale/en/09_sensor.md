@@ -60,7 +60,7 @@ MODE .. CPTR TRK
 - The BIT is optional. The button does nothing while `NOT READY` and `COOLING` are lit, nor while the pilot has control.
 - If you start in the air or with engines running, the sensor is already cold, in `STBY`.
 - At `STBY` there is no picture. The front screen says `SENSOR ON STANDBY` and how to turn it on.
-- If you go to `CPTR TRK` before the 8 minutes are up the green symbols appear, but the picture does not: that is not a fault. `NOT TIMED OUT` shows the minutes and seconds left.
+- If you go to `CPTR TRK` before the 8 minutes are up the green symbols appear, but the picture does not: that is not a fault. The picture starts to emerge from black after 7 min 12 s (estimate) and is complete at 8 minutes. `NOT TIMED OUT` shows the minutes and seconds left.
 - If you turn it off, the sensor warms up. After 5 minutes (estimate) you start all over again.
 
 > **TIP**
@@ -104,7 +104,7 @@ The `TRACKING SENSITIVITY` knob slows the movement: the higher the number, the s
 | 4 | Box | `MAN TRK` or `CPTR TRK`: ready to lock. |
 | 5 | Gray scale | Only for adjusting the screen. |
 
-At the bottom right you read the mode: `STBY`, `MAN TRK`, `CPTR TRK`, `POS`, `FWD`, or `PILOT` when the pilot has control. This is our own help, like the cooling time: the real set does not write them, and they are not in the photo yet. Read the range on the `LASER RANGE` panel.
+At the bottom right you read the mode: `STBY`, `MAN TRK`, `CPTR TRK`, `POS`, `FWD`, or `PILOT` when the pilot has control. This is our own help, like the cooling time: the real set does not write them. Read the range on the `LASER RANGE` panel.
 
 ![White hot on the left, black hot on the right: the same countryside with the tones swapped.](../img/09_polarita.jpg){.larga}
 

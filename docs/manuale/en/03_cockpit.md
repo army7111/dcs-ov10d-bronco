@@ -16,7 +16,7 @@
 
 | No. | Item | Where to read about it |
 |---|---|---|
-| 1 | Gunsight and standby compass | [Gunsight and upper area](#gunsight-and-upper-area) |
+| 1 | Gunsight | [Gunsight and upper area](#gunsight-and-upper-area) |
 | 2 | Countermeasures, `LASER ENABLE`, `FLR CMD`, `MSTR ARM` | [Countermeasures and arming](#countermeasures-and-arming) |
 | 3 | FLIR screen | [Pilot’s screen](#pilots-screen) |
 | 4 | Guns, bombs, stations | [Weapons panel](#weapons-panel) |
@@ -74,7 +74,7 @@ There is one rule: **the right button moves the lever up**, or forward on a hori
 Rest the pointer on a control for a moment and its name appears, with its positions.
 
 > **NOTE**
-> Three switches are a mix. On `START` and `ALT FLAPS`, the right button holds the spring-loaded position and the left button sets or clears the one that stays put (`ABORT`, `DOWN`). On `YAW DAMPER`, the right button sets or clears `ON` and the left button holds `TEST`, leaving `OFF` when you let go.
+> Some switches are a mix. On the two `START` switches and `ALT FLAPS`, the right button holds the spring-loaded position and the left button sets or clears the one that stays put (`ABORT`, `DOWN`). On `YAW DAMPER`, the right button sets or clears `ON` and the left button holds `TEST`, leaving `OFF` when you let go. Six switches on the IFF panel work like `START`: the right button holds the upper position, the left button sets or clears the lower one.
 
 Almost everything can also be operated from the keyboard or a button box: see [Keys and controls](12_controls.md).
 
@@ -428,13 +428,13 @@ To release it, press the pedals all the way: the handle goes back in by itself. 
 | `GAGE SEL` | What you read |
 |---|---|
 | `FEED` | The tank that feeds the engines, 248 lb at most. |
-| `INT` | All internal fuel: 1,750 lb when full, about 50 lb even when dry. |
+| `INT` | All internal fuel. The gauge reads high: 1,750 lb when full, with 1,622 usable, and about 50 lb when dry. |
 | `CTR EXT` | The centreline external tank. |
 
 > **WARNING**
 > `FUEL EMERG` at `SHUT OFF` stops the engine. It is there for a fire.
 
-A pump that runs dry stops after 10 seconds. To restart it, select `OFF` for 60 seconds, then `ON`: it picks up again after another 60 seconds.
+A transfer pump that runs dry stops after 10 seconds. To restart it, select `OFF` for 60 seconds, then `ON`: it picks up again after another 60 seconds.
 
 ## Air, wiper, exterior lights
 
@@ -536,7 +536,7 @@ The cockpit has four doors, two per seat. Each has its own handle, on the sill b
 | 4 | Gauges and lights | yes |
 | 5 | Countermeasures, intercom, VHF-FM, lights | see [Lower row](#lower-row) |
 | 6 | Depression and tracking sensitivity | yes |
-| 7 | `LRD CODE GENERATOR` | yes |
+| 7 | `LRD CODE GENERATOR` | the test only: the code has no effect |
 | 8 | Oxygen | no |
 | 9 | Landing gear handle | yes, to lower the gear only |
 | 10 | Power and condition levers | they follow the front ones |
@@ -631,17 +631,19 @@ On the right wall is the `NO. 3 INV` circuit breaker. Pulled, it turns the senso
 These items are here because the real aircraft has them. They do not respond, or they move with no effect.
 
 > **NOTE**
-> The pilot’s VHF-FM, HF, intercom and IFF work: you will find them in [chapter 7](07_radio_navigation.md#vhf-fm-hf-and-intercom).
+> The pilot’s VHF-FM, HF, intercom and IFF work, apart from the items in the table: you will find them in [chapter 7](07_radio_navigation.md#vhf-fm-hf-and-intercom).
 
 | Where | What |
 |---|---|
 | Small panel above the gunsight | `FILAMENT`, smoke and the other switches |
 | Countermeasures | The `JMR` channel |
+| Pedestal | The TACAN `A/A` position |
+| Pilot’s intercom and IFF | `CALL`, `RAD TEST` and `MON` |
 | Power levers | Friction lever |
 | Sloping panel on the right | `CKPT AIR/DEFR`, `RAM AIR` |
 | Right console | Oxygen, both `KY 28`, map case |
-| Right wall | `IFF ANT SEL`, `UNFEATHER`, `CARGO LTS`, circuit breakers except `NO. 3 INV` |
-| Rear seat | Oxygen, intercom, sensor grip, `OFFSET COMD`, `BIT ABA`, `INITIAL GATE SIZE`, `ETM` |
+| Pilot’s right wall | `IFF ANT SEL`, `UNFEATHER`, `CARGO LTS`, circuit breakers |
+| Rear seat | Oxygen, intercom, sensor grip, `ICS TALK` and `RADIO XMIT` pedals, the `LRD CODE GENERATOR` code, `OFFSET COMD`, `BIT ABA`, `INITIAL GATE SIZE`, `ETM` |
 | Here and there | Spare lamps, utility light, air nozzles |
 
 A few things are built but not yet fully tested in DCS: the door handles with the mouse, changing seats with `1` and `2`, and the mirrors.

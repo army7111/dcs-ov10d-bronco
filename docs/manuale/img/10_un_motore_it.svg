@@ -26,7 +26,7 @@
 <path d="M90.0,331.2 L266.0,298.0 L442.0,267.2" fill="none" stroke="#B3261E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M90,331.2 L266,298.0 L442,267.2 L442,370.0 L90,370.0Z" fill="#B3261E" opacity="0.12"/>
 <text x="96" y="146" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="18" fill="#34463A" text-anchor="start" font-weight="700" xml:space="preserve">resta sopra questa</text>
-<text x="272" y="346" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="18" fill="#B3261E" text-anchor="middle" font-weight="700" xml:space="preserve">qui perdi la prua</text>
+<text x="272" y="346" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="18" fill="#B3261E" text-anchor="middle" font-weight="700" xml:space="preserve">qui perdi il controllo</text>
 <circle cx="90" cy="210" r="6" fill="#34463A" stroke="#fff" stroke-width="2"/>
 <circle cx="178" cy="190" r="6" fill="#34463A" stroke="#fff" stroke-width="2"/>
 <circle cx="266" cy="170" r="6" fill="#34463A" stroke="#fff" stroke-width="2"/>

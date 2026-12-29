@@ -47,7 +47,7 @@
     voci:
     - ["`COMPASS`", "`COMPASS`", "SLAVED"]
     - ["`PUSH TO SET`, indice al centro", "`PUSH TO SET`, index centred", "ALLINEATA", "ALIGNED"]
-  - nota: ["Se si ferma l'inverter 2, l'interruttore `TACAN` `NORM`/`ALT` va su `ALT`.", "If inverter 2 fails, set the `TACAN` `NORM`/`ALT` switch to `ALT`."]
+  - nota: ["Se si ferma l'invertitore 2, l'interruttore `TACAN` `NORM`/`ALT` va su `ALT`.", "If inverter 2 fails, set the `TACAN` `NORM`/`ALT` switch to `ALT`."]
 
 - id: frequenze
   scheda: radio

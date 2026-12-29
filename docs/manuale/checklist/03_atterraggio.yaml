@@ -31,7 +31,7 @@
     - ["Discesa al contatto", "Sink rate at touchdown", "MAX 600 ft/min"]
     - ["Ruotino a terra", "Nose wheel", "GIÙ", "DOWN"]
     - ["Sotto 100 nodi: inversione {ReverseOn}", "Below 100 knots: reverse {ReverseOn}", "PIENA", "FULL"]
-    - ["Sopra 37 °C di aria esterna, aspetta", "With outside air above 37 °C, wait for", "75 kt"]
+    - ["Sopra 37.8 °C di aria esterna, aspetta", "With outside air above 37.8 °C, wait for", "75 kt"]
     - ["Freni, a 13 000 lb sotto", "Brakes, at 13,000 lb below", "60 kt"]
     - ["Fuori pista: flap {iCommandPlaneFlapsOff}", "Clear of the runway: flaps {iCommandPlaneFlapsOff}", "UP"]
     - ["Leve di condizione {CondToggle}", "Condition levers {CondToggle}", "NORMAL FLIGHT"]

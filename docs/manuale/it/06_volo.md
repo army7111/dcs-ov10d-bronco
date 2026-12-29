@@ -1,15 +1,15 @@
 # Volo e prestazioni
 
-![Lento, stabile, e gira in poco spazio](../img/06_apertura.jpg){.larga}
+![Il Bronco è lento, stabile e vira in poco spazio](../img/06_apertura.jpg){.larga}
 
-Che cosa sa fare l’aereo, a quali velocità, e che cosa succede se esageri. I numeri vengono dal modello di volo della mod. Accanto, dove esiste, trovi il dato dell’aereo vero.
+Questo capitolo spiega che cosa sa fare l’aereo, a quali velocità e che cosa succede oltre i limiti. I numeri vengono dal modello di volo della mod; accanto, dove esiste, trovi il dato dell’aereo vero.
 
 > **IN BREVE**
-> - Salita: **130 nodi**. Crociera a 10 000 piedi: **160**. Massima livellata: **259**, da pulito a 10 000 lb, al livello del mare.
+> - Salita: **130 nodi**. Crociera a 10 000 piedi: **160**. Massima in volo livellato: **259**, con l’aereo pulito a 10 000 lb, al livello del mare.
 > - Carrello e flap 20 sotto **158** nodi, flap 40 sotto **130**. Mai oltre **350**.
 > - Il peso conta: fra 10 000 e 14 000 lb lo stallo sale di 15 nodi.
-> - Con un motore solo: **110 nodi almeno** (130 a 14 000 lb), flap su, via i carichi.
-> - Fino a **+4,5 g** tirando dritto, **3,6 g** se intanto rolli.
+> - Con un motore solo: **almeno 110 nodi** (130 a 14 000 lb) e flap su. Se non sali, sgancia i carichi.
+> - Fino a **+4,5 g** in una richiamata diritta, **3,6 g** se nel frattempo rolli. Sopra 13 000 lb il primo limite cala: 4,2 g a 14 000.
 
 ## Velocità
 
@@ -17,7 +17,7 @@ Che cosa sa fare l’aereo, a quali velocità, e che cosa succede se esageri. I 
 
 ### Le tue velocità secondo il peso
 
-Nodi indicati. Prendi la riga del tuo peso, o quella più pesante se sei a metà.
+Le velocità sono in nodi indicati. Usa la riga del tuo peso o, se sei a metà fra due, quella più pesante.
 
 | Peso, lb | Decollo, flap 20 | Decollo corto, flap 20 | Finale, flap 20 | Finale corto, flap 40 | Un motore, minima |
 |---|---:|---:|---:|---:|---:|
@@ -47,19 +47,19 @@ Nodi indicati. Prendi la riga del tuo peso, o quella più pesante se sei a metà
 
 ### Se vai troppo veloce
 
-- **Oltre 350 nodi** l’aereo scuote, sempre di più. In alto il limite scende: 315 a 20 000 piedi.
-- **Oltre 402** ali esterne e coda si logorano. In quota succede prima: conta il 15% oltre il limite.
-- **Oltre 437** se ne stacca un pezzo in circa 4 secondi.
+- **Oltre 350 nodi** l’aereo vibra sempre di più. In quota il limite scende: 315 a 20 000 piedi.
+- **Oltre 402** ali esterne e coda si logorano. In quota succede prima, perché la soglia è il 15% oltre il limite.
+- **Oltre 437** si stacca un pezzo dell’ala o della coda in circa 4 secondi.
 - **Con un flap in meno** l’aereo rolla da quella parte. Rallenta con dolcezza e tienilo diritto con la barra.
 
 > **NOTA**
-> Limiti veri, soglie di danno stimate. Tutto si ripara a terra; con l’invulnerabilità di DCS non succede niente. In DCS il pilota automatico ha perso un flap esterno a 195 nodi con flap 20 e a 161 con flap 40, e in picchiata le ali esterne e l’equilibratore. Riparazione e invulnerabilità, per questi danni, non sono ancora provate in DCS.
+> I limiti sono quelli veri, le soglie di danno sono stimate. Tutto si ripara a terra; con l’invulnerabilità di DCS non succede niente. Nelle prove in DCS il pilota automatico usato per i collaudi (la mod non ne ha uno) ha perso un flap esterno a 195 nodi con flap 20 e a 161 con flap 40; in picchiata ha perso le ali esterne e l’equilibratore. Per questi danni, riparazione e invulnerabilità non sono ancora state provate in DCS.
 
 ## Stallo
 
 ![Velocità di stallo secondo peso, flap e potenza](../img/06_stallo_it.svg){.larga}
 
-L’aria delle eliche investe l’ala. Con potenza lo stallo scende molto: a 10 000 lb, flap 40, da 68 a 48 nodi. È il segreto delle piste corte, ed è una trappola: se togli potenza, quella portanza sparisce.
+Il flusso delle eliche investe l’ala, quindi con potenza la velocità di stallo scende molto: a 10 000 lb e flap 40 passa da 68 a 48 nodi. È ciò che permette di usare piste corte, ma richiede attenzione: se togli potenza, quella portanza sparisce.
 
 | Peso, lb | Pulito | Flap 20, carrello giù | Flap 40, carrello giù |
 |---|---:|---:|---:|
@@ -68,22 +68,22 @@ L’aria delle eliche investe l’ala. Con potenza lo stallo scende molto: a 10�
 | 12 000 | 92 | 90 | 79 |
 | 14 000 | 99 | 97 | 91 |
 
-Nodi indicati, motori al minimo, misurati nella mod. I valori del manuale vero sono nel [capitolo 10](10_emergenze.md#stallo-e-vite).
+Le velocità sono in nodi indicati, con i motori al minimo, e sono misurate nella mod. I valori del manuale vero sono nel [capitolo 10](10_emergenze.md#stallo-e-vite).
 
 ### Come si riconosce e come se ne esce
 
 - **Prima:** i pedali vibrano circa 4 nodi sopra lo stallo.
-- **Durante:** il muso scende. A motori al minimo l’ala resta quasi livellata.
-- **Esci così:** barra avanti, manette avanti, ali livellate. Da pulito perdi circa 85 piedi.
+- **Durante:** il muso scende. Con i motori al minimo le ali restano quasi livellate.
+- **Esci così:** barra avanti, manette avanti, ali livellate. Al banco, a 10 000 lb, si perdono circa 85 piedi con l’aereo pulito e circa 100 con flap 40.
 
 > **ATTENZIONE**
-> Tenere la barra indietro con potenza e flap 40 fa rovesciare l’aereo. Se la molli, al banco riprende il controllo entro 3,5 secondi.
+> Con potenza e flap 40, tenere la barra indietro fa rovesciare l’aereo. Al banco, se la molli, l’aereo torna sotto controllo entro 3,5 secondi.
 
 ### Lo stallo in virata
 
-![Più g, più velocità per restare in volo](../img/06_stallo_virata_it.svg){.larga}
+![Più g tiri, più velocità serve per restare in volo](../img/06_stallo_virata_it.svg){.larga}
 
-A 60 gradi d’inclinazione sei a 2 g: a 10 000 lb pulito lo stallo passa da 84 a 117 nodi.
+A 60 gradi d’inclinazione sei a 2 g: a 10 000 lb, con l’aereo pulito, lo stallo passa da 84 a 117 nodi.
 
 ### Vite
 
@@ -94,15 +94,15 @@ A 60 gradi d’inclinazione sei a 2 g: a 10 000 lb pulito lo stallo passa da 84
 5. Quando si ferma: pedali al centro e richiama con dolcezza.
 
 > **ATTENZIONE**
-> Se lasci fuori i flap, nella picchiata d’uscita superi la loro velocità. A 11 500 lb o più un flap esterno si stacca, soprattutto a 40; a 10 000 lb ci arrivi vicino.
+> Se lasci fuori i flap, nella picchiata d’uscita superi la loro velocità limite. A 11 500 lb o più un flap esterno si stacca, soprattutto a 40; a 10 000 lb ci vai vicino.
 
-Al banco un giro costa circa 460 piedi e l’aereo smette di girare in meno di un giro. Per tornare livellati, dall’inizio della rimessa, servono fra 1500 e 1750 piedi dopo tre giri, circa 3200 dopo sei o più: il manuale vero dice circa 2500. Con un motore al massimo esce più tardi.
+Al banco ogni giro costa circa 460 piedi e, con questa manovra, l’aereo smette di girare in meno di un giro. Per tornare livellati, dall’inizio della rimessa, servono fra 1500 e 1750 piedi dopo tre giri e fra 3050 e 3200 dopo sei o più; il manuale vero dice circa 2500, senza precisare dopo quanti giri. Con un motore al massimo l’aereo esce più tardi.
 
-In DCS il pilota automatico ha provato una vite diritta di sei giri e una rovescia di tre: ne esce in meno di un giro. Per tornare livellato, con una richiamata a 2,5 g, ha usato circa 3400 piedi dalla prima e 3700 dalla seconda. Tieni margine.
+In DCS il pilota automatico delle prove ha fatto una vite diritta di sei giri e una rovescia di tre, ed è uscito da entrambe in meno di un giro. Per tornare livellato, con una richiamata a 2,5 g, ha usato circa 3400 piedi dopo la prima e 3700 dopo la seconda. Tieni un margine di quota.
 
 ## Quanti g
 
-![Il campo dei g, e che cosa succede oltre](../img/06_inviluppo_g_it.svg){.larga}
+![I limiti di g e che cosa succede oltre](../img/06_inviluppo_g_it.svg){.larga}
 
 | Peso, lb | Limite | Oltre, l’ala può piegarsi | Oltre, l’ala si stacca |
 |---|---:|---:|---:|
@@ -112,10 +112,10 @@ In DCS il pilota automatico ha provato una vite diritta di sei giri e una rovesc
 
 - **Oltre il limite** la cellula scricchiola e l’aereo trema.
 - **Molto oltre** un’ala resta storta: perdi portanza da quel lato, fino al 20%.
-- **Al massimo** si stacca una semiala esterna.
+- **Ancora oltre** si stacca una semiala esterna.
 
 > **NOTA**
-> I limiti d’uso sono quelli veri. Le soglie di danno sono una stima, e con i rollii calano di un quinto. Tutto si ripara a terra; con l’invulnerabilità di DCS non succede niente.
+> I limiti d’uso sono quelli veri. Le soglie di danno sono una stima e, se stai rollando, calano di un quinto. Tutto si ripara a terra; con l’invulnerabilità di DCS non succede niente.
 
 ## Decollo
 
@@ -131,14 +131,14 @@ In DCS il pilota automatico ha provato una vite diritta di sei giri e una rovesc
 | 13 000 | 1699 | 2015 | 1407 | 1443 |
 | 14 000 | 2048 | 2430 | 1854 | 1970 |
 
-Livello del mare, 15 °C, senza vento, pista dura e asciutta. Con caldo e quota allunga: il motore rende meno.
+I dati valgono al livello del mare, a 15 °C, senza vento e su pista dura e asciutta. Con il caldo e in quota la corsa si allunga, perché il motore rende meno.
 
 > **NOTA**
-> Senza flap la mod decolla in una corsa più corta del 14-16% rispetto all’aereo vero. Con flap 20 lo scarto resta entro il 6%, più breve o più lunga.
+> Senza flap la mod decolla in una corsa più corta del 14-16% rispetto all’aereo vero. Con flap 20 lo scarto resta entro il 6%, in più o in meno.
 
 ## Salita e quota
 
-![Quanto sali, e in quanto tempo](../img/06_salita_it.svg){.larga}
+![Quanto sali e in quanto tempo](../img/06_salita_it.svg){.larga}
 
 | Peso, lb | Rateo al mare, ft/min | Velocità migliore, KIAS | Tempo a 10 000 ft, min | Tangenza, ft | Tangenza vera, ft |
 |---|---:|---:|---:|---:|---:|
@@ -146,7 +146,7 @@ Livello del mare, 15 °C, senza vento, pista dura e asciutta. Con caldo e quota 
 | 12 000 | 3238 | 130 | 3,7 | 28 050 | 28 100 |
 | 14 000 | 2577 | 134 | 4,7 | 24 050 | 23 900 |
 
-In pratica sali fra 130 e 145 nodi: il rateo cambia poco e il muso basso lascia vedere davanti. Ricorda i 30 minuti a potenza militare.
+In pratica conviene salire fra 130 e 145 nodi: il rateo cambia poco e, con il muso più basso, vedi meglio davanti. Ricorda il limite di 30 minuti a potenza militare.
 
 ## Crociera
 
@@ -164,17 +164,17 @@ In pratica sali fra 130 e 145 nodi: il rateo cambia poco e il muso basso lascia 
 | 20 000 | 14 000 | 161 | 617 | 35,8 | 36,3 |
 
 > **SUGGERIMENTO**
-> Hai poco carburante? Sali. A 20 000 piedi fai il 54% di strada in più che al livello del mare. Se invece devi solo aspettare, vola a 110 nodi.
+> Se hai poco carburante, sali: a 20 000 piedi fai il 54% di strada in più che al livello del mare. Se invece devi solo aspettare, vola a 110 nodi.
 
 ### Velocità massima
 
-![Quota e carichi costano nodi](../img/06_velocita_massima_it.svg){.larga}
+![Quota e carichi riducono la velocità massima](../img/06_velocita_massima_it.svg){.larga}
 
 ### Resistenza
 
-![Dove l’aereo vola con meno sforzo](../img/06_resistenza_it.svg){.larga}
+![A quale velocità l’aereo incontra meno resistenza](../img/06_resistenza_it.svg){.larga}
 
-Il punto migliore, da pulito a 10 000 lb, è 113 nodi. Sotto, la resistenza torna a salire: per volare più piano serve più potenza. Con flap 40 la curva sale di colpo.
+Con l’aereo pulito a 10 000 lb la resistenza è minima a 113 nodi. Sotto questa velocità torna a salire: per volare più piano serve più potenza. Con flap 40 la curva sale di colpo.
 
 ## Discesa
 
@@ -184,7 +184,7 @@ Il punto migliore, da pulito a 10 000 lb, è 113 nodi. Sotto, la resistenza tor
 | `T.O./LAND` | 225 | 4389 |
 | `NORMAL FLIGHT` | 225 | 3282 |
 
-Per scendere in fretta: leve su `T.O./LAND`, manette al minimo, 225 nodi. Le eliche fanno da aerofreno.
+Per scendere in fretta metti le leve su `T.O./LAND` e le manette al minimo, e tieni 225 nodi: le eliche fanno da aerofreno.
 
 ## Atterraggio
 
@@ -200,29 +200,29 @@ Per scendere in fretta: leve su `T.O./LAND`, manette al minimo, 225 nodi. Le eli
 | 13 000 | 1522 | 1600 | 1242 | 1330 |
 | 14 000 | 1731 | 1750 | 1445 | 1475 |
 
-Inversione piena e freni, dal contatto all’arresto, 15 °C e senza vento. Si comincia a frenare 2 secondi dopo il contatto (stima).
+La corsa va dal contatto all’arresto, con inversione piena e freni, a 15 °C e senza vento. La frenata comincia 2 secondi dopo il contatto (stima).
 
 ### Dopo il contatto
 
-Toccare terra non basta a togliere la spinta: con la manetta tutta indietro le eliche tirano ancora come in volo. Se non usi l’inversione l’aereo rotola a lungo, e solo sotto 30 nodi circa la mod porta le pale a `GROUND IDLE` (soglia stimata). L’inversione piena toglie anche portanza e timone: tieni dritto coi pedali e, se non bastano, col freno di un lato.
+Toccare terra non basta a togliere la spinta: con la manetta tutta indietro le eliche tirano ancora come in volo. Se non usi l’inversione l’aereo rotola a lungo, e solo sotto 30 nodi circa la mod porta le pale a `GROUND IDLE` (soglia stimata). L’inversione piena toglie anche portanza all’ala ed efficacia al timone: tieni la direzione con i pedali e, se non bastano, con il freno di un lato.
 
 ### Se ti manca qualcosa
 
-| Flap 20 | Nella mod | Aereo vero |
+| Corsa con flap 20 | Nella mod | Aereo vero |
 |---|---:|---:|
 | Solo freni, senza inversione | dal 39 al 51% in più | 80% in più |
 | Solo inversione, senza freni | dal 76 al 118% in più | 80% in più |
 
 > **NOTA**
-> Qui la mod si scosta dal vero: senza inversione frena troppo bene, senza freni e pesante frena troppo poco. In DCS, a 11 000 lb con flap 40, inversione e freni hanno chiesto 736 piedi. Coi soli freni 1351.
+> Qui la mod si scosta dall’aereo vero: senza inversione frena troppo bene; senza freni, quando è pesante, frena troppo poco. In DCS, a 11 000 lb con flap 40, la corsa è stata di 736 piedi con inversione e freni e di 1351 con i soli freni.
 
 ## Un motore solo
 
-![Quanto sali e quanto pedale ti serve](../img/06_un_motore_it.svg){.larga}
+![Con un motore solo: quanto sali e quanto pedale ti serve](../img/06_un_motore_it.svg){.larga}
 
 1. Tieni la velocità: 110 nodi a 10 000 lb, 5 in più ogni 1000 lb.
 2. Pedale verso il motore buono, ala inclinata di circa 5 gradi dallo stesso lato.
-3. Manetta buona tutta avanti, motore fermo in `FEATHER`.
+3. Manetta del motore buono tutta avanti, leva di condizione dell’altro su `FEATHER`.
 4. Flap e carrello su. Se non sali, sgancia i carichi.
 
 | Peso, lb | Salita al mare, ft/min | Aereo vero | Salita a 4000 ft | Aereo vero |
@@ -232,11 +232,11 @@ Toccare terra non basta a togliere la spinta: con la manetta tutta indietro le e
 | 14 000 | 511 | 540 | 370 | 355 |
 
 > **ATTENZIONE**
-> Ad ali livellate, a piena potenza e a 10 000 lb, il pedale finisce verso 82 nodi senza flap e 78 con flap 20: quasi allo stallo. In DCS il pilota automatico ha trovato 82 e 77. Sotto, l’aereo gira e si rovescia. Riduci la potenza del motore buono e abbassa il muso.
+> Ad ali livellate, a piena potenza e a 10 000 lb, la velocità minima di controllo è di 81 nodi senza flap e 77 con flap 20. Senza flap arriva prima lo stallo, con il pedale quasi a fondo corsa; con flap 20 finisce prima il pedale. In DCS il pilota automatico delle prove ha trovato 82 e 77, misurati senza l’errore di posizione dell’anemometro. Sotto queste velocità l’aereo imbarda e si rovescia: riduci la potenza del motore buono e abbassa il muso.
 
 ### Nessun motore
 
-Eliche in bandiera, tutto pulito, 130 nodi: fai circa 7 miglia ogni 5000 piedi. Col carrello giù, circa 5. La procedura è nel [capitolo 10](10_emergenze.md).
+Con le eliche in bandiera e l’aereo pulito, a 130 nodi percorri circa 7 miglia ogni 5000 piedi; con il carrello giù, circa 5. La procedura è nel [capitolo 10](10_emergenze.md).
 
 ## Vento e turbolenza
 
@@ -249,7 +249,7 @@ Eliche in bandiera, tutto pulito, 130 nodi: fai circa 7 miglia ogni 5000 piedi. 
 
 Tieni un po’ bassa l’ala dalla parte del vento e usa i pedali per tenere il muso in asse con la pista.
 
-In turbolenza rallenta: 160 nodi, o 150 se stai aspettando in zona. Sono le velocità dell’OV-10A; per il D non abbiamo un dato. In DCS, con turbolenza di 6 m/s, l’aereo ballonzola ma resta docile: bastano piccoli tocchi.
+In turbolenza rallenta: 160 nodi, o 150 se stai aspettando in zona. Sono le velocità dell’OV-10A; per il D manca un dato. In DCS, con turbolenza di 6 m/s, l’aereo sobbalza ma resta docile: bastano piccole correzioni.
 
 ## Come si comanda
 
@@ -261,16 +261,16 @@ In turbolenza rallenta: 160 nodi, o 150 se stai aspettando in zona. Sono le velo
 | 250 | 126 |
 | 300 | 126 |
 
-- Un giro completo di rollio a 190 nodi dura circa 3,4 secondi a quota zero. In DCS, a 7800 piedi, 3,1.
-- Alettoni e timoni arrivano un attimo dopo la mano (stima). In finale muovi poco la barra e aspetta.
-- Sopra 120 nodi circa il pedale a fondo muove i timoni sempre meno: la gamba non vince più l’aria (stima).
+- Un giro completo di rollio a 190 nodi dura circa 3,4 secondi al livello del mare; in DCS, a 7800 piedi, 3,1.
+- Alettoni e timoni rispondono con un piccolo ritardo (stima). In finale muovi poco la barra e aspetta.
+- Sopra 120 nodi circa, anche con il pedale a fondo i timoni si muovono sempre meno, perché la gamba non vince più la forza dell’aria (stima).
 - Le eliche girano in versi opposti: a potenza pari non serve pedale.
-- Oltre il 10% di barra laterale escono gli spoiler sull’ala che scende. Il rollio diventa vivace di colpo.
+- Oltre il 10% di barra laterale escono gli spoiler sull’ala che scende e il rollio diventa di colpo più rapido.
 - In virata stretta la velocità cala in fretta. Entra a 200 nodi e non scendere sotto 140.
 
 ## Quanto è fedele
 
-La mod è confrontata coi grafici del manuale vero. Quasi ovunque lo scarto è di pochi punti. Ecco dove è maggiore.
+La mod è stata confrontata con i grafici del manuale vero. Quasi ovunque lo scarto è di pochi punti percentuali; la tabella mostra i casi in cui è maggiore.
 
 | Caso | Mod | Aereo vero |
 |---|---|---|
@@ -278,11 +278,11 @@ La mod è confrontata coi grafici del manuale vero. Quasi ovunque lo scarto è d
 | Atterraggio senza inversione, flap 20 | +39-51% | +80% |
 | Tangenza con un motore, 10 000 lb | 17 200 ft | 15 100 ft |
 | Planata senza motori, ogni 5000 ft | 7,0 miglia | 8,2 miglia |
-| Velocità minima di controllo, 10 000 lb | 80-82 nodi | 84 nodi |
+| Velocità minima di controllo ad ali livellate, 10 000 lb | 81 nodi | 84 nodi |
 | Velocità a cui l’ala regge 4,5 g | 174 nodi | circa 155 nodi |
 
 > **NOTA**
-> Provati in DCS dal pilota automatico: vite, velocità minime con un motore, rollio, pedale a fondo, trim, scivolata di coda, motori a g negativi, danni da troppi g e da troppa velocità. I valori tornano col banco, tranne i piedi per rimettersi dalla vite, che in DCS sono di più.
+> Provati in DCS dal pilota automatico delle prove: vite, velocità minime con un motore, rollio, pedale a fondo, trim, scivolata di coda, motori a g negativi, danni da troppi g e da troppa velocità. I valori corrispondono a quelli del banco. Per rimettersi dalla vite, a pari numero di giri, in DCS serve circa il 10% di quota in più.
 >
 > Provati solo al banco: velocità massima, vibrazioni oltre i limiti e allo stallo, ritardo dei comandi, freni surriscaldati.
 
@@ -292,5 +292,5 @@ La mod è confrontata coi grafici del manuale vero. Quasi ovunque lo scarto è d
 - Decollo, atterraggi, traverso, turbolenza, vite, un motore, g negativi e danni: voli automatici in DCS.
 - Limiti: NAVAIR 01-OV10D-1, da pag. 1-59 a 1-64. Stallo e vite: pag. 4-4 e 11-71.
 - Decollo: pag. da 11-11 a 11-14. Salita: 11-24, da 11-33 a 11-35. Tangenza: 11-40 e 11-41. Autonomia: da 11-49 a 11-51.
-- Atterraggio: pag. da 11-82 a 11-85. Un motore: 5-16, 11-72 e 11-73. Planata: 5-9 e 5-10, che è già una stima del costruttore.
+- Atterraggio: pag. da 11-82 a 11-85. Un motore: 5-16, 11-72 e 11-73. Planata: 5-9 e 5-10; il dato è già una stima del costruttore.
 - Velocità in turbolenza: manuale dell’OV-10A, pag. 6-2.

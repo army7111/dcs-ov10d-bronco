@@ -41,13 +41,13 @@
 <text x="154.0" y="105.6" font-size="19" text-anchor="middle" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#B3261E" font-weight="700">VIETATO</text>
 <text x="646.0" y="105.6" font-size="19" text-anchor="middle" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#B3261E" font-weight="700">VIETATO</text>
 <rect x="736.0" y="70.0" width="244.0" height="320.0" rx="10" fill="#fff" stroke="#B3261E" stroke-width="2.5" />
-<text x="752.0" y="100.0" font-size="20" text-anchor="start" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#B3261E" font-weight="700">In parole povere</text>
+<text x="752.0" y="100.0" font-size="20" text-anchor="start" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#B3261E" font-weight="700">In breve</text>
 <text x="752.0" y="130.0" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">Davanti e di lato, fino a</text>
 <text x="752.0" y="152.5" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">117,5°: vietato solo sopra</text>
 <text x="752.0" y="175.0" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">+12°.</text>
 <text x="752.0" y="197.5" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400"></text>
-<text x="752.0" y="220.0" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">Dietro: vietato sopra -18°.</text>
-<text x="752.0" y="242.5" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">Lì c&#x27;è l&#x27;aereo.</text>
+<text x="752.0" y="220.0" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">Dietro: vietato sopra -18°,</text>
+<text x="752.0" y="242.5" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">perché c&#x27;è l&#x27;aereo.</text>
 <text x="752.0" y="265.0" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400"></text>
 <text x="752.0" y="287.5" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">In zona vietata si accende</text>
 <text x="752.0" y="310.0" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">LRD INHIB, se il laser è</text>
