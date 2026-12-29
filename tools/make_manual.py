@@ -22,19 +22,19 @@ MM = 72 / 25.4
 VERDE, SABBIA, ARANCIO, ROSSO, TESTO = "#34463A", "#ECEAE0", "#D9772B", "#B3261E", "#24282A"
 
 CAPITOLI = [  # numero, file italiano, file inglese, immagine d'apertura di riserva (blender/renders)
-    ("01", "01_introduzione", "01_introduction", "amici/3_virata.jpg"),
-    ("02", "02_installazione", "02_installation", "amici/4_a_terra.jpg"),
-    ("03", "03_abitacolo", "03_cockpit", "amici/5_abitacolo.jpg"),
-    ("04", "04_sistemi", "04_systems", "27_dicembre/porte_aperte.jpg"),
-    ("05", "05_procedure", "05_procedures", "27_dicembre/a_terra.jpg"),
-    ("06", "06_volo", "06_flight", "amici/1_da_dietro.jpg"),
-    ("07", "07_radio_navigazione", "07_radio_navigation", "27_dicembre/cockpit/3_radio_e_strumenti.jpg"),
-    ("08", "08_armamento", "08_weapons", "27_dicembre/in_virata.jpg"),
-    ("09", "09_sensore", "09_sensor", "27_dicembre/cockpit/7_mirino_e_flir.jpg"),
-    ("10", "10_emergenze", "10_emergencies", "danni_motore_1.png"),
-    ("11", "11_carico", "11_cargo", "27_dicembre/portellone_carico.jpg"),
-    ("12", "12_tasti", "12_controls", "27_dicembre/cockpit/4_manette_console_sinistra.jpg"),
-    ("13", "13_appendici", "13_appendices", "amici/2_controluce.jpg"),
+    ("01", "01_introduzione", "01_introduction", "esterno/virata.jpg"),
+    ("02", "02_installazione", "02_installation", "esterno/a_terra.jpg"),
+    ("03", "03_abitacolo", "03_cockpit", "abitacolo/in_volo.jpg"),
+    ("04", "04_sistemi", "04_systems", "esterno/porte_aperte.jpg"),
+    ("05", "05_procedure", "05_procedures", "esterno/a_terra.jpg"),
+    ("06", "06_volo", "06_flight", "esterno/da_dietro.jpg"),
+    ("07", "07_radio_navigazione", "07_radio_navigation", "abitacolo/radio_e_strumenti.jpg"),
+    ("08", "08_armamento", "08_weapons", "esterno/virata.jpg"),
+    ("09", "09_sensore", "09_sensor", "abitacolo/mirino_e_flir.jpg"),
+    ("10", "10_emergenze", "10_emergencies", "esterno/motore_danneggiato.png"),
+    ("11", "11_carico", "11_cargo", "esterno/portellone_carico.jpg"),
+    ("12", "12_tasti", "12_controls", "abitacolo/manette_console_sinistra.jpg"),
+    ("13", "13_appendici", "13_appendices", "esterno/controluce.jpg"),
 ]
 PDF = {"it": "OV-10D_Manuale_IT.pdf", "en": "OV-10D_Flight_Manual_EN.pdf"}
 TESTI = {
@@ -441,7 +441,7 @@ class Libro:
 
     # -- pagine di servizio
     def copertina(self):
-        nome, _ = self.foto(SRC / "blender/renders/amici/2_controluce.jpg", 2200, 86)
+        nome, _ = self.foto(SRC / "blender/renders/esterno/controluce.jpg", 2200, 86)
         oggi = datetime.date.today()
         m = re.search(r'^\s*version\s*=\s*"([^"]+)"', (SRC / "mod/OV-10D/entry.lua").read_text(encoding="utf-8", errors="replace"), re.M)
         self.versione = m[1] if m else "?"

@@ -16,9 +16,8 @@ blender/spie_disegno.json
 # rendering di lavoro: restano sul disco di chi li fa. In git solo quelli usati dai documenti e dagli script
 blender/renders/*
 !blender/renders/ui/
-!blender/renders/amici/
-!blender/renders/27_dicembre/
-!blender/renders/danni_motore_1.png
+!blender/renders/esterno/
+!blender/renders/abitacolo/
 blender/import/*/vista_*.png
 blender/import/*/prova_*.png
 blender/import/*/due_leve.png

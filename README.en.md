@@ -4,7 +4,7 @@
 
 A Marine OV-10D Bronco to fly in DCS World: free, open source and built **from scratch**, with no files taken from other mods or from Eagle Dynamics. It is made out of passion, for the community.
 
-![Banking (render of the model)](blender/renders/amici/3_virata.jpg)
+![Banking (render of the model)](blender/renders/esterno/virata.jpg)
 
 **This is a test version.** You can fly it, fight with it and land it, but some things are missing and others will not work. So far it has been tested on very few PCs, with DCS 2.9.34 and mostly by automated flights. Before you download it, have a look at the [known limits](#known-limits). Code comments and most technical documents are in Italian.
 
@@ -17,7 +17,7 @@ A Marine OV-10D Bronco to fly in DCS World: free, open source and built **from s
 - **Radios**: UHF, FM and HF, TACAN, ADF and IFF, with SRS support.
 - **Seven missions** in the Caucasus, a kneeboard, a flight manual and checklists in English and Italian.
 
-![The pilot's seat (render of the model)](blender/renders/amici/5_abitacolo.jpg)
+![The pilot's seat (render of the model)](blender/renders/abitacolo/in_volo.jpg)
 
 ## Install
 

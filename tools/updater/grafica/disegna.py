@@ -41,7 +41,7 @@ def ico(p, misure=(16, 20, 24, 32, 40, 48, 64, 128, 256)):
 
 def testata(w=1440, h=380):
     """l'aereo in controluce a destra, a sinistra il cielo si scurisce per il titolo; in basso si fonde col fondo della finestra (27, 30, 25)"""
-    r = Image.open(RAD / "blender/renders/amici/2_controluce.jpg").convert("RGB").crop((180, 330, 2560, 1130)); r = r.resize((round(r.width * .405), round(r.height * .405)), Image.LANCZOS)
+    r = Image.open(RAD / "blender/renders/esterno/controluce.jpg").convert("RGB").crop((180, 330, 2560, 1130)); r = r.resize((round(r.width * .405), round(r.height * .405)), Image.LANCZOS)
     im = r.crop((0, 0, r.width, 2)).resize((w, h)); x = w - r.width + 60; lato = r.crop((0, 0, 4, r.height)).resize((x, r.height)); im.paste(lato, (0, 24)); im.paste(r, (x, 24))
     im = ImageChops.multiply(im, sfuma(w, h, (238, 178, 120), (214, 118, 66)))
     buio = Image.new("RGB", (w, h), (27, 30, 25)); g = Image.new("L", (w, h)); px = g.load()

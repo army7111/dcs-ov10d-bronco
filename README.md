@@ -4,7 +4,7 @@
 
 Un OV-10D Bronco dei Marines da pilotare in DCS World: gratuito, open source e costruito **da zero**, senza file presi da altre mod o da Eagle Dynamics. È un progetto fatto per passione e per la community.
 
-![In virata (rendering del modello)](blender/renders/amici/3_virata.jpg)
+![In virata (rendering del modello)](blender/renders/esterno/virata.jpg)
 
 **È una versione di prova.** Si vola, si combatte e si atterra, ma alcune cose mancano e altre non funzioneranno. Finora è stata provata su pochissimi PC, con DCS 2.9.34 e in gran parte con voli automatici. Prima di scaricarla dai un'occhiata ai [limiti noti](#limiti-noti).
 
@@ -17,7 +17,7 @@ Un OV-10D Bronco dei Marines da pilotare in DCS World: gratuito, open source e c
 - **Radio** UHF, FM e HF, TACAN, ADF e IFF, con supporto per SRS.
 - **Sette missioni** nel Caucaso, kneeboard, manuale di volo e checklist in italiano e in inglese.
 
-![Il posto del pilota (rendering del modello)](blender/renders/amici/5_abitacolo.jpg)
+![Il posto del pilota (rendering del modello)](blender/renders/abitacolo/in_volo.jpg)
 
 ## Installazione
 

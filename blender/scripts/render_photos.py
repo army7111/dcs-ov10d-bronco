@@ -1,5 +1,5 @@
 """
-Fotografie del modello, col cielo e il mare o il piazzale: blender/renders/amici e blender/renders/27_dicembre. Le usano README, copertina e capitoli del manuale
+Fotografie del modello, col cielo e il mare o il piazzale: blender/renders/esterno e blender/renders/abitacolo. Le usano README, copertina e capitoli del manuale
 (tools/make_manual_photos.py le ritaglia).
 
     python -X utf8 blender/scripts/render_photos.py                      tutte
@@ -35,19 +35,19 @@ def foto(nome, file, cam, mira, focale, sole, quota=0, assetto=(0, 0, 0), args=N
     FOTO[nome] = dict(file=file, cam=cam, mira=mira, focale=focale, sole=sole, quota=quota, assetto=assetto, args=args or {}, modello=modello, larga=larga, campioni=campioni, riflesso=riflesso)
 
 
-foto("da_dietro", {"amici/1_da_dietro": .45}, (-14.5, 10.2, 7.0), (-1.4, .2, .5), 44, (24, 290), 600, (16, -5, 0))
-foto("controluce", {"amici/2_controluce": .95}, (15, 10.5, -2.2), (-.3, .15, .35), 47, (5, 233), 350, (-14, -6, 0))
-foto("virata", {"amici/3_virata": .45, "27_dicembre/in_virata": 0}, (3.5, -21, -1.2), (-1.0, 0, .95), 41, (20, 150), 500, (-32, -9, 0))
-foto("a_terra", {"amici/4_a_terra": .45, "27_dicembre/a_terra": .3}, (13.4, 8.2, -1.0), (-.15, .35, .0), 41, (11, 62), args=TERRA)
-foto("porte_aperte", {"27_dicembre/porte_aperte": .5}, (9.5, 4.6, .9), (1.6, .1, .3), 45, (24, 70), args={**TERRA, 38: 1, 86: 1, 87: 1}, larga=1920)
-foto("portellone", {"27_dicembre/portellone_carico": .5}, (-9.0, -1.6, .3), (-1.5, .1, -.2), 38, (24, 115), args={**TERRA, 38: 1, 86: 1, 87: 1}, larga=1920)
-foto("abitacolo", {"amici/5_abitacolo": .9, "27_dicembre/abitacolo": 1.0}, EYE, P(1.63, 0, 1.93), 17, (16, 125), 350, args=CABINA, modello="cockpit", riflesso=16)
+foto("da_dietro", {"esterno/da_dietro": .45}, (-14.5, 10.2, 7.0), (-1.4, .2, .5), 44, (24, 290), 600, (16, -5, 0))
+foto("controluce", {"esterno/controluce": .95}, (15, 10.5, -2.2), (-.3, .15, .35), 47, (5, 233), 350, (-14, -6, 0))
+foto("virata", {"esterno/virata": .45}, (3.5, -21, -1.2), (-1.0, 0, .95), 41, (20, 150), 500, (-32, -9, 0))
+foto("a_terra", {"esterno/a_terra": .45}, (13.4, 8.2, -1.0), (-.15, .35, .0), 41, (11, 62), args=TERRA)
+foto("porte_aperte", {"esterno/porte_aperte": .5}, (9.5, 4.6, .9), (1.6, .1, .3), 45, (24, 70), args={**TERRA, 38: 1, 86: 1, 87: 1}, larga=1920)
+foto("portellone", {"esterno/portellone_carico": .5}, (-9.0, -1.6, .3), (-1.5, .1, -.2), 38, (24, 115), args={**TERRA, 38: 1, 86: 1, 87: 1}, larga=1920)
+foto("abitacolo", {"abitacolo/in_volo": .9}, EYE, P(1.63, 0, 1.93), 17, (16, 125), 350, args=CABINA, modello="cockpit", riflesso=16)
 for nome, file, cam, mira, focale, sole in (
-        ("s1", "1_posto_pilota", EYE, P(1.63, 0, 1.97), 17, (34, 215)), ("s2", "2_cruscotto", P(2.30, 0, 2.10), P(1.63, 0, 1.865), 25, (34, 215)),
-        ("s3", "3_radio_e_strumenti", P(2.06, .12, 2.06), P(1.63, .19, 1.885), 27, (34, 215)), ("s4", "4_manette_console_sinistra", P(2.36, -.05, 2.17), P(1.98, .27, 1.62), 23, (34, 215)),
-        ("s5", "5_console_destra", P(2.36, .05, 2.17), P(1.98, -.27, 1.60), 23, (40, 145)), ("s6", "6_posto_osservatore", P(3.62, 0, 2.28), P(2.85, 0, 1.93), 18, (34, 215)),
-        ("s7", "7_mirino_e_flir", P(2.20, -.03, 2.16), P(1.63, .02, 2.09), 27, (34, 215)), ("s8", "8_motori_e_spie", P(2.02, -.10, 2.00), P(1.63, -.17, 1.83), 30, (34, 215))):
-    foto(nome, {"27_dicembre/cockpit/" + file: 1.3}, cam, mira, focale, sole, 760, args=CABINA, modello="cockpit", larga=1920, riflesso=9)
+        ("s1", "posto_pilota", EYE, P(1.63, 0, 1.97), 17, (34, 215)), ("s2", "cruscotto", P(2.30, 0, 2.10), P(1.63, 0, 1.865), 25, (34, 215)),
+        ("s3", "radio_e_strumenti", P(2.06, .12, 2.06), P(1.63, .19, 1.885), 27, (34, 215)), ("s4", "manette_console_sinistra", P(2.36, -.05, 2.17), P(1.98, .27, 1.62), 23, (34, 215)),
+        ("s5", "console_destra", P(2.36, .05, 2.17), P(1.98, -.27, 1.60), 23, (40, 145)), ("s6", "posto_osservatore", P(3.62, 0, 2.28), P(2.85, 0, 1.93), 18, (34, 215)),
+        ("s7", "mirino_e_flir", P(2.20, -.03, 2.16), P(1.63, .02, 2.09), 27, (34, 215)), ("s8", "motori_e_spie", P(2.02, -.10, 2.00), P(1.63, -.17, 1.83), 30, (34, 215))):
+    foto(nome, {"abitacolo/" + file: 1.3}, cam, mira, focale, sole, 760, args=CABINA, modello="cockpit", larga=1920, riflesso=9)
 
 
 # ================================================================== dentro Blender
