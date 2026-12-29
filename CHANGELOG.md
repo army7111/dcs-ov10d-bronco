@@ -2,7 +2,7 @@
 
 Riassunto; dalla 0.3.0 il testo completo è nella pagina di ogni [release](https://github.com/army7111/dcs-ov10d-bronco/releases). / Summary; from 0.3.0 on, the full text is on each release page.
 
-## 0.3.1
+## 0.3.1 — 29/12/2026
 
 - Updater: pagina `Livree`, per installare e togliere con un clic quelle del catalogo o aggiungerne una propria. / *Updater: a `Liveries` page to install and remove those in the catalogue with one click, or add your own.*
 - [Kit per dipingere livree](livree/README.md), a parte: PSD a livelli, modello per Blender, guida ed esempio. / *Separate [livery painting kit](livree/README.md): layered PSDs, Blender model, guide and example.*

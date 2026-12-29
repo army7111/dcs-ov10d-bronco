@@ -14,6 +14,7 @@ permissions:
   contents: read
 jobs:
   compila:
+    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'v')      # kit e catalogo delle livree non hanno l'exe / the livery kit and catalogue have no exe
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
