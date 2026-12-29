@@ -91,10 +91,9 @@ Una segnalazione per problema. Allega:
 
 LICENZA
 -------
-Codice GPL 3.0 o successiva; modelli, texture, suoni e manuali CC BY-SA 4.0;
-alcuni pezzi CC BY 4.0. Dettagli nella cartella  Licenza . Progetto
-indipendente, non affiliato a Eagle Dynamics. Solo per il gioco, mai per volare
-davvero.
+Codice GPL 3.0 o successiva; modelli, texture, suoni e manuali CC BY-SA 4.0.
+Dettagli nella cartella  Licenza . Progetto indipendente, non affiliato a Eagle
+Dynamics. Solo per il gioco, mai per volare davvero.
 
 
 
@@ -186,6 +185,6 @@ One report per problem. Please attach:
 
 LICENCE
 -------
-Code GPL 3.0 or later; models, textures, sounds and manuals CC BY-SA 4.0; some
-parts CC BY 4.0. Details in the  Licenza  folder. Independent project, not
-affiliated with Eagle Dynamics. For the game only, never for real flying.
+Code GPL 3.0 or later; models, textures, sounds and manuals CC BY-SA 4.0.
+Details in the  Licenza  folder. Independent project, not affiliated with Eagle
+Dynamics. For the game only, never for real flying.

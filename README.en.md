@@ -82,7 +82,7 @@ The repository is large: `git clone --depth 1` fetches only the latest version. 
 
 ## Licence and trademarks
 
-Code: GPL-3.0-or-later. Models, textures, sounds and documents: CC BY-SA 4.0. Some parts: CC BY 4.0. Details are in [LICENSE.md](LICENSE.md).
+Code: GPL-3.0-or-later. Models, textures, sounds and documents: CC BY-SA 4.0. Details are in [LICENSE.md](LICENSE.md).
 
 THIS MATERIAL IS NOT MADE OR SUPPORTED BY EAGLE DYNAMICS SA.
 

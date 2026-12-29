@@ -81,7 +81,7 @@ Il repository è grande: `git clone --depth 1` scarica solo l'ultima versione. I
 
 ## Licenza e marchi
 
-Codice: GPL-3.0-or-later. Modelli, texture, suoni e documenti: CC BY-SA 4.0. Alcuni componenti: CC BY 4.0. I dettagli sono in [LICENSE.md](LICENSE.md).
+Codice: GPL-3.0-or-later. Modelli, texture, suoni e documenti: CC BY-SA 4.0. I dettagli sono in [LICENSE.md](LICENSE.md).
 
 THIS MATERIAL IS NOT MADE OR SUPPORTED BY EAGLE DYNAMICS SA.
 

@@ -86,7 +86,7 @@ Se vuoi che la trovino tutti, apri una [segnalazione](https://github.com/army711
 ## Licenza
 
 Il kit è [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), come i modelli e le texture del progetto. Se pubblichi una livrea fatta col kit, cita «OV-10D Bronco open source, github.com/army7111/dcs-ov10d-bronco» e usa la stessa licenza.
-Non metterci immagini di altri senza permesso. Il pilota, i seggiolini e gli altri pezzi di terzi non sono nel kit ([elenco](../LICENSE.md)).
+Non metterci immagini di altri senza permesso. Il pilota e i seggiolini non sono nel kit.
 
 Il kit si rifà dalla vernice del progetto con `python -X utf8 tools/kit_livree.py --out CARTELLA`.
 
@@ -160,4 +160,4 @@ If you want everyone to find it, open an [issue](https://github.com/army7111/dcs
 ## Licence
 
 The kit is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), like the project's models and textures. If you publish a livery made with it, credit "OV-10D Bronco open source, github.com/army7111/dcs-ov10d-bronco" and use the same licence.
-Do not include other people's images without permission. The pilot, the seats and the other third-party parts are not in the kit ([list](../LICENSE.md)).
+Do not include other people's images without permission. The pilot and the seats are not in the kit.

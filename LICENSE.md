@@ -9,9 +9,8 @@
 Testi completi in [LICENSES/](LICENSES). Il sorgente delle DLL è in `fm/` (`OV10D_FM.dll`) e in `avionics/` (`OV10_AV.dll`):
 https://github.com/army7111/dcs-ov10d-bronco
 
-## Materiale di terzi
+## Riconoscimenti
 
-- **Pilota, sedili, leve di potenza e di condizione, pedali, impugnatura della barra** (`blender/import/`, texture `ov10d_pilot_*`, `ov10d_seat_*`, `ov10d_levers_*`, `ov10d_pedal_*`, `ov10d_grip_*`): modelli di partenza generati con [Meshy](https://www.meshy.ai), licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), modificati da noi (forma, posa, scala, alleggerimento, texture).
 - **Immagine del FLIR** (`avionics/`): codice nostro. L'ordine delle classi `Common::Factory` di DCS è descritto dal progetto pubblico
   [DCS-Avionics](https://github.com/paweljarosz82/DCS-Avionics) di P. Jarosz (`GPL-3.0`).
 
@@ -31,6 +30,6 @@ DCS World è un marchio di Eagle Dynamics SA. North American, Rockwell, Boeing, 
 titolari e servono solo a descrivere l'aereo storico. Il progetto è indipendente: nessuno di loro, né il Dipartimento della Difesa degli Stati Uniti,
 lo ha approvato o vi è affiliato. Solo per simulazione: niente di ciò che c'è qui va usato per volare davvero.
 
-*English: code is GPL-3.0-or-later; models, textures, sounds, missions, images and documents are CC BY-SA 4.0; the parts listed above are CC BY 4.0.
+*English: code is GPL-3.0-or-later; models, textures, sounds, missions, images and documents are CC BY-SA 4.0.
 DCS scenery in the screenshots and the Microsoft fonts embedded in the PDFs are not covered. This is an independent project, not affiliated with or
 endorsed by Eagle Dynamics, Boeing, the U.S. Marine Corps, the U.S. Department of Defense or any other trademark owner. For simulation only.*
