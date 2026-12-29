@@ -1,0 +1,151 @@
+# Vano di carico, truppe e porte
+
+![Il portellone posteriore aperto](../img/11_apertura.jpg){.apertura}
+
+Dietro l’osservatore c’è un vano lungo circa due metri e mezzo. Ci stanno sei soldati o fino a 600 kg di cassette.
+
+Il portellone è la coda della fusoliera: si apre di lato, tutto intero, con un tasto.
+
+> **IN BREVE**
+> - Portellone: `RAlt + C`, solo fermo a terra. Cinque secondi.
+> - Porte dell’abitacolo: `LCtrl + C` le chiude o le apre tutte e quattro.
+> - Imbarco e sbarco: menu radio, voce `Airborne Troops`, a portellone aperto.
+> - Cinque soldati pesano 450 kg: ricalcola la velocità di decollo.
+> - Portellone smontato a terra: `RAlt + RShift + C`. Il FLIR resta spento.
+> - Il lancio in volo dei paracadutisti **non funziona ancora**: ci stiamo lavorando.
+> - Il lancio di casse e rifornimenti non c’è.
+
+## Il vano
+
+![1, il vano. 2, il portellone: di fianco è chiuso, da sopra è aperto, contro la trave sinistra](../img/11_vano.jpg){.larga}
+
+| Dato | Valore |
+|---|---|
+| Misure utili, dal manuale vero | 105 x 30 x 39 in |
+| Lunghezza nel modello | 92 in |
+| Carico massimo nella mod | 600 kg |
+| Soldati | 6 |
+| Peso di un soldato in DCS | 90 kg |
+
+![Quanto ci sta](../img/11_capienza_it.svg){.larga}
+
+L’aereo vero poteva portare molto di più, fino a 3200 libbre. Il limite della mod è più basso: sei uomini da 100 kg, il peso a testa che usa l’editor di DCS.
+
+## Aprire e chiudere il portellone
+
+```checklist
+Portellone di carico
+Aereo .. FERMO
+Freno di parcheggio .. TIRATO
+Motore sinistro, se le truppe sono vicine .. SPENTO
+`RAlt + C` .. APRE
+Spia `DOOR OPEN` .. ACCESA
+Truppe o carico .. A BORDO
+`RAlt + C` .. CHIUDE
+Spia `DOOR OPEN` .. SPENTA
+```
+
+Il portellone ruota di 90 gradi verso sinistra in circa 5 secondi (stima). Si muove solo con le ruote a terra e l’aereo fermo. Se parti mentre si muove resta dov’è, e la spia te lo ricorda.
+
+![Chiuso](../img/11_chiuso.jpg)
+
+![Aperto, a terra](../img/11_aperto.jpg)
+
+> **ATTENZIONE**
+> Non decollare con `DOOR OPEN` accesa. L’aereo vibra e i flap possono danneggiarsi. Se te ne accorgi in volo, segui [questa procedura](10_emergenze.md#portellone-aperto-in-volo).
+
+## Truppe
+
+Nell’editor di missione metti le truppe vicino all’aereo e dai loro il compito di imbarcarsi. Al tuo aereo dai il compito `Transport`.
+
+Poi, a terra vicino a loro:
+
+1. Fermati e tira il freno di parcheggio.
+2. Apri il portellone con `RAlt + C`.
+3. Apri il menu radio con `RAlt + \`.
+4. Scegli `Airborne Troops`, poi `Embark`, `Embarking` per l’imbarco o `Disembark`, `Disembark` per lo sbarco, e il gruppo.
+5. Aspetta che finiscano.
+6. Chiudi il portellone.
+
+Si sale e si scende solo a portellone aperto. Allo sbarco i soldati si dispongono in fila sulla destra dell’aereo.
+
+![Cinque soldati appena sbarcati](../img/11_sbarco.jpg)
+
+> **NOTA**
+> In DCS abbiamo provato imbarco e sbarco di cinque soldati con comandi automatici, sempre fermi a terra: il peso è salito di 449 kg e poi è tornato quello di prima. Il volo con i soldati a bordo, il compito nell’editor e il menu `Airborne Troops` usati a mano devono ancora essere provati. I soldati a bordo non si vedono.
+
+## Lancio dei paracadutisti
+
+> **ATTENZIONE**
+> Il lancio in volo **non funziona ancora**. Lo abbiamo provato: dall’aereo del giocatore DCS non fa uscire nessuno, e gli uomini restano a bordo. A terra, da fermo, scendono regolarmente. Stiamo preparando un modo nostro per lanciare qualunque squadra. Quella che segue è la procedura vera, per quando ci sarà.
+
+Si lancia **senza portellone**: va smontato a terra, prima di partire. Aprirlo in volo è un’emergenza, non un modo per lanciare.
+
+```checklist
+Preparazione al lancio, a terra
+Serbatoio ventrale .. SMONTATO
+Aereo .. FERMO
+Freno di parcheggio .. TIRATO
+`RAlt + RShift + C` .. SMONTA
+Messaggio di portellone smontato .. LETTO
+Paracadutisti .. A BORDO
+Decollo, se la pista basta .. FLAP 0
+```
+
+Ci vogliono circa 15 secondi (stima): il portellone prima si apre, poi sparisce. Lo stesso tasto lo rimonta, sempre da fermo. In alternativa, nell’editor di missione spunta `Cargo Door Removed` fra le proprietà dell’aereo.
+
+| In volo senza portellone | Valore |
+|---|---|
+| Velocità massima | 300 nodi |
+| Velocità di lancio | 100-110 nodi, livellato |
+| Mai lanciare con fune di vincolo sopra | 130 nodi |
+| Quota minima con fune di vincolo | 700 ft dal suolo |
+| Quota minima in caduta libera | 1500 ft dal suolo |
+
+**Il FLIR non funziona.** Il suo convertitore, l’inseguitore video e gli interruttori stanno nel portellone: senza portellone lo schermo scrive `FLIR OFF: CARGO DOOR REMOVED`. Torna a funzionare quando lo rimonti, ma il sensore deve raffreddarsi di nuovo.
+
+La spia `DOOR OPEN` resta accesa (stima). Peso, baricentro e resistenza senza portellone non cambiano nella mod: non abbiamo trovato dati.
+
+> **NOTA**
+> L’OV-10D di questa mod probabilmente non lanciava paracadutisti. Il suo manuale parla solo di carico. La procedura viene dal manuale tattico del 1992, che copre OV-10A e OV-10D e fa riporre i cavi del FLIR sugli aerei rimodernati, di solito chiamati D+. Se il lancio arriverà nella mod, sarà una libertà che ci prendiamo.
+
+## Peso e decollo
+
+Cinque soldati aggiungono circa 1000 libbre. Nella prova a terra il baricentro non si è quasi spostato. Controlla due cose:
+
+- **Peso.** Con il pieno e le armi puoi superare le 14 444 libbre. Togli carburante o carichi.
+- **Velocità.** Ogni 1000 libbre alzano la velocità di decollo di 5-8 nodi con flap 20. Usa le tabelle del [capitolo 5](05_procedure.md#decollo-normale).
+
+Sul beccheggio aspettati poco effetto: se serve, correggi con il trim.
+
+## Le porte dell’abitacolo
+
+Le porte sono quattro: due per il pilota, due per l’osservatore. Ognuna ha la sua maniglia: con il mouse, il clic destro la apre e il sinistro la chiude. `LCtrl + C` le chiude tutte se almeno una è aperta; altrimenti le apre tutte.
+
+![Le quattro maniglie, viste da sopra. 1 e 2: davanti, sinistra e destra. 3 e 4: dietro, sinistra e destra](../img/11_porte_quando.jpg)
+
+| Dove sei | Aprire | Chiudere |
+|---|---|---|
+| A terra, sotto 30 nodi | sì | sì |
+| A terra, più veloce | no | sì |
+| In volo, fino a 90 nodi | no | sì |
+| In volo, più veloce | no | no |
+
+Se una porta non può muoversi, la maniglia torna al suo posto da sola.
+
+![Le quattro porte aperte](../img/11_porte.jpg)
+
+![La porta anteriore destra vista in DCS](../img/11_porta_dcs.jpg)
+
+Con la partenza a freddo trovi le porte già aperte. L’avviamento automatico le chiude quando i due motori sono in moto. Se avvii a mano, chiudile tu prima di rullare.
+
+> **NOTA**
+> La spia `DOOR OPEN` riguarda solo il portellone di carico. Le porte dell’abitacolo si controllano a occhio.
+
+## Fonti
+
+- Misure del vano, portellone, spia: NAVAIR 01-OV10D-1, pagine 1-47 e 5-14.
+- Trasporto di truppe: NAVAIR 01-60GCB-1, per l’OV-10A, pagina 1-4.
+- FLIR nel portellone: NAVAIR 01-OV10D-1, pagine 1-25, 1-27 e 8-7.
+- Lancio dei paracadutisti: NWP 55-6-OV10A/D del 1992, pagine da 10-95 a 10-100.
+- Tempi, limiti di velocità delle porte e capienza: codice della mod 0.1.0.

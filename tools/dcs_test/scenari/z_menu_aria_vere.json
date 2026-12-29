@@ -1,0 +1,142 @@
+{
+ "nome": "z_menu_aria_vere",
+ "descr": "Il menu radio si vede? Tasto e microfono, comunicazioni realistiche, in volo",
+ "facoltativo": true,
+ "partenza": "aria",
+ "carburante_kg": 600,
+ "limite_s": 130,
+ "radio": true,
+ "facili": false,
+ "quota_ft": 3000,
+ "kt": 150,
+ "passi": [
+  {
+   "fase": "sintonia",
+   "durata": 7,
+   "pilota": "livella",
+   "comandi": [
+    "UHF_MAN",
+    "UHF_MHZ25",
+    "UHF_MHZ3",
+    "UHF_KHZ00",
+    "UHF_TR"
+   ],
+   "kt": 150,
+   "quota": "nuova"
+  },
+  {
+   "fase": "tasto",
+   "durata": 6,
+   "pilota": "livella",
+   "comandi": [
+    "MENU"
+   ],
+   "kt": 150,
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "via1",
+   "durata": 2,
+   "pilota": "livella",
+   "comandi": [
+    "MENU_F12"
+   ],
+   "kt": 150
+  },
+  {
+   "fase": "mic",
+   "durata": 6,
+   "pilota": "livella",
+   "comandi": [
+    "MIC_MENU"
+   ],
+   "kt": 150,
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "via2",
+   "durata": 2,
+   "pilota": "livella",
+   "comandi": [
+    "MENU_F12"
+   ],
+   "kt": 150
+  },
+  {
+   "fase": "atc",
+   "durata": 6,
+   "pilota": "livella",
+   "comandi": [
+    "MIC_MENU",
+    "MENU_F5"
+   ],
+   "kt": 150,
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "via3",
+   "durata": 2,
+   "pilota": "livella",
+   "comandi": [
+    "MENU_F12"
+   ],
+   "kt": 150
+  },
+  {
+   "fase": "voce",
+   "durata": 6,
+   "pilota": "livella",
+   "comandi": [
+    "MIC_XMIT",
+    "MENU"
+   ],
+   "kt": 150,
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "via4",
+   "durata": 3,
+   "pilota": "livella",
+   "comandi": [
+    "MIC_LASCIA",
+    "MENU_F12"
+   ],
+   "kt": 150
+  },
+  {
+   "fase": "spenta",
+   "durata": 6,
+   "pilota": "livella",
+   "comandi": [
+    "UHF_OFF",
+    "MENU"
+   ],
+   "kt": 150,
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "via5",
+   "durata": 2,
+   "pilota": "livella",
+   "comandi": [
+    "MENU_F12"
+   ],
+   "kt": 150
+  }
+ ]
+}

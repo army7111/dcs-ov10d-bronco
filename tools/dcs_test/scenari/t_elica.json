@@ -1,0 +1,17 @@
+{
+  "nome": "t_elica", "descr": "Eliche in moto, arresto regolare, riavvio, arresto in bandiera: giri e argomenti a ogni fotogramma (elica.csv) e foto in raffica",
+  "partenza": "terra", "carburante_kg": 600, "limite_s": 240, "facoltativo": true,
+  "passi": [
+    {"fase": "regime", "durata": 14, "pilota": "fermo", "elica": true, "foto": ["motore_sx*2", "davanti*2"]},
+    {"fase": "arresto", "durata": 34, "pilota": "fermo", "elica": true, "ogni_s": 1.0, "comandi": ["ARRESTO_SX"], "foto": ["motore_sx*28"]},
+    {"fase": "ferma", "durata": 8, "pilota": "fermo", "elica": true, "ogni_s": 0.2, "foto": ["motore_sx*8"]},
+    {"fase": "avvio", "durata": 50, "pilota": "fermo", "elica": true, "ogni_s": 1.5, "comandi": ["AVVIA_SX"], "foto": ["motore_sx*26"]},
+    {"fase": "cond_tol", "durata": 9, "pilota": "fermo", "elica": true, "comandi": ["COND_TOL"], "foto": ["motore_sx*3"]},
+    {"fase": "bandiera", "durata": 30, "pilota": "fermo", "elica": true, "ogni_s": 1.0, "comandi": ["COND_SX_BANDIERA"], "foto": ["motore_sx*22"]}
+  ],
+  "attese": [
+    {"fase": "arresto", "campo": "giri_sx", "stat": "fine", "max": 2, "fonte": "banco cold_start.py"},
+    {"fase": "avvio", "campo": "giri_sx", "stat": "fine", "min": 60, "fonte": "banco cold_start.py"},
+    {"fase": "bandiera", "campo": "giri_sx", "stat": "fine", "max": 5, "fonte": "in bandiera l'elica si ferma"}
+  ]
+}

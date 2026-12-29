@@ -1,0 +1,172 @@
+{
+ "nome": "l_recon_corto",
+ "descr": "Lancio di uomini, versione breve per una variante alla volta: tre M4 sull'aereo del giocatore e un OV-10D dell'IA col compito di lancio",
+ "facoltativo": true,
+ "partenza": "terra",
+ "carburante_kg": 410,
+ "peso_lb": 11600,
+ "limite_s": 275,
+ "proprieta": {
+  "CargoDoorRemoved": true
+ },
+ "truppe": {
+  "tipo": "Soldier M4",
+  "quanti": 3,
+  "dietro_m": 25,
+  "raggio_m": 100
+ },
+ "ia": [
+  {
+   "nome": "IA_OV10",
+   "tipo": "OV-10D-Open",
+   "da_m": 4000,
+   "a_m": 7500,
+   "compito_m": 2500,
+   "destra_m": -1500,
+   "quota_m": 415,
+   "lancio_m": 415,
+   "kmh": 234,
+   "carburante_kg": 500,
+   "truppe": {
+    "nome": "PARA_OV10",
+    "tipo": "Soldier M4",
+    "quanti": 3
+   }
+  }
+ ],
+ "missione": [
+  {
+   "tipo": "segui",
+   "t": 2,
+   "ogni": 2,
+   "fino": 140
+  },
+  {
+   "tipo": "sali",
+   "t": 3,
+   "gruppi": [
+    "TRUPPE"
+   ]
+  },
+  {
+   "tipo": "prova_lancio",
+   "t": 55,
+   "entro": 70,
+   "ogni": 8,
+   "quando": {
+    "sopra_m": 270,
+    "sotto_kt": 115,
+    "vs_max": 1.5
+   },
+   "chiamate": [
+    [
+     "TRUPPE",
+     "disembarking"
+    ],
+    [
+     "TRUPPE",
+     "rampa_e_disembarking"
+    ],
+    [
+     "TRUPPE",
+     "compito_lancio",
+     28
+    ]
+   ]
+  }
+ ],
+ "passi": [
+  {
+   "fase": "imbarco",
+   "durata": 26,
+   "pilota": "fermo",
+   "foto": [
+    "vano"
+   ]
+  },
+  {
+   "fase": "freni",
+   "durata": 8,
+   "pilota": "fermo",
+   "comandi": [
+    "COND_TOL",
+    "FLAP20"
+   ]
+  },
+  {
+   "fase": "corsa",
+   "durata": 40,
+   "pilota": "decollo",
+   "kias": "11-7",
+   "finche": {
+    "campo": "luce",
+    "piu": 3
+   }
+  },
+  {
+   "fase": "stacco",
+   "durata": 30,
+   "pilota": "decollo",
+   "kias": "11-7",
+   "comandi": [
+    "CARRELLO_SU"
+   ],
+   "finche": {
+    "campo": "kt",
+    "piu": 113
+   }
+  },
+  {
+   "fase": "salita",
+   "durata": 60,
+   "pilota": "decollo",
+   "kias": "11-7",
+   "salita_kias": 120,
+   "comandi": [
+    "FLAP0"
+   ],
+   "finche": {
+    "campo": "agl",
+    "piu": 290
+   }
+  },
+  {
+   "fase": "rallenta",
+   "durata": 40,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1066,
+   "finche": {
+    "campo": "kt",
+    "meno": 113,
+    "almeno_s": 2
+   }
+  },
+  {
+   "fase": "lancio",
+   "durata": 64,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1066,
+   "foto": [
+    "dietro",
+    "coda_alta",
+    "dietro"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "|CHIAMATA|OV10TEST|TRUPPE|disembarking|",
+   "fonte": "la chiamata del menu radio"
+  },
+  {
+   "evento": "|DOPO|OV10TEST|TRUPPE|disembarking|USCITI",
+   "fonte": "DA PROVARE: la variante basta al giocatore"
+  },
+  {
+   "evento": "|ESITO|PARA_OV101|LANCIATO_VIVO",
+   "fonte": "DA PROVARE: la variante basta all'IA"
+  }
+ ]
+}

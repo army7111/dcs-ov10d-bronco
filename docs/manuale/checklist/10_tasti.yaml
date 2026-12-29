@@ -1,0 +1,96 @@
+# I tasti si leggono da Input/OV-10D/comandi.lua: qui ci sono solo i nomi. make_kneeboard.py si ferma se un tasto di fabbrica non compare in queste pagine.
+- id: tasti_volo
+  scheda: tasti
+  it: "Tasti: volo e motori"
+  en: "Keys: flight and engines"
+  blocchi:
+  - tasti: ["Motori", "Engines"]
+    voci:
+    - ["Avvia / ferma tutti", "Start / stop both", iCommandEnginesStart, iCommandEnginesStop]
+    - ["Avvia / ferma il sinistro", "Start / stop left", iCommandLeftEngineStart, iCommandLeftEngineStop]
+    - ["Avvia / ferma il destro", "Start / stop right", iCommandRightEngineStart, iCommandRightEngineStop]
+    - ["Manette avanti / indietro", "Power levers up / down", ThrottleUp, ThrottleDown]
+    - ["Leve di condizione", "Condition levers", CondToggle]
+    - ["Inversione: tieni / a scatto", "Reverse: hold / latch", ReverseOn, ReverseToggle]
+  - tasti: ["Carrello, flap, terra", "Gear, flaps, ground"]
+    voci:
+    - ["Carrello", "Gear", iCommandPlaneGear]
+    - ["Flap giù / su", "Flaps down / up", iCommandPlaneFlapsOn, iCommandPlaneFlapsOff]
+    - ["Freni / freno di parcheggio", "Brakes / parking brake", iCommandPlaneWheelBrakeOn, ParkingBrake]
+    - ["Sterzo: pulsante / modo", "Steering: button / mode", SteerOn, SteerMode]
+    - ["Porte / vano di carico", "Doors / cargo door", Canopy, CargoDoor]
+    - ["Smonta il portellone", "Remove cargo door", CargoDoorOff]
+  - tasti: ["Trim", "Trim"]
+    voci:
+    - ["Muso su / giù", "Nose up / down", iCommandPlaneTrimUp, iCommandPlaneTrimDown]
+    - ["Ala sinistra / destra giù", "Left / right wing down", iCommandPlaneTrimLeft, iCommandPlaneTrimRight]
+    - ["Timone sinistra / destra", "Rudder left / right", iCommandPlaneTrimLeftRudder, iCommandPlaneTrimRightRudder]
+    - ["Trim a zero / `YAW DAMPER`", "Trim reset / `YAW DAMPER`", TrimReset, YawDamper]
+  - tasti: ["Altro", "Other"]
+    voci:
+    - ["`EXT FUEL TRANS` L/C/R", "`EXT FUEL TRANS` L/C/R", XferL, XferC, XferR]
+    - ["Posto pilota / osservatore", "Pilot / observer seat", "SEAT1", "SEAT2"]
+    - ["Nascondi la barra / sedile com'era", "Hide the stick / reset the seat", StickHide, SeatDefault]
+    - ["Specchietti / eiezione (3 volte)", "Mirrors / eject (3 times)", iCommandToggleMirrors, iCommandPlaneEject]
+
+- id: tasti_armi
+  scheda: tasti
+  it: "Tasti: armi e luci"
+  en: "Keys: weapons and lights"
+  blocchi:
+  - tasti: ["Armi", "Weapons"]
+    voci:
+    - ["`MSTR ARM`", "`MSTR ARM`", MasterArm]
+    - ["`INTL GUNS`, tutti e due", "`INTL GUNS`, both", GunsReady]
+    - ["Grilletto / sgancio", "Trigger / release", TriggerOn, PickleOn]
+    - ["Stazione seguente / modo", "Next station / mode", StationNext, StationMode]
+    - ["`BOMB ARM`", "`BOMB ARM`", BombArm]
+    - ["`STORES EMER REL`", "`STORES EMER REL`", JettisonStores]
+    - ["`EMER ST JETT`", "`EMER ST JETT`", EmerJettHandle]
+    - ["Mirino: luce + / -", "Gunsight: light + / -", SightBrightUp, SightBrightDown]
+    - ["Mirino: depressione + / -", "Gunsight: depression + / -", SightDepressUp, SightDepressDown]
+  - tasti: ["Contromisure", "Countermeasures"]
+    voci:
+    - ["`PWR` / `FLARE SALVO`", "`PWR` / `FLARE SALVO`", CmPower, FlareSalvo]
+    - ["Chaff / flare", "Chaff / flares", DispenseChaff, DispenseFlare]
+  - tasti: ["Luci", "Lights"]
+    voci:
+    - ["`EXT LTS MASTER`", "`EXT LTS MASTER`", ExtLtsMaster]
+    - ["`WING` e `TAIL`", "`WING` and `TAIL`", WingTailLts]
+    - ["`ANTI COLLISION`", "`ANTI COLLISION`", AntiColl]
+    - ["`FORM`", "`FORM`", FormLts]
+    - ["Luci interne", "Interior lights", IntLtsCycle]
+    - ["Prova spie, tieni premuto", "Lights test, hold", LightsTestOn]
+    - ["Visori notturni", "Night vision goggles", iCommandViewNightVisionGogglesOn]
+
+- id: tasti_sensore
+  scheda: tasti
+  it: "Tasti: sensore, radio e kneeboard"
+  en: "Keys: sensor, radio and kneeboard"
+  blocchi:
+  - tasti: ["FLIR", "FLIR"]
+    voci:
+    - ["`FLIR MODE` + / -", "`FLIR MODE` + / -", FlirModeNext, FlirModePrev]
+    - ["`FLR CMD`, pilota", "`FLR CMD`, pilot", FlirCmd]
+    - ["Torretta su / giù", "Turret up / down", FlirSlewUp, FlirSlewDown]
+    - ["Torretta sinistra / destra", "Turret left / right", FlirSlewLeft, FlirSlewRight]
+    - ["Aggancia / lascia", "Lock / break lock", FlirTrigger]
+    - ["Subito in `CPTR TRK`", "Straight to `CPTR TRK`", FlirCptrTrk]
+    - ["Campo `WIDE` / `NAR`", "Field `WIDE` / `NAR`", FlirFov]
+    - ["Caldo bianco / nero", "White / black hot", FlirPolarity]
+    - ["`FWD`: depressione - / +", "`FWD`: depression - / +", FlirDepressUp, FlirDepressDown]
+  - tasti: ["Laser", "Laser"]
+    voci:
+    - ["`LASER ENABLE`, pilota", "`LASER ENABLE`, pilot", LaserEnable]
+    - ["`LASER` `ARM`, osservatore", "`LASER` `ARM`, observer", LaserArm]
+    - ["Fuoco, tieni premuto", "Fire, hold", LaserFireOn]
+  - tasti: ["Microfono sulla manetta", "Throttle microphone"]
+    voci:
+    - ["Menu radio di DCS", "DCS radio menu", MicMenu]
+    - ["Parla: radio / interfono", "Talk: radio / intercom", MicXmitOn, MicIcsOn]
+  - tasti: ["Kneeboard, tasti di DCS", "Kneeboard, DCS keys"]
+    voci:
+    - ["Mostra o nascondi / occhiata", "Show or hide / glance", "=RShift+K", "=K"]
+    - ["Pagina seguente / precedente", "Next / previous page", "=]", "=["]
+  - nota: ["Puoi assegnare altri comandi in Opzioni, Controlli: ogni interruttore dell'abitacolo ha la sua voce.",
+           "You can bind more under Options, Controls: every cockpit switch has its own entry."]

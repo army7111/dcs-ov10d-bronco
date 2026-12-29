@@ -1,0 +1,380 @@
+{
+ "nome": "q_maniglie",
+ "descr": "Le quattro maniglie delle porte aperte e chiuse una per una con performClickableAction, poi il tasto e di nuovo una maniglia. NON prova che la scatola prenda il mouse: quello si guarda a mano",
+ "facoltativo": true,
+ "partenza": "terra",
+ "carburante_kg": 600,
+ "limite_s": 155,
+ "passi": [
+  {
+   "fase": "assesta",
+   "durata": 8,
+   "pilota": "fermo",
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "apre_av_sx",
+   "durata": 7,
+   "pilota": "fermo",
+   "clic": [
+    [
+     0.5,
+     3,
+     3347,
+     1
+    ]
+   ]
+  },
+  {
+   "fase": "foto_av_sx",
+   "durata": 8,
+   "pilota": "fermo",
+   "foto": [
+    "tre_quarti_sx",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "apre_av_dx",
+   "durata": 7,
+   "pilota": "fermo",
+   "clic": [
+    [
+     0.5,
+     3,
+     3348,
+     1
+    ]
+   ]
+  },
+  {
+   "fase": "foto_av_dx",
+   "durata": 8,
+   "pilota": "fermo",
+   "foto": [
+    "tre_quarti_dx",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "apre_di_sx",
+   "durata": 7,
+   "pilota": "fermo",
+   "clic": [
+    [
+     0.5,
+     3,
+     3349,
+     1
+    ]
+   ]
+  },
+  {
+   "fase": "foto_di_sx",
+   "durata": 8,
+   "pilota": "fermo",
+   "foto": [
+    "tre_quarti_sx",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "apre_di_dx",
+   "durata": 7,
+   "pilota": "fermo",
+   "clic": [
+    [
+     0.5,
+     3,
+     3350,
+     1
+    ]
+   ]
+  },
+  {
+   "fase": "foto_di_dx",
+   "durata": 8,
+   "pilota": "fermo",
+   "foto": [
+    "tre_quarti_dx",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "tutte",
+   "durata": 5,
+   "pilota": "fermo",
+   "foto": [
+    "sopra"
+   ]
+  },
+  {
+   "fase": "chiude_av_sx",
+   "durata": 7,
+   "pilota": "fermo",
+   "clic": [
+    [
+     0.5,
+     3,
+     3347,
+     0
+    ]
+   ]
+  },
+  {
+   "fase": "chiude_av_dx",
+   "durata": 7,
+   "pilota": "fermo",
+   "clic": [
+    [
+     0.5,
+     3,
+     3348,
+     0
+    ]
+   ]
+  },
+  {
+   "fase": "chiude_di_sx",
+   "durata": 7,
+   "pilota": "fermo",
+   "clic": [
+    [
+     0.5,
+     3,
+     3349,
+     0
+    ]
+   ]
+  },
+  {
+   "fase": "chiude_di_dx",
+   "durata": 7,
+   "pilota": "fermo",
+   "clic": [
+    [
+     0.5,
+     3,
+     3350,
+     0
+    ]
+   ]
+  },
+  {
+   "fase": "tasto",
+   "durata": 8,
+   "pilota": "fermo",
+   "comandi": [
+    "PORTE"
+   ]
+  },
+  {
+   "fase": "dopo_tasto",
+   "durata": 8,
+   "pilota": "fermo",
+   "clic": [
+    [
+     0.5,
+     3,
+     3348,
+     0
+    ]
+   ]
+  },
+  {
+   "fase": "foto_dopo_tasto",
+   "durata": 8,
+   "pilota": "fermo",
+   "foto": [
+    "sopra",
+    "tre_quarti_dx"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "fase": "foto_av_sx",
+   "campo": "arg87",
+   "stat": "min",
+   "min": 0.85,
+   "fonte": "ogni maniglia la sua porta [NATOPS 1-41, 1-43]"
+  },
+  {
+   "fase": "foto_av_sx",
+   "campo": "arg38",
+   "stat": "max",
+   "max": 0.02,
+   "fonte": "ogni maniglia la sua porta [NATOPS 1-41, 1-43]"
+  },
+  {
+   "fase": "foto_av_sx",
+   "campo": "arg427",
+   "stat": "max",
+   "max": 0.02,
+   "fonte": "ogni maniglia la sua porta [NATOPS 1-41, 1-43]"
+  },
+  {
+   "fase": "foto_av_sx",
+   "campo": "arg426",
+   "stat": "max",
+   "max": 0.02,
+   "fonte": "ogni maniglia la sua porta [NATOPS 1-41, 1-43]"
+  },
+  {
+   "fase": "foto_av_dx",
+   "campo": "arg87",
+   "stat": "min",
+   "min": 0.85,
+   "fonte": "ogni maniglia la sua porta [NATOPS 1-41, 1-43]"
+  },
+  {
+   "fase": "foto_av_dx",
+   "campo": "arg38",
+   "stat": "min",
+   "min": 0.85,
+   "fonte": "ogni maniglia la sua porta [NATOPS 1-41, 1-43]"
+  },
+  {
+   "fase": "foto_av_dx",
+   "campo": "arg427",
+   "stat": "max",
+   "max": 0.02,
+   "fonte": "ogni maniglia la sua porta [NATOPS 1-41, 1-43]"
+  },
+  {
+   "fase": "foto_av_dx",
+   "campo": "arg426",
+   "stat": "max",
+   "max": 0.02,
+   "fonte": "ogni maniglia la sua porta [NATOPS 1-41, 1-43]"
+  },
+  {
+   "fase": "foto_di_sx",
+   "campo": "arg87",
+   "stat": "min",
+   "min": 0.85,
+   "fonte": "ogni maniglia la sua porta [NATOPS 1-41, 1-43]"
+  },
+  {
+   "fase": "foto_di_sx",
+   "campo": "arg38",
+   "stat": "min",
+   "min": 0.85,
+   "fonte": "ogni maniglia la sua porta [NATOPS 1-41, 1-43]"
+  },
+  {
+   "fase": "foto_di_sx",
+   "campo": "arg427",
+   "stat": "min",
+   "min": 0.85,
+   "fonte": "ogni maniglia la sua porta [NATOPS 1-41, 1-43]"
+  },
+  {
+   "fase": "foto_di_sx",
+   "campo": "arg426",
+   "stat": "max",
+   "max": 0.02,
+   "fonte": "ogni maniglia la sua porta [NATOPS 1-41, 1-43]"
+  },
+  {
+   "fase": "foto_di_dx",
+   "campo": "arg87",
+   "stat": "min",
+   "min": 0.85,
+   "fonte": "ogni maniglia la sua porta [NATOPS 1-41, 1-43]"
+  },
+  {
+   "fase": "foto_di_dx",
+   "campo": "arg38",
+   "stat": "min",
+   "min": 0.85,
+   "fonte": "ogni maniglia la sua porta [NATOPS 1-41, 1-43]"
+  },
+  {
+   "fase": "foto_di_dx",
+   "campo": "arg427",
+   "stat": "min",
+   "min": 0.85,
+   "fonte": "ogni maniglia la sua porta [NATOPS 1-41, 1-43]"
+  },
+  {
+   "fase": "foto_di_dx",
+   "campo": "arg426",
+   "stat": "min",
+   "min": 0.85,
+   "fonte": "ogni maniglia la sua porta [NATOPS 1-41, 1-43]"
+  },
+  {
+   "fase": "chiude_av_sx",
+   "campo": "arg87",
+   "stat": "fine",
+   "max": 0.02,
+   "fonte": "il clic sinistro la richiude"
+  },
+  {
+   "fase": "chiude_av_dx",
+   "campo": "arg38",
+   "stat": "fine",
+   "max": 0.02,
+   "fonte": "il clic sinistro la richiude"
+  },
+  {
+   "fase": "chiude_di_sx",
+   "campo": "arg427",
+   "stat": "fine",
+   "max": 0.02,
+   "fonte": "il clic sinistro la richiude"
+  },
+  {
+   "fase": "chiude_di_dx",
+   "campo": "arg426",
+   "stat": "fine",
+   "max": 0.02,
+   "fonte": "il clic sinistro la richiude"
+  },
+  {
+   "fase": "tasto",
+   "campo": "arg87",
+   "stat": "fine",
+   "min": 0.85,
+   "fonte": "LCtrl+C le apre tutte"
+  },
+  {
+   "fase": "tasto",
+   "campo": "arg38",
+   "stat": "fine",
+   "min": 0.85,
+   "fonte": "LCtrl+C le apre tutte"
+  },
+  {
+   "fase": "tasto",
+   "campo": "arg427",
+   "stat": "fine",
+   "min": 0.85,
+   "fonte": "LCtrl+C le apre tutte"
+  },
+  {
+   "fase": "tasto",
+   "campo": "arg426",
+   "stat": "fine",
+   "min": 0.85,
+   "fonte": "LCtrl+C le apre tutte"
+  },
+  {
+   "fase": "foto_dopo_tasto",
+   "campo": "arg38",
+   "stat": "max",
+   "max": 0.02,
+   "fonte": "dopo il tasto la maniglia chiude ancora la sua"
+  },
+  {
+   "fase": "foto_dopo_tasto",
+   "campo": "arg87",
+   "stat": "min",
+   "min": 0.85,
+   "fonte": "le altre restano aperte"
+  }
+ ]
+}

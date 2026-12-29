@@ -1,0 +1,16 @@
+name: Proposta o dato reale / Suggestion or real-world data
+description: Una miglioria, oppure una fonte che corregge un nostro numero / An improvement, or a source that corrects one of our figures
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: cosa
+    attributes:
+      label: Che cosa proponi / What you suggest
+    validations: {required: true}
+  - type: textarea
+    id: fonte
+    attributes:
+      label: Fonte / Source
+      description: |
+        Titolo e pagina, oppure un link. Non caricare manuali con distribuzione limitata o file di altre mod. Le armi si aggiungono solo se usate davvero su un OV-10.
+        Title and page, or a link. Do not upload manuals with restricted distribution or files from other mods. Weapons are added only if actually used on an OV-10.

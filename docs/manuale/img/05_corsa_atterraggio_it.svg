@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 316" width="1000" height="316"><rect x="0" y="0" width="1000" height="316" rx="10" fill="#F6F5EF"/>
+<text x="30" y="40" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="22" fill="#34463A" text-anchor="start" font-weight="700" xml:space="preserve">Corsa d'atterraggio misurata in DCS, circa 11 000 lb</text>
+<line x1="330" y1="60" x2="330" y2="276" stroke="#CFCCBD" stroke-width="1" stroke-linecap="butt"/>
+<text x="330" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="middle" xml:space="preserve">0</text>
+<line x1="418.571" y1="60" x2="418.571" y2="276" stroke="#CFCCBD" stroke-width="1" stroke-linecap="butt"/>
+<text x="418.571" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="middle" xml:space="preserve">200</text>
+<line x1="507.143" y1="60" x2="507.143" y2="276" stroke="#CFCCBD" stroke-width="1" stroke-linecap="butt"/>
+<text x="507.143" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="middle" xml:space="preserve">400</text>
+<line x1="595.714" y1="60" x2="595.714" y2="276" stroke="#CFCCBD" stroke-width="1" stroke-linecap="butt"/>
+<text x="595.714" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="middle" xml:space="preserve">600</text>
+<line x1="684.286" y1="60" x2="684.286" y2="276" stroke="#CFCCBD" stroke-width="1" stroke-linecap="butt"/>
+<text x="684.286" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="middle" xml:space="preserve">800</text>
+<line x1="772.857" y1="60" x2="772.857" y2="276" stroke="#CFCCBD" stroke-width="1" stroke-linecap="butt"/>
+<text x="772.857" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="middle" xml:space="preserve">1000</text>
+<line x1="861.429" y1="60" x2="861.429" y2="276" stroke="#CFCCBD" stroke-width="1" stroke-linecap="butt"/>
+<text x="861.429" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="middle" xml:space="preserve">1200</text>
+<line x1="950" y1="60" x2="950" y2="276" stroke="#CFCCBD" stroke-width="1" stroke-linecap="butt"/>
+<text x="950" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="middle" xml:space="preserve">1400</text>
+<text x="30" y="90" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="19" fill="#24282A" text-anchor="start" font-weight="700" xml:space="preserve">Flap 40, inversione</text>
+<text x="30" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="start" xml:space="preserve">contatto a 78 kt</text>
+<rect x="330" y="66" width="326.386" height="46" rx="3" fill="#D9772B"/>
+<text x="642.386" y="97" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="22" fill="#fff" text-anchor="end" font-weight="700" xml:space="preserve">737 ft</text>
+<text x="30" y="162" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="19" fill="#24282A" text-anchor="start" font-weight="700" xml:space="preserve">Flap 20, inversione</text>
+<text x="30" y="185" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="start" xml:space="preserve">95 kt, traverso 15 kt</text>
+<rect x="330" y="138" width="416.286" height="46" rx="3" fill="#34463A"/>
+<text x="732.286" y="169" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="22" fill="#fff" text-anchor="end" font-weight="700" xml:space="preserve">940 ft</text>
+<text x="30" y="234" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="19" fill="#24282A" text-anchor="start" font-weight="700" xml:space="preserve">Flap 40, solo freni</text>
+<text x="30" y="257" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="start" xml:space="preserve">contatto a 78 kt</text>
+<rect x="330" y="210" width="598.3" height="46" rx="3" fill="#666B69"/>
+<text x="914.3" y="241" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="22" fill="#fff" text-anchor="end" font-weight="700" xml:space="preserve">1351 ft</text></svg>

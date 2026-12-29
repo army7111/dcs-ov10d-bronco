@@ -1,0 +1,93 @@
+{
+ "nome": "mil_parabola",
+ "descr": "Razzi a parabola: 180 nodi, muso su di 12 gradi, un M151 e uno Zuni. Misura quanto vanno lontano, contro le 3 miglia del manuale tattico",
+ "facoltativo": true,
+ "partenza": "aria",
+ "carburante_kg": 600,
+ "quota_ft": 1000,
+ "kt": 180,
+ "limite_s": 170,
+ "minimo_m": 150,
+ "proprieta": {
+  "RocketsSingle": true
+ },
+ "carichi": {
+  "1": "{A021F29D-18AB-4d3e-985C-FC9C60E35E9E}",
+  "2": "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}",
+  "3": "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}",
+  "4": "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}",
+  "5": "{F3EFE0AB-E91A-42D8-9CA2-B63C91ED570A}"
+ },
+ "poligono": {
+  "raggi": [
+   300
+  ],
+  "anticipo_s": 1
+ },
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 180,
+   "comandi": [
+    "CARRELLO_SU"
+   ]
+  },
+  {
+   "fase": "arma",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 180,
+   "comandi": [
+    "MASTER_ARM"
+   ]
+  },
+  {
+   "pilota": "picchia",
+   "angolo": -12,
+   "manetta": 1,
+   "fase": "su",
+   "durata": 4
+  },
+  {
+   "pilota": "picchia",
+   "angolo": -12,
+   "manetta": 1,
+   "fase": "razzo_1",
+   "durata": 2.5,
+   "comandi": [
+    "STA_1_FUOCO",
+    "SGANCIO",
+    "SGANCIO_VIA",
+    "STA_1_SICURA"
+   ]
+  },
+  {
+   "pilota": "picchia",
+   "angolo": -12,
+   "manetta": 1,
+   "fase": "razzo_2",
+   "durata": 2.5,
+   "comandi": [
+    "STA_5_FUOCO",
+    "SGANCIO",
+    "SGANCIO_VIA",
+    "STA_5_SICURA"
+   ]
+  },
+  {
+   "fase": "richiama",
+   "durata": 45,
+   "pilota": "livella",
+   "kt": 150
+  }
+ ],
+ "attese": [
+  {
+   "evento": "S_EVENT_SHOT",
+   "fonte": "Scripting: evento di missione",
+   "volte": 2
+  }
+ ]
+}

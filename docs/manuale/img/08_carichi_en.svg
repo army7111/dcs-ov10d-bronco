@@ -1,0 +1,426 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 796" width="1000" height="796">
+<rect width="1000" height="796" rx="14" fill="#ECEAE0"/>
+<text x="28.0" y="38.0" font-size="24" text-anchor="start" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">The ready-made loadouts, station by station</text>
+<text x="972.0" y="38.0" font-size="17" text-anchor="end" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">same order as on the panel</text>
+<rect x="20.0" y="54.0" width="960.0" height="38.0" rx="8" fill="#34463A" />
+<text x="455.0" y="80.0" font-size="16.4" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#fff" font-weight="700">L WING</text>
+<text x="535.0" y="80.0" font-size="20" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#fff" font-weight="700">1</text>
+<text x="615.0" y="80.0" font-size="20" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#fff" font-weight="700">2</text>
+<text x="695.0" y="80.0" font-size="20" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#fff" font-weight="700">3</text>
+<text x="775.0" y="80.0" font-size="20" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#fff" font-weight="700">4</text>
+<text x="855.0" y="80.0" font-size="20" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#fff" font-weight="700">5</text>
+<text x="935.0" y="80.0" font-size="16.4" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#fff" font-weight="700">R WING</text>
+<rect x="20.0" y="98.0" width="960.0" height="52.0" rx="8" fill="#fff" stroke="#CFCDBF" stroke-width="1" />
+<circle cx="44.0" cy="124.0" r="15.0" fill="#D9772B" stroke="#fff" stroke-width="2" />
+<text x="44.0" y="130.5" font-size="19" text-anchor="middle" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#fff" font-weight="700">1</text>
+<text x="68.0" y="120.0" font-size="17" text-anchor="start" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">1991</text>
+<text x="68.0" y="141.0" font-size="17" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">Desert Storm, FAC(A), 1 AIM-9L</text>
+<path d="M466.7 112.3 L443.3 135.7" fill="none" stroke="#6D7476" stroke-width="2.8499999999999996" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M466.7 135.7 L443.3 112.3" fill="none" stroke="#6D7476" stroke-width="2.8499999999999996" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="455.0" cy="124.0" r="5.7" fill="#F6F6F1" stroke="#101213" stroke-width="1.5" />
+<rect x="519.7" y="108.7" width="30.7" height="30.7" rx="5.699999999999999" fill="#8E978B" stroke="#101213" stroke-width="1.5" />
+<circle cx="527.8" cy="116.8" r="5.4" fill="#101213" />
+<circle cx="527.8" cy="131.2" r="5.4" fill="#101213" />
+<circle cx="542.2" cy="116.8" r="5.4" fill="#101213" />
+<circle cx="542.2" cy="131.2" r="5.4" fill="#101213" />
+<circle cx="615.0" cy="124.0" r="3.0" fill="#CFCDBF" />
+<circle cx="695.0" cy="124.0" r="19.9" fill="#8F9C86" stroke="#101213" stroke-width="1.5" />
+<circle cx="695.0" cy="124.0" r="9.0" fill="#A9B49F" />
+<circle cx="695.0" cy="124.0" r="2.4" fill="#101213" />
+<circle cx="775.0" cy="124.0" r="3.0" fill="#CFCDBF" />
+<circle cx="855.0" cy="124.0" r="14.2" fill="#6F7A6C" stroke="#101213" stroke-width="1.5" />
+<circle cx="855.0" cy="115.5" r="2.9" fill="#101213" />
+<circle cx="862.4" cy="119.7" r="2.9" fill="#101213" />
+<circle cx="862.4" cy="128.3" r="2.9" fill="#101213" />
+<circle cx="855.0" cy="132.6" r="2.9" fill="#101213" />
+<circle cx="847.6" cy="128.3" r="2.9" fill="#101213" />
+<circle cx="847.6" cy="119.7" r="2.9" fill="#101213" />
+<circle cx="855.0" cy="124.0" r="2.9" fill="#101213" />
+<circle cx="935.0" cy="124.0" r="3.0" fill="#CFCDBF" />
+<rect x="20.0" y="154.0" width="960.0" height="52.0" rx="8" fill="#F6F4EC" stroke="#CFCDBF" stroke-width="1" />
+<circle cx="44.0" cy="180.0" r="15.0" fill="#D9772B" stroke="#fff" stroke-width="2" />
+<text x="44.0" y="186.5" font-size="19" text-anchor="middle" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#fff" font-weight="700">2</text>
+<text x="68.0" y="176.0" font-size="17" text-anchor="start" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">1991</text>
+<text x="68.0" y="197.0" font-size="17" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">Desert Storm, FAC(A), 2 AIM-9M</text>
+<path d="M466.7 168.3 L443.3 191.7" fill="none" stroke="#6D7476" stroke-width="2.8499999999999996" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M466.7 191.7 L443.3 168.3" fill="none" stroke="#6D7476" stroke-width="2.8499999999999996" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="455.0" cy="180.0" r="5.7" fill="#F6F6F1" stroke="#101213" stroke-width="1.5" />
+<rect x="519.7" y="164.7" width="30.7" height="30.7" rx="5.699999999999999" fill="#8E978B" stroke="#101213" stroke-width="1.5" />
+<circle cx="527.8" cy="172.8" r="5.4" fill="#101213" />
+<circle cx="527.8" cy="187.2" r="5.4" fill="#101213" />
+<circle cx="542.2" cy="172.8" r="5.4" fill="#101213" />
+<circle cx="542.2" cy="187.2" r="5.4" fill="#101213" />
+<circle cx="615.0" cy="180.0" r="3.0" fill="#CFCDBF" />
+<circle cx="695.0" cy="180.0" r="19.9" fill="#8F9C86" stroke="#101213" stroke-width="1.5" />
+<circle cx="695.0" cy="180.0" r="9.0" fill="#A9B49F" />
+<circle cx="695.0" cy="180.0" r="2.4" fill="#101213" />
+<circle cx="775.0" cy="180.0" r="3.0" fill="#CFCDBF" />
+<rect x="839.7" y="164.7" width="30.7" height="30.7" rx="5.699999999999999" fill="#8E978B" stroke="#101213" stroke-width="1.5" />
+<circle cx="847.8" cy="172.8" r="5.4" fill="#101213" />
+<circle cx="847.8" cy="187.2" r="5.4" fill="#101213" />
+<circle cx="862.2" cy="172.8" r="5.4" fill="#101213" />
+<circle cx="862.2" cy="187.2" r="5.4" fill="#101213" />
+<path d="M946.7 168.3 L923.3 191.7" fill="none" stroke="#6D7476" stroke-width="2.8499999999999996" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M946.7 191.7 L923.3 168.3" fill="none" stroke="#6D7476" stroke-width="2.8499999999999996" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="935.0" cy="180.0" r="5.7" fill="#F6F6F1" stroke="#101213" stroke-width="1.5" />
+<rect x="20.0" y="210.0" width="960.0" height="52.0" rx="8" fill="#fff" stroke="#CFCDBF" stroke-width="1" />
+<circle cx="44.0" cy="236.0" r="15.0" fill="#D9772B" stroke="#fff" stroke-width="2" />
+<text x="44.0" y="242.5" font-size="19" text-anchor="middle" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#fff" font-weight="700">3</text>
+<text x="68.0" y="232.0" font-size="17" text-anchor="start" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">1991</text>
+<text x="68.0" y="253.0" font-size="17" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">Desert Storm, night</text>
+<path d="M466.7 224.3 L443.3 247.7" fill="none" stroke="#6D7476" stroke-width="2.8499999999999996" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M466.7 247.7 L443.3 224.3" fill="none" stroke="#6D7476" stroke-width="2.8499999999999996" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="455.0" cy="236.0" r="5.7" fill="#F6F6F1" stroke="#101213" stroke-width="1.5" />
+<rect x="519.7" y="220.7" width="30.7" height="30.7" rx="5.699999999999999" fill="#8E978B" stroke="#101213" stroke-width="1.5" />
+<circle cx="527.8" cy="228.8" r="5.4" fill="#101213" />
+<circle cx="527.8" cy="243.2" r="5.4" fill="#101213" />
+<circle cx="542.2" cy="228.8" r="5.4" fill="#101213" />
+<circle cx="542.2" cy="243.2" r="5.4" fill="#101213" />
+<circle cx="615.0" cy="236.0" r="3.0" fill="#CFCDBF" />
+<circle cx="695.0" cy="236.0" r="19.9" fill="#8F9C86" stroke="#101213" stroke-width="1.5" />
+<circle cx="695.0" cy="236.0" r="9.0" fill="#A9B49F" />
+<circle cx="695.0" cy="236.0" r="2.4" fill="#101213" />
+<circle cx="775.0" cy="236.0" r="14.2" fill="#6F7A6C" stroke="#101213" stroke-width="1.5" />
+<circle cx="775.0" cy="227.5" r="2.9" fill="#101213" />
+<circle cx="782.4" cy="231.7" r="2.9" fill="#101213" />
+<circle cx="782.4" cy="240.3" r="2.9" fill="#101213" />
+<circle cx="775.0" cy="244.6" r="2.9" fill="#101213" />
+<circle cx="767.6" cy="240.3" r="2.9" fill="#101213" />
+<circle cx="767.6" cy="231.7" r="2.9" fill="#101213" />
+<circle cx="775.0" cy="236.0" r="2.9" fill="#101213" />
+<rect x="839.7" y="220.7" width="30.7" height="30.7" rx="5.699999999999999" fill="#8E978B" stroke="#101213" stroke-width="1.5" />
+<circle cx="847.8" cy="228.8" r="5.4" fill="#101213" />
+<circle cx="847.8" cy="243.2" r="5.4" fill="#101213" />
+<circle cx="862.2" cy="228.8" r="5.4" fill="#101213" />
+<circle cx="862.2" cy="243.2" r="5.4" fill="#101213" />
+<circle cx="935.0" cy="236.0" r="3.0" fill="#CFCDBF" />
+<rect x="20.0" y="266.0" width="960.0" height="52.0" rx="8" fill="#F6F4EC" stroke="#CFCDBF" stroke-width="1" />
+<circle cx="44.0" cy="292.0" r="15.0" fill="#D9772B" stroke="#fff" stroke-width="2" />
+<text x="44.0" y="298.5" font-size="19" text-anchor="middle" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#fff" font-weight="700">4</text>
+<text x="68.0" y="288.0" font-size="17" text-anchor="start" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">USMC</text>
+<text x="68.0" y="309.0" font-size="17" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">FAC(A), 2.75&quot; WP and HE rockets</text>
+<circle cx="455.0" cy="292.0" r="3.0" fill="#CFCDBF" />
+<circle cx="535.0" cy="292.0" r="14.2" fill="#6F7A6C" stroke="#101213" stroke-width="1.5" />
+<circle cx="535.0" cy="283.4" r="2.9" fill="#101213" />
+<circle cx="542.4" cy="287.7" r="2.9" fill="#101213" />
+<circle cx="542.4" cy="296.3" r="2.9" fill="#101213" />
+<circle cx="535.0" cy="300.6" r="2.9" fill="#101213" />
+<circle cx="527.6" cy="296.3" r="2.9" fill="#101213" />
+<circle cx="527.6" cy="287.7" r="2.9" fill="#101213" />
+<circle cx="535.0" cy="292.0" r="2.9" fill="#101213" />
+<circle cx="615.0" cy="292.0" r="14.2" fill="#6F7A6C" stroke="#101213" stroke-width="1.5" />
+<circle cx="615.0" cy="283.4" r="2.9" fill="#101213" />
+<circle cx="622.4" cy="287.7" r="2.9" fill="#101213" />
+<circle cx="622.4" cy="296.3" r="2.9" fill="#101213" />
+<circle cx="615.0" cy="300.6" r="2.9" fill="#101213" />
+<circle cx="607.6" cy="296.3" r="2.9" fill="#101213" />
+<circle cx="607.6" cy="287.7" r="2.9" fill="#101213" />
+<circle cx="615.0" cy="292.0" r="2.9" fill="#101213" />
+<circle cx="695.0" cy="292.0" r="19.9" fill="#8F9C86" stroke="#101213" stroke-width="1.5" />
+<circle cx="695.0" cy="292.0" r="9.0" fill="#A9B49F" />
+<circle cx="695.0" cy="292.0" r="2.4" fill="#101213" />
+<circle cx="775.0" cy="292.0" r="14.2" fill="#6F7A6C" stroke="#101213" stroke-width="1.5" />
+<circle cx="775.0" cy="283.4" r="2.9" fill="#101213" />
+<circle cx="782.4" cy="287.7" r="2.9" fill="#101213" />
+<circle cx="782.4" cy="296.3" r="2.9" fill="#101213" />
+<circle cx="775.0" cy="300.6" r="2.9" fill="#101213" />
+<circle cx="767.6" cy="296.3" r="2.9" fill="#101213" />
+<circle cx="767.6" cy="287.7" r="2.9" fill="#101213" />
+<circle cx="775.0" cy="292.0" r="2.9" fill="#101213" />
+<circle cx="855.0" cy="292.0" r="14.2" fill="#6F7A6C" stroke="#101213" stroke-width="1.5" />
+<circle cx="855.0" cy="283.4" r="2.9" fill="#101213" />
+<circle cx="862.4" cy="287.7" r="2.9" fill="#101213" />
+<circle cx="862.4" cy="296.3" r="2.9" fill="#101213" />
+<circle cx="855.0" cy="300.6" r="2.9" fill="#101213" />
+<circle cx="847.6" cy="296.3" r="2.9" fill="#101213" />
+<circle cx="847.6" cy="287.7" r="2.9" fill="#101213" />
+<circle cx="855.0" cy="292.0" r="2.9" fill="#101213" />
+<circle cx="935.0" cy="292.0" r="3.0" fill="#CFCDBF" />
+<rect x="20.0" y="322.0" width="960.0" height="52.0" rx="8" fill="#fff" stroke="#CFCDBF" stroke-width="1" />
+<circle cx="44.0" cy="348.0" r="15.0" fill="#D9772B" stroke="#fff" stroke-width="2" />
+<text x="44.0" y="354.5" font-size="19" text-anchor="middle" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#fff" font-weight="700">5</text>
+<text x="68.0" y="344.0" font-size="17" text-anchor="start" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">USMC</text>
+<text x="68.0" y="365.0" font-size="17" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">illumination</text>
+<circle cx="455.0" cy="348.0" r="3.0" fill="#CFCDBF" />
+<circle cx="535.0" cy="348.0" r="17.1" fill="#B9BDB2" stroke="#101213" stroke-width="1.5" />
+<circle cx="528.5" cy="341.5" r="4.6" fill="#5b625e" stroke="#101213" stroke-width="1" />
+<circle cx="528.5" cy="354.5" r="4.6" fill="#5b625e" stroke="#101213" stroke-width="1" />
+<circle cx="541.5" cy="341.5" r="4.6" fill="#5b625e" stroke="#101213" stroke-width="1" />
+<circle cx="541.5" cy="354.5" r="4.6" fill="#5b625e" stroke="#101213" stroke-width="1" />
+<circle cx="615.0" cy="348.0" r="14.2" fill="#6F7A6C" stroke="#101213" stroke-width="1.5" />
+<circle cx="615.0" cy="339.4" r="2.9" fill="#101213" />
+<circle cx="622.4" cy="343.7" r="2.9" fill="#101213" />
+<circle cx="622.4" cy="352.3" r="2.9" fill="#101213" />
+<circle cx="615.0" cy="356.6" r="2.9" fill="#101213" />
+<circle cx="607.6" cy="352.3" r="2.9" fill="#101213" />
+<circle cx="607.6" cy="343.7" r="2.9" fill="#101213" />
+<circle cx="615.0" cy="348.0" r="2.9" fill="#101213" />
+<circle cx="695.0" cy="348.0" r="3.0" fill="#CFCDBF" />
+<circle cx="775.0" cy="348.0" r="14.2" fill="#6F7A6C" stroke="#101213" stroke-width="1.5" />
+<circle cx="775.0" cy="339.4" r="2.9" fill="#101213" />
+<circle cx="782.4" cy="343.7" r="2.9" fill="#101213" />
+<circle cx="782.4" cy="352.3" r="2.9" fill="#101213" />
+<circle cx="775.0" cy="356.6" r="2.9" fill="#101213" />
+<circle cx="767.6" cy="352.3" r="2.9" fill="#101213" />
+<circle cx="767.6" cy="343.7" r="2.9" fill="#101213" />
+<circle cx="775.0" cy="348.0" r="2.9" fill="#101213" />
+<circle cx="855.0" cy="348.0" r="17.1" fill="#B9BDB2" stroke="#101213" stroke-width="1.5" />
+<circle cx="848.5" cy="341.5" r="4.6" fill="#5b625e" stroke="#101213" stroke-width="1" />
+<circle cx="848.5" cy="354.5" r="4.6" fill="#5b625e" stroke="#101213" stroke-width="1" />
+<circle cx="861.5" cy="341.5" r="4.6" fill="#5b625e" stroke="#101213" stroke-width="1" />
+<circle cx="861.5" cy="354.5" r="4.6" fill="#5b625e" stroke="#101213" stroke-width="1" />
+<circle cx="935.0" cy="348.0" r="3.0" fill="#CFCDBF" />
+<rect x="20.0" y="378.0" width="960.0" height="52.0" rx="8" fill="#F6F4EC" stroke="#CFCDBF" stroke-width="1" />
+<circle cx="44.0" cy="404.0" r="15.0" fill="#D9772B" stroke="#fff" stroke-width="2" />
+<text x="44.0" y="410.5" font-size="19" text-anchor="middle" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#fff" font-weight="700">6</text>
+<text x="68.0" y="400.0" font-size="17" text-anchor="start" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">USMC</text>
+<text x="68.0" y="421.0" font-size="17" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">ferry</text>
+<circle cx="455.0" cy="404.0" r="17.1" fill="#8F9C86" stroke="#101213" stroke-width="1.5" />
+<circle cx="455.0" cy="404.0" r="7.7" fill="#A9B49F" />
+<circle cx="455.0" cy="404.0" r="2.4" fill="#101213" />
+<circle cx="535.0" cy="404.0" r="3.0" fill="#CFCDBF" />
+<circle cx="615.0" cy="404.0" r="3.0" fill="#CFCDBF" />
+<circle cx="695.0" cy="404.0" r="19.9" fill="#8F9C86" stroke="#101213" stroke-width="1.5" />
+<circle cx="695.0" cy="404.0" r="9.0" fill="#A9B49F" />
+<circle cx="695.0" cy="404.0" r="2.4" fill="#101213" />
+<circle cx="775.0" cy="404.0" r="3.0" fill="#CFCDBF" />
+<circle cx="855.0" cy="404.0" r="3.0" fill="#CFCDBF" />
+<circle cx="935.0" cy="404.0" r="17.1" fill="#8F9C86" stroke="#101213" stroke-width="1.5" />
+<circle cx="935.0" cy="404.0" r="7.7" fill="#A9B49F" />
+<circle cx="935.0" cy="404.0" r="2.4" fill="#101213" />
+<rect x="20.0" y="434.0" width="960.0" height="52.0" rx="8" fill="#fff" stroke="#CFCDBF" stroke-width="1" />
+<circle cx="44.0" cy="460.0" r="15.0" fill="#D9772B" stroke="#fff" stroke-width="2" />
+<text x="44.0" y="466.5" font-size="19" text-anchor="middle" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#fff" font-weight="700">7</text>
+<text x="68.0" y="456.0" font-size="17" text-anchor="start" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">1969-72</text>
+<text x="68.0" y="477.0" font-size="17" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">VAL-4 Black Ponies</text>
+<rect x="439.7" y="444.7" width="30.7" height="30.7" rx="5.699999999999999" fill="#8E978B" stroke="#101213" stroke-width="1.5" />
+<circle cx="447.8" cy="452.8" r="5.4" fill="#101213" />
+<circle cx="447.8" cy="467.2" r="5.4" fill="#101213" />
+<circle cx="462.2" cy="452.8" r="5.4" fill="#101213" />
+<circle cx="462.2" cy="467.2" r="5.4" fill="#101213" />
+<circle cx="535.0" cy="460.0" r="14.2" fill="#6F7A6C" stroke="#101213" stroke-width="1.5" />
+<circle cx="535.0" cy="451.4" r="2.9" fill="#101213" />
+<circle cx="542.4" cy="455.7" r="2.9" fill="#101213" />
+<circle cx="542.4" cy="464.3" r="2.9" fill="#101213" />
+<circle cx="535.0" cy="468.6" r="2.9" fill="#101213" />
+<circle cx="527.6" cy="464.3" r="2.9" fill="#101213" />
+<circle cx="527.6" cy="455.7" r="2.9" fill="#101213" />
+<circle cx="535.0" cy="460.0" r="2.9" fill="#101213" />
+<circle cx="615.0" cy="460.0" r="14.2" fill="#C7CABF" stroke="#101213" stroke-width="1.5" />
+<circle cx="615.0" cy="460.0" r="7.8" fill="#5b625e" />
+<circle cx="615.0" cy="454.9" r="1.7" fill="#101213" />
+<circle cx="619.4" cy="457.4" r="1.7" fill="#101213" />
+<circle cx="619.4" cy="462.6" r="1.7" fill="#101213" />
+<circle cx="615.0" cy="465.1" r="1.7" fill="#101213" />
+<circle cx="610.6" cy="462.6" r="1.7" fill="#101213" />
+<circle cx="610.6" cy="457.4" r="1.7" fill="#101213" />
+<circle cx="695.0" cy="460.0" r="3.0" fill="#CFCDBF" />
+<circle cx="775.0" cy="460.0" r="14.2" fill="#C7CABF" stroke="#101213" stroke-width="1.5" />
+<circle cx="775.0" cy="460.0" r="7.8" fill="#5b625e" />
+<circle cx="775.0" cy="454.9" r="1.7" fill="#101213" />
+<circle cx="779.4" cy="457.4" r="1.7" fill="#101213" />
+<circle cx="779.4" cy="462.6" r="1.7" fill="#101213" />
+<circle cx="775.0" cy="465.1" r="1.7" fill="#101213" />
+<circle cx="770.6" cy="462.6" r="1.7" fill="#101213" />
+<circle cx="770.6" cy="457.4" r="1.7" fill="#101213" />
+<circle cx="855.0" cy="460.0" r="14.2" fill="#6F7A6C" stroke="#101213" stroke-width="1.5" />
+<circle cx="855.0" cy="451.4" r="2.9" fill="#101213" />
+<circle cx="862.4" cy="455.7" r="2.9" fill="#101213" />
+<circle cx="862.4" cy="464.3" r="2.9" fill="#101213" />
+<circle cx="855.0" cy="468.6" r="2.9" fill="#101213" />
+<circle cx="847.6" cy="464.3" r="2.9" fill="#101213" />
+<circle cx="847.6" cy="455.7" r="2.9" fill="#101213" />
+<circle cx="855.0" cy="460.0" r="2.9" fill="#101213" />
+<rect x="919.7" y="444.7" width="30.7" height="30.7" rx="5.699999999999999" fill="#8E978B" stroke="#101213" stroke-width="1.5" />
+<circle cx="927.8" cy="452.8" r="5.4" fill="#101213" />
+<circle cx="927.8" cy="467.2" r="5.4" fill="#101213" />
+<circle cx="942.2" cy="452.8" r="5.4" fill="#101213" />
+<circle cx="942.2" cy="467.2" r="5.4" fill="#101213" />
+<rect x="20.0" y="490.0" width="960.0" height="52.0" rx="8" fill="#F6F4EC" stroke="#CFCDBF" stroke-width="1" />
+<circle cx="44.0" cy="516.0" r="15.0" fill="#D9772B" stroke="#fff" stroke-width="2" />
+<text x="44.0" y="522.5" font-size="19" text-anchor="middle" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#fff" font-weight="700">8</text>
+<text x="68.0" y="512.0" font-size="17" text-anchor="start" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">1969-72</text>
+<text x="68.0" y="533.0" font-size="17" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">VAL-4, 19-shot pods</text>
+<rect x="439.7" y="500.7" width="30.7" height="30.7" rx="5.699999999999999" fill="#8E978B" stroke="#101213" stroke-width="1.5" />
+<circle cx="447.8" cy="508.8" r="5.4" fill="#101213" />
+<circle cx="447.8" cy="523.2" r="5.4" fill="#101213" />
+<circle cx="462.2" cy="508.8" r="5.4" fill="#101213" />
+<circle cx="462.2" cy="523.2" r="5.4" fill="#101213" />
+<circle cx="535.0" cy="516.0" r="19.9" fill="#6F7A6C" stroke="#101213" stroke-width="1.5" />
+<circle cx="535.0" cy="516.0" r="2.6" fill="#101213" />
+<circle cx="535.0" cy="508.4" r="2.6" fill="#101213" />
+<circle cx="541.6" cy="512.2" r="2.6" fill="#101213" />
+<circle cx="541.6" cy="519.8" r="2.6" fill="#101213" />
+<circle cx="535.0" cy="523.6" r="2.6" fill="#101213" />
+<circle cx="528.4" cy="519.8" r="2.6" fill="#101213" />
+<circle cx="528.4" cy="512.2" r="2.6" fill="#101213" />
+<circle cx="538.9" cy="501.5" r="2.6" fill="#101213" />
+<circle cx="545.6" cy="505.4" r="2.6" fill="#101213" />
+<circle cx="549.5" cy="512.1" r="2.6" fill="#101213" />
+<circle cx="549.5" cy="519.9" r="2.6" fill="#101213" />
+<circle cx="545.6" cy="526.6" r="2.6" fill="#101213" />
+<circle cx="538.9" cy="530.5" r="2.6" fill="#101213" />
+<circle cx="531.1" cy="530.5" r="2.6" fill="#101213" />
+<circle cx="524.4" cy="526.6" r="2.6" fill="#101213" />
+<circle cx="520.5" cy="519.9" r="2.6" fill="#101213" />
+<circle cx="520.5" cy="512.1" r="2.6" fill="#101213" />
+<circle cx="524.4" cy="505.4" r="2.6" fill="#101213" />
+<circle cx="531.1" cy="501.5" r="2.6" fill="#101213" />
+<circle cx="615.0" cy="516.0" r="14.2" fill="#C7CABF" stroke="#101213" stroke-width="1.5" />
+<circle cx="615.0" cy="516.0" r="7.8" fill="#5b625e" />
+<circle cx="615.0" cy="510.9" r="1.7" fill="#101213" />
+<circle cx="619.4" cy="513.4" r="1.7" fill="#101213" />
+<circle cx="619.4" cy="518.6" r="1.7" fill="#101213" />
+<circle cx="615.0" cy="521.1" r="1.7" fill="#101213" />
+<circle cx="610.6" cy="518.6" r="1.7" fill="#101213" />
+<circle cx="610.6" cy="513.4" r="1.7" fill="#101213" />
+<circle cx="695.0" cy="516.0" r="3.0" fill="#CFCDBF" />
+<circle cx="775.0" cy="516.0" r="14.2" fill="#C7CABF" stroke="#101213" stroke-width="1.5" />
+<circle cx="775.0" cy="516.0" r="7.8" fill="#5b625e" />
+<circle cx="775.0" cy="510.9" r="1.7" fill="#101213" />
+<circle cx="779.4" cy="513.4" r="1.7" fill="#101213" />
+<circle cx="779.4" cy="518.6" r="1.7" fill="#101213" />
+<circle cx="775.0" cy="521.1" r="1.7" fill="#101213" />
+<circle cx="770.6" cy="518.6" r="1.7" fill="#101213" />
+<circle cx="770.6" cy="513.4" r="1.7" fill="#101213" />
+<circle cx="855.0" cy="516.0" r="19.9" fill="#6F7A6C" stroke="#101213" stroke-width="1.5" />
+<circle cx="855.0" cy="516.0" r="2.6" fill="#101213" />
+<circle cx="855.0" cy="508.4" r="2.6" fill="#101213" />
+<circle cx="861.6" cy="512.2" r="2.6" fill="#101213" />
+<circle cx="861.6" cy="519.8" r="2.6" fill="#101213" />
+<circle cx="855.0" cy="523.6" r="2.6" fill="#101213" />
+<circle cx="848.4" cy="519.8" r="2.6" fill="#101213" />
+<circle cx="848.4" cy="512.2" r="2.6" fill="#101213" />
+<circle cx="858.9" cy="501.5" r="2.6" fill="#101213" />
+<circle cx="865.6" cy="505.4" r="2.6" fill="#101213" />
+<circle cx="869.5" cy="512.1" r="2.6" fill="#101213" />
+<circle cx="869.5" cy="519.9" r="2.6" fill="#101213" />
+<circle cx="865.6" cy="526.6" r="2.6" fill="#101213" />
+<circle cx="858.9" cy="530.5" r="2.6" fill="#101213" />
+<circle cx="851.1" cy="530.5" r="2.6" fill="#101213" />
+<circle cx="844.4" cy="526.6" r="2.6" fill="#101213" />
+<circle cx="840.5" cy="519.9" r="2.6" fill="#101213" />
+<circle cx="840.5" cy="512.1" r="2.6" fill="#101213" />
+<circle cx="844.4" cy="505.4" r="2.6" fill="#101213" />
+<circle cx="851.1" cy="501.5" r="2.6" fill="#101213" />
+<rect x="919.7" y="500.7" width="30.7" height="30.7" rx="5.699999999999999" fill="#8E978B" stroke="#101213" stroke-width="1.5" />
+<circle cx="927.8" cy="508.8" r="5.4" fill="#101213" />
+<circle cx="927.8" cy="523.2" r="5.4" fill="#101213" />
+<circle cx="942.2" cy="508.8" r="5.4" fill="#101213" />
+<circle cx="942.2" cy="523.2" r="5.4" fill="#101213" />
+<rect x="20.0" y="546.0" width="960.0" height="52.0" rx="8" fill="#fff" stroke="#CFCDBF" stroke-width="1" />
+<circle cx="44.0" cy="572.0" r="15.0" fill="#D9772B" stroke="#fff" stroke-width="2" />
+<text x="44.0" y="578.5" font-size="19" text-anchor="middle" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#fff" font-weight="700">9</text>
+<text x="68.0" y="568.0" font-size="17" text-anchor="start" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">1971-72</text>
+<text x="68.0" y="589.0" font-size="17" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">VAL-4, CBU-55</text>
+<rect x="439.7" y="556.7" width="30.7" height="30.7" rx="5.699999999999999" fill="#8E978B" stroke="#101213" stroke-width="1.5" />
+<circle cx="447.8" cy="564.8" r="5.4" fill="#101213" />
+<circle cx="447.8" cy="579.2" r="5.4" fill="#101213" />
+<circle cx="462.2" cy="564.8" r="5.4" fill="#101213" />
+<circle cx="462.2" cy="579.2" r="5.4" fill="#101213" />
+<rect x="518.0" y="559.1" width="33.9" height="25.8" rx="4.75" fill="#9A9D86" stroke="#101213" stroke-width="1.5" />
+<text x="535.0" y="576.8" font-size="16.3" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#101213" font-weight="700">CBU</text>
+<circle cx="615.0" cy="572.0" r="3.0" fill="#CFCDBF" />
+<rect x="678.0" y="559.1" width="33.9" height="25.8" rx="4.75" fill="#9A9D86" stroke="#101213" stroke-width="1.5" />
+<text x="695.0" y="576.8" font-size="16.3" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#101213" font-weight="700">CBU</text>
+<circle cx="775.0" cy="572.0" r="3.0" fill="#CFCDBF" />
+<rect x="838.0" y="559.1" width="33.9" height="25.8" rx="4.75" fill="#9A9D86" stroke="#101213" stroke-width="1.5" />
+<text x="855.0" y="576.8" font-size="16.3" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#101213" font-weight="700">CBU</text>
+<rect x="919.7" y="556.7" width="30.7" height="30.7" rx="5.699999999999999" fill="#8E978B" stroke="#101213" stroke-width="1.5" />
+<circle cx="927.8" cy="564.8" r="5.4" fill="#101213" />
+<circle cx="927.8" cy="579.2" r="5.4" fill="#101213" />
+<circle cx="942.2" cy="564.8" r="5.4" fill="#101213" />
+<circle cx="942.2" cy="579.2" r="5.4" fill="#101213" />
+<rect x="20.0" y="602.0" width="960.0" height="52.0" rx="8" fill="#F6F4EC" stroke="#CFCDBF" stroke-width="1" />
+<circle cx="44.0" cy="628.0" r="15.0" fill="#D9772B" stroke="#fff" stroke-width="2" />
+<text x="44.0" y="634.5" font-size="19" text-anchor="middle" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#fff" font-weight="700">10</text>
+<text x="68.0" y="624.0" font-size="17" text-anchor="start" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">1992</text>
+<text x="68.0" y="645.0" font-size="17" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">Venezuela</text>
+<circle cx="455.0" cy="628.0" r="3.0" fill="#CFCDBF" />
+<path d="M547.9 615.1 L522.1 640.9" fill="none" stroke="#46503F" stroke-width="2.8499999999999996" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M547.9 640.9 L522.1 615.1" fill="none" stroke="#46503F" stroke-width="2.8499999999999996" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="535.0" cy="628.0" r="10.4" fill="#5E6B52" stroke="#101213" stroke-width="1.5" />
+<circle cx="535.0" cy="628.0" r="3.1" fill="#E3C24A" />
+<circle cx="615.0" cy="628.0" r="14.2" fill="#6F7A6C" stroke="#101213" stroke-width="1.5" />
+<circle cx="615.0" cy="619.5" r="2.9" fill="#101213" />
+<circle cx="622.4" cy="623.7" r="2.9" fill="#101213" />
+<circle cx="622.4" cy="632.3" r="2.9" fill="#101213" />
+<circle cx="615.0" cy="636.5" r="2.9" fill="#101213" />
+<circle cx="607.6" cy="632.3" r="2.9" fill="#101213" />
+<circle cx="607.6" cy="623.7" r="2.9" fill="#101213" />
+<circle cx="615.0" cy="628.0" r="2.9" fill="#101213" />
+<circle cx="695.0" cy="628.0" r="19.9" fill="#8F9C86" stroke="#101213" stroke-width="1.5" />
+<circle cx="695.0" cy="628.0" r="9.0" fill="#A9B49F" />
+<circle cx="695.0" cy="628.0" r="2.4" fill="#101213" />
+<circle cx="775.0" cy="628.0" r="14.2" fill="#6F7A6C" stroke="#101213" stroke-width="1.5" />
+<circle cx="775.0" cy="619.5" r="2.9" fill="#101213" />
+<circle cx="782.4" cy="623.7" r="2.9" fill="#101213" />
+<circle cx="782.4" cy="632.3" r="2.9" fill="#101213" />
+<circle cx="775.0" cy="636.5" r="2.9" fill="#101213" />
+<circle cx="767.6" cy="632.3" r="2.9" fill="#101213" />
+<circle cx="767.6" cy="623.7" r="2.9" fill="#101213" />
+<circle cx="775.0" cy="628.0" r="2.9" fill="#101213" />
+<path d="M867.9 615.1 L842.1 640.9" fill="none" stroke="#46503F" stroke-width="2.8499999999999996" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M867.9 640.9 L842.1 615.1" fill="none" stroke="#46503F" stroke-width="2.8499999999999996" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="855.0" cy="628.0" r="10.4" fill="#5E6B52" stroke="#101213" stroke-width="1.5" />
+<circle cx="855.0" cy="628.0" r="3.1" fill="#E3C24A" />
+<circle cx="935.0" cy="628.0" r="3.0" fill="#CFCDBF" />
+<rect x="20.0" y="658.0" width="960.0" height="52.0" rx="8" fill="#fff" stroke="#CFCDBF" stroke-width="1" />
+<circle cx="44.0" cy="684.0" r="15.0" fill="#D9772B" stroke="#fff" stroke-width="2" />
+<text x="44.0" y="690.5" font-size="19" text-anchor="middle" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#fff" font-weight="700">11</text>
+<text x="68.0" y="680.0" font-size="17" text-anchor="start" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">2017</text>
+<text x="68.0" y="701.0" font-size="17" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">Philippines, Marawi</text>
+<circle cx="455.0" cy="684.0" r="14.2" fill="#6F7A6C" stroke="#101213" stroke-width="1.5" />
+<circle cx="455.0" cy="675.5" r="2.9" fill="#101213" />
+<circle cx="462.4" cy="679.7" r="2.9" fill="#101213" />
+<circle cx="462.4" cy="688.3" r="2.9" fill="#101213" />
+<circle cx="455.0" cy="692.5" r="2.9" fill="#101213" />
+<circle cx="447.6" cy="688.3" r="2.9" fill="#101213" />
+<circle cx="447.6" cy="679.7" r="2.9" fill="#101213" />
+<circle cx="455.0" cy="684.0" r="2.9" fill="#101213" />
+<path d="M551.5 667.5 L518.5 700.5" fill="none" stroke="#46503F" stroke-width="2.8499999999999996" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M551.5 700.5 L518.5 667.5" fill="none" stroke="#46503F" stroke-width="2.8499999999999996" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="535.0" cy="684.0" r="13.3" fill="#5E6B52" stroke="#101213" stroke-width="1.5" />
+<circle cx="535.0" cy="684.0" r="4.0" fill="#E3C24A" />
+<path d="M631.5 667.5 L598.5 700.5" fill="none" stroke="#46503F" stroke-width="2.8499999999999996" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M631.5 700.5 L598.5 667.5" fill="none" stroke="#46503F" stroke-width="2.8499999999999996" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="615.0" cy="684.0" r="13.3" fill="#5E6B52" stroke="#101213" stroke-width="1.5" />
+<circle cx="615.0" cy="684.0" r="4.0" fill="#E3C24A" />
+<circle cx="695.0" cy="684.0" r="3.0" fill="#CFCDBF" />
+<path d="M791.5 667.5 L758.5 700.5" fill="none" stroke="#46503F" stroke-width="2.8499999999999996" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M791.5 700.5 L758.5 667.5" fill="none" stroke="#46503F" stroke-width="2.8499999999999996" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="775.0" cy="684.0" r="13.3" fill="#5E6B52" stroke="#101213" stroke-width="1.5" />
+<circle cx="775.0" cy="684.0" r="4.0" fill="#E3C24A" />
+<path d="M871.5 667.5 L838.5 700.5" fill="none" stroke="#46503F" stroke-width="2.8499999999999996" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M871.5 700.5 L838.5 667.5" fill="none" stroke="#46503F" stroke-width="2.8499999999999996" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="855.0" cy="684.0" r="13.3" fill="#5E6B52" stroke="#101213" stroke-width="1.5" />
+<circle cx="855.0" cy="684.0" r="4.0" fill="#E3C24A" />
+<circle cx="935.0" cy="684.0" r="14.2" fill="#6F7A6C" stroke="#101213" stroke-width="1.5" />
+<circle cx="935.0" cy="675.5" r="2.9" fill="#101213" />
+<circle cx="942.4" cy="679.7" r="2.9" fill="#101213" />
+<circle cx="942.4" cy="688.3" r="2.9" fill="#101213" />
+<circle cx="935.0" cy="692.5" r="2.9" fill="#101213" />
+<circle cx="927.6" cy="688.3" r="2.9" fill="#101213" />
+<circle cx="927.6" cy="679.7" r="2.9" fill="#101213" />
+<circle cx="935.0" cy="684.0" r="2.9" fill="#101213" />
+<rect x="20.0" y="714.0" width="960.0" height="52.0" rx="8" fill="#F6F4EC" stroke="#CFCDBF" stroke-width="1" />
+<circle cx="44.0" cy="740.0" r="15.0" fill="#D9772B" stroke="#fff" stroke-width="2" />
+<text x="44.0" y="746.5" font-size="19" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#fff" font-weight="700">12</text>
+<text x="68.0" y="736.0" font-size="17" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#34463A" font-weight="700">1970</text>
+<text x="68.0" y="757.0" font-size="17" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">VMO-2, Vietnam, 20 mm</text>
+<circle cx="455.0" cy="740.0" r="3.0" fill="#CFCDBF" />
+<circle cx="535.0" cy="740.0" r="3.0" fill="#CFCDBF" />
+<circle cx="615.0" cy="740.0" r="18.2" fill="#5F6A4E" stroke="#101213" stroke-width="1.5" />
+<circle cx="615.0" cy="742.2" r="9.1" fill="#24282A" />
+<circle cx="615.0" cy="746.7" r="2.7" fill="#C7CABF" />
+<circle cx="611.1" cy="739.9" r="2.7" fill="#C7CABF" />
+<circle cx="618.9" cy="739.9" r="2.7" fill="#C7CABF" />
+<circle cx="695.0" cy="740.0" r="3.0" fill="#CFCDBF" />
+<circle cx="775.0" cy="740.0" r="18.2" fill="#5F6A4E" stroke="#101213" stroke-width="1.5" />
+<circle cx="775.0" cy="742.2" r="9.1" fill="#24282A" />
+<circle cx="775.0" cy="746.7" r="2.7" fill="#C7CABF" />
+<circle cx="771.1" cy="739.9" r="2.7" fill="#C7CABF" />
+<circle cx="778.9" cy="739.9" r="2.7" fill="#C7CABF" />
+<circle cx="855.0" cy="740.0" r="3.0" fill="#CFCDBF" />
+<circle cx="935.0" cy="740.0" r="3.0" fill="#CFCDBF" />
+</svg>

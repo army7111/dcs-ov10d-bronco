@@ -1,0 +1,101 @@
+package main
+
+import "fmt"
+
+var lingua = 1 // 0 italiano, 1 inglese
+
+var testi = map[string][2]string{
+	"titolo":      {"OV-10D Bronco - Aggiornamento", "OV-10D Bronco - Updater"},
+	"sotto":       {"per DCS World\nGratuito, codice aperto", "for DCS World\nFree, open source"},
+	"sorgente":    {"Codice aperto: guarda che cosa fa", "Open source: see what it does"},
+	"cambia":      {"Cambia", "Change"},
+	"altra":       {"Scegli un'altra cartella...", "Choose another folder..."},
+	"cartella":    {"Cartella di DCS", "DCS folder"},
+	"installata":  {"Versione installata", "Installed version"},
+	"disponibile": {"Versione disponibile", "Available version"},
+	"novita":      {"Novità", "What is new"},
+	"nessuna":     {"non installata", "not installed"},
+	"ignota":      {"sconosciuta", "unknown"},
+	"aggiorna":    {"Aggiorna", "Update"},
+	"installa":    {"Installa", "Install"},
+	"reinstalla":  {"Reinstalla", "Reinstall"},
+	"riprova":     {"Riprova", "Try again"},
+	"annulla":     {"Annulla", "Cancel"},
+	"chiudi":      {"Chiudi", "Close"},
+	"scegli":      {"Scegli la cartella di DCS nei salvataggi (contiene Mods, Config, Logs)", "Choose the DCS folder in Saved Games (it contains Mods, Config, Logs)"},
+	"controllo":   {"Controllo su GitHub...", "Checking GitHub..."},
+	"mestesso":    {"Aggiorno questo programma...", "Updating this program..."},
+	"scarico":     {"Scarico la versione %s: %d di %d MB", "Downloading version %s: %d of %d MB"},
+	"verifica":    {"Verifico il file...", "Verifying the file..."},
+	"estraggo":    {"Estraggo i file...", "Extracting files..."},
+	"scambio":     {"Metto al suo posto la versione nuova...", "Putting the new version in place..."},
+	"annullato":   {"Annullato. Non è cambiato nulla.", "Cancelled. Nothing was changed."},
+	"aggiornata":  {"Hai già la versione più recente (%s).", "You already have the latest version (%s)."},
+	"nuova":       {"C'è una versione nuova: %s.", "A new version is available: %s."},
+	"primavolta":  {"La mod non è installata. Posso installare la versione %s.", "The mod is not installed. Version %s can be installed."},
+	"vecchia":     {"La versione %s non è più nuova di quella installata (%s). Per rimetterla lo stesso usa -forza.", "Version %s is not newer than the installed one (%s). To install it anyway use -forza."},
+	"chiedi":      {"La versione %s non è più nuova di quella installata (%s). La installo lo stesso?", "Version %s is not newer than the installed one (%s). Install it anyway?"},
+	"fatto":       {"Fatto: è installata la versione %s. Ora puoi avviare DCS.", "Done: version %s is installed. You can start DCS now."},
+	"riserva":     {"La versione di prima (%s) è conservata in %s", "The previous version (%s) is kept in %s"},
+	"prova":       {"Prova: installerei la versione %s in %s. Non ho cambiato nulla.", "Dry run: version %s would be installed in %s. Nothing was changed."},
+	"dcsaperto":   {"DCS è aperto. Chiudilo e riprova: non ho cambiato nulla.", "DCS is running. Close it and try again: nothing was changed."},
+	"nocartella":  {"Non trovo la cartella di DCS nei salvataggi. Avvia DCS una volta, oppure indica la cartella.", "The DCS folder in Saved Games was not found. Start DCS once, or choose the folder."},
+	"nonvalida":   {"Questa cartella non esiste: %s", "This folder does not exist: %s"},
+	"sbagliata":   {"%s non è la cartella di DCS nei salvataggi. Di solito è Saved Games\\DCS oppure Saved Games\\DCS.openbeta, e contiene Config e Logs.", "%s is not the DCS folder in Saved Games. It is usually Saved Games\\DCS or Saved Games\\DCS.openbeta, and it contains Config and Logs."},
+	"collegata":   {"%s è un collegamento a un'altra cartella. Il programma non la tocca: aggiorna a mano.", "%s is a link to another folder. This program will not touch it: update by hand."},
+	"git":         {"%s è una cartella git, cioè di sviluppo. Il programma non la tocca.", "%s is a git folder used for development. This program will not touch it."},
+	"altramod":    {"La cartella %s esiste ma non contiene questa mod. Non la tocco: spostala e riprova.", "The folder %s exists but does not hold this mod. It was left alone: move it and try again."},
+	"rete":        {"Non riesco a collegarmi a GitHub. Controlla la connessione e riprova, oppure scarica lo zip e trascinalo qui.", "GitHub cannot be reached. Check your connection and try again, or download the zip and drop it here."},
+	"riprovo":     {"La linea è caduta: riprovo...", "The connection dropped: trying again..."},
+	"nonme":       {"Non ho potuto aggiornare questo programma: continuo con la versione che hai. Se succede sempre, spostalo in un'altra cartella, per esempio sul Desktop.", "This program could not update itself, so it goes on with the version you have. If this keeps happening, move it to another folder, such as the Desktop."},
+	"completa":    {"Completa", "Finish"},
+	"dafinire":    {"L'ultima installazione si è fermata prima della fine: premi \"%s\".", "The last installation stopped before the end: press \"%s\"."},
+	"mancafile":   {"Il file %s manca subito dopo l'estrazione: forse l'ha bloccato l'antivirus. Non ho cambiato nulla. Non disattivarlo: segnalacelo su GitHub.", "The file %s is missing right after extraction: your antivirus may have blocked it. Nothing was changed. Do not disable it: report it on GitHub."},
+	"sparito":     {"La mod è al suo posto, ma il file %s è sparito subito dopo: forse l'ha tolto l'antivirus. Non disattivarlo: segnalacelo su GitHub.", "The mod is in place, but the file %s vanished right after: your antivirus may have removed it. Do not disable it: report it on GitHub."},
+	"flir":        {"Avevi spento l'immagine del FLIR (FLIR_DLL = false in entry.lua): è rimasta spenta.", "You had switched off the FLIR picture (FLIR_DLL = false in entry.lua): it is still off."},
+	"copiolivree": {"Copio le tue livree sul nome nuovo...", "Copying your liveries to the new name..."},
+	"copiotasti":  {"Copio i tuoi tasti sul nome nuovo...", "Copying your bindings to the new name..."},
+	"collegate":   {"In %s questi sono collegamenti ad altre cartelle e non li ho copiati: %s", "In %s these are links to other folders and were not copied: %s"},
+	"missionetua": {"La tua %s era diversa: è conservata come %s", "Your %s was different: it is kept as %s"},
+	"cartinuso":   {"Un file nella cartella %s è in uso. Chiudi gli altri programmi e riprova.", "A file in the folder %s is in use. Close other programs and try again."},
+	"risposta":    {"GitHub ha risposto con un errore (%d). Riprova fra un'ora.", "GitHub answered with an error (%d). Try again in an hour."},
+	"norelease":   {"Su GitHub non trovo una versione da scaricare. Riprova più tardi.", "There is no version to download on GitHub. Try again later."},
+	"nohash":      {"La versione su GitHub non ha l'impronta SHA-256: non la installo.", "The version on GitHub has no SHA-256 checksum: it will not be installed."},
+	"hash":        {"Il file scaricato è diverso da quello pubblicato (SHA-256 sbagliato). Non ho cambiato nulla: riprova.", "The file differs from the published one (wrong SHA-256). Nothing was changed: try again."},
+	"nonverif":    {"Nota: questo zip non è stato confrontato con quello pubblicato su GitHub.", "Note: this zip was not compared with the one published on GitHub."},
+	"interrotto":  {"Lo scaricamento si è interrotto. Non ho cambiato nulla: riprova.", "The download was interrupted. Nothing was changed: try again."},
+	"ziprotto":    {"Lo zip è rovinato o incompleto. Non ho cambiato nulla: scaricalo di nuovo.", "The zip is damaged or incomplete. Nothing was changed: download it again."},
+	"zipaltro":    {"Questo zip non contiene la mod OV-10D Bronco. Non ho cambiato nulla.", "This zip does not contain the OV-10D Bronco mod. Nothing was changed."},
+	"zipmale":     {"Lo zip contiene un percorso non ammesso (%s). Non ho cambiato nulla.", "The zip contains a path that is not allowed (%s). Nothing was changed."},
+	"zipversione": {"Lo zip contiene la versione %s invece della %s. Non ho cambiato nulla.", "The zip holds version %s instead of %s. Nothing was changed."},
+	"spazio":      {"Spazio insufficiente sul disco %s: servono %d MB liberi.", "Not enough space on drive %s: %d MB free are needed."},
+	"inuso":       {"Non riesco a spostare la versione vecchia: un file è in uso. Chiudi DCS e le finestre aperte su quella cartella, poi riprova. Non è cambiato nulla.", "The old version cannot be moved: a file is in use. Close DCS and any window open on that folder, then try again. Nothing was changed."},
+	"ripristino":  {"Qualcosa è andato storto. Ho rimesso la versione di prima. (%s)", "Something went wrong. The previous version was put back. (%s)"},
+	"nonrimessa":  {"Qualcosa è andato storto, e non riesco a rimettere la versione di prima: è in %s. Chiudi gli altri programmi e rilancia questo. (%s)", "Something went wrong, and the previous version could not be put back: it is in %s. Close other programs and run this one again. (%s)"},
+	"nonmessa":    {"Qualcosa è andato storto: la mod non è stata installata. (%s)", "Something went wrong: the mod was not installed. (%s)"},
+	"tuoi":        {"%d file della mod aggiunti o cambiati da te sono conservati in %s", "%d files you had added to or changed in the mod are kept in %s"},
+	"ripresa":     {"Un aggiornamento precedente si era interrotto: ho rimesso al suo posto la versione di prima.", "An earlier update was interrupted: the previous version was put back."},
+	"doppia":      {"Attenzione: anche la cartella %s contiene questa mod. Toglila da Mods\\aircraft, altrimenti DCS ne carica due.", "Warning: the folder %s also holds this mod. Remove it from Mods\\aircraft or DCS will load two copies."},
+	"tasti":       {"I tuoi tasti e assi sono stati riportati sul nome nuovo della mod, OV-10D-Open.", "Your key and axis bindings were copied to the new name of the mod, OV-10D-Open."},
+	"livree":      {"Le tue livree sono state copiate in Liveries\\OV-10D-Open.", "Your liveries were copied to Liveries\\OV-10D-Open."},
+	"nocopia":     {"Non ho potuto copiare tutto: copia a mano il contenuto di %s dentro %s", "Not everything could be copied: by hand, copy the contents of %s into %s"},
+	"giatasti":    {"Sul nome nuovo ci sono già dei tasti e non li ho toccati. Quelli di prima sono in %s", "The new name already has bindings, which were left alone. The earlier ones are in %s"},
+	"dueposti":    {"C'è ancora la cartella vecchia OV-10A-Open, e DCS caricherebbe due Bronco: premi \"%s\" per toglierla. Resta una copia di riserva.", "The old OV-10A-Open folder is still there, and DCS would load two Broncos: press \"%s\" to remove it. A backup is kept."},
+	"restata":     {"Non sono riuscito a spostare la cartella vecchia %s: un file è in uso. Chiudi gli altri programmi e ripeti l'aggiornamento. Non cancellarla se contiene file tuoi: non ne esiste un'altra copia.", "The old folder %s could not be moved: a file is in use. Close other programs and run the update again. Do not delete it if it holds files of yours: there is no other copy."},
+	"altraDCS":    {"La mod è installata anche in %s: ripeti l'aggiornamento per quella cartella.", "The mod is also installed in %s: repeat the update for that folder."},
+	"missioni":    {"Missioni copiate in %s", "Missions copied to %s"},
+	"nomissioni":  {"Non ho potuto copiare le missioni in %s", "The missions could not be copied to %s"},
+	"occupato":    {"Un altro aggiornamento è già in corso.", "Another update is already running."},
+	"errore":      {"Errore: %s", "Error: %s"},
+}
+
+func t(k string, a ...any) string {
+	s, ok := testi[k]
+	if !ok {
+		return k
+	}
+	if len(a) == 0 {
+		return s[lingua]
+	}
+	return fmt.Sprintf(s[lingua], a...)
+}

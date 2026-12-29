@@ -1,0 +1,83 @@
+{
+ "nome": "arm_ordine",
+ "descr": "Cinque bombe selezionate insieme, cinque pressioni: escono 1, 5, 2, 4, 3",
+ "facoltativo": true,
+ "partenza": "aria",
+ "carburante_kg": 600,
+ "kt": 170,
+ "quota_ft": 2500,
+ "limite_s": 70,
+ "carichi": {
+  "1": "{90321C8E-7ED1-47D4-A160-E074D5ABD902}",
+  "2": "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}",
+  "3": "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}",
+  "4": "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}",
+  "5": "{90321C8E-7ED1-47D4-A160-E074D5ABD902}"
+ },
+ "poligono": {
+  "raggi": [
+   5,
+   10,
+   15,
+   20,
+   30,
+   40,
+   60,
+   80,
+   120
+  ],
+  "anticipo_s": 4,
+  "senza": [
+   4,
+   5
+  ]
+ },
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 170
+  },
+  {
+   "fase": "arma",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "MASTER_ARM",
+    "BOMB_ARM",
+    "STA_1_SGANCIO",
+    "STA_2_SGANCIO",
+    "STA_3_SGANCIO",
+    "STA_4_SGANCIO",
+    "STA_5_SGANCIO"
+   ]
+  },
+  {
+   "fase": "sgancio",
+   "durata": 30,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO",
+    "SGANCIO_VIA",
+    "SGANCIO",
+    "SGANCIO_VIA",
+    "SGANCIO",
+    "SGANCIO_VIA",
+    "SGANCIO",
+    "SGANCIO_VIA",
+    "SGANCIO",
+    "SGANCIO_VIA"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "S_EVENT_SHOT",
+   "fonte": "Scripting: evento di missione",
+   "volte": 5
+  }
+ ]
+}

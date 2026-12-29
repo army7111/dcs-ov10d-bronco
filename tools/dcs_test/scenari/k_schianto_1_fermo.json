@@ -1,0 +1,12 @@
+{
+  "nome": "k_schianto_1_fermo", "descr": "Fermo in pista: le nove celle dello schianto a danno 1 dopo 8 s. Dice se gli eventi di danno, da soli, fanno il CRASH di DCS",
+  "partenza": "terra", "carburante_kg": 415, "limite_s": 62, "facoltativo": true, "puo_cadere": true, "perso_s": 14, "foto_perso": ["lato_lontano", "tre_quarti_sx", "sinistra", "lato_lontano", "tre_quarti_dx", "lato_lontano"], "ambiente": {"OV10_PROVA_EVENTI": "0,3,9,10,11,12,82,90,91"},
+  "passi": [
+    {"fase": "fermo", "durata": 7, "pilota": "fermo", "foto": ["tre_quarti_sx"]},
+    {"fase": "celle", "durata": 25, "pilota": "fermo", "foto": ["tre_quarti_sx", "lato_lontano", "esterna", "lato_lontano", "tre_quarti_sx", "lato_lontano", "sinistra"]}
+  ],
+  "attese": [
+    {"registro": "PROVA cella", "fonte": "la variabile OV10_PROVA_EVENTI arriva alla DLL (versione di prova)"},
+    {"evento": "S_EVENT_CRASH", "fonte": "visto in f_zu23 e d_danni il 27/12 con le celle 3 e 82 a zero a terra; che lo provochi la DLL e' DA PROVARE"}
+  ]
+}

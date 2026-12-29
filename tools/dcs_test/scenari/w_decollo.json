@@ -1,0 +1,25 @@
+{
+  "nome": "w_decollo", "descr": "Decollo normale con flap 20 da Krymsk 03, circa 11000 lb, carrello e flap su, salita a potenza militare",
+  "partenza": "terra", "carburante_kg": 410, "limite_s": 150, "facoltativo": true,
+  "passi": [
+    {"fase": "freni", "durata": 12, "pilota": "fermo", "comandi": ["COND_TOL", "FLAP20"], "foto": ["tre_quarti_sx"]},
+    {"fase": "corsa", "durata": 40, "pilota": "decollo", "kias": "11-7", "foto": ["sinistra"], "finche": {"campo": "luce", "piu": 3}},
+    {"fase": "stacco", "durata": 30, "pilota": "decollo", "kias": "11-7", "comandi": ["CARRELLO_SU"], "foto": ["sinistra"], "finche": {"campo": "kt", "piu": 113}},
+    {"fase": "pulisce", "durata": 12, "pilota": "decollo", "kias": "11-7", "salita_kias": 144, "comandi": ["FLAP0"], "foto": ["dietro"]},
+    {"fase": "salita", "durata": 30, "pilota": "decollo", "kias": "11-7", "salita_kias": 144}
+  ],
+  "attese": [
+    {"misura": "rotazione_kt", "min": 79, "max": 84, "fonte": "ND 3-12: barra indietro 5 KIAS sotto la velocita' di decollo, 85 KIAS a 11000 lb [fig. 11-7]"},
+    {"misura": "stacco_kt", "min": 81, "max": 92, "fonte": "ND fig. 11-7, p234: 85 KIAS a 11000 lb, flap 20; tolleranza STIMA"},
+    {"misura": "corsa_decollo_ft", "min": 630, "max": 980, "fonte": "ND fig. 11-7: 785 ft a 11000 lb, s.l.m., 15 C, vento nullo; banco 826; tolleranza STIMA -20 +25%"},
+    {"misura": "storta_corsa_gradi", "max": 3, "fonte": "ND 3-12: il timone basta a tenere la prua dal rilascio dei freni; 3 gradi STIMA"},
+    {"misura": "scarto_corsa_m", "max": 5, "fonte": "STIMA: resta vicino all'asse, pista larga 60 m"},
+    {"misura": "luce_minima_dopo_stacco_m", "min": 0, "fonte": "STIMA: non ricade dopo lo stacco"},
+    {"fase": "stacco", "campo": "kt", "stat": "max", "max": 158, "fonte": "ND 1-62: limite con carrello e flap 20"},
+    {"fase": "pulisce", "campo": "carrello", "stat": "fine", "max": 0.01, "fonte": "ND 3-12: carrello tutto su prima di 158 KIAS"},
+    {"fase": "pulisce", "campo": "arg9", "stat": "fine", "max": 0.02, "fonte": "ND 3-12: flap su sopra 110 KIAS"},
+    {"fase": "salita", "campo": "kt", "stat": "media", "min": 140, "max": 151, "fonte": "ND fig. 11-17: salita militare a 144 KIAS s.l.m., indice 50 (calibrata 145.7)"},
+    {"fase": "salita", "campo": "vs_ms", "stat": "media", "min": 15.6, "max": 22, "fonte": "ND fig. 11-17: 11000 lb a 5000 ft in 1.3 min, cioe' 3850 ft/min o 19.5 m/s; letture +-10%, tolleranza -20 +13% STIMA"},
+    {"fase": "salita", "campo": "rollio", "stat": "max_assoluto", "max": 5, "fonte": "STIMA: vola dritto"}
+  ]
+}

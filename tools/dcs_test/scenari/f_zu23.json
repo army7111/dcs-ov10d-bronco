@@ -1,0 +1,15 @@
+{
+  "nome": "f_zu23", "descr": "FACOLTATIVO: passaggio dritto a 1200 ft sopra quattro ZU-23, danno da proiettili veri", "facoltativo": true, "puo_cadere": true,
+  "partenza": "aria", "quota_ft": 1200, "kt": 150, "carburante_kg": 600, "limite_s": 170,
+  "zu23": {"quanti": 4, "distanza_m": 5000, "lato_m": 150, "abilita": "High"},
+  "passi": [
+    {"fase": "prova_assi", "durata": 7, "pilota": "prova_assi", "kt": 150},
+    {"fase": "avvicina", "durata": 33, "pilota": "livella", "quota": "nuova", "kt": 150},
+    {"fase": "sopra_zu", "durata": 60, "pilota": "livella", "kt": 150, "foto": ["esterna", "dietro", "sinistra", "destra"]},
+    {"fase": "dopo", "durata": 30, "pilota": "livella", "kt": 140, "foto": ["sinistra", "destra", "sotto", "sopra", "cabina"]}
+  ],
+  "attese": [
+    {"evento": "S_EVENT_HIT", "fonte": "gli ZU-23 tirano entro 2.5 km: senza colpi la prova va ripetuta piu' bassa"},
+    {"danni": {"min_celle": 1}, "fonte": "la DLL deve ricevere ed_fm_on_damage"}
+  ]
+}

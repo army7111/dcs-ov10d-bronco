@@ -1,0 +1,115 @@
+{
+ "nome": "mil_razzi_30",
+ "descr": "Raffiche di 38 M151 e 8 Zuni in picchiata a 30 gradi: il centro della rosa dice i mil del mirino",
+ "facoltativo": true,
+ "partenza": "aria",
+ "carburante_kg": 600,
+ "quota_ft": 5600,
+ "kt": 160,
+ "limite_s": 170,
+ "minimo_m": 150,
+ "carichi": {
+  "1": "{FD90A1DC-9147-49FA-BF56-CB83EF0BD32B}",
+  "2": "{F3EFE0AB-E91A-42D8-9CA2-B63C91ED570A}",
+  "4": "{F3EFE0AB-E91A-42D8-9CA2-B63C91ED570A}",
+  "5": "{FD90A1DC-9147-49FA-BF56-CB83EF0BD32B}"
+ },
+ "poligono": {
+  "raggi": [
+   300
+  ],
+  "anticipo_s": 1
+ },
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 160,
+   "comandi": [
+    "CARRELLO_SU"
+   ]
+  },
+  {
+   "fase": "arma",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 160,
+   "comandi": [
+    "MASTER_ARM"
+   ]
+  },
+  {
+   "pilota": "picchia",
+   "angolo": 29.3,
+   "manetta": 0,
+   "fase": "affonda",
+   "durata": 60,
+   "finche": {
+    "campo": "agl",
+    "meno": 900
+   }
+  },
+  {
+   "pilota": "picchia",
+   "angolo": 29.3,
+   "manetta": 0,
+   "fase": "m151",
+   "durata": 20,
+   "comandi": [
+    "STA_1_FUOCO",
+    "STA_5_FUOCO",
+    "SGANCIO"
+   ],
+   "finche": {
+    "campo": "agl",
+    "meno": 720
+   }
+  },
+  {
+   "pilota": "picchia",
+   "angolo": 29.3,
+   "manetta": 0,
+   "fase": "cambia",
+   "durata": 0.8,
+   "comandi": [
+    "SGANCIO_VIA",
+    "STA_1_SICURA",
+    "STA_5_SICURA"
+   ]
+  },
+  {
+   "pilota": "picchia",
+   "angolo": 29.3,
+   "manetta": 0,
+   "fase": "zuni",
+   "durata": 1.6,
+   "comandi": [
+    "STA_2_FUOCO",
+    "STA_4_FUOCO",
+    "SGANCIO"
+   ]
+  },
+  {
+   "fase": "richiama",
+   "durata": 14,
+   "pilota": "rimetti",
+   "nome": "dopo",
+   "g": 3,
+   "kt": 160,
+   "manetta": 1,
+   "comandi": [
+    "SGANCIO_VIA",
+    "STA_2_SICURA",
+    "STA_4_SICURA"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "S_EVENT_SHOT",
+   "fonte": "Scripting: evento di missione",
+   "volte": 46
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 490" width="1000" height="490"><rect x="0" y="0" width="1000" height="490" rx="10" fill="#F6F5EF"/>
+<text x="30" y="44" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="22" fill="#34463A" text-anchor="start" font-weight="700" xml:space="preserve">202 comandi dell'abitacolo: quanti lavorano</text>
+<rect x="30" y="64" width="728.208" height="52" rx="0" fill="#34463A"/>
+<text x="394.104" y="98" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="22" fill="#fff" text-anchor="middle" font-weight="700" xml:space="preserve">158 funzionano</text>
+<rect x="761.208" y="64" width="73.7426" height="52" rx="0" fill="#C98A00"/>
+<text x="798.079" y="98" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="22" fill="#fff" text-anchor="middle" font-weight="700" xml:space="preserve">16</text>
+<rect x="837.95" y="64" width="73.7426" height="52" rx="0" fill="#2F6690"/>
+<text x="874.822" y="98" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="22" fill="#fff" text-anchor="middle" font-weight="700" xml:space="preserve">16</text>
+<rect x="914.693" y="64" width="55.3069" height="52" rx="0" fill="#666B69"/>
+<text x="942.347" y="98" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="22" fill="#fff" text-anchor="middle" font-weight="700" xml:space="preserve">12</text>
+<text x="970" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="end" xml:space="preserve">16 in parte    16 solo con SRS    12 si muovono soltanto</text>
+<rect x="30" y="168" width="306" height="300" rx="8" fill="#fff" stroke="#CFCCBD" stroke-width="1"/>
+<rect x="30" y="168" width="306" height="42" rx="8" fill="#34463A"/>
+<rect x="30" y="190" width="306" height="20" rx="0" fill="#34463A"/>
+<text x="46" y="197" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="21" fill="#fff" text-anchor="start" font-weight="700" xml:space="preserve">Simulato</text>
+<text x="46" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">Modello di volo proprio</text>
+<text x="46" y="265.56" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">Motori, eliche, condizione</text>
+<text x="46" y="291.12" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">Batteria, generatori, barre</text>
+<text x="46" y="316.68" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">Idraulica, flap, carrello</text>
+<text x="46" y="342.24" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">Armi e i loro circuiti</text>
+<text x="46" y="367.8" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">FLIR, laser, inseguitore</text>
+<text x="46" y="393.36" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">Radio, interfono, TACAN, BDHI</text>
+<text x="46" y="418.92" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">Danni, incendio, avarie</text>
+<text x="46" y="444.48" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">Portellone, truppe, porte</text>
+<rect x="347" y="168" width="306" height="300" rx="8" fill="#fff" stroke="#CFCCBD" stroke-width="1"/>
+<rect x="347" y="168" width="306" height="42" rx="8" fill="#C98A00"/>
+<rect x="347" y="190" width="306" height="20" rx="0" fill="#C98A00"/>
+<text x="363" y="197" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="21" fill="#fff" text-anchor="start" font-weight="700" xml:space="preserve">Semplificato</text>
+<text x="363" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">Impianto carburante</text>
+<text x="363" y="265.56" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">Laser: distanza su</text>
+<text x="363" y="291.12" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">terreno piano</text>
+<text x="363" y="316.68" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">Inseguitore: tiene un punto</text>
+<text x="363" y="342.24" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">del suolo, non un oggetto</text>
+<text x="363" y="367.8" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">Prestazioni con un motore:</text>
+<text x="363" y="393.36" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">migliori del vero</text>
+<text x="363" y="418.92" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">Barra: niente ritorno</text>
+<text x="363" y="444.48" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">di forza</text>
+<rect x="664" y="168" width="306" height="300" rx="8" fill="#fff" stroke="#CFCCBD" stroke-width="1"/>
+<rect x="664" y="168" width="306" height="42" rx="8" fill="#B3261E"/>
+<rect x="664" y="190" width="306" height="20" rx="0" fill="#B3261E"/>
+<text x="680" y="197" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="21" fill="#fff" text-anchor="start" font-weight="700" xml:space="preserve">Assente</text>
+<text x="680" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">Secondo giocatore dietro</text>
+<text x="680" y="265.56" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">Cifratore vocale KY 28</text>
+<text x="680" y="291.12" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">Ghiaccio, ipossia</text>
+<text x="680" y="316.68" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">Laser per bombe guidate</text>
+<text x="680" y="342.24" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">Generatore di fumo</text>
+<text x="680" y="367.8" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#24282A" text-anchor="start" xml:space="preserve">Spine dei sedili</text></svg>

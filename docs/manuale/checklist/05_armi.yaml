@@ -1,0 +1,198 @@
+- id: armi_stazioni
+  scheda: armi
+  it: "Armi: preparazione"
+  en: "Weapons: set-up"
+  fonte: "NAVAIR 01-OV10D-1, 8-1 - 8-4"
+  blocchi:
+  - disegno: stazioni_armi
+  - lista: ["Prima dell'attacco", "Before the attack"]
+    voci:
+    - ["Carrello", "Gear", "UP"]
+    - ["Almeno una spia `GEN`", "At least one `GEN` light", "SPENTA", "OUT"]
+    - ["`MSTR ARM` {MasterArm}", "`MSTR ARM` {MasterArm}", "ON"]
+    - ["Scegli la stazione {StationNext}", "Choose the station {StationNext}", "L WING ... R WING"]
+    - ["`WPN STA MODE SELECT` {StationMode}", "`WPN STA MODE SELECT` {StationMode}", "FIRE / DROP"]
+    - ["Mirino, luminosità {SightBrightUp}", "Gunsight brightness {SightBrightUp}", "REGOLATA", "SET"]
+    - ["Mirino, depressione {SightDepressUp} {SightDepressDown}", "Gunsight depression {SightDepressUp} {SightDepressDown}", "0-270 mil"]
+  - tabella: ["Che cosa spara che cosa", "What fires what"]
+    colonne: [["Comando", "Control"], ["Stazione su", "Station on"], ["Parte", "Releases"]]
+    righe:
+    - [["Grilletto {TriggerOn}", "Trigger {TriggerOn}"], ["qualsiasi", "any"], ["M60 degli sponson", "sponson M60s"]]
+    - [["Sgancio {PickleOn}", "Release {PickleOn}"], "`FIRE`", ["razzi, SUU-11, GPU-2/A, SUU-25, AIM-9", "rockets, SUU-11, GPU-2/A, SUU-25, AIM-9"]]
+    - [["Sgancio {PickleOn}", "Release {PickleOn}"], "`DROP`", ["bombe, serbatoi, lanciatori", "bombs, tanks, launchers"]]
+  - attenzione: ["Finito l'attacco: `MSTR ARM` {MasterArm} su `OFF`.", "When the attack is over: `MSTR ARM` {MasterArm} to `OFF`."]
+
+- id: armi_cannoni
+  scheda: armi
+  it: "Cannoni: M60C, SUU-11, GPU-2/A"
+  en: "Guns: M60C, SUU-11, GPU-2/A"
+  fonte: "NAVAIR 01-OV10D-1, 8-1, 8-3; cadenza e colpi dal codice della mod"
+  blocchi:
+  - disegno: mirino
+  - lista: ["M60C, quattro negli sponson", "M60C, four in the sponsons"]
+    voci:
+    - ["`MSTR ARM` {MasterArm}", "`MSTR ARM` {MasterArm}", "ON"]
+    - ["Mirino (a 30° e 2000 ft: 15)", "Gunsight (at 30° and 2000 ft: 15)", "10 mil"]
+    - ["`INTL GUNS` LH e RH {GunsReady}", "`INTL GUNS` LH and RH {GunsReady}", "READY"]
+    - ["Spara {TriggerOn}", "Fire {TriggerOn}", "TIENI PREMUTO", "HOLD"]
+    - ["Fine: `INTL GUNS`", "When done: `INTL GUNS`", "SAFE"]
+  - nota: ["500 colpi per arma, circa 54 secondi di fuoco. Basta un lato su `READY` e sparano tutte e quattro: è un limite di DCS.",
+           "500 rounds per gun, about 54 seconds of fire. One side on `READY` fires all four: a DCS limitation."]
+  - lista: ["SUU-11 minigun e GPU-2/A da 20 mm", "SUU-11 minigun and 20 mm GPU-2/A pods"]
+    voci:
+    - ["`MSTR ARM` {MasterArm}", "`MSTR ARM` {MasterArm}", "ON"]
+    - ["Mirino (a 30° e 2000 ft: 15)", "Gunsight (at 30° and 2000 ft: 15)", "10 mil"]
+    - ["Stazione della gondola {StationMode}", "Pod station {StationMode}", "FIRE"]
+    - ["`BOMB ARM` {BombArm}, solo GPU-2/A", "`BOMB ARM` {BombArm}, GPU-2/A only", "SAFE"]
+    - ["Pulsante di sgancio {PickleOn}", "Release button {PickleOn}", "TIENI PREMUTO", "HOLD"]
+    - ["Fine: stazione", "When done: station", "SAFE"]
+  - nota: ["SUU-11 1500 colpi, GPU-2/A 300 (24 secondi). Tutte le gondole su `FIRE` sparano insieme.", "SUU-11 1500 rounds, GPU-2/A 300 (24 seconds). All pods on `FIRE` shoot together."]
+
+- id: armi_razzi
+  scheda: armi
+  it: "Razzi: 2.75 e Zuni"
+  en: "Rockets: 2.75 inch and Zuni"
+  fonte: "NAVAIR 01-OV10D-1, 8-3, 8-4; intervalli di lancio dal codice della mod"
+  blocchi:
+  - lista: ["Lancio", "Launch"]
+    voci:
+    - ["`MSTR ARM` {MasterArm}", "`MSTR ARM` {MasterArm}", "ON"]
+    - ["Stazione dei razzi {StationNext} {StationMode}", "Rocket station {StationNext} {StationMode}", "FIRE"]
+    - ["Mirino, a 30° e 2500 ft (Zuni 20)", "Gunsight, at 30° and 2500 ft (Zuni 20)", "25 mil"]
+    - ["Pulsante di sgancio {PickleOn}", "Release button {PickleOn}", "PREMI", "PRESS"]
+    - ["Fine: stazione", "When done: station", "SAFE"]
+    - ["`MSTR ARM`", "`MSTR ARM`", "OFF"]
+  - tabella: ["Lanciatori", "Launchers"]
+    colonne: [["Lanciatore", "Launcher"], ["Razzi", "Rockets"], ["Testate", "Warheads"]]
+    righe:
+    - ["LAU-68", 7, ["esplosiva, fosforo, illuminante", "HE, WP, illumination"]]
+    - ["LAU-61", 19, ["esplosiva", "HE"]]
+    - ["LAU-10 Zuni", 4, ["esplosiva, fosforo", "HE, WP"]]
+  - dati: ["Raffica", "Ripple"]
+    voci:
+    - ["LAU-68, LAU-61: una pressione", "LAU-68, LAU-61: one press", "TUTTI", "ALL"]
+    - ["LAU-10: tocco sotto 0,1 s", "LAU-10: tap under 0.1 s", "UN RAZZO", "ONE ROCKET"]
+    - ["LAU-10: tieni oltre 0,3 s", "LAU-10: hold over 0.3 s", "TUTTI", "ALL"]
+  - nota: ["Vuoi un razzo per volta? Assegna un tasto al comando \"Rocket launchers RIPPLE / SINGLE\" e premilo a terra, prima del decollo: in volo non risponde.",
+           "Want one rocket at a time? Bind the \"Rocket launchers RIPPLE / SINGLE\" command and press it on the ground before take-off: it does nothing in flight."]
+
+- id: armi_bombe
+  scheda: armi
+  it: "Bombe: Mk 81, Mk 82, CBU-55"
+  en: "Bombs: Mk 81, Mk 82, CBU-55"
+  fonte: "NAVAIR 01-OV10D-1, 8-3, 8-4; NWP 55-6-OV10A/D Vol. I, 1-1, 4-35"
+  blocchi:
+  - lista: ["Sgancio", "Release"]
+    voci:
+    - ["`MSTR ARM` {MasterArm}", "`MSTR ARM` {MasterArm}", "ON"]
+    - ["`BOMB ARM` {BombArm}", "`BOMB ARM` {BombArm}", "NOSE & TAIL"]
+    - ["Stazione delle bombe {StationNext} {StationMode}", "Bomb station {StationNext} {StationMode}", "DROP"]
+    - ["Le altre stazioni", "All other stations", "SAFE"]
+    - ["Mk 81 e Mk 82, 30° e 3500 ft (45° e 4500 ft: 185)", "Mk 81 and Mk 82, 30° and 3500 ft (45° and 4500 ft: 185)", "265 mil"]
+    - ["CBU-55, livellata a 1000 ft: FLIR `FWD`", "CBU-55, level at 1000 ft: FLIR `FWD`", "25°"]
+    - ["`SEAT ADJUST`, finché vedi il punto", "`SEAT ADJUST`, until you see the dot", "UP"]
+    - ["Pulsante di sgancio {PickleOn}", "Release button {PickleOn}", "PREMI", "PRESS"]
+    - ["Stazione, `BOMB ARM`", "Station, `BOMB ARM`", "SAFE"]
+    - ["`MSTR ARM`", "`MSTR ARM`", "OFF"]
+  - attenzione: ["Con `BOMB ARM` su `SAFE` la bomba cade e non esplode. È così che nasce l'aereo.",
+                 "With `BOMB ARM` on `SAFE` the bomb falls and does not explode. That is how the aircraft spawns."]
+  - attenzione: ["Tutto ciò che è su `DROP` cade alla stessa pressione: anche un serbatoio, anche un lanciarazzi pieno.",
+                 "Everything on `DROP` falls at the same press: a tank too, and a full rocket launcher too."]
+  - nota: ["Più stazioni su `DROP` escono una dopo l'altra: ali, 1, 5, 2, 4, 3. `TAIL` arma solo le CBU-55: Mk 81 e Mk 82 hanno la spoletta nel naso e cadono inerti.",
+           "Several stations on `DROP` release one after the other: wings, 1, 5, 2, 4, 3. `TAIL` arms CBU-55s only: Mk 81s and Mk 82s have a nose fuze and fall inert."]
+
+- id: armi_aim9
+  scheda: armi
+  it: "AIM-9 Sidewinder"
+  en: "AIM-9 Sidewinder"
+  fonte: "comportamento letto nel codice della mod (weapon_system.lua)"
+  blocchi:
+  - lista: ["Lancio", "Launch"]
+    voci:
+    - ["`MSTR ARM` {MasterArm}", "`MSTR ARM` {MasterArm}", "ON"]
+    - ["`L WING` o `R WING` {StationNext} {StationMode}", "`L WING` or `R WING` {StationNext} {StationMode}", "FIRE"]
+    - ["Tono di ricerca in cuffia", "Search tone in the headset", "SENTITO", "HEARD"]
+    - ["Bersaglio al centro del mirino", "Target in the centre of the gunsight", "PORTALO", "PLACE"]
+    - ["Il tono cambia", "The tone changes", "AGGANCIATO", "LOCKED"]
+    - ["Pulsante di sgancio {PickleOn}", "Release button {PickleOn}", "PREMI", "PRESS"]
+    - ["Stazione alare", "Wing station", "SAFE"]
+  - disegno: aim9
+  - nota: ["Con due missili ogni pressione ne lancia uno: prima il sinistro, poi il destro.",
+           "With two missiles each press launches one: left first, then right."]
+  - attenzione: ["Il missile non si sgancia: né con `DROP`, né con lo sgancio d'emergenza.",
+                 "The missile cannot be jettisoned: neither with `DROP` nor with the emergency release."]
+
+- id: armi_bengala
+  scheda: armi
+  it: "Bengala: SUU-25"
+  en: "Illumination flares: SUU-25"
+  fonte: "comportamento letto nel codice della mod (weapon_system.lua)"
+  blocchi:
+  - lista: ["Illuminare la zona", "Light up the area"]
+    voci:
+    - ["`MSTR ARM` {MasterArm}", "`MSTR ARM` {MasterArm}", "ON"]
+    - ["Stazione del SUU-25 {StationNext} {StationMode}", "SUU-25 station {StationNext} {StationMode}", "FIRE"]
+    - ["Sopra la zona: sgancio {PickleOn}", "Over the area: release {PickleOn}", "UN BENGALA", "ONE FLARE"]
+    - ["Per il successivo: sgancio {PickleOn}", "For the next one: release {PickleOn}", "RIPETI", "REPEAT"]
+    - ["Fine: stazione", "When done: station", "SAFE"]
+    - ["`MSTR ARM`", "`MSTR ARM`", "OFF"]
+  - disegno: bengala
+  - nota: ["Un SUU-25 porta 8 bengala LUU-2. Scendono con il paracadute.", "One SUU-25 carries 8 LUU-2 flares. They come down by parachute."]
+  - attenzione: ["Su `DROP` cade tutto il lanciatore, con i bengala dentro.", "On `DROP` the whole dispenser falls, flares included."]
+
+- id: contromisure
+  scheda: armi
+  it: "Contromisure AN/ALE-39"
+  en: "Countermeasures AN/ALE-39"
+  fonte: "NAVAIR 01-OV10D-1, 7-16 - 7-20"
+  blocchi:
+  - lista: ["Preparazione", "Set-up"]
+    voci:
+    - ["Interruttore `PWR` {CmPower}", "`PWR` switch {CmPower}", "ON"]
+    - ["`MODE SEL`, manopola `CHF`", "`MODE SEL`, `CHF` knob", "S / P"]
+    - ["`MODE SEL`, manopola `FLR`", "`MODE SEL`, `FLR` knob", "S / M / P / G"]
+    - ["`PAYLOADS REMAINING`", "`PAYLOADS REMAINING`", "30 / 30"]
+  - attenzione: ["Con partenza a freddo le manopole nascono su `O`: non esce niente finché non le giri.",
+                 "After a cold start the knobs sit at `O`: nothing comes out until you turn them."]
+  - tasti: ["Lancio", "Dispense"]
+    voci:
+    - ["Chaff", "Chaff", DispenseChaff]
+    - ["Flare", "Flares", DispenseFlare]
+    - ["`FLARE SALVO`, solo in volo", "`FLARE SALVO`, airborne only", FlareSalvo]
+  - tabella: ["Programmi, per ogni comando", "Programs, for each command"]
+    colonne: [["Posizione", "Position"], "CHF", "FLR"]
+    righe:
+    - ["`S`", 1, 1]
+    - ["`M`", "", 2]
+    - ["`P`", ["4 coppie, una ogni 2 s", "4 pairs, one every 2 s"], ["4, uno ogni 2 s", "4, one every 2 s"]]
+    - ["`G`", "", ["4 coppie", "4 pairs"]]
+  - nota: ["Spegnere con `PWR` ferma il programma in corso.", "Switching `PWR` off stops the program in progress."]
+
+- id: serbatoi_sgancio
+  scheda: armi
+  it: "Serbatoi e sgancio d'emergenza"
+  en: "Tanks and emergency jettison"
+  fonte: "NAVAIR 01-OV10D-1, 1-20 - 1-22, 1-62, 8-1, 8-4; NWP 55-6-OV10A/D Vol. I, 1-5, A-9"
+  blocchi:
+  - lista: ["Travaso dai serbatoi esterni", "Transfer from external tanks"]
+    voci:
+    - ["In volo: `EXT FUEL TRANS` {XferL} {XferC} {XferR}", "In flight: `EXT FUEL TRANS` {XferL} {XferC} {XferR}", "ON"]
+    - ["Serbatoio vuoto, spia `AUX FUEL` accesa", "Tank empty, `AUX FUEL` light on", "OFF"]
+  - lista: ["Sgancio dei serbatoi", "Dropping the tanks"]
+    voci:
+    - ["Livellato a 1 g, sotto", "Level at 1 g, below", "150 kt"]
+    - ["`MSTR ARM` {MasterArm}", "`MSTR ARM` {MasterArm}", "ON"]
+    - ["Stazione del serbatoio {StationMode}", "Tank station {StationMode}", "DROP"]
+    - ["Pulsante di sgancio {PickleOn}", "Release button {PickleOn}", "PREMI", "PRESS"]
+  - tasti: ["Emergenza: via tutto", "Emergency: clear the aircraft"]
+    rosso: true
+    voci:
+    - ["`STORES EMER REL`: tutte e sette, solo in volo, non i GPU-2/A", "`STORES EMER REL`: all seven, airborne only, not GPU-2/As", JettisonStores]
+    - ["`EMER ST JETT`: 1, 2, 4, 5, anche senza corrente", "`EMER ST JETT`: 1, 2, 4, 5, even without power", EmerJettHandle]
+  - attenzione: ["`EMER ST JETT` funziona anche a terra. AIM-9 e piloni alari restano sempre al loro posto.",
+                 "`EMER ST JETT` also works on the ground. AIM-9s and wing pylons always stay on."]
+  - attenzione: ["Con `MSTR ARM` su `ON` e carrello su le bombe cadono armate. Prima metti `BOMB ARM` {BombArm} su `SAFE`.",
+                 "With `MSTR ARM` at `ON` and gear up the bombs fall armed. Set `BOMB ARM` {BombArm} to `SAFE` first."]
+  - tabella: ["Quanto carburante", "How much fuel"]
+    colonne: [["Serbatoio", "Tank"], ["Stazione", "Station"], "lb"]
+    righe: [["100 gal", ["ali", "wings"], ["653 ciascuno", "653 each"]], ["150 gal", 3, 1020], ["230 gal", 3, 1528]]

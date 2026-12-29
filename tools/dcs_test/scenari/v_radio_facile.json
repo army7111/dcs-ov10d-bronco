@@ -1,0 +1,60 @@
+{
+ "nome": "v_radio_facile",
+ "descr": "Radio UHF vera con le comunicazioni facilitate: il menu sintonizza da solo e la torre risponde",
+ "partenza": "terra",
+ "carburante_kg": 600,
+ "limite_s": 110,
+ "radio": true,
+ "facili": true,
+ "facoltativo": true,
+ "passi": [
+  {
+   "fase": "nasce",
+   "durata": 10,
+   "pilota": "fermo",
+   "comandi": []
+  },
+  {
+   "fase": "menu",
+   "durata": 5,
+   "pilota": "fermo",
+   "comandi": [
+    "MENU",
+    "MENU_F5"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "krymsk",
+   "durata": 5,
+   "pilota": "fermo",
+   "comandi": [
+    "MENU_F1"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "chiede",
+   "durata": 20,
+   "pilota": "fermo",
+   "comandi": [
+    "MENU_F1"
+   ],
+   "foto": [
+    "cabina",
+    "cabina",
+    "cabina"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "RADIO|accesa true, frequenza 25300",
+   "fonte": "il menu porta la radio da 305.00 a 253.00"
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "nome": "k_schianto_2_pancia",
+ "descr": "Carrello su, 80 kt, 2.7 m/s: atterraggio di pancia controllato, danni ma aereo intero",
+ "partenza": "aria",
+ "finale_m": 3000,
+ "quota_ft": 400,
+ "kt": 130,
+ "carburante_kg": 415,
+ "limite_s": 145,
+ "facoltativo": true,
+ "puo_cadere": true,
+ "perso_s": 14,
+ "foto_perso": [
+  "lato_lontano",
+  "tre_quarti_sx",
+  "sinistra",
+  "lato_lontano",
+  "tre_quarti_dx",
+  "lato_lontano"
+ ],
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 5,
+   "pilota": "prova_assi",
+   "kt": 130,
+   "comandi": [
+    "CARRELLO_SU"
+   ]
+  },
+  {
+   "fase": "discesa",
+   "durata": 90,
+   "pilota": "schianto",
+   "kt": 85,
+   "vs": 2.7,
+   "comandi": [
+    "FLAP20"
+   ],
+   "foto": [
+    "sinistra"
+   ],
+   "finche": {
+    "campo": "agl",
+    "meno": 1.5
+   }
+  },
+  {
+   "fase": "dopo",
+   "durata": 20,
+   "pilota": "schianto",
+   "kt": 85,
+   "vs": 2.7,
+   "foto": [
+    "lato_lontano",
+    "tre_quarti_sx",
+    "esterna",
+    "lato_lontano",
+    "sinistra"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "ASSI|arrivano",
+   "fonte": "senza assi le altre misure non valgono"
+  },
+  {
+   "misura": "contatto_vs",
+   "min": 1.8,
+   "max": 3.6,
+   "fonte": "STIMA: il pilota di prova arriva all'urto voluto"
+  },
+  {
+   "registro": "URTO: cellula",
+   "fonte": "fm/src/ov10_crash.h"
+  },
+  {
+   "danni": {
+    "min_celle": 3,
+    "celle": [
+     82,
+     9,
+     10
+    ]
+   },
+   "fonte": "fm/src/ov10_crash.h"
+  },
+  {
+   "mai": "DISTRUTTO",
+   "fonte": "fm/src/ov10_crash.h"
+  },
+  {
+   "mai": "S_EVENT_CRASH",
+   "fonte": "fm/src/ov10_crash.h"
+  }
+ ]
+}

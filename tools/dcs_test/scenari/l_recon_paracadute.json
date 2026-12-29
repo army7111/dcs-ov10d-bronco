@@ -1,0 +1,196 @@
+{
+ "nome": "l_recon_paracadute",
+ "descr": "Ripiego: tre paracadutisti che sono carichi sganciabili (variante 5), seguiti fino a terra; dove arrivano nasce una squadra viva. In piu' l'OV-10D dell'IA col vano di oggi",
+ "facoltativo": true,
+ "partenza": "aria",
+ "finale_m": -3000,
+ "quota_ft": 1330,
+ "kt": 112,
+ "carburante_kg": 410,
+ "limite_s": 160,
+ "vento": [
+  4,
+  90
+ ],
+ "carichi": {
+  "2": "{OV10_PARA_1}",
+  "3": "{OV10_PARA_2}",
+  "4": "{OV10_PARA_3}"
+ },
+ "ia": [
+  {
+   "nome": "IA_OV10",
+   "tipo": "OV-10D-Open",
+   "da_m": 4000,
+   "a_m": 7500,
+   "compito_m": 2500,
+   "destra_m": -1500,
+   "quota_m": 415,
+   "lancio_m": 415,
+   "kmh": 234,
+   "carburante_kg": 500,
+   "truppe": {
+    "nome": "PARA_OV10",
+    "tipo": "Soldier M4",
+    "quanti": 3
+   }
+  }
+ ],
+ "missione": [
+  {
+   "tipo": "insegui",
+   "t": 1,
+   "arma": "OV10_PARA",
+   "quanti": 3,
+   "massimo_s": 115,
+   "entro": 135
+  },
+  {
+   "tipo": "segui",
+   "t": 2,
+   "ogni": 2,
+   "fino": 140
+  }
+ ],
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 5,
+   "pilota": "prova_assi",
+   "kt": 112
+  },
+  {
+   "fase": "assetto",
+   "durata": 10,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1330,
+   "comandi": [
+    "CARRELLO_SU",
+    "MASTER_ARM",
+    "BOMB_ARM",
+    "STA_2_SGANCIO"
+   ]
+  },
+  {
+   "fase": "salta_1",
+   "durata": 4,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1330,
+   "comandi": [
+    "SGANCIO"
+   ],
+   "foto": [
+    "sotto"
+   ]
+  },
+  {
+   "fase": "via_1",
+   "durata": 4,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1330,
+   "comandi": [
+    "SGANCIO_VIA",
+    "STA_2_SICURA",
+    "STA_3_SGANCIO"
+   ],
+   "foto": [
+    "dietro"
+   ]
+  },
+  {
+   "fase": "salta_2",
+   "durata": 4,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1330,
+   "comandi": [
+    "SGANCIO"
+   ],
+   "foto": [
+    "lato_lontano"
+   ]
+  },
+  {
+   "fase": "via_2",
+   "durata": 4,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1330,
+   "comandi": [
+    "SGANCIO_VIA",
+    "STA_3_SICURA",
+    "STA_4_SGANCIO"
+   ],
+   "foto": [
+    "lato_lontano"
+   ]
+  },
+  {
+   "fase": "salta_3",
+   "durata": 6,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1330,
+   "comandi": [
+    "SGANCIO"
+   ],
+   "foto": [
+    "sotto",
+    "dietro"
+   ]
+  },
+  {
+   "fase": "via_3",
+   "durata": 4,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1330,
+   "comandi": [
+    "SGANCIO_VIA",
+    "STA_4_SICURA"
+   ],
+   "foto": [
+    "dietro"
+   ]
+  },
+  {
+   "fase": "discesa",
+   "durata": 106,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1330,
+   "foto": [
+    "dietro"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "|ESITO|PARA1|LANCIATO_VIVO",
+   "fonte": "DA PROVARE: il carico scende col paracadute, lo script lo segue fino a terra e li' nasce il soldato"
+  },
+  {
+   "evento": "|ESITO|PARA2|LANCIATO_VIVO",
+   "fonte": "DA PROVARE: il carico scende col paracadute, lo script lo segue fino a terra e li' nasce il soldato"
+  },
+  {
+   "evento": "|ESITO|PARA3|LANCIATO_VIVO",
+   "fonte": "DA PROVARE: il carico scende col paracadute, lo script lo segue fino a terra e li' nasce il soldato"
+  },
+  {
+   "massa_persa": {
+    "min": 240,
+    "max": 300
+   },
+   "dopo_s": 5,
+   "fonte": "tre carichi da 90 kg"
+  },
+  {
+   "evento": "|ESITO|PARA_OV101|LANCIATO_VIVO",
+   "fonte": "DA PROVARE: l'IA lancia col vano di oggi, senza varianti"
+  }
+ ]
+}

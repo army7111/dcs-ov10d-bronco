@@ -1,0 +1,158 @@
+{
+ "nome": "v_radio_freddo",
+ "descr": "START col clic del mouse e menu radio con le comunicazioni facilitate: a radio spente il menu non deve trovare nessuna radio, con UHF e HF accese e ICS su UHF deve prendere la UHF. Da guardare in eventi.txt: dopo la fase menu_uhf serve 'RADIO|accesa true, frequenza 25300' (Krymsk in UHF) e la HF non deve cambiare frequenza; nelle foto di menu_spente la torre non ha una radio assegnata",
+ "partenza": "terra",
+ "carburante_kg": 600,
+ "limite_s": 170,
+ "radio": true,
+ "facili": true,
+ "facoltativo": true,
+ "passi": [
+  {
+   "fase": "spente",
+   "durata": 8,
+   "pilota": "fermo",
+   "comandi": [
+    "UHF_OFF",
+    "FM1_OFF",
+    "FM2_OFF",
+    "HF_OFF",
+    "ICS_UHF"
+   ]
+  },
+  {
+   "fase": "menu_spente",
+   "durata": 8,
+   "pilota": "fermo",
+   "comandi": [
+    "MENU",
+    "MENU_F5"
+   ],
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "chiama_spente",
+   "durata": 8,
+   "pilota": "fermo",
+   "comandi": [
+    "MENU_F1",
+    "MENU_F1"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "accese",
+   "durata": 5,
+   "pilota": "fermo",
+   "comandi": [
+    "MENU_F12",
+    "UHF_TR",
+    "HF_AM"
+   ]
+  },
+  {
+   "fase": "menu_uhf",
+   "durata": 14,
+   "pilota": "fermo",
+   "comandi": [
+    "MENU",
+    "MENU_F5",
+    "MENU_F1",
+    "MENU_F1"
+   ],
+   "foto": [
+    "cabina",
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "arresta_sx",
+   "durata": 42,
+   "pilota": "fermo",
+   "comandi": [
+    "MENU_F12"
+   ],
+   "clic": [
+    [
+     1,
+     3,
+     3136,
+     0.3333333333333333
+    ]
+   ]
+  },
+  {
+   "fase": "start_vecchio",
+   "durata": 5,
+   "pilota": "fermo",
+   "nota": "il comando del lato sinistro con valore +1: la leva deve restare a 0, tagliata dai limiti della prima azione. Se va a 1 la causa trovata il 28/12/2026 e' sbagliata",
+   "clic": [
+    [
+     1,
+     3,
+     3202,
+     1
+    ],
+    [
+     2,
+     3,
+     3202,
+     0
+    ]
+   ]
+  },
+  {
+   "fase": "start_clic",
+   "durata": 8,
+   "pilota": "fermo",
+   "nota": "lato a molla, come il clic destro: la leva va a 1, il motore gira",
+   "clic": [
+    [
+     1,
+     3,
+     3602,
+     1
+    ],
+    [
+     2.5,
+     3,
+     3602,
+     0
+    ]
+   ],
+   "foto": [
+    "cabina"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "RADIO|accesa false",
+   "fonte": "FUNC su OFF [ND 7-6]"
+  },
+  {
+   "evento": "CLIC|3|3602|1|mandato",
+   "fonte": "START, lato a molla [ND 1-15]"
+  },
+  {
+   "fase": "arresta_sx",
+   "campo": "giri_sx",
+   "stat": "min",
+   "max": 6,
+   "fonte": "FUEL SHUT-OFF ferma il motore [ND 3-16]"
+  },
+  {
+   "fase": "start_clic",
+   "campo": "giri_sx",
+   "stat": "max",
+   "min": 4,
+   "fonte": "il motorino fa girare il motore [ND 3-8]"
+  }
+ ]
+}

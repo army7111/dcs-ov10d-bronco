@@ -1,0 +1,117 @@
+{
+ "nome": "z_sedile",
+ "descr": "Sedile su, fermo e alla posizione di partenza; menu radio e voce dal microfono; vetro del mirino col sole alto",
+ "facoltativo": true,
+ "partenza": "aria",
+ "quota_ft": 3000,
+ "kt": 150,
+ "carburante_kg": 600,
+ "limite_s": 110,
+ "passi": [
+  {
+   "fase": "partenza",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "su",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "SEDILE_SU"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "fermo",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "SEDILE_LASCIA"
+   ],
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "base",
+   "durata": 7,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "SEDILE_BASE"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "menu",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "MIC_MENU"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "menu_via",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "MIC_MENU"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "voce",
+   "durata": 6,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "MIC_XMIT"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "voce_via",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "MIC_LASCIA"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "virata",
+   "durata": 10,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [],
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  }
+ ],
+ "attese": []
+}

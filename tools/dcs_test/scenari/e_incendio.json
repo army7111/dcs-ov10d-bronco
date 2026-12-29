@@ -1,0 +1,108 @@
+{
+ "nome": "e_incendio",
+ "descr": "Incendio della gondola sinistra (avaria programmata L_FIRE a 1 minuto), poi procedura ND 5-11: leva su FEATHER & FUEL SHUT-OFF e FUEL EMERG SHUT OFF",
+ "partenza": "aria",
+ "quota_ft": 5000,
+ "kt": 150,
+ "carburante_kg": 600,
+ "limite_s": 200,
+ "avarie": [
+  {
+   "id": "L_FIRE",
+   "minuto": 1,
+   "entro_min": 0.02
+  }
+ ],
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 150,
+   "comandi": [
+    "CARRELLO_SU"
+   ]
+  },
+  {
+   "fase": "intatto",
+   "durata": 62,
+   "pilota": "livella",
+   "quota": "nuova",
+   "kt": 150,
+   "foto": [
+    "motore_sx",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "fuoco",
+   "durata": 14,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "motore_sx",
+    "tre_quarti_sx",
+    "dietro",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "procedura",
+   "durata": 20,
+   "pilota": "livella",
+   "timone": true,
+   "kt": 120,
+   "comandi": [
+    "COND_SX_BANDIERA",
+    "CHIUDI_CARB_SX"
+   ],
+   "foto": [
+    "motore_sx",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "un_motore",
+   "durata": 50,
+   "pilota": "livella",
+   "timone": true,
+   "kt": 120,
+   "foto": [
+    "motore_sx",
+    "dietro",
+    "cabina"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "registro": "AVARIA L_FIRE",
+   "fonte": "l'avaria della missione arriva a ed_fm_on_planned_failure"
+  },
+  {
+   "registro": "EVENTO fuoco",
+   "fonte": "la DLL chiede a DCS di disegnare la fiamma"
+  },
+  {
+   "fase": "un_motore",
+   "campo": "giri_sx",
+   "stat": "fine",
+   "max": 15,
+   "fonte": "ND 5-11: in bandiera e senza carburante il motore si ferma"
+  },
+  {
+   "fase": "un_motore",
+   "campo": "giri_dx",
+   "stat": "min",
+   "min": 60,
+   "fonte": "l'altro motore resta acceso"
+  },
+  {
+   "fase": "un_motore",
+   "campo": "rollio",
+   "stat": "max_assoluto",
+   "max": 30,
+   "fonte": "STIMA: 110-120 kt con un motore e' governabile [ND 5-9]"
+  }
+ ]
+}

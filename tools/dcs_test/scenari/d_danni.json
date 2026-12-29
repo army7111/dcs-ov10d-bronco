@@ -1,0 +1,24 @@
+{
+  "nome": "d_danni", "descr": "Danni progressivi: scoppi piccoli e crescenti a sinistra, a destra e per ultima la coda, con foto da fuori dopo ogni scala",
+  "partenza": "aria", "quota_ft": 9000, "kt": 150, "carburante_kg": 600, "limite_s": 240, "puo_cadere": true,
+  "passi": [
+    {"fase": "prova_assi", "durata": 7, "pilota": "prova_assi", "kt": 150},
+    {"fase": "intatto", "durata": 23, "pilota": "livella", "quota": "nuova", "kt": 150, "foto": ["sinistra", "destra", "dietro", "tre_quarti_sx"]},
+    {"fase": "colpi_sx", "durata": 45, "pilota": "livella", "kt": 150, "foto": ["esterna"]},
+    {"fase": "foto_sx", "durata": 15, "pilota": "livella", "kt": 150, "foto": ["sinistra", "motore_sx", "tre_quarti_sx", "cabina"]},
+    {"fase": "colpi_dx", "durata": 45, "pilota": "livella", "kt": 150},
+    {"fase": "foto_dx", "durata": 15, "pilota": "livella", "kt": 150, "foto": ["destra", "motore_dx", "tre_quarti_dx", "sopra"]},
+    {"fase": "colpi_coda", "durata": 45, "pilota": "livella", "kt": 150},
+    {"fase": "foto_coda", "durata": 12, "pilota": "livella", "kt": 150, "foto": ["dietro", "sotto", "esterna"]}
+  ],
+  "missione": [
+    {"t": 32, "tipo": "scoppio", "nome": "ala_sx", "kg": 0.05, "fattore": 2, "volte": 10, "ogni": 4, "vita_min": 0.9, "dx": 0, "dy": -1, "dz": -8, "nota": "STIMA: 2 m oltre l'estremita' dell'ala"},
+    {"t": 92, "tipo": "scoppio", "nome": "motore_dx", "kg": 0.05, "fattore": 2, "volte": 10, "ogni": 4, "vita_min": 0.75, "dx": 2, "dy": -2, "dz": 3, "nota": "STIMA: sotto la gondola destra"},
+    {"t": 152, "tipo": "scoppio", "nome": "coda", "kg": 0.05, "fattore": 2, "volte": 10, "ogni": 4, "vita_min": 0.5, "dx": -9, "dy": 0, "dz": 0, "nota": "STIMA: 2 m dietro la coda"}
+  ],
+  "attese": [
+    {"evento": "MISSIONE|OV10TEST|", "fonte": "lo script di missione gira"},
+    {"danni": {"min_celle": 1}, "fonte": "la DLL deve ricevere ed_fm_on_damage almeno per una cella"},
+    {"fase": "intatto", "campo": "rollio", "stat": "escursione", "salta_s": 8, "max": 4, "fonte": "STIMA: prima dei colpi vola dritto"}
+  ]
+}

@@ -1,0 +1,47 @@
+BASE  barra150 0.0389  margine 0.134  beccheggio_1s 3.89  barra_g 0.25  corto_t 0.638  rollio190 132  tonneau_t 3.4  olandese_wn 2.34  olandese_z 0.157  smorzato_wn 2.28  smorzato_z 0.341  timone_v20 0.635  alettone_v20 0.387  flap_trim -0.191  vmc 83  stacco 81.3  corsa 678  frenata 437  vite 133
+   7.0  aero::K_EPS             0.6 .. 1        corto_t +0.212  barra_g -0.076  margine -0.105  barra150 -0.0837
+   4.2  aero::CM_BODY           0.6 .. 1        barra_g +0.0568  margine +0.0635  corto_t +0.1  flap_trim -0.0418
+   3.3  aero::A_T               3.4 .. 4.1      corto_t +0.098  barra_g -0.0291  stacco +2.61  margine -0.0307
+   2.9  aero::EPS0           -0.045 .. 0        barra150 -0.156  stacco +1.75  margine -0.0228  corsa +32.8
+   2.7  damper::KR             0.12 .. 0.35     smorzato_z +0.137
+   2.1  aero::TAU_ELEV         0.31 .. 0.41     barra_g -0.0338  stacco -1.44  margine -0.0195  corsa -25.3
+   2.1  aero::FLAP_DCL[1]      0.75 .. 0.95     flap_trim -0.082  stacco -2.6  corsa -44.5
+   2.0  aero::TAU_AIL          0.32 .. 0.4      tonneau_t +0.304  rollio190 -12.1  alettone_v20 +0.0392
+   2.0  aero::CN_BODY          -0.1 .. -0.03    olandese_wn -0.241  timone_v20 -0.112  smorzato_z +0.0376  olandese_z +0.0143
+   1.9  aero::K_EPS_T           0.3 .. 0.9      margine +0.0352  stacco +1.97  corsa +37.1  barra_g +0.012
+   1.8  aero::A_W               4.2 .. 4.6      barra_g +0.0244  margine +0.0287  corto_t +0.028  stacco +0.795
+   1.6  aero::CL_BETA         -0.17 .. -0.08    alettone_v20 -0.122  rollio190 -6.13  tonneau_t +0.084  smorzato_z +0.0204
+   1.5  aero::A_V               1.9 .. 2.5      olandese_wn -0.261  smorzato_z -0.0296  olandese_z -0.011  timone_v20 -0.0361
+   1.5  aero::FLAP_DCM[1]     -0.24 .. -0.14    flap_trim -0.0706  stacco +1.53  corsa +28.1
+   1.4  aero::ALPHA0         -0.052 .. -0.035   stacco -1.64  barra150 -0.0471  corsa -29  margine -0.012
+   1.3  aero::ETA_T             0.9 .. 1        corto_t +0.038  barra_g -0.0121  stacco +1.01  margine -0.0125
+   1.1  aero::SPL_DCL           0.3 .. 0.6      tonneau_t +0.16  rollio190 -6.79  vmc -1
+   1.0  aero::CM0             -0.08 .. -0.05    barra150 -0.0432  stacco +0.914  corsa +16.8  vmc -1
+   0.9  eng::BLOW               0.8 .. 1.2      stacco +1.43  corsa +25  vmc -1
+   0.9  izz                   28500 .. 33500    vite -14.3  olandese_wn -0.099
+   0.8  ixx                   14000 .. 17500    vite +15.6
+   0.8  iyy                   16000 .. 19500    corto_t +0.04
+   0.8  aero::TAU_RUD           0.5 .. 0.6      timone_v20 +0.0635  smorzato_z +0.019
+   0.6  aero::PROP_CN          0.24 .. 0.38     vmc -1
+   0.5  aero::CY_BODY          0.35 .. 0.75     olandese_z +0.0108  vmc -1
+   0.5  LAT_TAU                0.08 .. 0.25     tonneau_t +0.104
+   0.4  aero::CM_MUNK           0.3 .. 0.5      vite -9
+   0.4  damper::WASHOUT           1 .. 4        smorzato_z -0.0197
+   0.3  eng::REV               0.35 .. 0.55     
+   0.3  aero::CLMIN_FLAP        0.3 .. 0.6      
+   0.2  eng::TAU                0.4 .. 1.2      
+   0.1  aero::CD0_W           0.007 .. 0.0095   
+   0.1  eng::SWIRL              0.2 .. 0.5      
+   0.1  eng::PITCH_TAU          0.4 .. 1.2      
+   0.1  geo::FIN_WAKE           0.8 .. 0.92     
+   0.1  aero::SPL_DCD          0.03 .. 0.06     
+   0.1  eng::GI_THRUST          0.1 .. 0.25     
+   0.0  geo::FIN_RISE             2 .. 4        
+   0.0  brake                  3500 .. 5500     
+   0.0  aero::EPS_SAT          0.06 .. 0.2      
+   0.0  eng::PFAC            0.0075 .. 0.013    
+   0.0  aero::CLMIN            -1.2 .. -0.8     
+   0.0  V_RUD                   113 .. 127      
+   0.0  mu_side                 0.5 .. 0.8      
+   0.0  eng::PROP_I              10 .. 22       
+   0.0  eng::CD_WINDMILL       0.05 .. 0.2      

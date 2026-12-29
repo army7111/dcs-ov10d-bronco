@@ -1,0 +1,85 @@
+{
+ "nome": "arm_aim9",
+ "descr": "AIM-9L e poi M contro un An-26B rosso davanti a noi, alla stessa velocita': volo, distanza dello scoppio, danno",
+ "facoltativo": true,
+ "partenza": "aria",
+ "carburante_kg": 600,
+ "quota_ft": 5000,
+ "kt": 170,
+ "limite_s": 75,
+ "carichi": {
+  "6": "{OV10_AIM9L}",
+  "7": "{AIM-9M-ON-ADAPTER}"
+ },
+ "bersaglio_ia": {
+  "tipo": "An-26B",
+  "avanti_m": 1500,
+  "alto_m": 60,
+  "kt": 185
+ },
+ "poligono": {
+  "mire": [
+   {
+    "unita": "BERSAGLIO_IA"
+   }
+  ],
+  "altri": [
+   "BERSAGLIO_IA"
+  ],
+  "letture": [0.3, 3]
+ },
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 170
+  },
+  {
+   "fase": "punta",
+   "durata": 12,
+   "pilota": "tuffo",
+   "mira": 1,
+   "kt": 170,
+   "comandi": [
+    "MASTER_ARM",
+    "STA_LW_FUOCO",
+    "STA_RW_FUOCO"
+   ]
+  },
+  {
+   "fase": "aim9l",
+   "durata": 16,
+   "pilota": "tuffo",
+   "mira": 1,
+   "kt": 170,
+   "comandi": [
+    "SGANCIO",
+    "SGANCIO_VIA"
+   ],
+   "foto_scoppio": {
+    "vista": "scoppio_100",
+    "a_s": [1, 2, 3, 4, 6, 9],
+    "da": "colpo",
+    "mira": 1
+   }
+  },
+  {
+   "fase": "aim9m",
+   "durata": 16,
+   "pilota": "tuffo",
+   "mira": 1,
+   "kt": 170,
+   "comandi": [
+    "SGANCIO",
+    "SGANCIO_VIA"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "S_EVENT_SHOT",
+   "fonte": "Scripting: evento di missione"
+  }
+ ]
+}

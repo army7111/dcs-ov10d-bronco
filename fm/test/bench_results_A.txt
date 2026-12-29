@@ -1,0 +1,262 @@
+bench.cpp
+##### VARIANTE: OV-10A #####
+== STALLO a 1 g, MOTORI AL MINIMO DI VOLO (KIAS modello / NATOPS fig. 4-1)
+   peso lb     flap 0         flap 20        flap 40
+     8000     75.2 /  75     65.6 /  60     60.1 /  56 
+    10000     84.1 /  84     74.1 /  72     68.1 /  68 
+    12000     92.0 /  92     85.1 /  85     79.2 /  79 
+    14000     99.3 /  99     93.8 /  95     90.8 /  90 
+
+== STALLO a 1 g, POTENZA MILITARE (KIAS modello / NATOPS fig. 4-1)
+   peso lb     flap 0         flap 20        flap 40
+     8000     58.6 /  59     48.1 /  50     42.4 /  44 
+    10000     71.2 /  70     60.1 /  60     53.7 /  54 
+    12000     80.9 /  81     69.3 /  70     62.4 /  63 
+    14000     89.3 /  89     78.2 /  78     70.0 /  72 
+
+== STALLO a 1 g, MOTORI AL MINIMO, CARRELLO GIU' (KIAS modello / NATOPS fig. 4-1)
+   peso lb     flap 0         flap 20        flap 40
+     8000     81.8 /   0     67.5 /   0     60.1 /   0 
+    10000     91.8 /  91     77.0 /  76     68.0 /  68 
+    12000    100.9 / 100     89.9 /  88     79.0 /  79 
+    14000    109.6 / 109     97.3 /  98     90.8 /  90 
+
+== STALLO IN VIRATA, MOTORI AL MINIMO DI VOLO (KIAS modello / NATOPS OV-10D fig. 4-1)
+   peso lb       n    flap 0         flap 20        flap 40
+    10000    1.15     90.0 /  90     79.5 /  77     73.3 /  73 
+    10000    2.00    117.1 / 119    102.7 / 102     95.4 /  96 
+    12000    1.15     98.5 /  99     91.3 /  91     85.6 /  85 
+    12000    2.00    129.6 / 130    120.2 / 120    114.9 / 112 
+    14000    1.15    106.6 / 106    100.6 / 102     97.4 /  97 
+    14000    2.00    138.1 / 140    134.0 / 134    130.3 / 127 
+
+== VELOCITA' MASSIMA in volo livellato, potenza militare, 10000 lb   [A: 249 KTAS s.l.m., 255-258 a 5000 ft, 246-250 a 10000 ft, 230-240 a 20000 ft; D: 259 s.l.m., circa 261 a 10000 ft, circa 254 a 20000 ft]
+        0 ft: 247.5 KTAS  247.5 KEAS 
+     5000 ft: 249.2 KTAS  231.3 KEAS 
+    10000 ft: 245.0 KTAS  210.5 KEAS 
+    20000 ft: 229.3 KTAS  167.4 KEAS 
+
+== SALITA a potenza militare   [Jane's 3020 ft/min, aero-web 2600; velocita' F6: 134 KIAS s.l.m., 125 a 10000 ft, 122 a 20000 ft]
+     8000 lb      0 ft: migliore  3663 ft/min a 118 KIAS; alla velocita' del manuale (134 KIAS)  3611 ft/min
+     8000 lb  10000 ft: migliore  2511 ft/min a 108 KIAS; alla velocita' del manuale (125 KIAS)  2446 ft/min
+     8000 lb  20000 ft: migliore  1357 ft/min a 100 KIAS; alla velocita' del manuale (122 KIAS)  1232 ft/min
+     9908 lb      0 ft: migliore  2758 ft/min a 124 KIAS; alla velocita' del manuale (134 KIAS)  2737 ft/min
+     9908 lb  10000 ft: migliore  1773 ft/min a 114 KIAS; alla velocita' del manuale (125 KIAS)  1750 ft/min
+     9908 lb  20000 ft: migliore   773 ft/min a 108 KIAS; alla velocita' del manuale (122 KIAS)   724 ft/min
+    12000 lb      0 ft: migliore  2064 ft/min a 128 KIAS; alla velocita' del manuale (134 KIAS)  2060 ft/min
+    12000 lb  10000 ft: migliore  1197 ft/min a 122 KIAS; alla velocita' del manuale (125 KIAS)  1195 ft/min
+    12000 lb  20000 ft: migliore   304 ft/min a 116 KIAS; alla velocita' del manuale (122 KIAS)   295 ft/min
+    14444 lb      0 ft: migliore  1476 ft/min a 136 KIAS; alla velocita' del manuale (134 KIAS)  1475 ft/min
+    14444 lb  10000 ft: migliore   699 ft/min a 130 KIAS; alla velocita' del manuale (125 KIAS)   697 ft/min
+    14444 lb  20000 ft: migliore  -110 ft/min a 124 KIAS; alla velocita' del manuale (122 KIAS)  -111 ft/min
+
+== TEMPO DI SALITA dal livello del mare, minuti (modello / NATOPS fig. 11-15), velocita' della tabella del manuale
+   peso lb     5000 ft       10000 ft      15000 ft      20000 ft      25000 ft
+     8000     1.5 /  1.8     3.3 /  3.4     5.6 /  5.1     8.9 /  8.9    14.2 / 13.7 
+    10000     2.0 /  1.9     4.5 /  4.6     7.9 /  8.0    13.3 / 13.1    24.7 / 22.9 
+    12000     2.6 /  2.5     6.1 /  6.3    11.4 / 11.8    21.8 / 21.8      -  /   -  
+    14000     3.5 /  3.8     8.6 /  8.7    17.8 / 17.5      -  /   -       -  /   -  
+
+== TANGENZA PRATICA (100 ft/min), ft (modello / NATOPS)
+   peso lb    due motori (fig. 11-24)    un motore (A fig. 11-25, D fig. 11-28 a indice 70)
+     8000      33050 /  32200            17700 /  16200 
+    10000      27350 /  26800            11200 /   9700 
+    12000      22500 /  21900             5700 /   3400NO
+    14000      18200 /  17500                0 /      0 
+
+== DISCESA al minimo, 177 KIAS s.l.m.   [NATOPS fig. 11-48, prove di volo: 1245 ft/min a 8000 lb, 1320 a 10000, 1500 a 12000]
+     8000 lb:  1414 ft/min 
+    10000 lb:  1268 ft/min 
+    12000 lb:  1198 ft/min 
+
+== MINIMO DI VOLO, 10500 lb, pulito: 90% di giri a 130 KIAS 1148 ft/min  [1200-1400];  T.O./LAND a 225 KIAS 3655  [circa 4000], a 130 KIAS 1718;  NORMAL a 225 2547
+
+== UN MOTORE (destro in bandiera), potenza militare, s.l.m.   [F6: 100 ft/min fra circa 10000 e 13000 lb]
+     9000 lb:   913 ft/min a 112 KIAS (ali livellate, pedale che annulla l'imbardata)
+    10000 lb:   702 ft/min a 112 KIAS (ali livellate, pedale che annulla l'imbardata)
+    11000 lb:   517 ft/min a 112 KIAS (ali livellate, pedale che annulla l'imbardata)
+    12000 lb:   354 ft/min a 114 KIAS (ali livellate, pedale che annulla l'imbardata)
+    13000 lb:   209 ft/min a 118 KIAS (ali livellate, pedale che annulla l'imbardata)
+
+== CARICHI ESTERNI: effetto dell'indice di resistenza   [NATOPS OV-10D 11-23: con un motore -85 ft/min ogni 50 punti]
+   indice  50: un motore   702 ft/min, velocita' massima 247.5 kt
+   indice 100: un motore   610 ft/min, velocita' massima 228.5 kt
+   indice 150: un motore   520 ft/min, velocita' massima 214.0 kt
+   tangenza pratica, ft (modello / NATOPS fig. 11-27) a indice 50, 100, 150
+    10000 lb:    27350 /  32500    26150 /  31400    25100 /  30500
+    12000 lb:    22500 /  28100    21200 /  27000    20150 /  26000
+    14000 lb:    18200 /  23900    16900 /  22900    15750 /  22000
+   crociera a 5000 ft, 12000 lb, indice 100, 168 KCAS:  594 lb/h (NATOPS 635), 30.4 nmi ogni 100 lb (28.6)
+
+== EQUILIBRIO E STABILITA' a 9908 lb
+    70 KIAS flap 40: alpha  11.1  barra -0.22  manetta 0.42  CL 1.96  L/D  5.4  Cm_alpha -0.569  margine statico 10.6%
+    90 KIAS flap  0: alpha  12.1  barra +0.24  manetta 0.17  CL 1.19  L/D 10.5  Cm_alpha -0.959  margine statico 20.6%
+    90 KIAS flap 40: alpha   3.9  barra -0.21  manetta 0.43  CL 1.22  L/D  5.3  Cm_alpha -0.404  margine statico  7.5%
+   120 KIAS flap  0: alpha   6.1  barra +0.14  manetta 0.15  CL 0.68  L/D 12.4  Cm_alpha -0.722  margine statico 14.2%
+   120 KIAS flap 40: alpha  -1.6  barra -0.28  manetta 0.68  CL 0.71  L/D  4.3  Cm_alpha -0.319  margine statico  6.0%
+   150 KIAS flap  0: alpha   3.2  barra +0.05  manetta 0.23  CL 0.44  L/D 11.6  Cm_alpha -0.661  margine statico 12.9%
+   200 KIAS flap  0: alpha   1.0  barra -0.01  manetta 0.51  CL 0.25  L/D  8.5  Cm_alpha -0.605  margine statico 11.8%
+   240 KIAS flap  0: alpha   0.1  barra -0.05  manetta 0.91  CL 0.17  L/D  6.4  Cm_alpha -0.581  margine statico 11.4%
+
+== SEGNI E DERIVATE LATERALI a 150 KIAS
+   Cn_beta +0.169 (deve essere +)   Cl_beta -0.191 (deve essere -)   CY_beta -1.194 (-)
+   barra a destra 20%: Cl +0.0174 (+)  Cn +0.0003      pedale destro 20%: Cn +0.0078 (+)
+   velocita' di rollio a regime, barra a fondo corsa   [NATOPS OV-10A 4-3: oltre 160 gradi/s ad alta velocita', vicino a 200 da 300 KIAS]
+      100 KIAS:  64 gradi/s 
+      150 KIAS:  99 gradi/s 
+      200 KIAS: 133 gradi/s 
+      250 KIAS: 166 gradi/s 
+      300 KIAS: 166 gradi/s 
+
+== MOTORE: spinta e consumo
+     0 kt: spinta  9717 N per elica (rendimento 0.00)
+    60 kt: spinta  8333 N per elica (rendimento 0.48)
+   120 kt: spinta  6770 N per elica (rendimento 0.78)
+   180 kt: spinta  4862 N per elica (rendimento 0.84)
+   240 kt: spinta  3731 N per elica (rendimento 0.86)
+   AUTONOMIA CHILOMETRICA, nmi ogni 100 lb (modello / NATOPS fig. 11-29..31)
+       0 ft  10000 lb 120 KCAS:  413 lb/h, 29.1 / 29.2 
+       0 ft  10000 lb 158 KCAS:  483 lb/h, 32.7 / 32.6 
+       0 ft  10000 lb 200 KCAS:  646 lb/h, 30.9 / 30.7 
+       0 ft  10000 lb 240 KCAS:  897 lb/h, 26.8 / 27.2 
+       0 ft   8000 lb 150 KCAS:  432 lb/h, 34.7 / 34.2 
+       0 ft  12000 lb 170 KCAS:  553 lb/h, 30.8 / 30.9 
+   10000 ft  10000 lb 106 KCAS:  364 lb/h, 33.9 / 35.8 
+   10000 ft  10000 lb 148 KCAS:  425 lb/h, 40.5 / 41.5 
+   10000 ft  10000 lb 200 KCAS:  645 lb/h, 36.1 / 37.4 
+   10000 ft   8000 lb 141 KCAS:  370 lb/h, 44.3 / 44.0 
+   10000 ft  12000 lb 160 KCAS:  502 lb/h, 37.1 / 38.3 
+   20000 ft  10000 lb 139 KCAS:  395 lb/h, 48.2 / 49.7 
+   20000 ft   8000 lb 129 KCAS:  324 lb/h, 54.6 / 55.4 
+   CONSUMO a potenza militare, lb/h (modello / NATOPS):  955/948   843/838   710/725   595/623   494/530 
+
+== UN MOTORE: salita, planata e controllo
+
+== DERAPATA A PRUA COSTANTE, solo informativo: i dati NASA CR-2135 sono di cellule diverse (ali di 30 e 34 ft, la nostra 40)
+   [YOV-10 STOL flap 0: 100 kt 1.30 / 1.75 / 0.78, 125 kt 1.22 / 1.27 / 1.4;  30 ft a 60-75 kt: 0.5 / 2.4]
+    66 kt flap 20: derapata/timone nan   alettone/derapata nan   inclinazione/derapata nan
+   100 kt flap  0: derapata/timone 0.79   alettone/derapata 0.75   inclinazione/derapata 0.78
+   125 kt flap  0: derapata/timone 0.73   alettone/derapata 0.75   inclinazione/derapata 1.24
+   rollio olandese senza smorzatore:   85 kt 1.88 rad/s smorzamento 0.169   125 kt 2.30 rad/s smorzamento 0.152   190 kt 3.21 rad/s smorzamento 0.157   250 kt 4.08 rad/s smorzamento 0.160 
+   rollio olandese con lo smorzatore:   85 kt smorzamento 0.280, residuo 6%   125 kt smorzamento 0.331, residuo 4%   190 kt smorzamento 0.307, residuo 5%   250 kt smorzamento 0.286, residuo 6% 
+
+== DATI ARIA (ov10_airdata.h)
+   errore di posizione a 100, 150, 240 KIAS: 2.6   1.5   1.9  
+   Mach 0.235 a 10000 ft: 129.2 KCAS / 130  ;  250 KEAS a 20000 ft: 255.1 KCAS (deve superare l'equivalente)  
+
+== PESO SULLA RUOTA SINISTRA (ov10_ground.h)
+   avvio 1  fermo 1  rimbalzo 1  in volo 0  passaggio basso 0  partenza in volo 0 
+   passo mostrato: inversione -1.00  GROUND START -0.68  volo 0.00  bandiera 1.00  1.00 
+
+== SPINTA A TERRA da fermo, due eliche, N   [il minimo a terra deve stare sotto l'attrito di rotolamento di 4450 kg: 1090 N; ND 1-16: GROUND START = coppia minima]
+   manetta 0.00:    709  
+   manetta 0.04:   2719  
+   manetta 0.08:   4728  
+   manetta 0.50:  12594  
+   manetta 1.00:  19433  
+   inversione 0.0:      0  
+   inversione 0.5:  -3940  
+   inversione 1.0:  -8602  
+   inversione chiesta in volo: differenza di spinta 0 N  
+   rimbalzo in inversione: -5488 N a terra, -5488 N in aria  
+
+== VENTO DA DIETRO, motori spenti, aria di lato 20 m/s: forza laterale N, imbardata N*m, smorzamento N*m per rad/s
+   u  20.0 m/s:  -8524   13407  -8907 
+   u   0.1 m/s:  -7118   13324  -8949 
+   u  -0.1 m/s:  -7118   13373  -8950 
+   u  -5.0 m/s:  -7206   14835  -9009 
+   u -10.0 m/s:  -7456   16829  -9100 
+   u -20.0 m/s:  -8304   21908  -9518 
+   u -40.0 m/s: -10658   34123 -11294 
+   salto fra +0.1 e -0.1 m/s: forza -0  momento 48 
+
+== VENTO AL TRAVERSO da fermo, potenza militare, flap 20: momento d'imbardata, N*m (proporzionale al vento, piu' il corpo di traverso)
+    5 kt:   4239  
+   10 kt:   8697  
+   20 kt:  18496  
+
+== ARRESTO DEL MOTORE DESTRO a 100 KIAS, 9908 lb, sinistro a potenza militare   [bandiera completa in 2 s o meno: NA 3-26]
+   leva di condizione in bandiera
+      t 0.0 s: elica ferma      0 N, giri 100%, passo 0.00; senza pedale: imbardata   0.0 gradi, inclinazione   0.0
+      t 0.5 s: elica ferma   1079 N, giri  87%, passo 0.25; senza pedale: imbardata   1.1 gradi, inclinazione   1.0
+      t 1.0 s: elica ferma   -339 N, giri  63%, passo 0.50; senza pedale: imbardata   4.9 gradi, inclinazione   5.3
+      t 1.5 s: elica ferma   -487 N, giri  41%, passo 0.75; senza pedale: imbardata   9.7 gradi, inclinazione  13.4
+      t 2.0 s: elica ferma   -385 N, giri  24%, passo 1.00; senza pedale: imbardata  13.3 gradi, inclinazione  23.8
+      t 2.5 s: elica ferma   -385 N, giri  13%, passo 1.00; senza pedale: imbardata  15.4 gradi, inclinazione  34.4
+      t 3.0 s: elica ferma   -385 N, giri   4%, passo 1.00; senza pedale: imbardata  17.0 gradi, inclinazione  43.9
+      bandiera completa in 2.0 s  
+   avaria, leva avanti: solo NTS [resistenza STIMA]
+      t 0.0 s: elica ferma      0 N, giri 100%, passo 0.00; senza pedale: imbardata   0.0 gradi, inclinazione   0.0
+      t 0.5 s: elica ferma   1079 N, giri  98%, passo 0.25; senza pedale: imbardata   1.1 gradi, inclinazione   1.0
+      t 1.0 s: elica ferma   -339 N, giri  95%, passo 0.50; senza pedale: imbardata   4.9 gradi, inclinazione   5.3
+      t 1.5 s: elica ferma   -490 N, giri  93%, passo 0.70; senza pedale: imbardata   9.7 gradi, inclinazione  13.3
+      t 2.0 s: elica ferma   -515 N, giri  90%, passo 0.70; senza pedale: imbardata  13.4 gradi, inclinazione  23.8
+      t 2.5 s: elica ferma   -520 N, giri  88%, passo 0.70; senza pedale: imbardata  15.7 gradi, inclinazione  34.6
+      t 3.0 s: elica ferma   -520 N, giri  86%, passo 0.70; senza pedale: imbardata  17.5 gradi, inclinazione  44.5
+      giri sotto il 40% in 18 s   (ND 3-28: entro 30 s)
+
+== DINAMICA (6 gradi di liberta', 9908 lb, 150 KIAS, comandi fermi)
+   fugoide (disturbo +8 m/s): t= 0s 165.5 kt    +0 m | t=10s 151.7 kt   +44 m | t=20s 139.8 kt   +90 m | t=30s 146.1 kt   +68 m | t=40s 157.6 kt   +13 m | t=50s 157.4 kt    -1 m | t=60s 148.6 kt   +26 m | 
+   corto periodo (barra +0.3 per 0.3 s): velocita' di beccheggio gradi/s:  +0.0  +7.2  -2.9  -1.1  -0.1  -0.1  -0.2  -0.2  -0.3  -0.3  -0.3 
+   rollio olandese (pedale destro 0.5 per 1 s): derapata gradi:  +0.0  -7.2  +1.2  +1.2  -0.3  +0.4  +0.2  +0.2  +0.2  +0.2  +0.2  +0.2  +0.1  +0.1  +0.1  +0.1 
+      inclinazione finale 13.1 gradi dopo 15 s
+   rollio a fondo corsa: 60 gradi di inclinazione in 0.83 s
+   stallo pulito : a 11 s, velocita' minima 84 KIAS, alpha massimo 16 gradi, inclinazione massima 0 gradi; dopo 12 s di recupero: alpha 3 gradi, 133 KIAS, quota persa 155 m
+   stallo flap 40: a 11 s, velocita' minima 59 KIAS, alpha massimo 18 gradi, inclinazione massima 0 gradi; dopo 12 s di recupero: alpha -2 gradi, 116 KIAS, quota persa 177 m
+   motore destro fermo, sinistro a potenza militare,  80 KIAS: pedale -0.50 per annullare l'imbardata (senza derapata)
+   motore destro fermo, sinistro a potenza militare,  90 KIAS: pedale -0.41 per annullare l'imbardata (senza derapata)
+   motore destro fermo, sinistro a potenza militare, 100 KIAS: pedale -0.35 per annullare l'imbardata (senza derapata)
+   motore destro fermo, sinistro a potenza militare, 120 KIAS: pedale -0.25 per annullare l'imbardata (senza derapata)
+
+== AVVIAMENTO [ND 1-11..1-20, 3-8, 3-9; ritmi STIMA]
+   t s: giri % e C :  0: 0/15  3: 10/15  6: 18/587  9: 26/685  12: 34/698  15: 41/694  18: 49/678  21: 63/752  24: 65/698  27: 65/673  30: 65/661  33: 65/655
+   fiamma a 3.3 s  (limite 15), 50% a 18.3 s , salto a TIT 850 C , minimo a 21.8 s , picco EGT 699 C  (limite 815), poi 65% e 651 C 
+   leva di condizione dimenticata: 20%  e 450 C  [ND 1-11: circa 20%, 400-500 C]; dopo ABORT 0% 
+   rifiutato senza corrente 1  in volo 1 , uno per volta 1 1 ; ABORT al 30%: giri 0% 
+   EMERGENCY SHUTOFF: acceso 1, a 39 s 1, a 42 s 0 
+   riavviamento in volo: bandiera 1 , acceso dopo 16 s 
+
+== GIRI, % [ND fig. 1-9, 1-16..1-20]
+   NORMAL FLIGHT, leva 0 .17 .375 .58 .79 1: 79  85  92  97  100  101    GROUND IDLE 65   inversione 100 
+   T.O./LAND: minimo lento 96 , minimo a 130 kt 99.5 , fondo corsa 101 
+
+== TEMPERATURA E OLIO
+   TIT a potenza militare 1004, massima continua 961, minimo 650 C;  olio a 65, 75, 88, 100%: 58 74 95 100 psi  (minimi ND 1-62 piu' 10 [STIMA])
+   colpo di manetta: 95% della coppia in 4.0 s  [NA 3-23: circa 4]
+
+== ANGOLO D'ATTACCO, unita' dello strumento [ND fig. 11-53]: corda 1.2 gradi 9.2 , 17.9 gradi 24.0 
+   avvicinamento, 101 KIAS, 12000 lb, flap 20, carrello, discesa di 3.0 gradi: alfa della corda 7.0, 14.3 unita' 
+
+== AVVISO DI STALLO E BUFFET, 10000 lb, motori al minimo: velocita' KIAS a cui la portanza usata supera la soglia
+   flap  0  1.0 g: stallo  85.3 (usata 1.02), scuotitore +3.5 kt , buffet  91.3
+   flap  0  1.5 g: stallo 104.4 (usata 1.02), scuotitore +4.5 kt , buffet 119.9
+   flap  0  2.0 g: stallo 119.7 (usata 1.02), scuotitore +5.8 kt , buffet 160.0
+   flap  0  3.0 g: stallo 143.6 (usata 1.02), scuotitore +7.8 kt , buffet 195.9
+   flap  0  4.5 g: stallo 175.0 (usata 0.94), scuotitore +4.5 kt , buffet 238.8
+   flap 20  1.0 g: stallo  74.4 (usata 1.03), scuotitore +4.5 kt , buffet  82.1
+   flap 20  1.5 g: stallo  91.6 (usata 1.03), scuotitore +6.0 kt , buffet 111.6
+   flap 20  2.0 g: stallo 105.4 (usata 1.03), scuotitore +7.5 kt , buffet 149.9
+   flap 40  1.0 g: stallo  68.1 (usata 1.03), scuotitore +4.0 kt , buffet  74.9
+   flap 40  1.5 g: stallo  84.3 (usata 1.03), scuotitore +5.2 kt , buffet 104.6
+   flap 40  2.0 g: stallo  97.6 (usata 1.03), scuotitore +6.5 kt , buffet 140.3
+   200 KIAS, 3 g: usata 0.55, scuotimento 0.000 ;  finale a 87 KIAS, flap 20: usata 0.81, scuotimento 0.000 
+   isteresi 1 , escluso a terra 1 
+   oltre i limiti: carrello a 150 e 170 KIAS 0.00  0.12 , flap 40 a 125 e 140 0.00  0.10 , pulito a 340 e 360 0.00  0.10 , 320 a 20000 ft 0.05 
+   portellone smontato, limite 300 KIAS [TACMAN 10-99]: a 295 0.00 , a 310 0.10 
+
+== TRIM: corsa intera, s, a 30, 60 e 144 fotogrammi al secondo: 10.00  10.00  10.00    tocco di 0.1 s: 0.06 gradi di equilibratore  (a velocita' piena 0.35), 1 s 2.4, 2 s 6.0 
+   cambio di verso: la rampa riparte, 0.0007 
+
+== SONDA D'ANGOLO D'ATTACCO: da ferma 8.2 , vento in coda 8.2 , partenza in volo subito a 10 , un gradino la muove piano 11.0  fino a 20.0 , sotto 30 kt resta a 20.0 
+
+== PEDALI DEI FRENI: a riposo a 0.07 0.00 , a 0.12 0.02 , meta' 0.44 , fondo 1.00 
+   diruttore col trim laterale al massimo: 0.000 
+   barra a fondo corsa a 200 KIAS: 114 gradi in 1 s  [OV-10A: 55]
+
+== STERZO, gradi: sempre attivo destra 55  sinistra -55 ; modo vero: senza pulsante 0 , destra 55 , sinistra -33 , carrello in corsa 0 
+   in corsa, pedale a fondo: 5 kt 55 , 10 kt 33 , 20 kt 9.3 , 60 kt 1.05 
+   freno di parcheggio: senza pedali 0.0 , intrappolata 0.6 , a pedali lasciati 0.6 , pedale leggero 0.6 , pedale oltre 0.0 
+
+== BARICENTRO, % della corda [limiti ND 19.0-28.5]: vuoto 26.1 , pieno 27.7 , pieno e 2400 lb sugli sponson 27.1 , pieno e 1190 lb alle ali 27.9 , 220 lb e 2400 lb 25.9 
+
+== CONFRONTI CON TOLLERANZA: 245, fuori 1

@@ -1,0 +1,184 @@
+{
+ "nome": "z_notte",
+ "descr": "Di notte: strumenti e pannelli a tre livelli, faretti, spie, FLIR e luci esterne",
+ "facoltativo": true,
+ "partenza": "aria",
+ "quota_ft": 3000,
+ "kt": 150,
+ "carburante_kg": 600,
+ "ora_s": 81000,
+ "limite_s": 185,
+ "passi": [
+  {
+   "fase": "buio",
+   "durata": 10,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "FLIR_MANTRK",
+    "LUCI_SPENTE"
+   ],
+   "foto": [
+    "cabina"
+   ],
+   "quota": "nuova"
+  },
+  {
+   "fase": "basse",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "LUCI_BASSE"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "medie",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "LUCI_MEDIE"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "piene",
+   "durata": 12,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "LUCI_PIENE"
+   ],
+   "foto": [
+    "cabina",
+    "sinistra",
+    "destra"
+   ]
+  },
+  {
+   "fase": "video_basso",
+   "durata": 6,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "VIDEO_BASSO"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "video_min",
+   "durata": 6,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "VIDEO_MIN"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "faretti",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "LUCI_MEDIE",
+    "FARETTI"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "forte",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "LUCE_FORTE"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "spie",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "LUCE_FORTE_NO",
+    "FARETTI_NO",
+    "SPIE_ON"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "dietro",
+   "durata": 12,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "SPIE_OFF",
+    "POSTO_DIETRO"
+   ],
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "dietro_spie",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "SPIE_PROVA"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "fuori",
+   "durata": 14,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "SPIE_LASCIA",
+    "POSTO_DAVANTI",
+    "LUCI_FUORI"
+   ],
+   "foto": [
+    "tre_quarti_sx",
+    "tre_quarti_dx",
+    "dietro"
+   ]
+  },
+  {
+   "fase": "fari",
+   "durata": 10,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "CARRELLO_GIU",
+    "FARI"
+   ],
+   "foto": [
+    "davanti"
+   ]
+  }
+ ],
+ "attese": []
+}

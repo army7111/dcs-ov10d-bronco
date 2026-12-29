@@ -1,0 +1,12 @@
+{
+  "nome": "t_elica_volo", "descr": "Eliche in volo: aereo dell'IA accanto (argomenti che gli da' DCS), poi motore sinistro in bandiera e riavvio",
+  "partenza": "aria", "quota_ft": 5000, "kt": 160, "carburante_kg": 600, "limite_s": 140, "facoltativo": true,
+  "gregario": {"avanti_m": 60, "destra_m": 40},
+  "missione": [{"tipo": "argomenti", "t": 5, "unita": "GREGARIO", "lista": [407, 408, 413, 414, 475, 476], "volte": 12, "ogni": 0.37}],
+  "passi": [
+    {"fase": "prova_assi", "durata": 7, "pilota": "prova_assi", "kt": 160},
+    {"fase": "gregario", "durata": 9, "pilota": "livella", "quota": "nuova", "kt": 160, "elica": true, "foto": ["gregario_sx*3"]},
+    {"fase": "bandiera", "durata": 26, "pilota": "livella", "kt": 130, "elica": true, "ogni_s": 0.8, "comandi": ["COND_SX_BANDIERA"], "foto": ["motore_sx*24"]},
+    {"fase": "davanti", "durata": 8, "pilota": "livella", "kt": 130, "elica": true, "foto": ["davanti*4"]}
+  ]
+}

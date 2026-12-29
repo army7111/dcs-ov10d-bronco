@@ -1,0 +1,26 @@
+{
+  "nome": "v_iff",
+  "descr": "IFF AN/APX-64 in volo: codice 4321, IDENT, prova del modo 3/A con la spia TEST, EMER a manopola tirata, codici del modo 4 azzerati con la spia IFF accesa, spento",
+  "partenza": "aria",
+  "quota_ft": 3000,
+  "kt": 150,
+  "carburante_kg": 600,
+  "limite_s": 105,
+  "facoltativo": true,
+  "passi": [
+    {"fase": "assesta", "durata": 14, "pilota": "livella", "kt": 150, "foto": ["cabina"], "quota": "nuova"},
+    {"fase": "codice", "durata": 6, "pilota": "livella", "kt": 150, "comandi": ["IFF_4321"], "foto": ["cabina"]},
+    {"fase": "ident", "durata": 6, "pilota": "livella", "kt": 150, "comandi": ["IFF_IDENT"], "foto": ["cabina"]},
+    {"fase": "ident_lasciato", "durata": 4, "pilota": "livella", "kt": 150, "comandi": ["IFF_IDENT_VIA"]},
+    {"fase": "prova", "durata": 8, "pilota": "livella", "kt": 150, "comandi": ["IFF_PROVA"], "foto": ["cabina", "cabina"]},
+    {"fase": "prova_lasciata", "durata": 4, "pilota": "livella", "kt": 150, "comandi": ["IFF_PROVA_VIA"]},
+    {"fase": "emergenza", "durata": 7, "pilota": "livella", "kt": 150, "comandi": ["IFF_EMER"], "foto": ["cabina"]},
+    {"fase": "normale", "durata": 5, "pilota": "livella", "kt": 150, "comandi": ["IFF_NORM"]},
+    {"fase": "azzera", "durata": 7, "pilota": "livella", "kt": 150, "comandi": ["IFF_ZERO"], "foto": ["cabina", "cabina"]},
+    {"fase": "torna_su_a", "durata": 7, "pilota": "livella", "kt": 150, "comandi": ["IFF_CODE_A"], "foto": ["cabina"]},
+    {"fase": "spento", "durata": 7, "pilota": "livella", "kt": 150, "comandi": ["IFF_OFF"], "foto": ["cabina"]}
+  ],
+  "attese": [
+    {"fase": "azzera", "campo": "rollio", "stat": "max_assoluto", "max": 5, "fonte": "STIMA: vola dritto mentre si guarda"}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "nome": "z_senza_reverse", "descr": "Come x_atterra ma coi soli freni, eliche a GROUND START: quanto vale l'inversione",
+  "partenza": "aria", "finale_m": 8000, "quota_ft": 1100, "kt": 125, "carburante_kg": 415, "limite_s": 340, "facoltativo": true,
+  "passi": [
+    {"fase": "prova_assi", "durata": 5, "pilota": "prova_assi", "kt": 125},
+    {"fase": "configura", "durata": 25, "pilota": "atterraggio", "kias": 105, "comandi": ["COND_TOL", "CARRELLO_GIU", "FLAP20"]},
+    {"fase": "finale", "durata": 220, "pilota": "atterraggio", "kias": "11-59", "inversione": false, "comandi": ["FLAP40"], "finche": {"campo": "dist", "piu": -500}},
+    {"fase": "corto", "durata": 40, "pilota": "atterraggio", "kias": "11-59", "inversione": false, "finche": {"campo": "luce", "meno": -0.01}},
+    {"fase": "corsa", "durata": 40, "pilota": "atterraggio", "kias": "11-59", "inversione": false, "freno": 0.75, "finche": {"campo": "gs", "meno": 1, "almeno_s": 3}},
+    {"fase": "arresto", "durata": 8, "pilota": "atterraggio", "kias": "11-59", "inversione": false}
+  ],
+  "attese": [
+    {"evento": "ASSI|arrivano", "fonte": "senza assi le altre misure non valgono"},
+    {"misura": "contatto_fpm", "min": 30, "max": 600, "fonte": "ND 3-17 e 1-64: non oltre 600 ft/min"},
+    {"misura": "contatto_kt", "min": 72, "max": 84, "fonte": "ND fig. 11-59: contatto a 78 KIAS a 11000 lb; tolleranza STIMA"},
+    {"misura": "corsa_atterraggio_ft", "min": 860, "max": 1390, "fonte": "ND fig. 11-59: senza inversione +50%, cioe' 1072 ft a 11000 lb; tolleranza -20 +30% STIMA. Il banco fm/test/bench.cpp coi freni al massimo da' solo +25%"},
+    {"misura": "scarto_corsa_m", "max": 5, "fonte": "STIMA"},
+    {"fase": "arresto", "campo": "gs_kt", "stat": "max_assoluto", "max": 1.5, "fonte": "fermo coi freni"}
+  ]
+}

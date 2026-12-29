@@ -1,0 +1,8 @@
+model = {
+	lods = {
+		{ "ov10_parachute_down.edm", 100.0 };
+		{ "ov10_parachute_down_lod1.edm", 500.0 };
+		{ "ov10_parachute_down_lod2.edm", 5000.0 };
+	};
+	collision_shell = "";
+}

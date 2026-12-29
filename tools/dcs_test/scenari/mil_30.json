@@ -1,0 +1,139 @@
+{
+ "nome": "mil_30",
+ "descr": "Picchiata a 29.3 gradi, motori al minimo: due Mk 82, un M151 e uno Zuni alle quote del manuale, per ricavare i mil del mirino",
+ "facoltativo": true,
+ "partenza": "aria",
+ "carburante_kg": 600,
+ "quota_ft": 8500,
+ "kt": 150,
+ "limite_s": 170,
+ "minimo_m": 150,
+ "proprieta": {
+  "RocketsSingle": true
+ },
+ "carichi": {
+  "1": "{A021F29D-18AB-4d3e-985C-FC9C60E35E9E}",
+  "2": "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}",
+  "3": "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}",
+  "4": "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}",
+  "5": "{F3EFE0AB-E91A-42D8-9CA2-B63C91ED570A}"
+ },
+ "poligono": {
+  "raggi": [
+   300
+  ],
+  "anticipo_s": 1
+ },
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 160,
+   "comandi": [
+    "CARRELLO_SU"
+   ]
+  },
+  {
+   "fase": "arma",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "MASTER_ARM",
+    "BOMB_ARM"
+   ]
+  },
+  {
+   "pilota": "picchia",
+   "angolo": 29.3,
+   "manetta": 0,
+   "fase": "affonda",
+   "durata": 60,
+   "finche": {
+    "campo": "agl",
+    "meno": 1220
+   }
+  },
+  {
+   "pilota": "picchia",
+   "angolo": 29.3,
+   "manetta": 0,
+   "fase": "bomba_1",
+   "durata": 20,
+   "comandi": [
+    "STA_2_SGANCIO",
+    "SGANCIO",
+    "SGANCIO_VIA",
+    "STA_2_SICURA"
+   ],
+   "finche": {
+    "campo": "agl",
+    "meno": 1000
+   }
+  },
+  {
+   "pilota": "picchia",
+   "angolo": 29.3,
+   "manetta": 0,
+   "fase": "bomba_2",
+   "durata": 20,
+   "comandi": [
+    "STA_4_SGANCIO",
+    "SGANCIO",
+    "SGANCIO_VIA",
+    "STA_4_SICURA"
+   ],
+   "finche": {
+    "campo": "agl",
+    "meno": 800
+   }
+  },
+  {
+   "pilota": "picchia",
+   "angolo": 29.3,
+   "manetta": 0,
+   "fase": "m151",
+   "durata": 20,
+   "comandi": [
+    "STA_1_FUOCO",
+    "SGANCIO",
+    "SGANCIO_VIA",
+    "STA_1_SICURA"
+   ],
+   "finche": {
+    "campo": "agl",
+    "meno": 680
+   }
+  },
+  {
+   "pilota": "picchia",
+   "angolo": 29.3,
+   "manetta": 0,
+   "fase": "zuni",
+   "durata": 1.6,
+   "comandi": [
+    "STA_5_FUOCO",
+    "SGANCIO",
+    "SGANCIO_VIA",
+    "STA_5_SICURA"
+   ]
+  },
+  {
+   "fase": "richiama",
+   "durata": 14,
+   "pilota": "rimetti",
+   "nome": "dopo",
+   "g": 3,
+   "kt": 160,
+   "manetta": 1
+  }
+ ],
+ "attese": [
+  {
+   "evento": "S_EVENT_SHOT",
+   "fonte": "Scripting: evento di missione",
+   "volte": 4
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "nome": "i_gpu2",
+ "descr": "GPU-2/A alle stazioni 2 e 4: sicura, raffica breve, raffica lunga con le foto, colpi finiti, niente EMER REL, sgancio con la maniglia",
+ "facoltativo": true,
+ "partenza": "aria",
+ "quota_ft": 5000,
+ "kt": 170,
+ "carburante_kg": 600,
+ "limite_s": 165,
+ "carichi": {
+  "2": "{OV10_GPU2A}",
+  "4": "{OV10_GPU2A}"
+ },
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 170
+  },
+  {
+   "fase": "carico",
+   "durata": 14,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [],
+   "foto": [
+    "sotto",
+    "tre_quarti_sx",
+    "davanti"
+   ]
+  },
+  {
+   "fase": "sicura",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "sicura_via",
+   "durata": 2,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO_VIA"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "arma",
+   "durata": 6,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "MASTER_ARM",
+    "STA_2_FUOCO",
+    "STA_4_FUOCO"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "raffica",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "raffica_via",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO_VIA"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "lunga",
+   "durata": 26,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO"
+   ],
+   "foto": [
+    "tre_quarti_sx*2",
+    "davanti*2",
+    "sotto*2",
+    "cabina"
+   ],
+   "ogni_s": 1.0
+  },
+  {
+   "fase": "lunga_via",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO_VIA"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "emergenza",
+   "durata": 10,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "EMERGENZA"
+   ],
+   "foto": [
+    "sotto",
+    "sinistra"
+   ]
+  },
+  {
+   "fase": "maniglia",
+   "durata": 10,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "MANIGLIA_JETT"
+   ],
+   "foto": [
+    "sotto",
+    "sinistra"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "S_EVENT_SHOOTING_START",
+   "fonte": "Scripting: evento di missione"
+  },
+  {
+   "carico": "st2",
+   "fase": "sicura",
+   "min": 300,
+   "fonte": "MASTER ARM su OFF non spara [ND 8-1]"
+  },
+  {
+   "carico": "st4",
+   "fase": "sicura",
+   "min": 300,
+   "fonte": "MASTER ARM su OFF non spara [ND 8-1]"
+  },
+  {
+   "carico": "st2",
+   "fase": "raffica_via",
+   "min": 235,
+   "max": 260,
+   "fonte": "M197 a 750 colpi/min per 4 s: 50 colpi [TACMAN 1992 A-6: solo cadenza bassa]"
+  },
+  {
+   "carico": "st2",
+   "fase": "lunga_via",
+   "max": 0,
+   "fonte": "300 colpi in 24 s"
+  },
+  {
+   "carico": "st2",
+   "fase": "maniglia",
+   "max": 0,
+   "fonte": "sgancio con la maniglia, TACMAN 1992 nota 9; il contatore era gia' a zero: lo sgancio si vede nella foto"
+  },
+  {
+   "carico": "st4",
+   "fase": "maniglia",
+   "max": 0,
+   "fonte": "sgancio con la maniglia, TACMAN 1992 nota 9; il contatore era gia' a zero: lo sgancio si vede nella foto"
+  }
+ ]
+}

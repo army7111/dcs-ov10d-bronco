@@ -1,0 +1,62 @@
+{
+ "nome": "h_vano",
+ "descr": "Portellone di carico a terra: si apre, si vede il vano, si richiude; rullando non deve muoversi",
+ "facoltativo": true,
+ "partenza": "terra",
+ "carburante_kg": 600,
+ "limite_s": 110,
+ "passi": [
+  {
+   "fase": "chiuso",
+   "durata": 14,
+   "pilota": "fermo",
+   "foto": [
+    "coda_alta",
+    "vano"
+   ]
+  },
+  {
+   "fase": "apre",
+   "durata": 20,
+   "pilota": "fermo",
+   "comandi": [
+    "PORTELLONE"
+   ],
+   "foto": [
+    "coda_alta"
+   ]
+  },
+  {
+   "fase": "aperto",
+   "durata": 20,
+   "pilota": "fermo",
+   "foto": [
+    "vano",
+    "coda_alta",
+    "dietro",
+    "sinistra",
+    "tre_quarti_dx"
+   ]
+  },
+  {
+   "fase": "chiude",
+   "durata": 16,
+   "pilota": "fermo",
+   "comandi": [
+    "PORTELLONE_CHIUDI"
+   ],
+   "foto": [
+    "vano"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "fase": "aperto",
+   "campo": "agl_m",
+   "stat": "escursione",
+   "max": 0.05,
+   "fonte": "STIMA: fermo sulle ruote"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "nome": "mil_gondole",
+ "descr": "SUU-11 e GPU-2/A in tuffo a 20 gradi su un tappeto di camion: dove cadono rispetto al centro del reticolo a 0 mil",
+ "facoltativo": true,
+ "partenza": "aria",
+ "carburante_kg": 600,
+ "quota_ft": 3300,
+ "kt": 160,
+ "limite_s": 400,
+ "carichi": {
+  "2": "{OV10_SUU11}",
+  "4": "{OV10_GPU2A}"
+ },
+ "poligono": {
+  "mire": [
+   {
+    "avanti_m": 5500,
+    "reticolo": {
+     "tipo": "camion",
+     "da_m": -90,
+     "a_m": 10,
+     "passo_m": 10,
+     "file": 9,
+     "fianco_m": 4
+    }
+   },
+   {
+    "avanti_m": 14500,
+    "reticolo": {
+     "tipo": "camion",
+     "da_m": -90,
+     "a_m": 10,
+     "passo_m": 10,
+     "file": 9,
+     "fianco_m": 4
+    }
+   }
+  ]
+ },
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 160
+  },
+  {
+   "fase": "arma",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 160,
+   "comandi": [
+    "MASTER_ARM",
+    "STA_2_FUOCO"
+   ]
+  },
+  {
+   "fase": "scende_2",
+   "durata": 70,
+   "pilota": "tuffo",
+   "mira": 1,
+   "angolo": 20,
+   "kt": 180,
+   "finche": {
+    "campo": "mira_m",
+    "meno": 1000
+   }
+  },
+  {
+   "fase": "suu11",
+   "durata": 2.5,
+   "pilota": "tuffo",
+   "mira": 1,
+   "kt": 180,
+   "comandi": [
+    "SGANCIO"
+   ]
+  },
+  {
+   "fase": "suu11_via",
+   "durata": 1,
+   "pilota": "tuffo",
+   "mira": 1,
+   "kt": 180,
+   "comandi": [
+    "SGANCIO_VIA"
+   ]
+  },
+  {
+   "fase": "sale_2",
+   "durata": 75,
+   "pilota": "sali",
+   "quota_ft": 3000,
+   "kt": 130,
+   "comandi": [
+    "STA_2_SICURA",
+    "STA_4_FUOCO"
+   ],
+   "finche": {
+    "campo": "alt",
+    "piu": 880
+   }
+  },
+  {
+   "fase": "scende_3",
+   "durata": 70,
+   "pilota": "tuffo",
+   "mira": 2,
+   "angolo": 20,
+   "kt": 180,
+   "finche": {
+    "campo": "mira_m",
+    "meno": 1000
+   }
+  },
+  {
+   "fase": "gpu2",
+   "durata": 2.5,
+   "pilota": "tuffo",
+   "mira": 2,
+   "kt": 180,
+   "comandi": [
+    "SGANCIO"
+   ]
+  },
+  {
+   "fase": "gpu2_via",
+   "durata": 1,
+   "pilota": "tuffo",
+   "mira": 2,
+   "kt": 180,
+   "comandi": [
+    "SGANCIO_VIA"
+   ]
+  },
+  {
+   "fase": "sale_3",
+   "durata": 9,
+   "pilota": "sali",
+   "quota_ft": 3000,
+   "kt": 130,
+   "comandi": []
+  }
+ ],
+ "attese": [
+  {
+   "evento": "S_EVENT_SHOOTING_START",
+   "fonte": "Scripting: evento di missione"
+  }
+ ]
+}

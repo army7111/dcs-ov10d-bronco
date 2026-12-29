@@ -1,0 +1,95 @@
+{
+ "nome": "z_luci_pista",
+ "descr": "Di notte, fermo sulla pista di Krymsk: luci e faro sull'asfalto, da fuori e dalla cabina",
+ "facoltativo": true,
+ "partenza": "terra",
+ "carburante_kg": 600,
+ "ora_s": 81000,
+ "limite_s": 130,
+ "passi": [
+  {
+   "fase": "spente",
+   "durata": 16,
+   "pilota": "fermo",
+   "comandi": [
+    "LUCI_FUORI_NO"
+   ],
+   "foto": [
+    "pista",
+    "pista_avanti",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "accese",
+   "durata": 28,
+   "pilota": "fermo",
+   "comandi": [
+    "LUCI_FUORI"
+   ],
+   "foto": [
+    "pista",
+    "pista_avanti",
+    "tre_quarti_sx",
+    "tre_quarti_dx",
+    "dietro",
+    "sinistra_100",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "lampo",
+   "durata": 10,
+   "pilota": "fermo",
+   "foto": [
+    "tre_quarti_sx*8"
+   ]
+  },
+  {
+   "fase": "faro",
+   "durata": 28,
+   "pilota": "fermo",
+   "comandi": [
+    "FARI"
+   ],
+   "foto": [
+    "pista",
+    "pista_avanti",
+    "tre_quarti_sx",
+    "davanti_100",
+    "davanti_300",
+    "cabina"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "fase": "spente",
+   "campo": "arg190",
+   "stat": "fine",
+   "max": 0.01,
+   "fonte": "EXT LTS MASTER OFF [NATOPS 1-37]"
+  },
+  {
+   "fase": "accese",
+   "campo": "arg190",
+   "stat": "fine",
+   "min": 0.99,
+   "fonte": "WING & TAIL BRT"
+  },
+  {
+   "fase": "lampo",
+   "campo": "arg193",
+   "stat": "escursione",
+   "min": 0.7,
+   "fonte": "lampeggia: 1.5 Hz [MIL-L-6503H 3.3.1.3]"
+  },
+  {
+   "fase": "faro",
+   "campo": "arg208",
+   "stat": "fine",
+   "min": 0.99,
+   "fonte": "EXT & LDG LTS accende il faro [NATOPS 1-37]"
+  }
+ ]
+}

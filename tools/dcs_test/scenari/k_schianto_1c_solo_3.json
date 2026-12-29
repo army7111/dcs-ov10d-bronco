@@ -1,0 +1,11 @@
+{
+  "nome": "k_schianto_1c_solo_3", "descr": "Fermo in pista: solo CABINA a danno 1 dopo 8 s. Dice se gli eventi di danno, da soli, fanno il CRASH di DCS",
+  "partenza": "terra", "carburante_kg": 415, "limite_s": 62, "facoltativo": true, "puo_cadere": true, "perso_s": 14, "foto_perso": ["lato_lontano", "tre_quarti_sx", "sinistra", "lato_lontano", "tre_quarti_dx", "lato_lontano"], "ambiente": {"OV10_PROVA_EVENTI": "3"},
+  "passi": [
+    {"fase": "fermo", "durata": 7, "pilota": "fermo", "foto": ["tre_quarti_sx"]},
+    {"fase": "celle", "durata": 25, "pilota": "fermo", "foto": ["tre_quarti_sx", "lato_lontano", "esterna", "lato_lontano", "tre_quarti_sx", "lato_lontano", "sinistra"]}
+  ],
+  "attese": [
+    {"registro": "PROVA cella", "fonte": "la variabile OV10_PROVA_EVENTI arriva alla DLL (versione di prova)"}
+  ]
+}

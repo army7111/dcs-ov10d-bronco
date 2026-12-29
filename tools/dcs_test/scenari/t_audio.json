@@ -1,0 +1,107 @@
+{
+ "nome": "t_audio",
+ "descr": "Suoni ascoltati in DCS (l'uscita audio la registra tools/dcs_test/registra_audio.py): motori al minimo, al massimo e in crociera da dentro e da fuori, tono dell'AIM-9 in aggancio e in ricerca",
+ "facoltativo": true,
+ "partenza": "aria",
+ "quota_ft": 5000,
+ "kt": 160,
+ "carburante_kg": 600,
+ "limite_s": 170,
+ "carichi": {
+  "6": "{OV10_AIM9L}",
+  "7": "{AIM-9M-ON-ADAPTER}"
+ },
+ "gregario": {
+  "avanti_m": 900,
+  "destra_m": 0
+ },
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 5,
+   "pilota": "prova_assi",
+   "kt": 160
+  },
+  {
+   "fase": "crociera",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 160
+  },
+  {
+   "fase": "arma",
+   "durata": 9,
+   "pilota": "livella",
+   "kt": 160,
+   "comandi": [
+    "MASTER_ARM",
+    "STA_LW_FUOCO"
+   ]
+  },
+  {
+   "fase": "aggancio",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 160
+  },
+  {
+   "fase": "via",
+   "durata": 11,
+   "pilota": "tira",
+   "g": 2,
+   "alettoni": 0.3,
+   "kt": 160
+  },
+  {
+   "fase": "spento",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 160,
+   "comandi": [
+    "STA_LW_SICURA"
+   ]
+  },
+  {
+   "fase": "dentro_minimo",
+   "durata": 9,
+   "pilota": "livella",
+   "manetta": 0
+  },
+  {
+   "fase": "dentro_massimo",
+   "durata": 11,
+   "pilota": "livella",
+   "manetta": 1
+  },
+  {
+   "fase": "fuori_massimo",
+   "durata": 9,
+   "pilota": "livella",
+   "manetta": 1,
+   "foto": [
+    "sinistra*8"
+   ],
+   "comandi": [
+    "LEGGI_COPPIA"
+   ]
+  },
+  {
+   "fase": "fuori_minimo",
+   "durata": 10,
+   "pilota": "livella",
+   "manetta": 0,
+   "foto": [
+    "sinistra*8"
+   ]
+  },
+  {
+   "fase": "fuori_dietro",
+   "durata": 9,
+   "pilota": "livella",
+   "manetta": 0.6,
+   "foto": [
+    "dietro*7"
+   ]
+  }
+ ]
+}

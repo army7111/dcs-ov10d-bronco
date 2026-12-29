@@ -1,0 +1,24 @@
+{
+  "nome": "j_monomotore", "descr": "Motore sinistro in bandiera, destro a potenza militare: velocita' minima di controllo ad ali livellate, senza flap e con flap 20",
+  "partenza": "aria", "quota_ft": 3000, "kt": 130, "carburante_kg": 150, "minimo_m": 250, "facoltativo": true,
+  "passi": [
+    {"fase": "prova_assi", "durata": 7, "pilota": "prova_assi", "kt": 130, "comandi": ["CARRELLO_SU"]},
+    {"fase": "a_120", "durata": 30, "pilota": "livella", "quota": "nuova", "kt": 125, "timone": true, "comandi": ["COND_TOL"]},
+    {"fase": "bandiera", "durata": 15, "pilota": "livella", "kt": 120, "timone": true, "comandi": ["COND_SX_BANDIERA"]},
+    {"fase": "senza_flap", "durata": 70, "pilota": "un_motore", "nome": "flap_0", "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "riprende", "durata": 35, "pilota": "livella", "quota": "nuova", "kt": 115, "timone": true},
+    {"fase": "flap_giu", "durata": 12, "pilota": "livella", "kt": 110, "timone": true, "comandi": ["FLAP20"]},
+    {"fase": "con_flap", "durata": 70, "pilota": "un_motore", "nome": "flap_20", "alfa_max": 17, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "fine", "durata": 20, "pilota": "livella", "quota": "nuova", "kt": 105, "timone": true}
+  ],
+  "attese": [
+    {"evento": "ASSI|arrivano", "fonte": "senza assi le altre misure non valgono"},
+    {"evento": "LIMITE|", "volte": 2, "fonte": "si arriva al limite in tutti e due i casi"},
+    {"misura": "flap_0_limite_kt", "min": 77, "max": 90, "fonte": "solo banco, estremi.cpp: 82.0 KEAS a 10000 lb, 91.0 a 12000; tolleranza STIMA"},
+    {"misura": "flap_0_pedale", "min": 0.8, "fonte": "solo banco, estremi.cpp: 0.96, decide lo stallo"},
+    {"misura": "flap_20_limite_kt", "min": 73, "max": 84, "fonte": "solo banco, estremi.cpp: 78.0 KEAS a 10000 lb; tolleranza STIMA"},
+    {"misura": "flap_20_pedale", "min": 0.9, "fonte": "solo banco, estremi.cpp: 1.00, finisce il pedale"},
+    {"misura": "flap_0_rollio_max", "max": 8, "fonte": "ali livellate; soglia STIMA"},
+    {"misura": "flap_20_rollio_max", "max": 8, "fonte": "ali livellate; soglia STIMA"}
+  ]
+}

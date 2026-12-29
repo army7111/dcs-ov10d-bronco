@@ -1,0 +1,190 @@
+{
+ "nome": "vampa_giorno",
+ "descr": "Vampa di volata di giorno: M60C, SUU-11 alla stazione 4 e GPU-2/A alla 2, raffiche di foto da vicino e dalla cabina; cadenza dei contenitori",
+ "facoltativo": true,
+ "partenza": "aria",
+ "quota_ft": 5000,
+ "kt": 170,
+ "carburante_kg": 600,
+ "limite_s": 130,
+ "carichi": {
+  "2": "{OV10_GPU2A}",
+  "4": "{OV10_SUU11}"
+ },
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 170
+  },
+  {
+   "fase": "arma",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "MASTER_ARM",
+    "CANNONI"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "m60_prima",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [],
+   "foto": [
+    "cannoni_sx*1"
+   ]
+  },
+  {
+   "fase": "m60_vicino",
+   "durata": 12,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "GRILLETTO"
+   ],
+   "foto": [
+    "cannoni_sx*16",
+    "tre_quarti_sx*8"
+   ],
+   "ogni_s": 0.13,
+   "elica": true
+  },
+  {
+   "fase": "m60_cabina",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [],
+   "foto": [
+    "cabina*16"
+   ],
+   "ogni_s": 0.13,
+   "elica": true
+  },
+  {
+   "fase": "m60_via",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "GRILLETTO_VIA"
+   ],
+   "foto": [],
+   "elica": true
+  },
+  {
+   "fase": "suu11_arma",
+   "durata": 3,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "STA_4_FUOCO"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "suu11_vicino",
+   "durata": 11,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO"
+   ],
+   "foto": [
+    "davanti*16",
+    "destra*8"
+   ],
+   "ogni_s": 0.13
+  },
+  {
+   "fase": "suu11_via",
+   "durata": 3,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO_VIA"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "suu11_sicura",
+   "durata": 3,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "STA_4_SICURA"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "gpu2_arma",
+   "durata": 3,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "STA_2_FUOCO"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "gpu2_vicino",
+   "durata": 10,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO"
+   ],
+   "foto": [
+    "gondola_sx*16",
+    "tre_quarti_sx*8"
+   ],
+   "ogni_s": 0.13
+  },
+  {
+   "fase": "gpu2_cabina",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [],
+   "foto": [
+    "cabina*8"
+   ],
+   "ogni_s": 0.13
+  },
+  {
+   "fase": "gpu2_via",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO_VIA"
+   ],
+   "foto": []
+  }
+ ],
+ "attese": [
+  {
+   "evento": "S_EVENT_SHOOTING_START",
+   "fonte": "Scripting: evento di missione"
+  },
+  {
+   "carico": "st4",
+   "fase": "suu11_via",
+   "min": 690,
+   "max": 840,
+   "fonte": "SUU-11 a 4000 colpi/min per 11 s: 733 colpi, ne restano 767. Coi 3333 di prima 889"
+  },
+  {
+   "carico": "st2",
+   "fase": "gpu2_via",
+   "min": 95,
+   "max": 130,
+   "fonte": "M197 a 750 colpi/min per 15 s: 187 colpi, ne restano 113 [TACMAN 1992 A-6]. Coi 600 di prima 150"
+  }
+ ]
+}

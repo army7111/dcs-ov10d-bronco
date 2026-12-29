@@ -1,0 +1,4 @@
+wave = "Effects/Aircrafts/OV-10D-Open/cpt_aim9_lock"
+inner_radius = 10
+outer_radius = 100
+gain = 0.6

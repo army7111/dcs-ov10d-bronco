@@ -1,0 +1,153 @@
+{
+ "nome": "mil_sedile",
+ "descr": "Dove si ferma il sedile per vedere il punto a 185 e 265 mil: foto dopo 2.0, 2.4 e 2.8 secondi di SEAT ADJUST",
+ "facoltativo": true,
+ "partenza": "aria",
+ "quota_ft": 3000,
+ "kt": 160,
+ "carburante_kg": 600,
+ "limite_s": 110,
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 160,
+   "comandi": [
+    "CARRELLO_SU"
+   ]
+  },
+  {
+   "durata": 2.0,
+   "pilota": "livella",
+   "kt": 160,
+   "fase": "su20",
+   "comandi": [
+    "SEDILE_SU"
+   ]
+  },
+  {
+   "durata": 2,
+   "pilota": "livella",
+   "kt": 160,
+   "fase": "fermo20",
+   "comandi": [
+    "SEDILE_LASCIA"
+   ]
+  },
+  {
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 160,
+   "foto": [
+    "cabina"
+   ],
+   "fase": "s20_185",
+   "comandi": [
+    "MIRINO_185"
+   ]
+  },
+  {
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 160,
+   "foto": [
+    "cabina"
+   ],
+   "fase": "s20_265",
+   "comandi": [
+    "MIRINO_265"
+   ]
+  },
+  {
+   "durata": 0.4,
+   "pilota": "livella",
+   "kt": 160,
+   "fase": "su24",
+   "comandi": [
+    "SEDILE_SU"
+   ]
+  },
+  {
+   "durata": 2,
+   "pilota": "livella",
+   "kt": 160,
+   "fase": "fermo24",
+   "comandi": [
+    "SEDILE_LASCIA"
+   ]
+  },
+  {
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 160,
+   "foto": [
+    "cabina"
+   ],
+   "fase": "s24_185",
+   "comandi": [
+    "MIRINO_185"
+   ]
+  },
+  {
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 160,
+   "foto": [
+    "cabina"
+   ],
+   "fase": "s24_265",
+   "comandi": [
+    "MIRINO_265"
+   ]
+  },
+  {
+   "durata": 0.4,
+   "pilota": "livella",
+   "kt": 160,
+   "fase": "su28",
+   "comandi": [
+    "SEDILE_SU"
+   ]
+  },
+  {
+   "durata": 2,
+   "pilota": "livella",
+   "kt": 160,
+   "fase": "fermo28",
+   "comandi": [
+    "SEDILE_LASCIA"
+   ]
+  },
+  {
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 160,
+   "foto": [
+    "cabina"
+   ],
+   "fase": "s28_185",
+   "comandi": [
+    "MIRINO_185"
+   ]
+  },
+  {
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 160,
+   "foto": [
+    "cabina"
+   ],
+   "fase": "s28_265",
+   "comandi": [
+    "MIRINO_265"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "ASSI|arrivano",
+   "fonte": "senza assi le altre misure non valgono"
+  }
+ ]
+}

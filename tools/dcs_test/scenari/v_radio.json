@@ -1,0 +1,21 @@
+{
+  "nome": "v_radio", "descr": "Radio UHF vera: accensione, frequenze dalle manopole, canali, guardia, torre di Krymsk (253.00) sintonizzata e no",
+  "partenza": "terra", "carburante_kg": 600, "limite_s": 160, "radio": true, "facoltativo": true,
+  "passi": [
+    {"fase": "nasce", "durata": 10, "pilota": "fermo"},
+    {"fase": "sintonia", "durata": 6, "pilota": "fermo", "comandi": ["UHF_MAN", "UHF_MHZ25", "UHF_MHZ3", "UHF_KHZ00", "UHF_TR"]},
+    {"fase": "menu", "durata": 3, "pilota": "fermo", "comandi": ["MENU"]},
+    {"fase": "atc", "durata": 7, "pilota": "fermo", "comandi": ["MENU_F5"], "foto": ["cabina", "cabina"]},
+    {"fase": "krymsk", "durata": 7, "pilota": "fermo", "comandi": ["MENU_F1"], "foto": ["cabina", "cabina"]},
+    {"fase": "chiede", "durata": 12, "pilota": "fermo", "comandi": ["MENU_F1"], "foto": ["cabina", "cabina", "cabina"]},
+    {"fase": "fuori", "durata": 6, "pilota": "fermo", "comandi": ["MENU_F12", "UHF_KHZ05"]},
+    {"fase": "menu_fuori", "durata": 7, "pilota": "fermo", "comandi": ["MENU", "MENU_F5"], "foto": ["cabina", "cabina"]},
+    {"fase": "canale", "durata": 6, "pilota": "fermo", "comandi": ["MENU_F12", "UHF_PRESET", "UHF_CH3"]},
+    {"fase": "guardia", "durata": 6, "pilota": "fermo", "comandi": ["UHF_GD", "UHF_GUARDIA"]},
+    {"fase": "spenta", "durata": 6, "pilota": "fermo", "comandi": ["UHF_OFF"]}
+  ],
+  "attese": [
+    {"evento": "RADIO|accesa true, frequenza 25300", "fonte": "manopole a 253.00 MHz [ND 7-5]"},
+    {"evento": "RADIO|accesa false", "fonte": "FUNC su OFF [ND 7-6]"}
+  ]
+}

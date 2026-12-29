@@ -1,0 +1,22 @@
+{
+ "nome": "mis5_attacco",
+ "descr": "Missione della mod, si carica e parte: OV-10D - Caucasus - Ground Attack.miz",
+ "facoltativo": true,
+ "miz": "mod/OV-10D/Missions/QuickStart/OV-10D - Caucasus - Ground Attack.miz",
+ "partenza": "aria",
+ "limite_s": 90,
+ "passi": [
+  {
+   "fase": "guarda",
+   "durata": 60,
+   "pilota": "livella",
+   "foto": [
+    "cabina",
+    "tre_quarti_sx",
+    "davanti"
+   ],
+   "kt": 170,
+   "quota_ft": 2500
+  }
+ ]
+}

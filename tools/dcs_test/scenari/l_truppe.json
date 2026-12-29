@@ -1,0 +1,125 @@
+{
+ "nome": "l_truppe",
+ "descr": "Vano di carico: DCS lo riconosce (InternalCargo), cinque soldati salgono, pesano e scendono",
+ "facoltativo": true,
+ "partenza": "terra",
+ "carburante_kg": 600,
+ "limite_s": 150,
+ "truppe": {
+  "tipo": "Soldier M4",
+  "quanti": 5,
+  "dietro_m": 25,
+  "raggio_m": 100
+ },
+ "missione": [
+  {
+   "tipo": "truppe",
+   "t": 6,
+   "fa": "guarda"
+  },
+  {
+   "tipo": "truppe",
+   "t": 30,
+   "fa": "imbarca"
+  },
+  {
+   "tipo": "truppe",
+   "t": 40,
+   "fa": "guarda"
+  },
+  {
+   "tipo": "truppe",
+   "t": 55,
+   "fa": "guarda"
+  },
+  {
+   "tipo": "truppe",
+   "t": 80,
+   "fa": "sbarca"
+  },
+  {
+   "tipo": "truppe",
+   "t": 90,
+   "fa": "guarda"
+  },
+  {
+   "tipo": "truppe",
+   "t": 105,
+   "fa": "guarda"
+  },
+  {
+   "tipo": "truppe",
+   "t": 125,
+   "fa": "guarda"
+  }
+ ],
+ "passi": [
+  {
+   "fase": "chiuso",
+   "durata": 10,
+   "pilota": "fermo",
+   "foto": [
+    "coda_alta"
+   ]
+  },
+  {
+   "fase": "apre",
+   "durata": 18,
+   "pilota": "fermo",
+   "comandi": [
+    "PORTELLONE"
+   ]
+  },
+  {
+   "fase": "imbarco",
+   "durata": 22,
+   "pilota": "fermo",
+   "foto": [
+    "vano",
+    "dietro"
+   ]
+  },
+  {
+   "fase": "a_bordo",
+   "durata": 28,
+   "pilota": "fermo",
+   "foto": [
+    "vano",
+    "dietro"
+   ]
+  },
+  {
+   "fase": "sbarco",
+   "durata": 50,
+   "pilota": "fermo",
+   "foto": [
+    "vano",
+    "dietro",
+    "coda_alta"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "|TRUPPE|getDescentCapacity|risponde|6",
+   "fonte": "InternalCargo.unit_point di OV-10D.lua [NATOPS OV-10A 1-4]"
+  },
+  {
+   "evento": "|TRUPPE|checkOpenRamp|risponde|true",
+   "fonte": "DCS legge CargoBayGates dall'argomento 86"
+  },
+  {
+   "evento": "|TRUPPE|a bordo 5",
+   "fonte": "cinque soldati saliti"
+  },
+  {
+   "registro": "MASSA di colpo",
+   "fonte": "DCS mette il peso delle truppe nella massa che da' alla DLL",
+   "dopo_s": 20
+  },
+  {
+   "evento": "|TRUPPE|dopo lo sbarco a bordo 0",
+   "fonte": "cinque soldati scesi"
+  }
+ ]
+}

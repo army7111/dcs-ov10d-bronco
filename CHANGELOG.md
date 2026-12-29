@@ -1,0 +1,32 @@
+# Novità / Changes
+
+Riassunto; dalla 0.3.0 il testo completo è nella pagina di ogni [release](https://github.com/army7111/dcs-ov10d-bronco/releases). / Summary; from 0.3.0 on, the full text is on each release page.
+
+## 0.3.0 — 29/12/2026
+
+- **Cartella e nome interno dell'aereo passano da `OV-10A-Open` a `OV-10D-Open`.** L'updater toglie la cartella vecchia e riporta i tasti. Nelle missioni salvate col nome vecchio l'aereo va rimesso. / *Folder and internal name change from `OV-10A-Open` to `OV-10D-Open`. The updater removes the old folder and carries the bindings over. In missions saved with the old name the aircraft must be placed again.*
+- `OV-10D_Updater.exe`, un programma con la sua finestra che installa la mod e la tiene aggiornata. Prende il posto di `AGGIORNA.cmd`. / *`OV-10D_Updater.exe`, a small program that installs the mod and keeps it up to date. It replaces `AGGIORNA.cmd`.*
+- Modello esterno rifatto nei dettagli su foto e NATOPS. Modello di volo rivisto sui manuali: limiti di flap e velocità, vite, G negativi, motore singolo, comandi e frenata. Eiezione funzionante. Vampa dei cannoni.
+- Visori notturni. Cannone da 20 mm GPU-2/A. Razzi `RIPPLE` o `SINGLE` dal Mission Editor. ADF sulla radio UHF. Nel manuale e nella kneeboard i mil del mirino per ogni arma e i metodi di attacco.
+- Corretti: eliche che sfarfallavano da ferme, TACAN di navi e mezzi, menu radio in volo, comandi a molla che da tasto non facevano niente, tono dei Sidewinder, `GAIN` e `LEVEL` del FLIR, porte dopo un atterraggio di pancia.
+- SUU-11 tolta dalla stazione centrale, dove sparava sulla cupola del FLIR.
+
+*Exterior model reworked in detail from photographs and NATOPS. Flight model revised against the manuals: flap and speed limits, spins, negative G, single engine, controls and braking. Working ejection. Muzzle flashes. Night vision goggles, GPU-2/A 20 mm gun pod, rocket `RIPPLE`/`SINGLE` from the Mission Editor, UHF ADF. Gunsight mil settings for every weapon and the attack methods, in the manual and the kneeboard. Fixes to stopped propellers, ship and vehicle TACAN, the radio menu in flight, spring-loaded controls bound to a key, Sidewinder tone, FLIR `GAIN` and `LEVEL`, doors after a belly landing. SUU-11 removed from the centreline station.*
+
+## 0.2.0 — 28/12/2026
+
+- Sette missioni nei menu di DCS. `AGGIORNA.cmd`, che installa e aggiorna la mod. Tasti per parlare in rete (voce di DCS e SRS). Tabella `BLUE LINE` nella kneeboard.
+- Uno schianto forte distrugge l'aereo; fuoco del motore rifatto.
+- Corretti: voci doppie dei comandi, luci esterne e interne, verso del mouse, vetro del mirino, tono dei Sidewinder, `SEAT ADJ`, scritte con le texture su medio o basso.
+
+*Seven missions in the DCS menus, the `AGGIORNA.cmd` updater, push-to-talk commands, `BLUE LINE` table. Hard impacts destroy the aircraft, engine fire redone. Fixes to duplicate bindings, exterior and interior lights, mouse direction, gunsight glass, Sidewinder tone, `SEAT ADJ`, cockpit text on medium and low textures.*
+
+## 0.1.1 — 28/12/2026 (mai distribuita come release / never released)
+
+- Tolte le voci doppie dai comandi. / *Duplicate control entries removed.*
+
+## 0.1.0 — 28/12/2026
+
+- Prima versione per chi prova: abitacolo per pilota e osservatore, modello di volo e danni, armi storiche, FLIR, radio, vano di carico, manuale e kneeboard.
+
+*First test version: pilot and observer cockpit, flight model and damage, historical weapons, FLIR, radios, cargo bay, manual and kneeboard.*

@@ -1,0 +1,12 @@
+{
+ "nome": "z_primo",
+ "descr": "La missione OV10_PRIMO_VOLO del pacchetto si carica: in pista a Kutaisi a motori accesi",
+ "facoltativo": true,
+ "completa": "pista",
+ "partenza": "terra",
+ "limite_s": 60,
+ "passi": [
+  {"fase": "fermo", "durata": 14, "pilota": "fermo", "comandi": [], "foto": ["cabina", "tre_quarti_sx", "davanti"]},
+  {"fase": "kneeboard", "durata": 6, "pilota": "fermo", "comandi": ["KNEEBOARD"], "foto": ["cabina"]}
+ ]
+}

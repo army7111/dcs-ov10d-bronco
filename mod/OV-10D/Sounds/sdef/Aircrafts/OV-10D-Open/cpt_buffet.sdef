@@ -1,0 +1,5 @@
+wave = "Effects/Aircrafts/OV-10D-Open/cpt_buffet"
+inner_radius = 10
+outer_radius = 100
+release = 0.3
+gain = 0.4

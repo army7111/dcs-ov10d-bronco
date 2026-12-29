@@ -1,0 +1,26 @@
+*.blend1
+__pycache__/
+*.pyc
+mod/OV-10D/Shapes/*.png
+fm/obj/
+avionics/obj/
+reference/manuals/
+*.fbm/
+# originali ad alta risoluzione dei pezzi importati (centinaia di MB): servono solo a blender/scripts/prep_*.py, i .blend pronti bastano a tutto il resto
+blender/import/pilota/
+blender/import/esterno_prova/
+blender/import/sedile/low/
+blender/import/*/alta/
+blender/pannelli_disegno.json
+blender/spie_disegno.json
+# rendering di lavoro: restano sul disco di chi li fa. In git solo quelli usati dai documenti e dagli script
+blender/renders/*
+!blender/renders/ui/
+!blender/renders/amici/
+!blender/renders/27_dicembre/
+!blender/renders/danni_motore_1.png
+blender/import/*/vista_*.png
+blender/import/*/prova_*.png
+blender/import/*/due_leve.png
+
+tools/updater/*.exe

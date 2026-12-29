@@ -1,0 +1,5 @@
+wave = "Effects/Aircrafts/OV-10D-Open/load"
+inner_radius = 25
+outer_radius = 3000
+gain = 1.0
+position = {1.2, 0, -2.2}

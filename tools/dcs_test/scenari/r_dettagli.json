@@ -1,0 +1,49 @@
+{
+ "nome": "r_dettagli",
+ "descr": "Foto ravvicinate della cabina: la vista la decide Views.lua",
+ "facoltativo": true,
+ "partenza": "aria",
+ "quota_ft": 3000,
+ "kt": 150,
+ "carburante_kg": 600,
+ "limite_s": 60,
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 150
+  },
+  {
+   "fase": "accende",
+   "durata": 7,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [],
+   "quota": "nuova",
+   "comandi": [
+    "FLIR_MANTRK",
+    "SPECCHI"
+   ]
+  },
+  {
+   "fase": "foto",
+   "durata": 9,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "fase": "foto",
+   "campo": "rollio",
+   "stat": "max_assoluto",
+   "max": 5,
+   "fonte": "STIMA: vola dritto mentre si guarda"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "nome": "x_eiezione",
+ "descr": "bisezione eiezione",
+ "facoltativo": true,
+ "puo_cadere": true,
+ "partenza": "terra",
+ "carburante_kg": 600,
+ "limite_s": 70,
+ "perso_s": 30,
+ "perso_attesa_s": 0,
+ "foto_perso": [],
+ "missione": [
+  {
+   "tipo": "argomenti",
+   "t": 8,
+   "unita": "OV10TEST",
+   "lista": [
+    50,
+    472,
+    440,
+    441,
+    38,
+    426
+   ],
+   "volte": 250,
+   "ogni": 0.1
+  }
+ ],
+ "passi": [
+  {
+   "fase": "assesta",
+   "durata": 5,
+   "pilota": "fermo"
+  },
+  {
+   "fase": "vista",
+   "durata": 4,
+   "pilota": "fermo",
+   "comandi": [
+    "TASTO_F2"
+   ]
+  },
+  {
+   "fase": "eiezione",
+   "durata": 22,
+   "pilota": "fermo",
+   "comandi": [
+    "EIEZIONE_MANO"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "S_EVENT_EJECTION",
+   "fonte": "tasti"
+  }
+ ]
+}

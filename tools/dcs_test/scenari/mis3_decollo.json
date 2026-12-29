@@ -1,0 +1,20 @@
+{
+ "nome": "mis3_decollo",
+ "descr": "Missione della mod, si carica e parte: OV-10D - Caucasus - Takeoff.miz",
+ "facoltativo": true,
+ "miz": "mod/OV-10D/Missions/QuickStart/OV-10D - Caucasus - Takeoff.miz",
+ "partenza": "terra",
+ "limite_s": 50,
+ "passi": [
+  {
+   "fase": "guarda",
+   "durata": 20,
+   "pilota": "fermo",
+   "foto": [
+    "cabina",
+    "tre_quarti_sx",
+    "davanti"
+   ]
+  }
+ ]
+}

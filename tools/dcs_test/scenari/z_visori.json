@@ -1,0 +1,91 @@
+{
+ "nome": "z_visori",
+ "descr": "Visori notturni: accesi e spenti dal posto davanti, poi dal posto dietro",
+ "facoltativo": true,
+ "partenza": "aria",
+ "carburante_kg": 600,
+ "limite_s": 110,
+ "quota_ft": 1500,
+ "kt": 150,
+ "ora_s": 81000,
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 150
+  },
+  {
+   "fase": "prima",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "accesi",
+   "durata": 7,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "VISORI"
+   ],
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "flir",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "FLIR_POS"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "dietro",
+   "durata": 7,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "POSTO_DIETRO"
+   ],
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "davanti",
+   "durata": 6,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "POSTO_DAVANTI"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "spenti",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "VISORI"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  }
+ ]
+}

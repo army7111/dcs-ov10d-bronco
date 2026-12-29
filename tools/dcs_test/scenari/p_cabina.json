@@ -1,0 +1,136 @@
+{
+ "nome": "p_cabina",
+ "descr": "Cabina: collimatore (acceso, abbassato, spento), schermo FLIR coi simboli, specchietti, spie",
+ "facoltativo": true,
+ "partenza": "aria",
+ "quota_ft": 5000,
+ "kt": 150,
+ "carburante_kg": 600,
+ "limite_s": 120,
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 150
+  },
+  {
+   "fase": "spento",
+   "durata": 12,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ],
+   "quota": "nuova"
+  },
+  {
+   "fase": "verso_flir_pos",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [],
+   "comandi": [
+    "FLIR_POS",
+    "SPECCHI"
+   ]
+  },
+  {
+   "fase": "flir_pos",
+   "durata": 6,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "verso_flir_mantrk",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [],
+   "comandi": [
+    "FLIR_MANTRK"
+   ]
+  },
+  {
+   "fase": "flir_mantrk",
+   "durata": 6,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "verso_flir_stretto",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [],
+   "comandi": [
+    "FLIR_STRETTO"
+   ]
+  },
+  {
+   "fase": "flir_stretto",
+   "durata": 6,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "verso_spie",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [],
+   "comandi": [
+    "SPIE_ON",
+    "SCALA_GRIGI",
+    "MIRINO_50MIL"
+   ]
+  },
+  {
+   "fase": "spie",
+   "durata": 6,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "verso_mirino_spento",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [],
+   "comandi": [
+    "MIRINO_SPENTO",
+    "SPIE_OFF"
+   ]
+  },
+  {
+   "fase": "mirino_spento",
+   "durata": 6,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "fase": "flir_stretto",
+   "campo": "rollio",
+   "stat": "max_assoluto",
+   "max": 5,
+   "fonte": "STIMA: vola dritto mentre si guarda"
+  }
+ ]
+}

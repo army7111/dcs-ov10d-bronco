@@ -1,0 +1,40 @@
+{
+  "nome": "j_rollio", "descr": "Pedale a fondo a 100, 200 e 300 kt; rollio a barra piena a 190, 200 e 300 kt",
+  "partenza": "aria", "quota_ft": 8000, "kt": 115, "carburante_kg": 500, "minimo_m": 700, "facoltativo": true,
+  "passi": [
+    {"fase": "prova_assi", "durata": 7, "pilota": "prova_assi", "kt": 115, "comandi": ["CARRELLO_SU"]},
+    {"fase": "a_100", "durata": 40, "pilota": "livella", "quota": "nuova", "kt": 101, "comandi": ["COND_NORMALE"], "finche": {"campo": "kt", "meno": 103, "almeno_s": 8}},
+    {"fase": "piede_100", "durata": 12, "pilota": "piede", "nome": "piede_100", "prepara_s": 2, "tieni_s": 3, "kt": 101, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "a_190", "durata": 80, "pilota": "livella", "quota": "nuova", "kt": 192, "manetta": 1, "finche": {"campo": "kt", "piu": 187, "almeno_s": 5}},
+    {"fase": "giro_190", "durata": 12, "pilota": "rollata", "nome": "giro_190", "gradi": 360, "prepara_s": 2, "kt": 190, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "rimette_1", "durata": 40, "pilota": "rimetti", "kt": 202, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "rollio_200", "durata": 12, "pilota": "rollata", "nome": "rollio_200", "gradi": 360, "verso": -1, "prepara_s": 2, "kt": 202, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "rimette_2", "durata": 40, "pilota": "rimetti", "kt": 203, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "piede_200", "durata": 12, "pilota": "piede", "nome": "piede_200", "prepara_s": 1, "tieni_s": 3, "kt": 202, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "affonda_1", "durata": 60, "pilota": "picchia", "angolo": 25, "manetta": 1, "finche": {"campo": "kt", "piu": 298}},
+    {"fase": "rollio_300", "durata": 8, "pilota": "rollata", "nome": "rollio_300", "gradi": 360, "manetta": 0.5, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "rimette_3", "durata": 40, "pilota": "rimetti", "g": 3, "kt": 280, "manetta": 1, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "affonda_2", "durata": 60, "pilota": "picchia", "angolo": 12, "manetta": 1, "finche": {"campo": "kt", "piu": 296}},
+    {"fase": "piede_300", "durata": 8, "pilota": "piede", "nome": "piede_300", "tieni_s": 3, "manetta": 0.6, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "fine", "durata": 25, "pilota": "rimetti", "nome": "fine", "g": 3, "kt": 180}
+  ],
+  "attese": [
+    {"evento": "ASSI|arrivano", "fonte": "senza assi le altre misure non valgono"},
+    {"misura": "giro_190_tempo_s", "min": 3.0, "max": 3.8, "fonte": "solo banco: giro intero in 3.4 s a 190 kt, quota zero"},
+    {"misura": "giro_190_rateo_slm", "min": 115, "max": 141, "fonte": "ND 4-3: 128 gradi/s, tolleranza 10%; riportato a quota zero con KIAS/TAS. comandi.cpp: 121"},
+    {"misura": "rollio_200_rateo_slm", "min": 115, "max": 141, "fonte": "ND 4-3: 128 gradi/s, tolleranza 10%; riportato a quota zero con KIAS/TAS. comandi.cpp: 123"},
+    {"misura": "rollio_300_rateo_slm", "min": 115, "max": 141, "fonte": "ND 4-3: 128 gradi/s, tolleranza 10%; riportato a quota zero con KIAS/TAS. comandi.cpp: 126"},
+    {"misura": "rollio_200_lato_g", "max": 0.5, "fonte": "solo banco: 0.32 g; soglia STIMA"},
+    {"misura": "rollio_300_lato_g", "max": 0.6, "fonte": "solo banco: 0.42 g; soglia STIMA"},
+    {"misura": "piede_100_derapata", "min": 17, "max": 29, "fonte": "solo banco, comandi.cpp cap. 7: 26 gradi a 10000 lb; tolleranza STIMA"},
+    {"misura": "piede_100_lato_g", "min": 0.2, "max": 0.5, "fonte": "solo banco, comandi.cpp cap. 7: 0.36 g; tolleranza STIMA"},
+    {"misura": "piede_200_derapata", "min": 7, "max": 13, "fonte": "solo banco, comandi.cpp cap. 7: 11 gradi; tolleranza STIMA"},
+    {"misura": "piede_200_lato_g", "min": 0.35, "max": 0.9, "fonte": "solo banco, comandi.cpp cap. 7: 0.71 g; tolleranza STIMA"},
+    {"misura": "piede_300_derapata", "min": 3, "max": 7, "fonte": "solo banco, comandi.cpp cap. 7: 5 gradi; tolleranza STIMA"},
+    {"misura": "piede_300_lato_g", "min": 0.35, "max": 0.95, "fonte": "solo banco, comandi.cpp cap. 7: 0.73 g (0.72 a 350 kt); tolleranza STIMA"},
+    {"misura": "piede_100_scatto_g", "max": 0.35, "fonte": "nessuno scatto: g laterali cambiati in 0.1 s, soglia STIMA"},
+    {"misura": "piede_200_scatto_g", "max": 0.35, "fonte": "come sopra"},
+    {"misura": "piede_300_scatto_g", "max": 0.35, "fonte": "come sopra"},
+    {"fase": "piede_100", "campo": "rollio", "stat": "max_assoluto", "max": 40, "fonte": "ali tenute con la barra; soglia STIMA"}
+  ]
+}

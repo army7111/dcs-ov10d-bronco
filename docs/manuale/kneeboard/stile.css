@@ -1,0 +1,57 @@
+/* Kneeboard: sei pagine da 1024 x 1536. Colori e caratteri di ../REGOLE.md. Nessun testo sotto 26 px: lo controlla tools/make_kneeboard.py. */
+@page{size:1024px 1536px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Segoe UI",sans-serif;color:#24282A;width:1024px} #esito{display:none}
+.page{position:relative;width:1024px;height:1536px;background:#ECEAE0;overflow:hidden;break-after:page}
+header{height:88px;background:#34463A;display:flex;align-items:center;justify-content:space-between;padding:0 24px 2px 28px}
+h1{font:700 52px/1 "Bahnschrift";color:#fff;letter-spacing:1px;white-space:nowrap}
+header b{font:700 46px/64px "Bahnschrift";color:#fff;background:#D9772B;border-radius:10px;min-width:70px;text-align:center}
+.corpo{position:absolute;left:24px;right:24px;top:104px;bottom:20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;font-size:32px;line-height:1.2}
+.rossa{border:12px solid #B3261E} .rossa header{background:#B3261E;height:78px;padding:0 14px 10px 16px} .rossa header b{background:#fff;color:#B3261E}
+.rossa header:after{content:"";position:absolute;left:0;top:78px;width:100%;height:14px;background:repeating-linear-gradient(115deg,#24282A 0 22px,#F2C230 22px 44px)}
+.rossa .corpo{left:14px;right:14px;top:106px;bottom:12px}
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+h2{font:700 34px/1.1 "Bahnschrift";color:#fff;background:#5C7263;border-radius:7px;padding:7px 14px 8px;display:flex;justify-content:space-between;align-items:center;gap:12px;white-space:nowrap}
+h2 small{font:600 28px/1 "Bahnschrift";color:#ECEAE0}
+h2.r{background:#B3261E} h2.r small{color:#fff}
+/* passo: che cosa, poi la posizione */
+.p{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:3px 10px 3px 6px;border-bottom:2px solid #D0CDBE;white-space:nowrap}
+.p>span{display:flex;align-items:center;gap:11px}
+.p>b,.v{font:700 35px/1.1 "Bahnschrift";color:#24282A;text-align:right}
+.p i,i.n{flex:none;font:700 28px/40px "Bahnschrift";width:40px;height:40px;border-radius:50%;background:#D9772B;color:#fff;text-align:center;display:inline-block}
+.p i.g{width:98px;border-radius:9px;font-size:33px}
+.rossa .p i{background:#B3261E}
+.p:last-child{border-bottom:0}
+code{font:700 .94em "Consolas";color:#1B2A20;letter-spacing:-.8px;white-space:nowrap} h2 code{color:inherit}
+kbd{display:inline-block;font:700 28px/36px "Bahnschrift";background:#fff;border:2px solid #7F8681;border-bottom-width:5px;border-radius:8px;padding:0 10px;white-space:nowrap;color:#24282A}
+kbd.big{font-size:44px;line-height:58px;padding:0 20px;border-bottom-width:7px}
+em{font-style:normal;color:#C2601A;font-weight:700} .rosso{color:#B3261E}
+/* tabelle di numeri */
+table{border-collapse:separate;border-spacing:0;width:100%}
+th{font:600 27px/1.1 "Bahnschrift";color:#4B5A50;border-bottom:3px solid #5C7263;padding:7px 6px;vertical-align:bottom;text-align:center}
+td{font:600 35px/1.1 "Bahnschrift";text-align:center;padding:6px 6px;border-bottom:2px solid #D0CDBE;white-space:nowrap}
+tr:nth-child(odd) td{background:#F6F5EF} td:first-child,th:first-child{text-align:left;padding-left:12px} tr:last-child td{border-bottom:0}
+td.o{color:#C2601A;font-weight:700}
+/* blue line: velocita' di miglior salita con un motore, NATOPS OV-10D 11-20 e 11-21 */
+h2.blu{background:#1F5FA8;justify-content:center} td.blu{color:#1F5FA8;font-weight:700} td.blu:first-child,.blu th:first-child{text-align:center;padding-left:6px}
+td code{font-size:31px}
+/* caselle col numero grande */
+.cas{display:grid;gap:10px} .cas>div{background:#F6F5EF;border:2px solid #A9B7AC;border-radius:10px;text-align:center;padding:7px 4px 8px;font:600 27px/1.12 "Bahnschrift";white-space:nowrap}
+.cas>div>b{display:block;font:700 48px/1.05 "Bahnschrift";color:#24282A}
+.cas.r>div{border-color:#B3261E;background:#FBEFEC} .cas.r>div>b{color:#B3261E}
+.barra{display:flex;align-items:center;gap:18px;background:#34463A;color:#fff;border-radius:10px;padding:12px 18px;font:700 36px/1.1 "Bahnschrift";white-space:nowrap}
+.barra code{color:#fff} .barra>.dx{margin-left:auto}
+svg{display:block;width:100%} svg text{font-family:Bahnschrift;font-weight:600}
+.vuoto{height:112px}
+/* pagina 4: la matrice delle armi; pagina 5: le radio */
+.armi td{font-size:29px;padding:8px 4px} .armi td:first-child{font-size:33px;font-weight:700} .armi code{font-size:28px}
+.armi td.f,.armi td.d,.armi td.g,.armi td.b{font-weight:700} .armi td.f{color:#C2601A} .armi td.d{color:#2F6B8F} .armi td.g{color:#B3261E}
+.radio td{font-size:31px}
+.cas code,th code,h2 small code{font-size:1em}
+/* pagine con piu' aria: testo piu' grande */
+#p1 .p{min-height:58px} #p1 .p,#p6 .p{font-size:35px} #p1 .p>b,#p6 .p>b{font-size:37px} #p6 .p{min-height:56px}
+#p4 .armi td{font-size:30px;padding:5px 3px} #p4 .armi td:first-child{font-size:34px} #p4 .armi code{font-size:29px} #p4 .p{min-height:46px;font-size:31px}
+.mil td{font-size:28px;padding:4px 3px} .mil td.o{font-size:31px} .mil td:nth-child(1),.mil td:nth-child(7){text-align:left;font-weight:700} .mil td:nth-child(6),.mil th:nth-child(6){width:14px}
+.p>b.rosso,.p>span>b.rosso{color:#B3261E}
+.torri td{font-size:33px;padding:6px 4px} .torri td:first-child{padding-left:8px}

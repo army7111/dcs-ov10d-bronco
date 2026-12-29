@@ -1,0 +1,178 @@
+{
+ "nome": "arm_zuni",
+ "descr": "Zuni: due Mk 24 esplosivi e due Mk 34 al fosforo, uno alla volta in tuffo leggero: volo, danno, aspetto",
+ "facoltativo": true,
+ "partenza": "aria",
+ "carburante_kg": 600,
+ "quota_ft": 3500,
+ "kt": 150,
+ "limite_s": 292,
+ "proprieta": {
+  "RocketsSingle": true
+ },
+ "carichi": {
+  "1": "{F3EFE0AB-E91A-42D8-9CA2-B63C91ED570A}",
+  "5": "{OV10_LAU10_WP}"
+ },
+ "poligono": {
+  "raggi": [3, 6, 10, 15, 20, 30, 40, 60],
+  "anticipo_s": 2.5,
+  "senza": [2, 3],
+  "minimo": {
+   "camion": 4,
+   "blindato": 4,
+   "edificio": 10
+  },
+  "mire": [
+   {
+    "avanti_m": 5800
+   },
+   {
+    "avanti_m": 6050
+   },
+   {
+    "avanti_m": 14800
+   },
+   {
+    "avanti_m": 15050
+   }
+  ]
+ },
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 160
+  },
+  {
+   "fase": "arma",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 160,
+   "comandi": [
+    "MASTER_ARM",
+    "STA_1_FUOCO"
+   ]
+  },
+  {
+   "fase": "scende_1",
+   "durata": 70,
+   "pilota": "tuffo",
+   "mira": 1,
+   "angolo": 15,
+   "kt": 180,
+   "finche": {
+    "campo": "mira_m",
+    "meno": 2000
+   }
+  },
+  {
+   "fase": "he_1",
+   "durata": 3,
+   "pilota": "tuffo",
+   "mira": 1,
+   "kt": 180,
+   "comandi": [
+    "SGANCIO",
+    "SGANCIO_VIA"
+   ]
+  },
+  {
+   "fase": "mira_2",
+   "durata": 2,
+   "pilota": "tuffo",
+   "mira": 2,
+   "kt": 180
+  },
+  {
+   "fase": "he_2",
+   "durata": 2,
+   "pilota": "tuffo",
+   "mira": 2,
+   "kt": 180,
+   "comandi": [
+    "SGANCIO",
+    "SGANCIO_VIA"
+   ],
+   "foto_scoppio": {
+    "vista": "scoppio_100",
+    "a_s": [0.1, 0.5, 1, 3, 8]
+   }
+  },
+  {
+   "fase": "sale",
+   "durata": 80,
+   "pilota": "sali",
+   "quota_ft": 2800,
+   "kt": 130,
+   "comandi": [
+    "STA_1_SICURA",
+    "STA_5_FUOCO"
+   ],
+   "finche": {
+    "campo": "alt",
+    "piu": 840
+   }
+  },
+  {
+   "fase": "scende_2",
+   "durata": 90,
+   "pilota": "tuffo",
+   "mira": 3,
+   "angolo": 13,
+   "kt": 180,
+   "finche": {
+    "campo": "mira_m",
+    "meno": 2000
+   }
+  },
+  {
+   "fase": "wp_1",
+   "durata": 3,
+   "pilota": "tuffo",
+   "mira": 3,
+   "kt": 180,
+   "comandi": [
+    "SGANCIO",
+    "SGANCIO_VIA"
+   ],
+   "foto_scoppio": {
+    "vista": "scoppio_100",
+    "a_s": [0.1, 0.5, 1, 3, 8, 20]
+   }
+  },
+  {
+   "fase": "mira_4",
+   "durata": 2,
+   "pilota": "tuffo",
+   "mira": 4,
+   "kt": 180
+  },
+  {
+   "fase": "wp_2",
+   "durata": 2,
+   "pilota": "tuffo",
+   "mira": 4,
+   "kt": 180,
+   "comandi": [
+    "SGANCIO",
+    "SGANCIO_VIA"
+   ]
+  },
+  {
+   "fase": "via",
+   "durata": 24,
+   "pilota": "sali",
+   "quota_ft": 2800,
+   "kt": 130
+  }
+ ],
+ "attese": [
+  {
+   "evento": "S_EVENT_SHOT",
+   "fonte": "Scripting: evento di missione",
+   "volte": 4
+  }
+ ]
+}

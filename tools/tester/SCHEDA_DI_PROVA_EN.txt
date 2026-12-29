@@ -1,0 +1,77 @@
+OV-10D BRONCO - TEST SHEET                 package: @VERSIONE@
+================================================================
+
+Mark [x] if it is fine, [!] if something is wrong, leave [ ] if you did not try
+it. Write why in the line below. You do not have to do it all: the first two
+blocks are the most useful.
+
+DCS version (main menu, bottom right):
+Graphics card:
+VR headset, yes or no:
+Joystick and throttle:
+Other mods installed:
+
+
+1. IT INSTALLS AND SHOWS UP                                     5 minutes
+   [ ] DCS starts without error messages
+   [ ] OV10_PRIMO_VOLO loads and you sit in the right place
+   [ ] Instrument panel readable, nothing pink, black or transparent
+   [ ] External view (F2): whole aircraft, wheels on the ground, props turning
+   [ ] Kneeboard: 6 readable pages
+   Frames per second in the cockpit:           outside:
+   Notes:
+
+
+2. FIRST FLIGHT                     mission OV10_PRIMO_VOLO    15 minutes
+   [ ] Stick, pedals and throttles respond the right way
+   [ ] Taxi, brakes and steering are easy to control
+   [ ] Take-off
+   [ ] Gear and flaps: they move and the indicators agree
+   [ ] Trimmed, it flies level hands off
+   [ ] Turns: nothing abrupt or odd
+   [ ] Stall, above 5000 feet: do you feel a warning first? does it recover?
+   [ ] Landing and propeller reverse
+   What surprised you in the way it flies:
+   Notes:
+
+
+3. COLD START                   mission OV10_PROVA_COMPLETA    10 minutes
+   [ ] Automatic start (RShift + Home) all the way to the end
+   [ ] The warning lights go out, the engine instruments make sense
+   [ ] Condition levers with LAlt + P, and with an axis if you have one
+   [ ] UHF radio 263.00: the tower answers
+   Notes:
+
+
+4. WEAPONS AND FLIR                                            20 minutes
+   You can only fire with MASTER ARM on and the gear up.
+   [ ] Machine guns
+   [ ] Rockets
+   [ ] Bombs
+   [ ] Gunsight: it lights up and can be adjusted
+   [ ] FLIR: you can see the picture
+   [ ] FLIR: it moves with keys or a mini-stick, and stays put when you let go
+   [ ] FLIR: it locks on to a truck
+   Notes:
+
+
+5. DAMAGE                                       radio menu, F10   5 minutes
+   [ ] Light damage on the left (Danno leggero a sinistra): is it believable?
+   [ ] Heavy damage on the right (Danno forte a destra)
+   Notes:
+
+
+6. IF YOU STILL FEEL LIKE IT
+   [ ] Cargo door, when stopped (RAlt + C): look inside with F2
+   [ ] Night flight: lights and instruments
+   [ ] Observer's seat (key 2)
+   [ ] Multiplayer with another mod user: do you see each other well?
+   Notes:
+
+
+THE THREE THINGS TO FIX FIRST, IN YOUR OPINION
+   1.
+   2.
+   3.
+
+DID DCS CLOSE BY ITSELF? What were you doing at that moment:

@@ -1,0 +1,74 @@
+{
+ "nome": "q_turbolenza",
+ "descr": "Turbolenza al suolo di 6 m/s nell'editor: volo livellato basso a 150 kt. Nel registro della DLL le righe VENTO dicono se DCS da' il vento punto per punto",
+ "partenza": "aria",
+ "quota_ft": 1500,
+ "kt": 150,
+ "carburante_kg": 600,
+ "limite_s": 260,
+ "turbolenza": 60,
+ "vento": [
+  5,
+  90
+ ],
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 150
+  },
+  {
+   "fase": "assesta",
+   "durata": 20,
+   "pilota": "livella",
+   "quota": "nuova",
+   "kt": 150,
+   "comandi": [
+    "COND_NORMALE"
+   ]
+  },
+  {
+   "fase": "scosse",
+   "durata": 60,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "riprende",
+   "durata": 10,
+   "pilota": "livella",
+   "kt": 150
+  }
+ ],
+ "attese": [
+  {
+   "evento": "ASSI|arrivano",
+   "fonte": "senza assi le altre misure non valgono"
+  },
+  {
+   "fase": "scosse",
+   "campo": "rollio",
+   "stat": "max_assoluto",
+   "max": 30,
+   "fonte": "STIMA: si corregge senza sforzo"
+  },
+  {
+   "fase": "scosse",
+   "campo": "alt_m",
+   "stat": "escursione",
+   "max": 120,
+   "fonte": "STIMA"
+  },
+  {
+   "fase": "scosse",
+   "campo": "ny",
+   "stat": "escursione",
+   "min": 0.1,
+   "fonte": "la turbolenza arriva: in aria calma (b_volo) l'escursione e' 0.004, qui 0.32 il 28/12"
+  }
+ ]
+}

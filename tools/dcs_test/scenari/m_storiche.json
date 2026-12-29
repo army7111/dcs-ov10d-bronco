@@ -1,0 +1,251 @@
+{
+ "nome": "m_storiche",
+ "descr": "Armi costruite da noi: Zuni al fosforo, gondole SUU-11, CBU-55, AIM-9L e M; poi emergenza",
+ "facoltativo": true,
+ "partenza": "aria",
+ "quota_ft": 5000,
+ "kt": 170,
+ "carburante_kg": 600,
+ "limite_s": 190,
+ "carichi": {
+  "1": "{OV10_LAU10_WP}",
+  "2": "{OV10_SUU11}",
+  "3": "{OV10_CBU55}",
+  "4": "{OV10_SUU11}",
+  "5": "{OV10_LAU10_WP}",
+  "6": "{OV10_AIM9L}",
+  "7": "{AIM-9M-ON-ADAPTER}"
+ },
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 170
+  },
+  {
+   "fase": "carico",
+   "durata": 16,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [],
+   "foto": [
+    "sotto",
+    "fronte_lontano",
+    "tre_quarti_sx",
+    "lato_lontano"
+   ]
+  },
+  {
+   "fase": "arma",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "MASTER_ARM",
+    "BOMB_ARM",
+    "STA_1_FUOCO",
+    "STA_5_FUOCO"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "zuni",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO"
+   ],
+   "foto": [
+    "dietro"
+   ]
+  },
+  {
+   "fase": "zuni_via",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO_VIA",
+    "STA_1_SICURA",
+    "STA_5_SICURA",
+    "STA_2_FUOCO",
+    "STA_4_FUOCO"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "gondole",
+   "durata": 6,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO"
+   ],
+   "foto": [
+    "tre_quarti_sx",
+    "davanti"
+   ]
+  },
+  {
+   "fase": "gondole_via",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO_VIA",
+    "STA_2_SICURA",
+    "STA_4_SICURA",
+    "STA_3_SGANCIO"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "cbu",
+   "durata": 7,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO"
+   ],
+   "foto": [
+    "sotto",
+    "dietro"
+   ]
+  },
+  {
+   "fase": "cbu_via",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO_VIA",
+    "STA_3_SICURA",
+    "STA_LW_FUOCO",
+    "STA_RW_FUOCO"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "missile_1",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO"
+   ],
+   "foto": [
+    "sinistra"
+   ]
+  },
+  {
+   "fase": "missile_1_via",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO_VIA"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "missile_2",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO"
+   ],
+   "foto": [
+    "destra"
+   ]
+  },
+  {
+   "fase": "missile_2_via",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO_VIA"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "emergenza",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "EMERGENZA"
+   ],
+   "foto": [
+    "sotto"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "S_EVENT_SHOT",
+   "fonte": "Scripting: evento di missione"
+  },
+  {
+   "evento": "S_EVENT_SHOOTING_START",
+   "fonte": "Scripting: evento di missione"
+  },
+  {
+   "carico": "st1",
+   "fase": "zuni",
+   "max": 0,
+   "fonte": "raffica completa a pulsante tenuto [TACMAN 4-16]"
+  },
+  {
+   "carico": "st5",
+   "fase": "zuni",
+   "max": 0,
+   "fonte": "raffica completa a pulsante tenuto [TACMAN 4-16]"
+  },
+  {
+   "carico": "st2",
+   "fase": "gondole_via",
+   "min": 1000,
+   "fonte": "al rilascio del pulsante la gondola tace [NATOPS 8-3]"
+  },
+  {
+   "carico": "st2",
+   "fase": "carico",
+   "min": 1400,
+   "fonte": "1500 colpi per gondola"
+  },
+  {
+   "carico": "st2",
+   "fase": "gondole",
+   "max": 1200,
+   "fonte": "a 3000-6000 colpi al minuto, 6 s ne tolgono almeno 300"
+  },
+  {
+   "carico": "st3",
+   "fase": "cbu",
+   "max": 0,
+   "fonte": "bomba sganciata"
+  },
+  {
+   "carico": "st6",
+   "fase": "missile_1",
+   "max": 0,
+   "fonte": "un missile a pressione, prima il sinistro"
+  },
+  {
+   "carico": "st7",
+   "fase": "missile_1",
+   "min": 1,
+   "fonte": "un missile a pressione, prima il sinistro"
+  },
+  {
+   "carico": "st7",
+   "fase": "missile_2",
+   "max": 0,
+   "fonte": "secondo missile"
+  }
+ ]
+}

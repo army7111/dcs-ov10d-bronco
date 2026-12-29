@@ -1,0 +1,47 @@
+# Ricompila OV-10D_Updater.exe dal sorgente di questa repo e controlla che sia uguale, byte per byte, a quello della release.
+# Rebuilds OV-10D_Updater.exe from this repository's source and checks that it is byte-for-byte the one in the release.
+name: Updater
+on:
+  push:
+    branches: [main]
+    paths: ["tools/updater/**", ".github/workflows/updater.yml"]
+  pull_request:
+    paths: ["tools/updater/**", ".github/workflows/updater.yml"]
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compila:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/updater
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: tools/updater/go.mod
+          cache: false
+      - name: Compila / Build
+        shell: pwsh
+        run: |
+          ./tools/updater/compila.ps1 -Out "$env:RUNNER_TEMP/OV-10D_Updater.exe"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "SHA-256: ``$((Get-FileHash "$env:RUNNER_TEMP/OV-10D_Updater.exe").Hash.ToLower())``" >> $env:GITHUB_STEP_SUMMARY
+      - name: Confronta con la release / Compare with the release
+        if: github.event_name == 'release'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release download $env:TAG -R $env:GITHUB_REPOSITORY -p OV-10D_Updater.exe -D "$env:RUNNER_TEMP/release"
+          if ($LASTEXITCODE) { exit 1 }
+          $qui = (Get-FileHash "$env:RUNNER_TEMP/OV-10D_Updater.exe").Hash
+          $la = (Get-FileHash "$env:RUNNER_TEMP/release/OV-10D_Updater.exe").Hash
+          if ($qui -ne $la) { "DIVERSO / DIFFERENT: $qui $la"; exit 1 }
+          "Uguale a quello della release $env:TAG. / Same as the one in release $env:TAG." | Tee-Object -Append $env:GITHUB_STEP_SUMMARY

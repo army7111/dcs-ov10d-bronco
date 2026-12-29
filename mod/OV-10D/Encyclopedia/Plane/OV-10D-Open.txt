@@ -1,0 +1,36 @@
+OV-10D Bronco (open)
+Plane/OV-10D-Open.png
+ov10d_open
+
+
+Name: OV-10D Bronco (NOS)
+Type: Night observation, forward air control, light attack
+Crew: 2
+Length: 44.08 ft (13.44 m), with pitot boom
+Wing span: 40 ft (12.19 m)
+Height: 15.1 ft (4.60 m)
+Operating weight, clean: 9,816 lb (4452 kg)
+Max takeoff weight: 14,444 lb (6552 kg)
+Normal landing weight: 13,000 lb (5897 kg)
+Internal fuel, usable: 1,622 lb (736 kg) JP-5
+Engines: two Garrett AiResearch T76-G-420/421, 1040 shp each
+Propellers: three blades, 8.5 ft, reversible, counter-rotating
+Limit airspeed: 350 KIAS
+Load factor: -1.0 / +4.5 g
+Sensor: AN/AAS-37 FLIR with laser rangefinder-designator and video tracker
+
+Armament:
+- 4x M60C 7.62 mm machine guns in the sponsons, 2000 rounds
+- 4 sponson stations, 1 centerline station, 2 wing pylons
+- 2.75 in rockets (white phosphorus, high explosive, illumination) and 5 in Zuni rockets
+- SUU-11 7.62 mm minigun pods
+- GPU-2/A 20 mm gun pods (M197)
+- Mk-81 and Mk-82 bombs, CBU-55 fuel-air explosive
+- AIM-9L/M Sidewinder missiles
+- LUU-2 illumination flares
+- 100, 150 and 230 gal external tanks
+Only stores that Broncos are known to have carried in service
+
+The OV-10D is the night observation version of the Bronco: twin booms, a high wing in the propeller wash and a cargo bay behind the two crew seats. The longer nose carries a turret with an infrared camera and a laser; the observer in the rear seat points it and tracks targets, while the pilot sees the same picture on his own screen. Reversible propellers and large flaps allow short landings. In place of the older versions' lower-powered engines it has 1040 shp turboprops with exhausts that hide the infrared signature.
+
+This module is an open source project: model, textures, sounds and flight model are made from scratch. Figures from NATOPS NAVAIR 01-OV10D-1.

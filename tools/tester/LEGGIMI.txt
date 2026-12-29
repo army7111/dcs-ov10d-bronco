@@ -1,0 +1,191 @@
+OV-10D BRONCO PER DCS WORLD / OV-10D BRONCO FOR DCS WORLD
+=========================================================
+
+Italiano qui sotto. English version: scroll down to "ENGLISH".
+
+
+ITALIANO
+========
+
+Mod gratuita e open source, ancora in prova. È stata provata su pochissimi PC,
+quasi solo con voli automatici: qualcosa non funzionerà. Se ce lo scrivi, ci
+aiuti.
+
+Servono Windows con DCS World 2.9 e circa 3 GB liberi. Le missioni usano la
+mappa Caucaso, gratuita. Se hai un'altra mod dell'OV-10, prima toglila.
+
+
+INSTALLARE O AGGIORNARE
+-----------------------
+Il modo comodo:  OV-10D_Updater.exe , nella stessa pagina da cui viene questo
+zip. Lo scarichi una volta, lo apri e premi  Installa . Per aggiornare lo riapri.
+Porta con sé tasti, livree e missioni. Questo zip serve solo se preferisci fare
+a mano, o se Windows o l'antivirus bloccano il programma. In quel caso non
+disattivare l'antivirus, e dicci che cosa ha segnalato.
+https://github.com/army7111/dcs-ov10d-bronco/releases/latest
+
+A mano:
+1. Chiudi DCS.
+2. Apri  Saved Games\DCS\Mods\aircraft . Su alcuni PC la cartella  DCS  si
+   chiama  DCS.openbeta . Se  Mods  o  aircraft  non ci sono, creale.
+3. Se c'è già una cartella  OV-10D-Open  o  OV-10A-Open , cancellala.
+   Se dentro avevi messo livree tue, prima salvale.
+4. Copia lì la cartella  OV-10D-Open  dello zip. Aprendola devi vedere subito il
+   file  entry.lua .
+5. Copia i due file della cartella  Missioni  in  Saved Games\DCS\Missions .
+6. Solo se vieni dalla 0.2.0 o prima: per ritrovare i tasti, copia il contenuto
+   di  Saved Games\DCS\Config\Input\OV-10A-Open  dentro la cartella
+   OV-10D-Open  lì accanto. Se non c'è, creala.
+
+Per togliere la mod: chiudi DCS e cancella la cartella  OV-10D-Open .
+
+Novità di ogni versione:
+https://github.com/army7111/dcs-ov10d-bronco/releases
+
+
+IL PRIMO VOLO
+-------------
+L'aereo si chiama  OV-10D Bronco (open) .
+1. Nelle opzioni di DCS, alla voce dei comandi, controlla gli assi: barra,
+   pedali, manette.
+2. Apri la missione  OV10_PRIMO_VOLO : sei in pista a Kutaisi, motori accesi.
+3. Flap giù di uno scatto con  F , manette avanti, a 80 nodi tira piano.
+4. Sopra 110 nodi: carrello su con  G , flap su con  LShift + F .
+
+   Avviamento automatico       RShift + Home
+   Leve di condizione          LAlt + P     T.O./LAND o NORMAL FLIGHT
+   Inversione delle eliche     LAlt + R     da tenere, solo a terra
+   Freni                       W
+   Porte dell'abitacolo        LCtrl + C    solo a terra
+   Pilota / osservatore        1 / 2
+   Kneeboard                   RShift + K
+
+OV10_PROVA_COMPLETA  parte a freddo, con bersagli che non sparano a circa 5
+miglia. Nel menu radio, sotto F10, ci sono fumo, elicottero bersaglio e danni.
+Altre sette missioni sono nei menu Instant Action e Mission di DCS.
+
+Manuale di volo e checklist da stampare sono in  OV-10D-Open\Doc . I limiti noti
+sono nel capitolo 13 del manuale.
+
+
+SE QUALCOSA VA STORTO
+---------------------
+- L'aereo non compare:  entry.lua  deve stare direttamente in  OV-10D-Open , non
+  in una seconda cartella.
+- L'aereo c'è ma non puoi pilotarlo: manca un file nella cartella  bin . Se
+  l'antivirus ha dato un avviso, scrivici che cosa dice.
+- Vuoi escludere l'immagine del FLIR: apri  entry.lua  col Blocco note e metti
+  FLIR_DLL = false .
+- DCS si chiude da solo: prima di riaprirlo copia il file  dcs.log .
+
+
+SEGNALARE UN PROBLEMA
+---------------------
+https://github.com/army7111/dcs-ov10d-bronco/issues
+Una segnalazione per problema. Allega:
+1. Il file  Saved Games\DCS\Logs\dcs.log , copiato prima di riaprire DCS, che lo
+   riscrive. Può contenere il tuo nome utente di Windows: controllalo prima.
+2. Screenshot di quello che non va e, se hai Tacview, il file del volo.
+3. Se vuoi, la  SCHEDA_DI_PROVA.txt  compilata, anche solo in parte.
+
+
+LICENZA
+-------
+Codice GPL 3.0 o successiva; modelli, texture, suoni e manuali CC BY-SA 4.0;
+alcuni pezzi CC BY 4.0. Dettagli nella cartella  Licenza . Progetto
+indipendente, non affiliato a Eagle Dynamics. Solo per il gioco, mai per volare
+davvero.
+
+
+
+ENGLISH
+========
+
+A free, open source mod, still being tested. It has been tried on very few PCs,
+almost only with automated flights: something will not work. Telling us helps.
+
+You need Windows with DCS World 2.9 and about 3 GB of free space. The missions
+use the free Caucasus map. If you have another OV-10 mod, remove it first.
+
+
+INSTALL OR UPDATE
+-----------------
+The easy way:  OV-10D_Updater.exe , on the same page this zip comes from. Download
+it once, open it and press  Install . To update, open it again. It carries your
+bindings, liveries and missions along. This zip is only for installing by hand,
+or if Windows or your antivirus blocks the program. In that case do not disable
+the antivirus, and tell us what it reported.
+https://github.com/army7111/dcs-ov10d-bronco/releases/latest
+
+By hand:
+1. Close DCS.
+2. Open  Saved Games\DCS\Mods\aircraft . On some PCs the  DCS  folder is called
+   DCS.openbeta . If  Mods  or  aircraft  are missing, create them.
+3. If there is already an  OV-10D-Open  or  OV-10A-Open  folder, delete it.
+   If you had put your own liveries in it, save them first.
+4. Copy the  OV-10D-Open  folder from the zip there. Opening it must show the
+   file  entry.lua  straight away.
+5. Copy the two files in the  Missioni  folder to  Saved Games\DCS\Missions .
+6. Only if you come from 0.2.0 or earlier: to get your bindings back, copy the
+   contents of  Saved Games\DCS\Config\Input\OV-10A-Open  into the
+   OV-10D-Open  folder next to it. Create it if missing.
+
+To remove the mod: close DCS and delete the  OV-10D-Open  folder.
+
+What is new in each version:
+https://github.com/army7111/dcs-ov10d-bronco/releases
+
+
+FIRST FLIGHT
+------------
+The aircraft is called  OV-10D Bronco (open) .
+1. In the DCS options, under controls, check your axes: stick, pedals,
+   throttles.
+2. Open the mission  OV10_PRIMO_VOLO : you are on the runway at Kutaisi with the
+   engines running.
+3. Flaps down one notch with  F , throttles forward, pull gently at 80 knots.
+4. Above 110 knots: gear up with  G , flaps up with  LShift + F .
+
+   Automatic start             RShift + Home
+   Condition levers            LAlt + P     T.O./LAND or NORMAL FLIGHT
+   Propeller reverse           LAlt + R     hold, on the ground only
+   Brakes                      W
+   Cockpit doors               LCtrl + C    on the ground only
+   Pilot / observer            1 / 2
+   Kneeboard                   RShift + K
+
+OV10_PROVA_COMPLETA  is a cold start, with targets about 5 miles away that do
+not shoot. Its radio menu, under F10, is in Italian: Fumo = smoke, Elicottero =
+target helicopter, Danno = damage. Seven more missions are in the DCS Instant
+Action and Mission menus.
+
+The flight manual and the printable checklists are in  OV-10D-Open\Doc . The
+known limits are in chapter 13 of the manual.
+
+
+IF SOMETHING GOES WRONG
+-----------------------
+- The aircraft is not listed:  entry.lua  must be directly inside  OV-10D-Open ,
+  not in a second folder.
+- The aircraft is listed but you cannot fly it: a file is missing from the  bin
+  folder. If your antivirus showed a warning, tell us what it says.
+- To leave out the FLIR picture: open  entry.lua  with Notepad and set
+  FLIR_DLL = false .
+- DCS closes by itself: copy the file  dcs.log  before you start it again.
+
+
+REPORT A PROBLEM
+----------------
+https://github.com/army7111/dcs-ov10d-bronco/issues
+One report per problem. Please attach:
+1. The file  Saved Games\DCS\Logs\dcs.log , copied before you start DCS again,
+   which overwrites it. It may contain your Windows user name: check it first.
+2. Screenshots of what is wrong and, if you have Tacview, the flight file.
+3. If you like, the test sheet  SCHEDA_DI_PROVA_EN.txt , even partly filled in.
+
+
+LICENCE
+-------
+Code GPL 3.0 or later; models, textures, sounds and manuals CC BY-SA 4.0; some
+parts CC BY 4.0. Details in the  Licenza  folder. Independent project, not
+affiliated with Eagle Dynamics. For the game only, never for real flying.

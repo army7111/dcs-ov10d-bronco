@@ -1,0 +1,114 @@
+{
+ "nome": "z_carico",
+ "descr": "Limiti di g: 5 g (scricchiola), 7 g (ala storta), tutta la barra rollando (si stacca una sola ala esterna)",
+ "partenza": "aria",
+ "quota_ft": 16000,
+ "kt": 300,
+ "carburante_kg": 600,
+ "limite_s": 200,
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 5,
+   "pilota": "prova_assi",
+   "manetta": 1
+  },
+  {
+   "fase": "picchia_1",
+   "durata": 25,
+   "pilota": "recupero",
+   "assetto": -22,
+   "manetta": 1,
+   "finche": {
+    "campo": "kt",
+    "piu": 270
+   }
+  },
+  {
+   "fase": "cinque_g",
+   "durata": 3,
+   "pilota": "tira",
+   "g": 5,
+   "manetta": 1
+  },
+  {
+   "fase": "picchia_2",
+   "durata": 30,
+   "pilota": "recupero",
+   "assetto": -26,
+   "manetta": 1,
+   "finche": {
+    "campo": "kt",
+    "piu": 285
+   }
+  },
+  {
+   "fase": "sette_g",
+   "durata": 3,
+   "pilota": "tira",
+   "g": 7,
+   "manetta": 1
+  },
+  {
+   "fase": "dritto",
+   "durata": 14,
+   "pilota": "recupero",
+   "assetto": 0,
+   "manetta": 0.5,
+   "foto": [
+    "dietro",
+    "cabina",
+    "sopra"
+   ]
+  },
+  {
+   "fase": "picchia_3",
+   "durata": 30,
+   "pilota": "recupero",
+   "assetto": -28,
+   "manetta": 1,
+   "finche": {
+    "campo": "kt",
+    "piu": 295
+   }
+  },
+  {
+   "fase": "rolla_e_tira",
+   "durata": 3.5,
+   "pilota": "tira",
+   "g": 10,
+   "alettoni": 1.0,
+   "manetta": 1
+  },
+  {
+   "fase": "dopo",
+   "durata": 9,
+   "pilota": "recupero",
+   "assetto": 0,
+   "manetta": 0.5,
+   "foto": [
+    "dietro",
+    "sopra",
+    "tre_quarti_dx"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "fase": "cinque_g",
+   "campo": "ny",
+   "stat": "max",
+   "min": 4.5,
+   "max": 5.6,
+   "fonte": "pilota di prova"
+  },
+  {
+   "fase": "sette_g",
+   "campo": "ny",
+   "stat": "max",
+   "min": 6.3,
+   "max": 7.8,
+   "fonte": "pilota di prova"
+  }
+ ]
+}

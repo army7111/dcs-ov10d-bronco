@@ -1,0 +1,128 @@
+{
+ "nome": "z_menu_terra_facili",
+ "descr": "Il menu radio si vede? Tasto e microfono, comunicazioni facilitate, a terra",
+ "facoltativo": true,
+ "partenza": "terra",
+ "carburante_kg": 600,
+ "limite_s": 130,
+ "radio": true,
+ "facili": true,
+ "passi": [
+  {
+   "fase": "sintonia",
+   "durata": 7,
+   "pilota": "fermo",
+   "comandi": [
+    "UHF_MAN",
+    "UHF_MHZ25",
+    "UHF_MHZ3",
+    "UHF_KHZ00",
+    "UHF_TR"
+   ]
+  },
+  {
+   "fase": "tasto",
+   "durata": 6,
+   "pilota": "fermo",
+   "comandi": [
+    "MENU"
+   ],
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "via1",
+   "durata": 2,
+   "pilota": "fermo",
+   "comandi": [
+    "MENU_F12"
+   ]
+  },
+  {
+   "fase": "mic",
+   "durata": 6,
+   "pilota": "fermo",
+   "comandi": [
+    "MIC_MENU"
+   ],
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "via2",
+   "durata": 2,
+   "pilota": "fermo",
+   "comandi": [
+    "MENU_F12"
+   ]
+  },
+  {
+   "fase": "atc",
+   "durata": 6,
+   "pilota": "fermo",
+   "comandi": [
+    "MENU",
+    "MENU_F5"
+   ],
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "via3",
+   "durata": 2,
+   "pilota": "fermo",
+   "comandi": [
+    "MENU_F12"
+   ]
+  },
+  {
+   "fase": "voce",
+   "durata": 6,
+   "pilota": "fermo",
+   "comandi": [
+    "MIC_XMIT",
+    "MENU"
+   ],
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "via4",
+   "durata": 3,
+   "pilota": "fermo",
+   "comandi": [
+    "MIC_LASCIA",
+    "MENU_F12"
+   ]
+  },
+  {
+   "fase": "spenta",
+   "durata": 6,
+   "pilota": "fermo",
+   "comandi": [
+    "UHF_OFF",
+    "MENU"
+   ],
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "via5",
+   "durata": 2,
+   "pilota": "fermo",
+   "comandi": [
+    "MENU_F12"
+   ]
+  }
+ ]
+}

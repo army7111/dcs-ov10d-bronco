@@ -1,0 +1,324 @@
+{
+ "nome": "l_recon_tutto",
+ "descr": "Lancio di uomini, tutte le strade in un volo: due squadre e cinque chiamate a due quote sull'aereo del giocatore, piu' C-17A e OV-10D dell'IA col compito di lancio e un CH-47F dell'IA come confronto. Da lanciare con la variante 1",
+ "facoltativo": true,
+ "partenza": "terra",
+ "carburante_kg": 410,
+ "peso_lb": 12200,
+ "limite_s": 445,
+ "proprieta": {
+  "CargoDoorRemoved": true
+ },
+ "truppe": {
+  "tipo": "Soldier M4",
+  "quanti": 3,
+  "dietro_m": 25,
+  "raggio_m": 100
+ },
+ "altre_truppe": [
+  {
+   "nome": "PARA_AKS",
+   "tipo": "Paratrooper AKS-74",
+   "paese": 80,
+   "quanti": 3,
+   "dietro_m": 25,
+   "destra_m": 8,
+   "nota": "soldato che nel DCS ha il nome di paracadutista; CJTF Blue ha i soldati di tutti i paesi"
+  }
+ ],
+ "ia": [
+  {
+   "nome": "IA_C17",
+   "tipo": "C-17A",
+   "da_m": 0,
+   "a_m": 9000,
+   "compito_m": 4000,
+   "destra_m": -3000,
+   "quota_m": 500,
+   "lancio_m": 415,
+   "kmh": 400,
+   "carburante_kg": 40000,
+   "truppe": {
+    "nome": "PARA_C17",
+    "tipo": "Soldier M4",
+    "quanti": 3
+   }
+  },
+  {
+   "nome": "IA_OV10",
+   "tipo": "OV-10D-Open",
+   "da_m": 4000,
+   "a_m": 7500,
+   "compito_m": 2500,
+   "destra_m": -1500,
+   "quota_m": 415,
+   "lancio_m": 415,
+   "kmh": 234,
+   "carburante_kg": 500,
+   "truppe": {
+    "nome": "PARA_OV10",
+    "tipo": "Soldier M4",
+    "quanti": 3
+   }
+  },
+  {
+   "nome": "IA_CH47",
+   "tipo": "CH-47Fbl1",
+   "decolla": true,
+   "da_m": -700,
+   "a_m": -20000,
+   "destra_m": 150,
+   "quota_m": 200,
+   "kmh": 150,
+   "carburante_kg": 2000,
+   "truppe": {
+    "nome": "SQUADRA_CH47",
+    "tipo": "Soldier M4",
+    "quanti": 3
+   }
+  }
+ ],
+ "missione": [
+  {
+   "tipo": "segui",
+   "t": 2,
+   "ogni": 2,
+   "fino": 245
+  },
+  {
+   "tipo": "sali",
+   "t": 5,
+   "gruppi": [
+    "TRUPPE",
+    "PARA_AKS"
+   ]
+  },
+  {
+   "tipo": "prova_lancio",
+   "t": 70,
+   "entro": 100,
+   "ogni": 8,
+   "quando": {
+    "sopra_m": 270,
+    "sotto_kt": 115,
+    "vs_max": 1.5
+   },
+   "chiamate": [
+    [
+     "TRUPPE",
+     "disembarking"
+    ],
+    [
+     "TRUPPE",
+     "rampa_e_disembarking"
+    ],
+    [
+     "PARA_AKS",
+     "disembarking"
+    ]
+   ],
+   "nota": "stessa chiamata e stessa quota di l_recon, poi con openRamp, poi l'altro soldato"
+  },
+  {
+   "tipo": "prova_lancio",
+   "t": 125,
+   "entro": 80,
+   "ogni": 8,
+   "quando": {
+    "sopra_m": 470,
+    "sotto_kt": 115,
+    "vs_max": 1.5
+   },
+   "chiamate": [
+    [
+     "PARA_AKS",
+     "rampa_e_disembarking"
+    ],
+    [
+     "TRUPPE",
+     "segna_e_disembarking"
+    ],
+    [
+     "TRUPPE",
+     "compito_disembarking"
+    ],
+    [
+     "TRUPPE",
+     "compito_lancio",
+     28
+    ]
+   ],
+   "nota": "oltre i 400 m del modello di ED"
+  },
+  {
+   "tipo": "prova_lancio",
+   "aereo": "IA_CH47",
+   "t": 25,
+   "entro": 120,
+   "ogni": 10,
+   "quando": {
+    "sopra_m": 150,
+    "sotto_kt": 130,
+    "vs_max": 3
+   },
+   "chiamate": [
+    [
+     "SQUADRA_CH47",
+     "disembarking"
+    ],
+    [
+     "SQUADRA_CH47",
+     "rampa_e_disembarking"
+    ],
+    [
+     "SQUADRA_CH47",
+     "disembarking"
+    ]
+   ],
+   "nota": "confronto: aereo ufficiale con InternalCargo completo; la terza chiamata trova la rampa gia' aperta"
+  }
+ ],
+ "passi": [
+  {
+   "fase": "imbarco",
+   "durata": 34,
+   "pilota": "fermo",
+   "foto": [
+    "vano",
+    "dietro"
+   ]
+  },
+  {
+   "fase": "freni",
+   "durata": 8,
+   "pilota": "fermo",
+   "comandi": [
+    "COND_TOL",
+    "FLAP20"
+   ]
+  },
+  {
+   "fase": "corsa",
+   "durata": 40,
+   "pilota": "decollo",
+   "kias": "11-7",
+   "finche": {
+    "campo": "luce",
+    "piu": 3
+   }
+  },
+  {
+   "fase": "stacco",
+   "durata": 30,
+   "pilota": "decollo",
+   "kias": "11-7",
+   "comandi": [
+    "CARRELLO_SU"
+   ],
+   "finche": {
+    "campo": "kt",
+    "piu": 113
+   }
+  },
+  {
+   "fase": "salita",
+   "durata": 60,
+   "pilota": "decollo",
+   "kias": "11-7",
+   "salita_kias": 120,
+   "comandi": [
+    "FLAP0"
+   ],
+   "finche": {
+    "campo": "agl",
+    "piu": 290
+   }
+  },
+  {
+   "fase": "rallenta",
+   "durata": 40,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1066,
+   "finche": {
+    "campo": "kt",
+    "meno": 113,
+    "almeno_s": 2
+   }
+  },
+  {
+   "fase": "lancio_300",
+   "durata": 26,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1066,
+   "foto": [
+    "dietro",
+    "coda_alta"
+   ]
+  },
+  {
+   "fase": "salita_2",
+   "durata": 40,
+   "pilota": "decollo",
+   "kias": "11-7",
+   "salita_kias": 120,
+   "finche": {
+    "campo": "agl",
+    "piu": 500
+   }
+  },
+  {
+   "fase": "rallenta_2",
+   "durata": 40,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1740,
+   "finche": {
+    "campo": "kt",
+    "meno": 113,
+    "almeno_s": 2
+   }
+  },
+  {
+   "fase": "lancio_500",
+   "durata": 110,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1740,
+   "foto": [
+    "dietro",
+    "coda_alta",
+    "dietro",
+    "lato_lontano",
+    "dietro"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "|CHIAMATA|OV10TEST|TRUPPE|disembarking|",
+   "fonte": "la prima chiamata, uguale a quella fallita il 28/12"
+  },
+  {
+   "evento": "|ESITO|PARA_C171|LANCIATO_VIVO",
+   "fonte": "DA PROVARE: controllo, il lancio dell'IA col modello di ED funziona ancora"
+  },
+  {
+   "evento": "|DOPO|IA_CH47|SQUADRA_CH47|disembarking|USCITI",
+   "fonte": "DA PROVARE: controllo, la chiamata del menu in volo su un elicottero ufficiale"
+  },
+  {
+   "evento": "|ESITO|PARA_OV101|LANCIATO_VIVO",
+   "fonte": "DA PROVARE: il nostro vano va bene per il lancio dell'IA"
+  },
+  {
+   "evento": "|ESITO|TRUPPE1|LANCIATO_VIVO",
+   "fonte": "DA PROVARE: aereo del giocatore, Soldier M4"
+  },
+  {
+   "evento": "|ESITO|PARA_AKS1|LANCIATO_VIVO",
+   "fonte": "DA PROVARE: aereo del giocatore, Paratrooper AKS-74"
+  }
+ ]
+}

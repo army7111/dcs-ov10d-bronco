@@ -1,0 +1,191 @@
+{
+ "nome": "s_insegue",
+ "descr": "Mezzi in marcia ripresi di continuo dal FLIR (lo schermo lo registra un programma a parte): dritto, dietro un filare, incrocio, campo largo. Vuole la vista del posto dietro stretta sullo schermo",
+ "facoltativo": true,
+ "partenza": "aria",
+ "quota_ft": 3000,
+ "kt": 150,
+ "carburante_kg": 700,
+ "limite_s": 280,
+ "marcia": [
+  {
+   "nome": "V1A",
+   "tipo": "Ural-375",
+   "avanti_m": 7558,
+   "destra_m": -150,
+   "verso": 90,
+   "ms": 8,
+   "a_s": 19
+  },
+  {
+   "nome": "V2A",
+   "tipo": "T-72B",
+   "avanti_m": 12642,
+   "destra_m": 0,
+   "verso": 180,
+   "ms": 6,
+   "a_s": 81
+  },
+  {
+   "nome": "V2B",
+   "tipo": "BTR-80",
+   "avanti_m": 12702,
+   "destra_m": 60,
+   "verso": 180,
+   "ms": 6,
+   "a_s": 81
+  },
+  {
+   "nome": "V3A",
+   "tipo": "BTR-80",
+   "avanti_m": 17726,
+   "destra_m": -120,
+   "verso": 90,
+   "ms": 6,
+   "a_s": 143
+  },
+  {
+   "nome": "V3B",
+   "tipo": "Ural-375",
+   "avanti_m": 17741,
+   "destra_m": 180,
+   "verso": -90,
+   "ms": 6,
+   "a_s": 143
+  },
+  {
+   "nome": "V4A",
+   "tipo": "T-72B",
+   "avanti_m": 21310,
+   "destra_m": -100,
+   "verso": 90,
+   "ms": 8,
+   "a_s": 205
+  }
+ ],
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 150
+  },
+  {
+   "fase": "prepara1",
+   "durata": 12,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [],
+   "comandi": [
+    "FLIR_POS",
+    "POSTO_DIETRO",
+    "FLIR_STRETTO",
+    "FLIR_NERO"
+   ],
+   "mira": {
+    "gruppo": "V1A",
+    "alza": 0.9,
+    "traccia": true
+   },
+   "quota": "nuova"
+  },
+  {
+   "fase": "r1_stretto_nero",
+   "durata": 50,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ],
+   "mira": {
+    "gruppo": "V1A",
+    "alza": 0.9,
+    "traccia": true
+   }
+  },
+  {
+   "fase": "prepara2",
+   "durata": 12,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [],
+   "comandi": [
+    "FLIR_STRETTO",
+    "FLIR_NERO"
+   ],
+   "mira": {
+    "gruppo": "V2A",
+    "alza": 0.9,
+    "traccia": true
+   }
+  },
+  {
+   "fase": "r2_stretto_nero_filare",
+   "durata": 50,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [],
+   "mira": {
+    "gruppo": "V2A",
+    "alza": 0.9,
+    "traccia": true
+   }
+  },
+  {
+   "fase": "prepara3",
+   "durata": 12,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [],
+   "comandi": [
+    "FLIR_STRETTO",
+    "FLIR_BIANCO"
+   ],
+   "mira": {
+    "gruppo": "V3A",
+    "alza": 0.9,
+    "traccia": true
+   }
+  },
+  {
+   "fase": "r3_stretto_bianco_incrocio",
+   "durata": 50,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [],
+   "mira": {
+    "gruppo": "V3A",
+    "alza": 0.9,
+    "traccia": true
+   }
+  },
+  {
+   "fase": "prepara4",
+   "durata": 12,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [],
+   "comandi": [
+    "FLIR_LARGO",
+    "FLIR_NERO"
+   ],
+   "mira": {
+    "gruppo": "V4A",
+    "alza": 1.2,
+    "traccia": true
+   }
+  },
+  {
+   "fase": "r4_largo_nero",
+   "durata": 50,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [],
+   "mira": {
+    "gruppo": "V4A",
+    "alza": 1.2,
+    "traccia": true
+   }
+  }
+ ]
+}

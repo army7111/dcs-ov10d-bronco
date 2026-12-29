@@ -1,0 +1,77 @@
+OV-10D BRONCO - SCHEDA DI PROVA            pacchetto: @VERSIONE@
+================================================================
+
+Segna [x] se va bene, [!] se c'è qualcosa che non va, lascia [ ] se non l'hai
+provato. Scrivi il perché nella riga sotto. Non serve fare tutto: i primi due
+blocchi sono i più utili.
+
+Versione di DCS (menu principale, in basso a destra):
+Scheda grafica:
+Visore VR, sì o no:
+Joystick e manette:
+Altre mod installate:
+
+
+1. SI INSTALLA E SI VEDE                                        5 minuti
+   [ ] DCS si avvia senza messaggi di errore
+   [ ] OV10_PRIMO_VOLO si carica e sei seduto al posto giusto
+   [ ] Cruscotto leggibile, nessuna parte rosa, nera o trasparente
+   [ ] Vista esterna (F2): aereo intero, ruote a terra, eliche che girano
+   [ ] Kneeboard: 6 pagine leggibili
+   Fotogrammi al secondo in cabina:            all'esterno:
+   Note:
+
+
+2. PRIMO VOLO                       missione OV10_PRIMO_VOLO   15 minuti
+   [ ] Barra, pedali e manette rispondono nel verso giusto
+   [ ] Rullaggio, freni e sterzo si controllano bene
+   [ ] Decollo
+   [ ] Carrello e flap: si muovono e gli indicatori sono d'accordo
+   [ ] Con il trim vola livellato a mani libere
+   [ ] Virate: niente di brusco o strano
+   [ ] Stallo, sopra i 5000 piedi: senti l'avviso prima? si recupera?
+   [ ] Atterraggio e inversione delle eliche
+   Che cosa ti ha sorpreso nel modo di volare:
+   Note:
+
+
+3. PARTENZA A FREDDO            missione OV10_PROVA_COMPLETA   10 minuti
+   [ ] Avviamento automatico (Shift destro + Home) fino alla fine
+   [ ] Le spie si spengono, gli strumenti dei motori hanno senso
+   [ ] Leve di condizione con Alt sinistro + P, e con un asse se ce l'hai
+   [ ] Radio UHF 263.00: la torre risponde
+   Note:
+
+
+4. ARMI E FLIR                                                 20 minuti
+   Si spara solo con MASTER ARM acceso e carrello su.
+   [ ] Mitragliatrici
+   [ ] Razzi
+   [ ] Bombe
+   [ ] Mirino: si accende e si regola
+   [ ] FLIR: si vede l'immagine
+   [ ] FLIR: si muove con tasti o levetta, e resta fermo quando la lasci
+   [ ] FLIR: aggancia un camion
+   Note:
+
+
+5. DANNI                                        menu radio, F10   5 minuti
+   [ ] Danno leggero a sinistra: succede qualcosa di credibile
+   [ ] Danno forte a destra
+   Note:
+
+
+6. SE HAI ANCORA VOGLIA
+   [ ] Portellone di carico, da fermo (Alt destro + C): guarda dentro con F2
+   [ ] Volo di notte: luci e strumenti
+   [ ] Posto dell'osservatore (tasto 2)
+   [ ] Multigiocatore con un altro che ha la mod: vi vedete bene?
+   Note:
+
+
+LE TRE COSE DA SISTEMARE PER PRIME, SECONDO TE
+   1.
+   2.
+   3.
+
+DCS SI È CHIUSO DA SOLO? Che cosa stavi facendo in quel momento:

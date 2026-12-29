@@ -1,0 +1,78 @@
+- id: uhf
+  scheda: radio
+  it: "Radio UHF AN/ARC-51"
+  en: "UHF radio AN/ARC-51"
+  fonte: "NAVAIR 01-OV10D-1, 7-5, 7-6"
+  blocchi:
+  - lista: ["Parlare con la torre", "Talking to the tower"]
+    voci:
+    - ["Selettore di funzione", "Function selector", "T/R"]
+    - ["Selettore di modo", "Mode selector", "MAN"]
+    - ["Manopole di frequenza, passi di 0,05 MHz", "Frequency knobs, 0.05 MHz steps", "225.00-399.95"]
+    - ["`VOL`", "`VOL`", "REGOLATO", "SET"]
+    - ["Menu radio di DCS, `RAlt + \\`", "DCS radio menu, `RAlt + \\`", "CHIAMA", "CALL"]
+  - lista: ["Con i canali", "Using channels"]
+    voci:
+    - ["Selettore di modo", "Mode selector", "PRESET"]
+    - ["Canale", "Channel", "1-20"]
+  - tabella: ["Canali di serie", "Default channels"]
+    colonne: [["Canale", "Channel"], "MHz", ["Canale", "Channel"], "MHz"]
+    righe: [[1, 251, 5, 255], [2, 252, 10, 260], [3, 253, 15, 265], [4, 254, 20, 270]]
+  - dati: ["Guardia", "Guard"]
+    voci:
+    - ["Trasmette e riceve: modo `GD XMIT`", "Transmit and receive: `GD XMIT` mode", "243.00"]
+  - nota: ["Le frequenze dei canali le decide la missione; queste sono quelle di partenza: canale più 250. La torre risponde solo sulla sua frequenza.",
+           "The mission sets the channel frequencies; these are the defaults: channel plus 250. A tower answers only on its own frequency."]
+  - attenzione: ["Senza generatori la UHF tace: `BATTERY` su `EMERG` la riaccende.", "Without generators the UHF goes dead: `BATTERY` to `EMERG` brings it back."]
+
+- id: tacan
+  scheda: radio
+  it: "TACAN e bussola"
+  en: "TACAN and compass"
+  fonte: "NAVAIR 01-OV10D-1, 7-1, 7-10 - 7-12"
+  blocchi:
+  - disegno: bdhi
+  - lista: ["Verso una stazione", "To a station"]
+    voci:
+    - ["Una spia `GEN`", "One `GEN` light", "SPENTA", "OUT"]
+    - ["`TACAN`, selettore", "`TACAN` selector", "T/R"]
+    - ["Riscaldamento: prua / distanza", "Warm-up: bearing / range", "90 s / 3 min"]
+    - ["`CHAN`, due manopole", "`CHAN`, two knobs", "001-126"]
+    - ["Nominativo in Morse, `VOL`", "Morse identifier, `VOL`", "ASCOLTA", "LISTEN"]
+    - ["Lancetta 2 del BDHI", "BDHI needle 2", "SEGUI", "FOLLOW"]
+  - tabella: ["Posizioni", "Positions"]
+    colonne: [["Selettore", "Selector"], ["Che cosa dà", "What you get"]]
+    righe: [["`REC`", ["solo la direzione", "bearing only"]], ["`T/R`", ["direzione e distanza", "bearing and range"]], ["`A/A`", ["niente, nella mod", "nothing, in the mod"]]]
+  - lista: ["Bussola", "Compass"]
+    voci:
+    - ["`COMPASS`", "`COMPASS`", "SLAVED"]
+    - ["`PUSH TO SET`, indice al centro", "`PUSH TO SET`, index centred", "ALLINEATA", "ALIGNED"]
+  - nota: ["Se si ferma l'inverter 2, l'interruttore `TACAN` `NORM`/`ALT` va su `ALT`.", "If inverter 2 fails, set the `TACAN` `NORM`/`ALT` switch to `ALT`."]
+
+- id: frequenze
+  scheda: radio
+  it: "Frequenze del Caucaso"
+  en: "Caucasus frequencies"
+  fonte: "dati della mappa Caucaso di DCS (torri e radiofari)"
+  blocchi:
+  - tabella: ["Torri, UHF in MHz; fra parentesi il TACAN", "Towers, UHF in MHz; TACAN in brackets"]
+    colonne: [["Aeroporto", "Airfield"], "UHF", ["Aeroporto", "Airfield"], "UHF"]
+    righe:
+    - ["Anapa", 250, "Senaki-Kolkhi (31)", 261]
+    - ["Krasnodar", 251, "Kobuleti (67)", 262]
+    - ["Novorossiysk", 252, "Kutaisi (44)", 263]
+    - ["Krymsk", 253, "Mineralnye Vody", 264]
+    - ["Khanskaya", 254, "Nalchik", 265]
+    - ["Gelendzhik", 255, "Mozdok", 266]
+    - ["Sochi-Adler", 256, "Tbilisi-Lochini (25)", 267]
+    - ["Pashkovsky", 257, "Soganlug", 268]
+    - ["Sukhumi", 258, "Vaziani (22)", 269]
+    - ["Gudauta", 259, "Beslan", 270]
+    - ["Batumi (16)", 260, "", ""]
+  - tabella: ["Stazioni TACAN", "TACAN stations"]
+    colonne: [["Stazione", "Station"], ["Canale", "Channel"], "Morse"]
+    righe: [["Batumi", 16, "BTM"], ["Vaziani", 22, "VAS"], ["Tbilisi-Lochini", 25, "GTB"], ["Senaki-Kolkhi", 31, "TSK"], ["Kutaisi", 44, "KTS"], ["Kobuleti", 67, "KBL"]]
+  - nota: ["Con i canali di serie il numero del canale è la frequenza meno 250: Krymsk è il 3, Batumi il 10. Sulle altre mappe guarda la carta di DCS (F10).",
+           "With the default presets the channel number is the frequency minus 250: Krymsk is 3, Batumi 10. On other maps check the DCS map (F10)."]
+
+# QUI, se servono, le pagine di VHF-FM, HF, interfono e IFF: nella mod funzionano (manuale, capitolo 7). Stessa forma, scheda: radio.

@@ -1,0 +1,155 @@
+{
+ "nome": "n_coda",
+ "descr": "Colpi alla coda: prima deriva e timone sinistri, poi l'equilibratore, per ultima la deriva destra",
+ "facoltativo": true,
+ "partenza": "aria",
+ "quota_ft": 9000,
+ "kt": 150,
+ "carburante_kg": 600,
+ "limite_s": 190,
+ "puo_cadere": true,
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 150
+  },
+  {
+   "fase": "intatto",
+   "durata": 23,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "dietro",
+    "coda_alta"
+   ],
+   "quota": "nuova"
+  },
+  {
+   "fase": "deriva_sx",
+   "durata": 12,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": []
+  },
+  {
+   "fase": "dopo_sx",
+   "durata": 25,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "sinistra",
+    "dietro",
+    "coda_alta",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "equilibratore",
+   "durata": 12,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": []
+  },
+  {
+   "fase": "dopo_eq",
+   "durata": 30,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "dietro",
+    "coda_alta",
+    "sinistra"
+   ]
+  },
+  {
+   "fase": "deriva_dx",
+   "durata": 12,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": []
+  },
+  {
+   "fase": "dopo_dx",
+   "durata": 30,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "destra",
+    "dietro",
+    "coda_alta"
+   ]
+  }
+ ],
+ "missione": [
+  {
+   "t": 32,
+   "tipo": "scoppio",
+   "nome": "deriva_sx",
+   "kg": 1.6,
+   "fattore": 1.4,
+   "volte": 2,
+   "ogni": 5,
+   "dx": -6,
+   "dy": 1.5,
+   "dz": -4.2,
+   "nota": "STIMA: 2 m a sinistra della deriva"
+  },
+  {
+   "t": 69,
+   "tipo": "scoppio",
+   "nome": "equilibratore",
+   "kg": 1.6,
+   "fattore": 1.4,
+   "volte": 2,
+   "ogni": 5,
+   "dx": -8.4,
+   "dy": 2.5,
+   "dz": 0,
+   "nota": "STIMA: 2 m dietro il piano di coda"
+  },
+  {
+   "t": 111,
+   "tipo": "scoppio",
+   "nome": "deriva_dx",
+   "kg": 1.6,
+   "fattore": 1.4,
+   "volte": 2,
+   "ogni": 5,
+   "dx": -6,
+   "dy": 1.5,
+   "dz": 4.2,
+   "nota": "STIMA: 2 m a destra della deriva"
+  }
+ ],
+ "attese": [
+  {
+   "danni": {
+    "min_celle": 1,
+    "celle": [
+     39,
+     53
+    ]
+   },
+   "fonte": "deriva e timone sinistri colpiti"
+  },
+  {
+   "danni": {
+    "min_celle": 1,
+    "celle": [
+     51,
+     55
+    ]
+   },
+   "fonte": "equilibratore o piano di coda colpiti"
+  },
+  {
+   "fase": "dopo_sx",
+   "campo": "rollio",
+   "stat": "max_assoluto",
+   "max": 20,
+   "fonte": "STIMA: con un timone solo si vola dritto, comandi di coda doppi [ND FO-4]"
+  }
+ ]
+}

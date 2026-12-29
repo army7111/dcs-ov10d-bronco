@@ -1,0 +1,26 @@
+{
+  "nome": "a_terra", "descr": "Nascita sulla pista a motori accesi, assetto sulle ruote, spie, porte, arresto e riavviamento del motore sinistro",
+  "partenza": "terra", "carburante_kg": 600, "limite_s": 260,
+  "passi": [
+    {"fase": "assesta", "durata": 20, "pilota": "fermo", "foto": ["esterna", "tre_quarti_sx", "destra", "davanti", "cabina"]},
+    {"fase": "spie", "durata": 8, "pilota": "fermo", "comandi": ["SPIE_ON"], "foto": ["cabina"]},
+    {"fase": "porte", "durata": 14, "pilota": "fermo", "comandi": ["SPIE_OFF", "PORTE"], "foto": ["tre_quarti_sx"]},
+    {"fase": "chiudi_porte", "durata": 8, "pilota": "fermo", "comandi": ["PORTE_CHIUDI"]},
+    {"fase": "arresto_sx", "durata": 30, "pilota": "fermo", "comandi": ["ARRESTO_SX"], "foto": ["motore_sx"]},
+    {"fase": "avvia_sx", "durata": 90, "pilota": "fermo", "comandi": ["AVVIA_SX"]},
+    {"fase": "cond_tol", "durata": 15, "pilota": "fermo", "comandi": ["COND_TOL"], "foto": ["esterna"]}
+  ],
+  "attese": [
+    {"fase": "assesta", "campo": "agl_m", "stat": "escursione", "salta_s": 5, "max": 0.05, "fonte": "STIMA: fermo sulle ruote"},
+    {"fase": "assesta", "campo": "beccheggio", "stat": "escursione", "salta_s": 5, "max": 1.0, "fonte": "STIMA: fermo sulle ruote"},
+    {"fase": "assesta", "campo": "ny", "stat": "media", "salta_s": 5, "min": 0.95, "max": 1.05, "fonte": "fisica: 1 g"},
+    {"fase": "assesta", "campo": "kt_vera", "stat": "max", "salta_s": 5, "max": 1.0, "fonte": "STIMA: coi freni non si muove"},
+    {"fase": "assesta", "campo": "giri_sx", "stat": "min", "salta_s": 5, "min": 60, "fonte": "nasce a motori accesi: ground idle sopra il 60% dei giri (banco cold_start.py)"},
+    {"fase": "assesta", "campo": "giri_dx", "stat": "min", "salta_s": 5, "min": 60, "fonte": "come sopra"},
+    {"fase": "porte", "campo": "arg38", "stat": "max", "min": 0.85, "fonte": "ov10_fm.cpp: porte 0..0.9; prova anche che LoSetCommand(10074) arriva"},
+    {"fase": "arresto_sx", "campo": "giri_sx", "stat": "fine", "max": 15, "fonte": "banco cold_start.py: sotto il 10% in 20 s in volo"},
+    {"fase": "arresto_sx", "campo": "giri_dx", "stat": "fine", "min": 60, "fonte": "l'altro motore resta acceso"},
+    {"fase": "avvia_sx", "campo": "giri_sx", "stat": "fine", "min": 60, "fonte": "banco cold_start.py: riavviamento entro 90 s"},
+    {"fase": "cond_tol", "campo": "giri_sx", "stat": "fine", "min": 90, "fonte": "banco cold_start.py: leve su T.O./LAND, giri oltre il 90%"}
+  ]
+}

@@ -1,0 +1,92 @@
+{
+ "nome": "arm_illum",
+ "descr": "Di notte: un M257 e un LUU-2 da 2500 ft: quota d'accensione, velocita' di discesa, durata, quanto si vede a terra",
+ "facoltativo": true,
+ "partenza": "aria",
+ "carburante_kg": 600,
+ "quota_ft": 2500,
+ "kt": 150,
+ "ora_s": 81000,
+ "limite_s": 190,
+ "proprieta": {
+  "RocketsSingle": true
+ },
+ "carichi": {
+  "1": "{647C5F26-BDD1-41e6-A371-8DE1E4CC0E94}",
+  "5": "{CAE48299-A294-4bad-8EE6-89EFC5DCDF00}"
+ },
+ "poligono": {
+  "raggi": [10, 30, 60, 100],
+  "anticipo_s": 999,
+  "lento": 40,
+  "cerca": true,
+  "letture": [0.3]
+ },
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 150
+  },
+  {
+   "fase": "arma",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "MASTER_ARM",
+    "STA_1_FUOCO"
+   ]
+  },
+  {
+   "fase": "m257",
+   "durata": 75,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "SGANCIO",
+    "SGANCIO_VIA",
+    "STA_1_SICURA"
+   ],
+   "foto_scoppio": {
+    "vista": "scoppio_500",
+    "a_s": [9, 14, 20, 40, 70],
+    "da": "colpo",
+    "entro_s": 74
+   }
+  },
+  {
+   "fase": "arma_2",
+   "durata": 3,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "STA_5_FUOCO"
+   ]
+  },
+  {
+   "fase": "luu2",
+   "durata": 85,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "SGANCIO",
+    "SGANCIO_VIA"
+   ],
+   "foto_scoppio": {
+    "vista": "scoppio_500",
+    "a_s": [4, 10, 20, 40, 70],
+    "da": "colpo",
+    "entro_s": 84
+   }
+  }
+ ],
+ "attese": [
+  {
+   "evento": "S_EVENT_SHOT",
+   "fonte": "Scripting: evento di missione",
+   "volte": 2
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "nome": "x_eiezione_volo",
+ "descr": "bisezione eiezione",
+ "facoltativo": true,
+ "puo_cadere": true,
+ "partenza": "aria",
+ "carburante_kg": 600,
+ "limite_s": 90,
+ "perso_s": 45,
+ "perso_attesa_s": 0,
+ "foto_perso": [],
+ "missione": [
+  {
+   "tipo": "argomenti",
+   "t": 8,
+   "unita": "OV10TEST",
+   "lista": [
+    50,
+    472,
+    440,
+    441,
+    38,
+    426
+   ],
+   "volte": 250,
+   "ogni": 0.1
+  }
+ ],
+ "passi": [
+  {
+   "fase": "assesta",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 150
+  },
+  {
+   "fase": "vista",
+   "durata": 4,
+   "pilota": "livella",
+   "comandi": [
+    "TASTO_F2"
+   ],
+   "kt": 150
+  },
+  {
+   "fase": "eiezione",
+   "durata": 40,
+   "pilota": "livella",
+   "comandi": [
+    "EIEZIONE_MANO"
+   ],
+   "kt": 150
+  }
+ ],
+ "attese": [
+  {
+   "evento": "S_EVENT_EJECTION",
+   "fonte": "tasti"
+  }
+ ],
+ "quota_ft": 1500,
+ "kt": 150
+}

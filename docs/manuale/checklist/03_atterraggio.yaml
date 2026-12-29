@@ -1,0 +1,104 @@
+- id: circuito
+  scheda: atterra
+  it: "Avvicinamento e circuito"
+  en: "Approach and pattern"
+  fonte: "NAVAIR 01-OV10D-1, 1-62, 3-13, 3-14, 3-15"
+  blocchi:
+  - disegno: circuito
+  - lista: ["Prima dell'atterraggio", "Before landing"]
+    voci:
+    - ["`MSTR ARM` {MasterArm}, `LASER ENABLE`, AN/ALE-39", "`MSTR ARM` {MasterArm}, `LASER ENABLE`, AN/ALE-39", "OFF"]
+    - ["`EXT FUEL TRANS`", "`EXT FUEL TRANS`", "OFF"]
+    - ["Torretta, se il FLIR è acceso: `FLIR MODE`", "Turret, if the FLIR is on: `FLIR MODE`", "FWD"]
+    - ["Leve di condizione {CondToggle}", "Condition levers {CondToggle}", "T.O./LAND"]
+    - ["Sotto 158 nodi: carrello {iCommandPlaneGear}", "Below 158 knots: gear {iCommandPlaneGear}", "GIÙ", "DOWN"]
+    - ["Flap 20 sotto 158, 40 sotto 130 nodi", "Flaps 20 below 158, 40 below 130 knots", "20 / 40"]
+    - ["Spia `WHEELS`", "`WHEELS` light", "SPENTA", "OUT"]
+    - ["Freni, maniglia `PARK`", "Brakes, `PARK` handle", "DENTRO", "IN"]
+
+- id: atterraggio
+  scheda: atterra
+  it: "Atterraggio normale"
+  en: "Normal landing"
+  fonte: "NAVAIR 01-OV10D-1, 1-62, 1-64, 3-14, fig. 11-56, 11-57"
+  blocchi:
+  - tabella: ["Velocità di avvicinamento, KIAS", "Approach speed, KIAS"]
+    colonne: [["Peso, lb", "Weight, lb"], ["flap 0", "flaps 0"], ["flap 20", "flaps 20"]]
+    righe: [["10 000", 107, 87], ["11 000", 111, 94], ["12 000", 117, 101], ["13 000", 121, 108], ["14 000", 126, 115]]
+  - disegno: indicatore
+  - lista: ["Finale e corsa", "Final and roll-out"]
+    voci:
+    - ["Discesa al contatto", "Sink rate at touchdown", "MAX 600 ft/min"]
+    - ["Ruotino a terra", "Nose wheel", "GIÙ", "DOWN"]
+    - ["Sotto 100 nodi: inversione {ReverseOn}", "Below 100 knots: reverse {ReverseOn}", "PIENA", "FULL"]
+    - ["Sopra 37 °C di aria esterna, aspetta", "With outside air above 37 °C, wait for", "75 kt"]
+    - ["Freni, a 13 000 lb sotto", "Brakes, at 13,000 lb below", "60 kt"]
+    - ["Fuori pista: flap {iCommandPlaneFlapsOff}", "Clear of the runway: flaps {iCommandPlaneFlapsOff}", "UP"]
+    - ["Leve di condizione {CondToggle}", "Condition levers {CondToggle}", "NORMAL FLIGHT"]
+  - attenzione: ["Mai inversione in `NORMAL FLIGHT` a velocità di atterraggio: i giri crollano, la TIT sale e il motore si può spegnere.",
+                 "Never use reverse in `NORMAL FLIGHT` at landing speed: rpm collapses, TIT climbs and the engine may flame out."]
+
+- id: atterraggio_corto
+  scheda: atterra
+  it: "Atterraggio corto"
+  en: "Short landing"
+  fonte: "NAVAIR 01-OV10D-1, 1-62, 1-64, 3-17, fig. 11-58, 11-59"
+  blocchi:
+  - tabella: ["Velocità STOL, KIAS", "STOL speed, KIAS"]
+    colonne: [["Peso, lb", "Weight, lb"], ["flap 20", "flaps 20"], ["flap 40", "flaps 40"]]
+    righe: [["10 000", 80, 74], ["11 000", 84, 78], ["12 000", 88, 82], ["13 000", 92, 86]]
+  - lista: ["Pista corta", "Short field"]
+    voci:
+    - ["Peso", "Weight", "MAX 13 000 lb"]
+    - ["Leve di condizione", "Condition levers", "T.O./LAND"]
+    - ["Sotto 130 nodi: flap", "Below 130 knots: flaps", "40"]
+    - ["Velocità della tabella", "Speed from the table", "TIENI", "HOLD"]
+    - ["Discesa: si regola con", "Descent: control it with", "MANETTE", "POWER"]
+    - ["Al contatto: manette", "At touchdown: power levers", "GROUND IDLE"]
+    - ["Ruotino giù, poi inversione {ReverseOn}", "Nose wheel down, then reverse {ReverseOn}", "PIENA", "FULL"]
+    - ["Freni sotto 60 nodi", "Brakes below 60 knots", "PREMI", "PRESS"]
+  - attenzione: ["Il flusso delle eliche tiene su l'aereo. Se togli potenza di colpo vicino a terra, cade: riduci poco alla volta.",
+                 "The propeller wash is holding the aircraft up. Chop the power near the ground and it drops: reduce a little at a time."]
+  - nota: ["Con un motore solo non usare queste velocità: l'aereo non tiene la quota.", "Do not use these speeds on one engine: the aircraft will not hold altitude."]
+
+- id: riattaccata
+  scheda: atterra
+  it: "Riattaccata"
+  en: "Go-around"
+  fonte: "NAVAIR 01-OV10D-1, 3-13, 3-15"
+  blocchi:
+  - disegno: riattaccata
+  - lista: ["Subito", "At once"]
+    voci:
+    - ["Manette avanti", "Power levers forward", "MILITARY"]
+    - ["Assetto, ferma la discesa", "Attitude, stop the descent", "MUSO SU", "NOSE UP"]
+    - ["Salita positiva: carrello {iCommandPlaneGear}", "Positive climb: gear {iCommandPlaneGear}", "SU", "UP"]
+    - ["Se erano a 40: flap {iCommandPlaneFlapsOff}", "If they were at 40: flaps {iCommandPlaneFlapsOff}", "20"]
+    - ["Sopra 110 nodi: flap {iCommandPlaneFlapsOff}", "Above 110 knots: flaps {iCommandPlaneFlapsOff}", "UP"]
+    - ["Trim", "Trim", "REGOLATO", "SET"]
+    - ["Per rifare il circuito, sottovento a", "To fly the pattern again, downwind at", "120 kt"]
+  - attenzione: ["Leve di condizione sempre in `T.O./LAND` fino a 1000 ft dal suolo.",
+                 "Keep the condition levers in `T.O./LAND` up to 1000 ft above the ground."]
+
+- id: spegnimento
+  scheda: atterra
+  it: "Spegnimento"
+  en: "Shutdown"
+  fonte: "NAVAIR 01-OV10D-1, 1-33, 3-16"
+  blocchi:
+  - lista: ["Al parcheggio", "At the parking spot"]
+    voci:
+    - ["Freni {iCommandPlaneWheelBrakeOn} premuti, maniglia {ParkingBrake}", "Brakes {iCommandPlaneWheelBrakeOn} held, handle {ParkingBrake}", "TIRATA", "PULLED"]
+    - ["Flap", "Flaps", "UP"]
+    - ["`FLIR MODE`, laser, AN/ALE-39", "`FLIR MODE`, laser, AN/ALE-39", "OFF"]
+    - ["UHF e `TACAN`", "UHF and `TACAN`", "OFF"]
+    - ["Leve di condizione", "Condition levers", "FUEL SHUT-OFF"]
+    - ["Subito manette, fino a eliche ferme", "At once power levers, until the props stop", "FULL REVERSE"]
+    - ["Poi manette", "Then power levers", "GROUND IDLE"]
+    - ["Luci esterne", "Exterior lights", "OFF"]
+    - ["`INST PWR`", "`INST PWR`", "OFF"]
+    - ["`BATTERY`", "`BATTERY`", "OFF"]
+    - ["Porte {Canopy}", "Doors {Canopy}", "APERTE", "OPEN"]
+  - nota: ["Il tasto {iCommandEnginesStop} fa da solo leve e inversione.", "The {iCommandEnginesStop} key works the levers and reverse for you."]
+  - attenzione: ["A terra non fermare i motori con `FEATHER`: l'elica resta in bandiera e il prossimo avviamento si blocca al 45 %. L'inversione in chiusura rimette le pale sui blocchi.",
+                 "On the ground do not stop the engines with `FEATHER`: the propeller stays feathered and the next start hangs at 45 %. Reverse during shutdown puts the blades back on the locks."]

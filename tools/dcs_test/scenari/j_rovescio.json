@@ -1,0 +1,27 @@
+{
+  "nome": "j_rovescio", "descr": "Volo rovescio: 9 s, 15 s e 25 s sotto 0.1 g (olio, spinta che risale, motore spento)",
+  "partenza": "aria", "quota_ft": 12000, "kt": 180, "carburante_kg": 400, "minimo_m": 1000, "facoltativo": true,
+  "passi": [
+    {"fase": "prova_assi", "durata": 7, "pilota": "prova_assi", "kt": 180, "comandi": ["CARRELLO_SU"]},
+    {"fase": "a_180", "durata": 30, "pilota": "livella", "quota": "nuova", "kt": 180, "comandi": ["COND_NORMALE"], "finche": {"campo": "kt", "piu": 178, "almeno_s": 6}},
+    {"fase": "neg_9", "durata": 25, "pilota": "rovescio", "nome": "neg_9", "negativi_s": 9, "manetta": 0.7, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "dritto_1", "durata": 40, "pilota": "rimetti", "nome": "dritto_1", "g": 2, "kt": 180, "almeno_s": 10, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "neg_15", "durata": 30, "pilota": "rovescio", "nome": "neg_15", "negativi_s": 15.5, "manetta": 0.7, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "dritto_2", "durata": 40, "pilota": "rimetti", "nome": "dritto_2", "motori": true, "g": 2, "kt": 180, "almeno_s": 10, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "neg_25", "durata": 45, "pilota": "rovescio", "nome": "neg_25", "negativi_s": 25, "manetta": 0.7, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "dritto_3", "durata": 40, "pilota": "rimetti", "nome": "dritto_3", "g": 2, "kt": 150, "almeno_s": 10, "finche": {"campo": "fatto", "piu": 0.5}}
+  ],
+  "attese": [
+    {"evento": "ASSI|arrivano", "fonte": "senza assi le altre misure non valgono"},
+    {"misura": "neg_9_ny_medio", "min": -1.7, "max": -0.5, "fonte": "volo rovescio circa a -1 g"},
+    {"mai": "G NEGATIVI", "in_fase": "neg_9", "fonte": "ND 1-62: fino a 10 s niente"},
+    {"mai": "G NEGATIVI", "in_fase": "dritto_1", "fonte": "come sopra"},
+    {"registro_re": "G NEGATIVI da 1[45] s: motore 1", "in_fase": "neg_15", "fonte": "solo banco, ov10_negg.h: olio a zero a sinistra dopo 14 s, STIMA"},
+    {"misura": "dritto_2_giri_tornano_s", "max": 5, "fonte": "solo banco: la spinta risale in circa 2 s, i giri un po' dopo; soglia STIMA"},
+    {"misura": "dritto_2_lato_g", "max": 0.6, "fonte": "nessuno strattone; soglia STIMA (dritto_1 fa da confronto)"},
+    {"misura": "dritto_2_imbardata_gs", "max": 15, "fonte": "come sopra"},
+    {"fase": "dritto_3", "campo": "giri_sx", "stat": "fine", "max": 60, "fonte": "solo banco: carburante finito a sinistra dopo 23 s, STIMA"},
+    {"fase": "dritto_3", "campo": "coppia_sx", "stat": "fine", "max": 0.05, "fonte": "come sopra"},
+    {"fase": "dritto_3", "campo": "giri_dx", "stat": "fine", "min": 90, "fonte": "a destra manca dopo 27 s, STIMA"}
+  ]
+}

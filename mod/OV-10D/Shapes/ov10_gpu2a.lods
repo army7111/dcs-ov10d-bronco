@@ -1,0 +1,7 @@
+model = {
+	lods = {
+		{ "ov10_gpu2a.edm", 200.0 };
+		{ "ov10_gpu2a_lod1.edm", 20000.0 };
+	};
+	collision_shell = "";
+}

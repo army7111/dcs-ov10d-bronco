@@ -1,0 +1,25 @@
+# Fonte unica delle checklist dell'OV-10D, nelle due lingue. La leggono tools/make_kneeboard.py (pagine in gioco, versione A5, riquadri per i capitoli 05 e 10).
+#
+# Ogni file NN_*.yaml e' un elenco di pagine. Una pagina:
+#   id        nome fisso, serve ai rimandi; non cambia se si aggiungono pagine
+#   scheda    una delle sigle qui sotto: da' la linguetta e il posto nell'indice
+#   it, en    titolo;  fonte: da dove vengono i numeri, in piccolo in fondo alla pagina
+#   blocchi   in ordine:
+#     lista: [it, en]     voci: [azione it, azione en, POSIZIONE] oppure [.., .., posizione it, posizione en]   passi numerati
+#     dati: [it, en]      come lista, senza numeri
+#     tabella: [it, en]   colonne, righe; una cella e' un valore oppure [it, en]
+#     nota / attenzione: [it, en]
+#     disegno: nome       funzione di disegni.py, in questa cartella
+#     tasti: [it, en]     voci: [it, en, Comando, Comando ...]
+# Fra apici inversi le scritte dei pannelli, uguali nelle due lingue. {Comando} diventa il tasto letto da Input/OV-10D/comandi.lua.
+# Numeri di pagina e indice si calcolano da soli.
+- {sigla: avvio,     it: "Avviamento",  en: "Start-up"}
+- {sigla: decollo,   it: "Decollo e crociera", en: "Take-off and cruise", corta: [Decollo, Take-off]}
+- {sigla: atterra,   it: "Atterraggio", en: "Landing"}
+- {sigla: limiti,    it: "Limiti",      en: "Limits"}
+- {sigla: armi,      it: "Armi",        en: "Weapons"}
+- {sigla: sensore,   it: "Sensore",     en: "Sensor"}
+- {sigla: radio,     it: "Radio",       en: "Radio"}
+- {sigla: notte,     it: "Notte e pioggia", en: "Night and rain", corta: [Notte, Night]}
+- {sigla: emergenze, it: "Emergenze",   en: "Emergencies", rosso: true, corta: [Emergenze, Emergency]}
+- {sigla: tasti,     it: "Tasti",       en: "Keys"}

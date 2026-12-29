@@ -1,0 +1,23 @@
+{
+  "nome": "v_radio_hf", "descr": "HF vera in volo: Krymsk (3.900 MHz AM) chiamata sulla frequenza sbagliata (3.950), sulla giusta, con ICS tornato sulla UHF (che sta a 305.00: non deve rispondere) e a radio spenta",
+  "partenza": "aria", "quota_ft": 3000, "kt": 150, "carburante_kg": 600, "limite_s": 162, "radio": true, "facoltativo": true,
+  "passi": [
+    {"fase": "assesta", "durata": 8, "pilota": "livella", "kt": 150, "quota": "nuova", "comandi": ["HF_MHZ3", "HF_900", "HF_50", "HF_AM", "ICS_HF"]},
+    {"fase": "elenco_sbagliata", "durata": 7, "pilota": "livella", "kt": 150, "comandi": ["MENU", "MENU_F5"], "foto": ["cabina", "cabina"]},
+    {"fase": "chiama_sbagliata", "durata": 16, "pilota": "livella", "kt": 150, "comandi": ["MENU_F1", "MENU_F1"], "foto": ["cabina", "cabina", "cabina", "cabina"]},
+    {"fase": "giusta", "durata": 4, "pilota": "livella", "kt": 150, "comandi": ["MENU_F12", "HF_00"]},
+    {"fase": "elenco_giusta", "durata": 7, "pilota": "livella", "kt": 150, "comandi": ["MENU", "MENU_F5"], "foto": ["cabina", "cabina"]},
+    {"fase": "chiama_giusta", "durata": 22, "pilota": "livella", "kt": 150, "comandi": ["MENU_F1", "MENU_F1"], "foto": ["cabina", "cabina", "cabina", "cabina", "cabina"]},
+    {"fase": "altra", "durata": 4, "pilota": "livella", "kt": 150, "comandi": ["MENU_F12", "ICS_UHF"]},
+    {"fase": "elenco_altra", "durata": 7, "pilota": "livella", "kt": 150, "comandi": ["MENU", "MENU_F5"], "foto": ["cabina", "cabina"]},
+    {"fase": "chiama_altra", "durata": 16, "pilota": "livella", "kt": 150, "comandi": ["MENU_F1", "MENU_F1"], "foto": ["cabina", "cabina", "cabina", "cabina"]},
+    {"fase": "spenta", "durata": 4, "pilota": "livella", "kt": 150, "comandi": ["MENU_F12", "HF_OFF", "ICS_HF"]},
+    {"fase": "elenco_spenta", "durata": 7, "pilota": "livella", "kt": 150, "comandi": ["MENU", "MENU_F5"], "foto": ["cabina", "cabina"]}
+  ],
+  "attese": [
+    {"evento": "RADIO|HF accesa true, frequenza 3950", "fonte": "manopole a 3.950 MHz [ND 7-9]"},
+    {"evento": "RADIO|HF accesa true, frequenza 39000", "fonte": "manopole a 3.900 MHz [ND 7-9]"},
+    {"evento": "RADIO|HF accesa false", "fonte": "modo su OFF [ND 7-9]"},
+    {"evento": "RADIO|accesa true, frequenza 3050", "fonte": "la UHF resta accesa a 305.00"}
+  ]
+}

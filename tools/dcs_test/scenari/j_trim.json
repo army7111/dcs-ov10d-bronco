@@ -1,0 +1,35 @@
+{
+  "nome": "j_trim", "descr": "Trim di beccheggio a mani ferme a 110 e 250 kt, manetta aperta e chiusa di colpo in NORMAL FLIGHT, flap 20 oltre 193 KIAS",
+  "partenza": "aria", "quota_ft": 5000, "kt": 115, "carburante_kg": 500, "minimo_m": 400, "facoltativo": true,
+  "passi": [
+    {"fase": "prova_assi", "durata": 7, "pilota": "prova_assi", "kt": 115, "comandi": ["CARRELLO_SU"]},
+    {"fase": "a_110", "durata": 40, "pilota": "livella", "quota": "nuova", "kt": 110, "comandi": ["COND_NORMALE"], "finche": {"campo": "kt", "meno": 112, "almeno_s": 10}},
+    {"fase": "trim_110", "durata": 45, "pilota": "trimma", "nome": "trim_110", "kt": 110, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "mani_110", "durata": 20, "pilota": "molla", "nome": "mani_110"},
+    {"fase": "manetta_su", "durata": 25, "pilota": "manettata", "nome": "apre", "da": 0, "a": 1, "prepara_s": 8, "guarda_s": 8, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "manetta_giu", "durata": 25, "pilota": "manettata", "nome": "chiude", "da": 1, "a": 0, "prepara_s": 4, "guarda_s": 6, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "a_250", "durata": 90, "pilota": "picchia", "angolo": 8, "manetta": 1, "finche": {"campo": "kt", "piu": 250}},
+    {"fase": "trim_250", "durata": 45, "pilota": "trimma", "nome": "trim_250", "vs": -6, "kt": 250, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "mani_250", "durata": 15, "pilota": "molla", "nome": "mani_250", "vs": -6},
+    {"fase": "rallenta", "durata": 90, "pilota": "livella", "quota": "nuova", "quota_ft": 3500, "manetta": 0, "comandi": ["COND_TOL"], "finche": {"campo": "kt", "meno": 150, "almeno_s": 5}},
+    {"fase": "flap_20", "durata": 12, "pilota": "livella", "kt": 150, "comandi": ["FLAP20", "COND_NORMALE"]},
+    {"fase": "oltre_193", "durata": 60, "pilota": "picchia", "angolo": 10, "manetta": 1, "finche": {"campo": "kt", "piu": 200}},
+    {"fase": "rotto", "foto": ["dietro"], "durata": 25, "pilota": "rimetti", "nome": "rotto", "kt": 140}
+  ],
+  "attese": [
+    {"evento": "ASSI|arrivano", "fonte": "senza assi le altre misure non valgono"},
+    {"misura": "trim_110_trim_lb", "min": 3, "max": 14, "fonte": "ND 4-1: circa 20 lb disponibili; solo banco, comandi.cpp cap. 17: fra +8 e +10 a 110 kt con baricentro al 19%, +3..+7 al 26.5%"},
+    {"misura": "mani_110_vs_max", "max": 3, "fonte": "mani ferme per 20 s; soglia STIMA"},
+    {"misura": "mani_110_kt_persi", "max": 8, "fonte": "come sopra"},
+    {"misura": "trim_250_trim_lb", "min": -6, "max": 4, "fonte": "ND 4-1: circa 20 lb disponibili; solo banco, comandi.cpp cap. 17: attorno a zero a 230 kt"},
+    {"misura": "mani_250_vs_max", "max": 9, "fonte": "mani ferme per 15 s, fugoide compreso; soglia STIMA"},
+    {"misura": "mani_250_kt_persi", "max": 10, "fonte": "come sopra"},
+    {"misura": "apre_coppia_95_s", "min": 3.0, "max": 5.0, "fonte": "solo banco, propulsione.cpp B: 3.82 s al 95% della coppia a 120 KEAS"},
+    {"misura": "chiude_coppia_max", "max": 3282, "fonte": "spia TOR, 3282 lb*ft"},
+    {"misura": "chiude_coppia_colpo", "max": 1.1, "fonte": "solo banco: +4% chiudendo; soglia STIMA"},
+    {"misura": "chiude_colpo_nx", "max": 0.1, "fonte": "solo banco: spinta +12%, 0.03 g; soglia STIMA"},
+    {"registro_re": "FLAP a 20 gradi e (19[3-9]|20\\d) KIAS", "in_fase": "oltre_193", "fonte": "ND 1-62: 158 KIAS con flap 20; cede a 1.5 volte la pressione, 193 KIAS, STIMA"},
+    {"fase": "rotto", "foto": ["dietro"], "campo": "rollio", "stat": "max_assoluto", "max": 60, "fonte": "rolla ma si tiene; soglia STIMA"},
+    {"fase": "rotto", "foto": ["dietro"], "campo": "rollio", "stat": "fine_assoluto", "max": 10, "fonte": "torna livellato; soglia STIMA"}
+  ]
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300">
+<rect width="1000" height="300" rx="14" fill="#ECEAE0"/>
+<text x="28.0" y="38.0" font-size="24" text-anchor="start" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">Why the weapon fires (or does not)</text>
+<rect x="24.0" y="70.0" width="172.0" height="118.0" rx="12" fill="#fff" stroke="#34463A" stroke-width="3" />
+<text x="110.0" y="102.0" font-size="19" text-anchor="middle" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">LANDING GEAR</text>
+<text x="110.0" y="136.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">handle UP</text>
+<path d="M198.0 129.0 L207.0 129.0" fill="none" stroke="#D9772B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M216.0 129.0 L207.0 133.9 L207.0 124.0 Z" fill="#D9772B" stroke="#D9772B" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="218.0" y="70.0" width="172.0" height="118.0" rx="12" fill="#fff" stroke="#34463A" stroke-width="3" />
+<text x="304.0" y="102.0" font-size="19" text-anchor="middle" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">GENERATOR</text>
+<text x="304.0" y="136.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">at least one</text>
+<path d="M392.0 129.0 L401.0 129.0" fill="none" stroke="#D9772B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M410.0 129.0 L401.0 133.9 L401.0 124.0 Z" fill="#D9772B" stroke="#D9772B" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="412.0" y="70.0" width="172.0" height="118.0" rx="12" fill="#fff" stroke="#34463A" stroke-width="3" />
+<text x="498.0" y="102.0" font-size="19" text-anchor="middle" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">MSTR ARM</text>
+<text x="498.0" y="136.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">ON</text>
+<path d="M586.0 129.0 L595.0 129.0" fill="none" stroke="#D9772B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M604.0 129.0 L595.0 133.9 L595.0 124.0 Z" fill="#D9772B" stroke="#D9772B" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="606.0" y="70.0" width="172.0" height="118.0" rx="12" fill="#fff" stroke="#34463A" stroke-width="3" />
+<text x="692.0" y="102.0" font-size="19" text-anchor="middle" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">SELECTOR</text>
+<text x="692.0" y="136.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">FIRE, DROP</text>
+<text x="692.0" y="158.5" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">or READY</text>
+<path d="M780.0 129.0 L789.0 129.0" fill="none" stroke="#D9772B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M798.0 129.0 L789.0 133.9 L789.0 124.0 Z" fill="#D9772B" stroke="#D9772B" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="800.0" y="70.0" width="172.0" height="118.0" rx="12" fill="#fff" stroke="#34463A" stroke-width="3" />
+<text x="886.0" y="102.0" font-size="19" text-anchor="middle" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">CONTROL</text>
+<text x="886.0" y="136.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">trigger or</text>
+<text x="886.0" y="158.5" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">button</text>
+<rect x="24.0" y="206.0" width="960.0" height="72.0" rx="10" fill="#fff" stroke="#C98A00" stroke-width="2.5" />
+<text x="504.0" y="234.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">One link missing? Nothing happens. On the ground, gear down, the weapons are always isolated.</text>
+<text x="504.0" y="262.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">The exceptions are the emergency jettison controls, which have their own path.</text>
+</svg>

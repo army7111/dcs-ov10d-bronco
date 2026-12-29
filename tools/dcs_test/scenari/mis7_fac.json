@@ -1,0 +1,20 @@
+{
+ "nome": "mis7_fac",
+ "descr": "Missione della mod, si carica e parte: OV-10D - Caucasus - Forward Air Controller.miz",
+ "facoltativo": true,
+ "miz": "mod/OV-10D/Missions/Single/OV-10D - Caucasus - Forward Air Controller.miz",
+ "partenza": "terra",
+ "limite_s": 60,
+ "passi": [
+  {
+   "fase": "guarda",
+   "durata": 30,
+   "pilota": "fermo",
+   "foto": [
+    "cabina",
+    "tre_quarti_sx",
+    "davanti"
+   ]
+  }
+ ]
+}

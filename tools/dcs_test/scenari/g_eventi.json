@@ -1,0 +1,78 @@
+{
+  "nome": "g_eventi",
+  "descr": "Misura di come DCS legge gli eventi di fuoco e di danno (variabile OV10_PROVA_EVENTI): fiamme in fila con scale, velocita' e direzioni diverse, poi danni noti",
+  "partenza": "aria",
+  "quota_ft": 9000,
+  "kt": 150,
+  "carburante_kg": 600,
+  "limite_s": 120,
+  "puo_cadere": true,
+  "passi": [
+    {
+      "fase": "prova_assi",
+      "durata": 7,
+      "pilota": "prova_assi",
+      "kt": 150
+    },
+    {
+      "fase": "ripetute",
+      "durata": 15,
+      "pilota": "livella",
+      "quota": "nuova",
+      "kt": 150,
+      "foto": [
+        "sotto",
+        "dietro",
+        "sotto",
+        "dietro",
+        "cabina"
+      ]
+    },
+    {
+      "fase": "motore",
+      "durata": 12,
+      "pilota": "livella",
+      "kt": 150,
+      "foto": [
+        "sotto",
+        "sotto",
+        "motore_sx",
+        "dietro"
+      ]
+    },
+    {
+      "fase": "ala",
+      "durata": 11,
+      "pilota": "livella",
+      "kt": 150,
+      "foto": [
+        "sotto",
+        "dietro",
+        "motore_dx"
+      ]
+    },
+    {
+      "fase": "fusoliera",
+      "durata": 16,
+      "pilota": "livella",
+      "kt": 150,
+      "foto": [
+        "sotto",
+        "dietro",
+        "tre_quarti_sx",
+        "sotto",
+        "motore_sx"
+      ]
+    }
+  ],
+  "attese": [
+    {
+      "registro": "PROVA tipo",
+      "fonte": "la variabile OV10_PROVA_EVENTI arriva alla DLL"
+    }
+  ],
+  "facoltativo": true,
+  "ambiente": {
+    "OV10_PROVA_EVENTI": "1"
+  }
+}

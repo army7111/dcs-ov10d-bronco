@@ -1,0 +1,26 @@
+{
+  "nome": "x_atterra", "descr": "Finale di 3 gradi su Krymsk 03, flap 40, circa 11000 lb, contatto, inversione piena, freni fino all'arresto",
+  "partenza": "aria", "finale_m": 8000, "quota_ft": 1100, "kt": 125, "carburante_kg": 415, "limite_s": 340, "facoltativo": true,
+  "passi": [
+    {"fase": "prova_assi", "durata": 5, "pilota": "prova_assi", "kt": 125},
+    {"fase": "configura", "durata": 25, "pilota": "atterraggio", "kias": 105, "comandi": ["COND_TOL", "CARRELLO_GIU", "FLAP20"], "foto": ["sinistra"]},
+    {"fase": "finale", "durata": 220, "pilota": "atterraggio", "kias": "11-59", "comandi": ["FLAP40"], "foto": ["tre_quarti_sx", "cabina"], "finche": {"campo": "dist", "piu": -500}},
+    {"fase": "corto", "durata": 40, "pilota": "atterraggio", "kias": "11-59", "foto": ["sinistra", "lato_lontano"], "finche": {"campo": "luce", "meno": -0.01}},
+    {"fase": "corsa", "durata": 40, "pilota": "atterraggio", "kias": "11-59", "foto": ["sinistra"], "finche": {"campo": "gs", "meno": 1, "almeno_s": 3}},
+    {"fase": "arresto", "durata": 8, "pilota": "atterraggio", "kias": "11-59", "foto": ["tre_quarti_sx", "dietro"]}
+  ],
+  "attese": [
+    {"evento": "ASSI|arrivano", "fonte": "senza assi le altre misure non valgono"},
+    {"fase": "configura", "campo": "carrello", "stat": "fine", "min": 0.99, "fonte": "ND 3-14: carrello giu' sotto 158 KIAS, prima dei flap a 40 [avvertenza ND 3-12]"},
+    {"fase": "corto", "campo": "arg9", "stat": "min", "min": 0.98, "fonte": "ND 3-14: flap a 40 in finale"},
+    {"fase": "corto", "campo": "kt", "stat": "media", "min": 74, "max": 84, "fonte": "ND fig. 11-59, p307: 78 KIAS a 11000 lb; tolleranza STIMA"},
+    {"fase": "corto", "campo": "lato_m", "stat": "max_assoluto", "max": 5, "fonte": "STIMA: pista larga 60 m"},
+    {"misura": "contatto_fpm", "min": 30, "max": 600, "fonte": "ND 3-17 e 1-64: non oltre 600 ft/min"},
+    {"misura": "contatto_kt", "min": 72, "max": 84, "fonte": "ND fig. 11-59: contatto a 78 KIAS a 11000 lb; tolleranza STIMA"},
+    {"misura": "contatto_dist_m", "min": -200, "max": 250, "fonte": "STIMA: fra 100 e 560 m dopo la testata"},
+    {"misura": "corsa_atterraggio_ft", "min": 570, "max": 930, "fonte": "ND fig. 11-59: 715 ft a 11000 lb, inversione piena e freni, s.l.m. 15 C; tolleranza -20 +30% STIMA"},
+    {"misura": "scarto_corsa_m", "max": 5, "fonte": "STIMA"},
+    {"misura": "rimbalzo_m", "max": 0.3, "fonte": "STIMA, come fm/test/flight.cpp"},
+    {"fase": "arresto", "campo": "gs_kt", "stat": "max_assoluto", "max": 1.5, "fonte": "fermo coi freni"}
+  ]
+}

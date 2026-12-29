@@ -1,0 +1,217 @@
+{
+ "nome": "z_luci",
+ "descr": "Di notte in volo: luci esterne alla nascita, spente, accese e attenuate, da vicino e da lontano; raffiche per il lampeggio; faro; un OV-10 dell'IA",
+ "facoltativo": true,
+ "partenza": "aria",
+ "quota_ft": 3000,
+ "kt": 150,
+ "carburante_kg": 600,
+ "ora_s": 81000,
+ "gregario": {
+  "avanti_m": 150,
+  "destra_m": 150
+ },
+ "limite_s": 215,
+ "passi": [
+  {
+   "fase": "nascita",
+   "durata": 12,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "tre_quarti_sx",
+    "gregario_sx",
+    "gregario_100"
+   ],
+   "quota": "nuova"
+  },
+  {
+   "fase": "gregario",
+   "durata": 14,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "gregario_dietro",
+    "gregario_100*8"
+   ]
+  },
+  {
+   "fase": "spente",
+   "durata": 13,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "LUCI_FUORI_NO"
+   ],
+   "foto": [
+    "tre_quarti_sx",
+    "dietro",
+    "sinistra_100"
+   ]
+  },
+  {
+   "fase": "accese",
+   "durata": 25,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "LUCI_FUORI"
+   ],
+   "foto": [
+    "tre_quarti_sx",
+    "tre_quarti_dx",
+    "sinistra",
+    "destra",
+    "dietro",
+    "sopra",
+    "sotto",
+    "davanti"
+   ]
+  },
+  {
+   "fase": "lontane",
+   "durata": 22,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "sinistra_100",
+    "destra_100",
+    "davanti_100",
+    "dietro_100",
+    "sinistra_300",
+    "davanti_300",
+    "lato_lontano"
+   ]
+  },
+  {
+   "fase": "lampo",
+   "durata": 18,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "sinistra_100*8",
+    "tre_quarti_sx*8"
+   ]
+  },
+  {
+   "fase": "attenuate",
+   "durata": 13,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "POSIZIONE_DIM",
+    "FORMAZIONE"
+   ],
+   "foto": [
+    "tre_quarti_sx",
+    "destra",
+    "sinistra_100"
+   ]
+  },
+  {
+   "fase": "faro",
+   "durata": 28,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "LUCI_FUORI",
+    "FARI"
+   ],
+   "foto": [
+    "davanti",
+    "tre_quarti_sx",
+    "davanti_100",
+    "davanti_300",
+    "sinistra",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "carrello",
+   "durata": 22,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "CARRELLO_GIU"
+   ],
+   "foto": [
+    "davanti",
+    "davanti_100",
+    "cabina"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "fase": "nascita",
+   "campo": "arg190",
+   "stat": "fine",
+   "min": 0.99,
+   "fonte": "contratto, riga 254: in volo le luci di posizione nascono accese"
+  },
+  {
+   "fase": "nascita",
+   "campo": "arg193",
+   "stat": "escursione",
+   "min": 0.5,
+   "fonte": "anticollisione accesa alla nascita, il lampo lo da' la DLL"
+  },
+  {
+   "fase": "nascita",
+   "campo": "arg208",
+   "stat": "max",
+   "max": 0.01,
+   "fonte": "faro spento alla nascita"
+  },
+  {
+   "fase": "spente",
+   "campo": "arg190",
+   "stat": "fine",
+   "max": 0.01,
+   "fonte": "EXT LTS MASTER OFF [NATOPS 1-37]"
+  },
+  {
+   "fase": "spente",
+   "campo": "arg193",
+   "stat": "fine",
+   "max": 0.01,
+   "fonte": "EXT LTS MASTER OFF"
+  },
+  {
+   "fase": "lampo",
+   "campo": "arg193",
+   "stat": "escursione",
+   "min": 0.7,
+   "fonte": "lampeggia: 1.5 Hz [MIL-L-6503H 3.3.1.3], letto ogni 0.2 s"
+  },
+  {
+   "fase": "lampo",
+   "campo": "arg194",
+   "stat": "escursione",
+   "min": 0.7,
+   "fonte": "lampeggia anche quella sotto"
+  },
+  {
+   "fase": "lampo",
+   "campo": "arg190",
+   "stat": "min",
+   "min": 0.99,
+   "fonte": "le luci di posizione sono fisse"
+  },
+  {
+   "fase": "attenuate",
+   "campo": "arg190",
+   "stat": "fine",
+   "min": 0.28,
+   "max": 0.32,
+   "fonte": "WING & TAIL su DIM: 0.3, STIMA"
+  },
+  {
+   "fase": "faro",
+   "campo": "arg208",
+   "stat": "fine",
+   "min": 0.99,
+   "fonte": "EXT & LDG LTS accende il faro [NATOPS 1-37]"
+  }
+ ]
+}

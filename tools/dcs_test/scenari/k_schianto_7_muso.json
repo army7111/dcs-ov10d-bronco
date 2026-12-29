@@ -1,0 +1,80 @@
+{
+ "nome": "k_schianto_7_muso",
+ "descr": "Di muso a -20 gradi, 150 kt e oltre: distrutto",
+ "partenza": "aria",
+ "finale_m": 4000,
+ "quota_ft": 1500,
+ "kt": 130,
+ "carburante_kg": 415,
+ "limite_s": 145,
+ "facoltativo": true,
+ "puo_cadere": true,
+ "perso_s": 14,
+ "foto_perso": [
+  "lato_lontano",
+  "tre_quarti_sx",
+  "sinistra",
+  "lato_lontano",
+  "tre_quarti_dx",
+  "lato_lontano"
+ ],
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 5,
+   "pilota": "prova_assi",
+   "kt": 150,
+   "comandi": [
+    "CARRELLO_SU"
+   ]
+  },
+  {
+   "fase": "discesa",
+   "durata": 90,
+   "pilota": "schianto",
+   "kt": 150,
+   "muso": -20,
+   "foto": [
+    "sinistra"
+   ],
+   "finche": {
+    "campo": "agl",
+    "meno": 1.5
+   }
+  },
+  {
+   "fase": "dopo",
+   "durata": 20,
+   "pilota": "schianto",
+   "kt": 150,
+   "muso": -20,
+   "foto": [
+    "lato_lontano",
+    "tre_quarti_sx",
+    "esterna",
+    "lato_lontano",
+    "sinistra"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "ASSI|arrivano",
+   "fonte": "senza assi le altre misure non valgono"
+  },
+  {
+   "misura": "contatto_vs",
+   "min": 15,
+   "max": 60,
+   "fonte": "STIMA: il pilota di prova arriva all'urto voluto"
+  },
+  {
+   "registro": "DISTRUTTO per ",
+   "fonte": "fm/src/ov10_crash.h"
+  },
+  {
+   "evento": "S_EVENT_CRASH",
+   "fonte": "visto in f_zu23 e d_danni il 27/12 con le celle 3 e 82 a zero a terra; che lo provochi la DLL e' DA PROVARE"
+  }
+ ]
+}

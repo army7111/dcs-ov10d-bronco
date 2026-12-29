@@ -1,0 +1,79 @@
+{
+ "nome": "k_porte_pancia",
+ "descr": "Atterraggio di pancia, poi il tasto del tettuccio: le porte si aprono anche senza peso sulle ruote",
+ "partenza": "aria",
+ "finale_m": 3000,
+ "quota_ft": 400,
+ "kt": 130,
+ "carburante_kg": 415,
+ "limite_s": 165,
+ "facoltativo": true,
+ "puo_cadere": true,
+ "perso_s": 14,
+ "foto_perso": [
+  "lato_lontano",
+  "tre_quarti_sx",
+  "sinistra",
+  "lato_lontano",
+  "tre_quarti_dx",
+  "lato_lontano"
+ ],
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 5,
+   "pilota": "prova_assi",
+   "kt": 130,
+   "comandi": [
+    "CARRELLO_SU"
+   ]
+  },
+  {
+   "fase": "discesa",
+   "durata": 90,
+   "pilota": "schianto",
+   "kt": 85,
+   "vs": 2.7,
+   "comandi": [
+    "FLAP20"
+   ],
+   "foto": [
+    "sinistra"
+   ],
+   "finche": {
+    "campo": "agl",
+    "meno": 1.5
+   }
+  },
+  {
+   "fase": "dopo",
+   "durata": 22,
+   "pilota": "schianto",
+   "kt": 85,
+   "vs": 2.7,
+   "foto": [
+    "lato_lontano"
+   ]
+  },
+  {
+   "fase": "apre",
+   "durata": 12,
+   "pilota": "schianto",
+   "kt": 0,
+   "vs": 0,
+   "comandi": [
+    "PORTE"
+   ],
+   "foto": [
+    "esterna",
+    "sinistra"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "ASSI|arrivano",
+   "fonte": "senza assi le altre misure non valgono"
+  }
+ ]
+}

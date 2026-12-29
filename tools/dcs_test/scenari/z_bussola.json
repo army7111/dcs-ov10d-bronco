@@ -1,0 +1,23 @@
+{
+  "nome": "z_bussola", "descr": "Bussola magnetica: rosa e riserva contro LoGetMagneticYaw, precessione in FREE, PUSH TO SET, asservimento a 2.5 gradi al minuto",
+  "facoltativo": true, "partenza": "aria", "quota_ft": 5000, "kt": 150, "carburante_kg": 600, "limite_s": 330,
+  "passi": [
+    {"fase": "prova_assi", "durata": 7, "pilota": "prova_assi", "kt": 150},
+    {"fase": "in_pari", "durata": 40, "pilota": "livella", "quota": "nuova", "kt": 150, "foto": ["cabina"]},
+    {"fase": "libera", "durata": 120, "pilota": "livella", "kt": 150, "comandi": ["BUSSOLA_FREE"]},
+    {"fase": "manopola", "durata": 8, "pilota": "livella", "kt": 150, "comandi": ["BUSSOLA_SET", "BUSSOLA_SET_VIA"]},
+    {"fase": "asservita", "durata": 60, "pilota": "livella", "kt": 150, "comandi": ["BUSSOLA_SLAVED"]},
+    {"fase": "accelera", "durata": 25, "pilota": "livella", "manetta": 1, "foto": ["cabina"]},
+    {"fase": "riposo", "durata": 40, "pilota": "livella", "kt": 185}
+  ],
+  "attese": [
+    {"evento": "OV-10 bussola: griglia - magnetica", "fonte": "navcom.lua, una riga in dcs.log"},
+    {"fase": "in_pari", "campo": "rosa_mag", "stat": "max_assoluto", "salta_s": 10, "max": 0.5, "fonte": "SLAVED: la rosa segue la prua magnetica di DCS [7-1]; tolleranza STIMA"},
+    {"fase": "in_pari", "campo": "riserva_mag", "stat": "media", "salta_s": 20, "min": -3, "max": 3, "fonte": "volo dritto: la riserva concorda; tolleranza STIMA"},
+    {"fase": "in_pari", "campo": "griglia_mag", "stat": "media", "salta_s": 10, "min": 1, "max": 6.5, "fonte": "IGRF di DCS, 1992: declinazione 5.2 qui; vicino a 5 DCS non conta la convergenza della mappa, vicino a 1.8 la conta. Fuori da questi, verso di LoGetMagneticYaw sbagliato"},
+    {"fase": "libera", "campo": "rosa_mag", "stat": "fine", "min": -0.6, "max": -0.15, "fonte": "15.04 gradi/h x sen 45 = -0.35 in 2 minuti"},
+    {"fase": "manopola", "campo": "rosa_mag", "stat": "fine", "min": -8, "max": -1, "fonte": "5 gradi/s per circa 0.5 s [STIMA]: la prua cala"},
+    {"fase": "asservita", "campo": "rosa_mag", "stat": "escursione", "salta_s": 2, "max": 2.8, "min": 0.3, "fonte": "2.5 gradi al minuto [7-1]"},
+    {"fase": "accelera", "campo": "riserva_mag", "stat": "min", "max": -1, "fonte": "accelerando verso est segna verso nord (E. Williams); ampiezza dal banco"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "nome": "v_radio_volo", "descr": "Radio UHF vera in volo: Krymsk chiamata sulla frequenza sbagliata (253.05), sulla giusta (253.00) e a radio spenta",
+  "partenza": "aria", "quota_ft": 3000, "kt": 150, "carburante_kg": 600, "limite_s": 160, "radio": true, "facoltativo": true,
+  "passi": [
+    {"fase": "assesta", "durata": 8, "pilota": "livella", "quota": "nuova", "kt": 150, "comandi": ["UHF_MAN", "UHF_MHZ25", "UHF_MHZ3", "UHF_KHZ05", "UHF_TR"]},
+    {"fase": "elenco_sbagliata", "durata": 7, "pilota": "livella", "kt": 150, "comandi": ["MENU", "MENU_F5"], "foto": ["cabina", "cabina"]},
+    {"fase": "chiama_sbagliata", "durata": 16, "pilota": "livella", "kt": 150, "comandi": ["MENU_F1", "MENU_F1"], "foto": ["cabina", "cabina", "cabina", "cabina"]},
+    {"fase": "giusta", "durata": 4, "pilota": "livella", "kt": 150, "comandi": ["MENU_F12", "UHF_KHZ00"]},
+    {"fase": "elenco_giusta", "durata": 7, "pilota": "livella", "kt": 150, "comandi": ["MENU", "MENU_F5"], "foto": ["cabina", "cabina"]},
+    {"fase": "chiama_giusta", "durata": 22, "pilota": "livella", "kt": 150, "comandi": ["MENU_F1", "MENU_F1"], "foto": ["cabina", "cabina", "cabina", "cabina", "cabina", "cabina"]},
+    {"fase": "spenta", "durata": 4, "pilota": "livella", "kt": 150, "comandi": ["MENU_F12", "UHF_OFF"]},
+    {"fase": "elenco_spenta", "durata": 7, "pilota": "livella", "kt": 150, "comandi": ["MENU", "MENU_F5"], "foto": ["cabina", "cabina"]}
+  ],
+  "attese": [{"evento": "RADIO|accesa true, frequenza 25300", "fonte": "manopole a 253.00 MHz [ND 7-5]"}, {"evento": "RADIO|accesa false", "fonte": "FUNC su OFF [ND 7-6]"}]
+}

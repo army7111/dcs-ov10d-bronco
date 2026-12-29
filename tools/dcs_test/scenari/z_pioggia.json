@@ -1,0 +1,67 @@
+{
+ "nome": "z_pioggia",
+ "descr": "Sotto la pioggia: gocce sui vetri, tergicristallo, righe PIOGGIA",
+ "facoltativo": true,
+ "partenza": "aria",
+ "quota_ft": 1500,
+ "kt": 140,
+ "carburante_kg": 600,
+ "nuvole": "RainyPreset2",
+ "nuvole_base_m": 1600,
+ "limite_s": 90,
+ "passi": [
+  {
+   "fase": "spento",
+   "durata": 12,
+   "pilota": "livella",
+   "kt": 140,
+   "comandi": [],
+   "foto": [
+    "cabina",
+    "cabina"
+   ],
+   "quota": "nuova"
+  },
+  {
+   "fase": "lento",
+   "durata": 12,
+   "pilota": "livella",
+   "kt": 140,
+   "comandi": [
+    "TERGI"
+   ],
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "veloce",
+   "durata": 12,
+   "pilota": "livella",
+   "kt": 140,
+   "comandi": [
+    "TERGI_VELOCE"
+   ],
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "ferma",
+   "durata": 12,
+   "pilota": "livella",
+   "kt": 140,
+   "comandi": [
+    "TERGI_PARK"
+   ],
+   "foto": [
+    "cabina",
+    "sinistra",
+    "destra"
+   ]
+  }
+ ],
+ "attese": []
+}

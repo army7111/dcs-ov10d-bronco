@@ -1,0 +1,22 @@
+{
+ "nome": "mis6_flir",
+ "descr": "Missione della mod, si carica e parte: OV-10D - Caucasus - Night FLIR.miz",
+ "facoltativo": true,
+ "miz": "mod/OV-10D/Missions/QuickStart/OV-10D - Caucasus - Night FLIR.miz",
+ "partenza": "aria",
+ "limite_s": 90,
+ "passi": [
+  {
+   "fase": "guarda",
+   "durata": 60,
+   "pilota": "livella",
+   "foto": [
+    "cabina",
+    "tre_quarti_sx",
+    "davanti"
+   ],
+   "kt": 150,
+   "quota_ft": 3000
+  }
+ ]
+}

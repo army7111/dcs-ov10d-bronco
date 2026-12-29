@@ -1,0 +1,67 @@
+{
+ "nome": "arm_em_armata",
+ "descr": "EMER ST JETT con MSTR ARM ON, carrello su e BOMB ARM su NOSE & TAIL: due Mk 82 cadono armate",
+ "facoltativo": true,
+ "partenza": "aria",
+ "carburante_kg": 600,
+ "kt": 170,
+ "quota_ft": 2000,
+ "limite_s": 60,
+ "carichi": {
+  "2": "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}",
+  "4": "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}"
+ },
+ "poligono": {
+  "raggi": [
+   5,
+   10,
+   15,
+   20,
+   30,
+   40,
+   60,
+   80,
+   120
+  ],
+  "anticipo_s": 4,
+  "senza": [
+   4,
+   5
+  ]
+ },
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 170
+  },
+  {
+   "fase": "arma",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "MASTER_ARM",
+    "BOMB_ARM"
+   ]
+  },
+  {
+   "fase": "emergenza",
+   "durata": 22,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "MANIGLIA_JETT"
+   ],
+   "foto_scoppio": {
+    "vista": "scoppio_200",
+    "a_s": [
+     0.1,
+     1,
+     3
+    ]
+   }
+  }
+ ]
+}

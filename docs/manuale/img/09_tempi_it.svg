@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400">
+<rect width="1000" height="400" rx="14" fill="#ECEAE0"/>
+<text x="28.0" y="38.0" font-size="24" text-anchor="start" font-family="Bahnschrift,'DIN Alternate',Arial,sans-serif" fill="#34463A" font-weight="700">I primi otto minuti del sensore</text>
+<path d="M230.0 66.0 L230.0 322.0" fill="none" stroke="#CFCDBF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="230.0" y="348.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">0</text>
+<path d="M302.0 66.0 L302.0 322.0" fill="none" stroke="#CFCDBF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="302.0" y="348.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">1</text>
+<path d="M374.0 66.0 L374.0 322.0" fill="none" stroke="#CFCDBF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="374.0" y="348.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">2</text>
+<path d="M446.0 66.0 L446.0 322.0" fill="none" stroke="#CFCDBF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="446.0" y="348.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">3</text>
+<path d="M518.0 66.0 L518.0 322.0" fill="none" stroke="#CFCDBF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="518.0" y="348.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">4</text>
+<path d="M590.0 66.0 L590.0 322.0" fill="none" stroke="#CFCDBF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="590.0" y="348.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">5</text>
+<path d="M662.0 66.0 L662.0 322.0" fill="none" stroke="#CFCDBF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="662.0" y="348.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">6</text>
+<path d="M734.0 66.0 L734.0 322.0" fill="none" stroke="#CFCDBF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="734.0" y="348.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">7</text>
+<path d="M806.0 66.0 L806.0 322.0" fill="none" stroke="#CFCDBF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="806.0" y="348.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">8</text>
+<path d="M878.0 66.0 L878.0 322.0" fill="none" stroke="#CFCDBF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="878.0" y="348.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">9</text>
+<path d="M950.0 66.0 L950.0 322.0" fill="none" stroke="#CFCDBF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="950.0" y="348.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">10</text>
+<text x="590.0" y="378.0" font-size="18" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="600">minuti da quando giri MODE su STBY</text>
+<text x="216.0" y="99.0" font-size="18" text-anchor="end" font-family="Consolas,'Courier New',monospace" fill="#24282A" font-weight="700">NOT READY</text>
+<rect x="230.0" y="74.0" width="120.0" height="36.0" rx="6" fill="#C98A00" />
+<text x="238.0" y="99.0" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#fff" font-weight="600">100 s</text>
+<text x="216.0" y="149.0" font-size="18" text-anchor="end" font-family="Consolas,'Courier New',monospace" fill="#24282A" font-weight="700">COOLING</text>
+<rect x="230.0" y="124.0" width="576.0" height="36.0" rx="6" fill="#C98A00" />
+<text x="242.0" y="149.0" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#fff" font-weight="600">8 minuti</text>
+<text x="216.0" y="199.0" font-size="18" text-anchor="end" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="700">simboli</text>
+<rect x="230.0" y="174.0" width="720.0" height="36.0" rx="6" fill="#8FE3A4" />
+<text x="242.0" y="199.0" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="600">subito, nei modi operativi</text>
+<text x="216.0" y="249.0" font-size="18" text-anchor="end" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="700">immagine</text>
+<rect x="748.4" y="224.0" width="201.6" height="36.0" rx="6" fill="#34463A" />
+<text x="216.0" y="299.0" font-size="18" text-anchor="end" font-family="Consolas,'Courier New',monospace" fill="#24282A" font-weight="700">BIT ON</text>
+<rect x="806.0" y="274.0" width="144.0" height="36.0" rx="6" fill="#D9772B" />
+<text x="818.0" y="299.0" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#fff" font-weight="600">disponibile</text>
+<text x="738.4" y="249.0" font-size="18" text-anchor="end" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">affiora da 7 min 12 s (stima)</text>
+</svg>

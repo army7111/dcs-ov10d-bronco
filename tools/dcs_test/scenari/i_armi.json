@@ -1,0 +1,318 @@
+{
+ "nome": "i_armi",
+ "descr": "Tutte le armi: cannoni, razzi dagli sponsoni e dalle ali, bombe, serbatoio, contromisure, sgancio d'emergenza",
+ "facoltativo": true,
+ "partenza": "aria",
+ "quota_ft": 5000,
+ "kt": 170,
+ "carburante_kg": 600,
+ "limite_s": 190,
+ "bengala": 30,
+ "chaff": 30,
+ "carichi": {
+  "1": "{A021F29D-18AB-4d3e-985C-FC9C60E35E9E}",
+  "2": "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}",
+  "3": "{OV10_TANK_150GAL}",
+  "4": "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}",
+  "5": "{A021F29D-18AB-4d3e-985C-FC9C60E35E9E}",
+  "6": "{A021F29D-18AB-4d3e-985C-FC9C60E35E9E}",
+  "7": "{A021F29D-18AB-4d3e-985C-FC9C60E35E9E}"
+ },
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 170
+  },
+  {
+   "fase": "carico",
+   "durata": 14,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [],
+   "foto": [
+    "sotto",
+    "lato_lontano",
+    "fronte_lontano",
+    "tre_quarti_lontano"
+   ]
+  },
+  {
+   "fase": "sicura",
+   "durata": 6,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "GRILLETTO",
+    "SGANCIO"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "sicura_via",
+   "durata": 3,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "GRILLETTO_VIA",
+    "SGANCIO_VIA"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "arma",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "MASTER_ARM",
+    "CANNONI",
+    "BOMB_ARM",
+    "STA_1_FUOCO",
+    "STA_5_FUOCO"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "cannoni",
+   "durata": 6,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "GRILLETTO"
+   ],
+   "foto": [
+    "tre_quarti_sx",
+    "davanti"
+   ]
+  },
+  {
+   "fase": "cannoni_via",
+   "durata": 3,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "GRILLETTO_VIA"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "razzi",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO"
+   ],
+   "foto": [
+    "dietro"
+   ]
+  },
+  {
+   "fase": "razzi_via",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO_VIA",
+    "STA_1_SICURA",
+    "STA_5_SICURA",
+    "STA_LW_FUOCO",
+    "STA_RW_FUOCO"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "razzi_ali",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO"
+   ],
+   "foto": [
+    "davanti"
+   ]
+  },
+  {
+   "fase": "razzi_ali_via",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO_VIA",
+    "STA_LW_SICURA",
+    "STA_RW_SICURA",
+    "STA_2_SGANCIO",
+    "STA_4_SGANCIO"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "bombe",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO"
+   ],
+   "foto": [
+    "sotto"
+   ]
+  },
+  {
+   "fase": "bombe_via",
+   "durata": 7,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO_VIA",
+    "STA_2_SICURA",
+    "STA_4_SICURA",
+    "STA_3_SGANCIO"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "serbatoio",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO"
+   ],
+   "foto": [
+    "sotto"
+   ]
+  },
+  {
+   "fase": "serbatoio_via",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO_VIA",
+    "CM_ACCESE"
+   ],
+   "foto": []
+  },
+  {
+   "fase": "contromisure",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "CHAFF",
+    "BENGALA"
+   ],
+   "foto": [
+    "dietro"
+   ]
+  },
+  {
+   "fase": "emergenza",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "EMERGENZA"
+   ],
+   "foto": [
+    "sotto",
+    "sinistra"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "S_EVENT_SHOOTING_START",
+   "fonte": "Scripting: evento di missione"
+  },
+  {
+   "evento": "S_EVENT_SHOT",
+   "fonte": "Scripting: evento di missione"
+  },
+  {
+   "carico": "colpi",
+   "fase": "sicura",
+   "min": 2000,
+   "fonte": "MASTER ARM su OFF non spara [ND 8-1]"
+  },
+  {
+   "carico": "colpi",
+   "fase": "cannoni_via",
+   "min": 1600,
+   "max": 1950,
+   "fonte": "4 M60C a circa 550 colpi/min per 6 s: circa 220 [cadenza da verificare]"
+  },
+  {
+   "carico": "st1",
+   "fase": "sicura",
+   "min": 1,
+   "fonte": "MASTER ARM su OFF non sgancia [ND 8-1]"
+  },
+  {
+   "carico": "st2",
+   "fase": "sicura",
+   "min": 1,
+   "fonte": "MASTER ARM su OFF non sgancia [ND 8-1]"
+  },
+  {
+   "carico": "st1",
+   "fase": "razzi",
+   "max": 0,
+   "fonte": "contenitore vuotato o carico sganciato"
+  },
+  {
+   "carico": "st5",
+   "fase": "razzi",
+   "max": 0,
+   "fonte": "contenitore vuotato o carico sganciato"
+  },
+  {
+   "carico": "st6",
+   "fase": "razzi_ali",
+   "max": 0,
+   "fonte": "contenitore vuotato o carico sganciato"
+  },
+  {
+   "carico": "st7",
+   "fase": "razzi_ali",
+   "max": 0,
+   "fonte": "contenitore vuotato o carico sganciato"
+  },
+  {
+   "carico": "st2",
+   "fase": "bombe",
+   "max": 0,
+   "fonte": "contenitore vuotato o carico sganciato"
+  },
+  {
+   "carico": "st4",
+   "fase": "bombe",
+   "max": 0,
+   "fonte": "contenitore vuotato o carico sganciato"
+  },
+  {
+   "carico": "st3",
+   "fase": "serbatoio",
+   "max": 0,
+   "fonte": "contenitore vuotato o carico sganciato"
+  },
+  {
+   "carico": "chaff",
+   "fase": "contromisure",
+   "max": 29,
+   "fonte": "almeno una cartuccia"
+  },
+  {
+   "carico": "bengala",
+   "fase": "contromisure",
+   "max": 29,
+   "fonte": "almeno una cartuccia"
+  }
+ ]
+}

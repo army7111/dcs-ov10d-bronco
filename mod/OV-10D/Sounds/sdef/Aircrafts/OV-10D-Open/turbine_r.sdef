@@ -1,0 +1,9 @@
+wave = "Effects/Aircrafts/OV-10D-Open/turbine"
+inner_radius = 12
+outer_radius = 1200
+gain = 0.8
+direction = {1, 0, 0}
+cone_inner_angle = 100
+cone_outer_angle = 220
+cone_outer_gain = 0.35
+position = {0.6, 0, 2.2}

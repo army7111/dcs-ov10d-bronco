@@ -1,0 +1,74 @@
+name: Segnala un problema / Report a bug
+description: Qualcosa non funziona, o non funziona come nell'aereo vero / Something is broken, or differs from the real aircraft
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Scrivi in italiano o in inglese. Un problema per segnalazione. / Write in Italian or English. One problem per report.
+  - type: input
+    id: mod
+    attributes:
+      label: Versione della mod / Mod version
+      description: Numero della release o data del download / Release number or download date
+    validations: {required: true}
+  - type: input
+    id: dcs
+    attributes:
+      label: Versione di DCS / DCS version
+      placeholder: "2.9.x.xxxxx"
+    validations: {required: true}
+  - type: dropdown
+    id: area
+    attributes:
+      label: Parte / Area
+      options:
+        - Modello di volo e motori / Flight model and engines
+        - Cabina e strumenti / Cockpit and instruments
+        - Radio, SRS, IFF
+        - FLIR e laser / FLIR and laser
+        - Armi / Weapons
+        - Danni / Damage model
+        - Modello esterno e livree / External model and liveries
+        - Suoni / Sounds
+        - Comandi / Controls and bindings
+        - Manuale e kneeboard / Manual and kneeboard
+        - Altro / Other
+    validations: {required: true}
+  - type: dropdown
+    id: dove
+    attributes:
+      label: Dove succede / Where it happens
+      options: ["Giocatore singolo / Single player", "Multigiocatore / Multiplayer", "Tutti e due / Both"]
+    validations: {required: true}
+  - type: textarea
+    id: passi
+    attributes:
+      label: Come rifarlo / Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations: {required: true}
+  - type: textarea
+    id: atteso
+    attributes:
+      label: Che cosa succede e che cosa ti aspettavi / What happens, and what you expected
+      description: Se dici che l'aereo vero fa diversamente, indica la fonte (manuale e pagina, filmato) / If the real aircraft behaves differently, please give a source (manual and page, video)
+    validations: {required: true}
+  - type: textarea
+    id: file
+    attributes:
+      label: File utili / Useful files
+      description: |
+        Screenshot, traccia (.trk), Tacview e `Saved Games\DCS\Logs\dcs.log` della partita, compressi in .zip. Il log puo' contenere il tuo nome utente di Windows: controllalo prima.
+        Screenshots, track (.trk), Tacview and `Saved Games\DCS\Logs\dcs.log` from that session, zipped. The log may contain your Windows user name: check it first.
+  - type: checkboxes
+    id: controlli
+    attributes:
+      label: Prima di inviare / Before sending
+      options:
+        - label: Ho cercato tra le segnalazioni aperte / I searched the open issues
+          required: true
+        - label: Ho provato senza altre mod dell'OV-10 installate / I tried without other OV-10 mods installed
+          required: true

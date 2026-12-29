@@ -1,0 +1,324 @@
+{
+ "nome": "s_livello_notte",
+ "descr": "Di notte: luminosita' dei due schermi FLIR a quattro posizioni, bianco e nero caldo",
+ "facoltativo": true,
+ "partenza": "aria",
+ "quota_ft": 3000,
+ "kt": 150,
+ "carburante_kg": 600,
+ "limite_s": 110,
+ "bersagli": [
+  {
+   "avanti_m": 7400,
+   "a_s": 17,
+   "ms": 3,
+   "tipi": [
+    "T-72B",
+    "BTR-80",
+    "Ural-375",
+    "UAZ-469"
+   ]
+  }
+ ],
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 150
+  },
+  {
+   "fase": "accende",
+   "durata": 8,
+   "pilota": "livella",
+   "kt": 150,
+   "quota": "nuova",
+   "foto": [],
+   "comandi": [
+    "FLIR_POS",
+    "FLIR_STRETTO",
+    "FLIR_BIANCO",
+    "POSTO_DIETRO"
+   ],
+   "mira": {
+    "gruppo": "B1_",
+    "alza": 1.2
+   }
+  },
+  {
+   "fase": "dietro_bianco_50",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "FLIR_BIANCO",
+    "VIDEO_50"
+   ],
+   "mira": {
+    "gruppo": "B1_",
+    "alza": 1.2
+   }
+  },
+  {
+   "fase": "dietro_bianco_35",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "VIDEO_35"
+   ],
+   "mira": {
+    "gruppo": "B1_",
+    "alza": 1.2
+   }
+  },
+  {
+   "fase": "dietro_bianco_25",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "VIDEO_25"
+   ],
+   "mira": {
+    "gruppo": "B1_",
+    "alza": 1.2
+   }
+  },
+  {
+   "fase": "dietro_bianco_15",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "VIDEO_15"
+   ],
+   "mira": {
+    "gruppo": "B1_",
+    "alza": 1.2
+   }
+  },
+  {
+   "fase": "dietro_nero_50",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "FLIR_NERO",
+    "VIDEO_50"
+   ],
+   "mira": {
+    "gruppo": "B1_",
+    "alza": 1.2
+   }
+  },
+  {
+   "fase": "dietro_nero_35",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "VIDEO_35"
+   ],
+   "mira": {
+    "gruppo": "B1_",
+    "alza": 1.2
+   }
+  },
+  {
+   "fase": "dietro_nero_25",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "VIDEO_25"
+   ],
+   "mira": {
+    "gruppo": "B1_",
+    "alza": 1.2
+   }
+  },
+  {
+   "fase": "dietro_nero_15",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "VIDEO_15"
+   ],
+   "mira": {
+    "gruppo": "B1_",
+    "alza": 1.2
+   }
+  },
+  {
+   "fase": "cambio",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [],
+   "comandi": [
+    "POSTO_DAVANTI"
+   ],
+   "mira": {
+    "gruppo": "B1_",
+    "alza": 1.2
+   }
+  },
+  {
+   "fase": "davanti_bianco_50",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "FLIR_BIANCO",
+    "VIDEO_50"
+   ],
+   "mira": {
+    "gruppo": "B1_",
+    "alza": 1.2
+   }
+  },
+  {
+   "fase": "davanti_bianco_35",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "VIDEO_35"
+   ],
+   "mira": {
+    "gruppo": "B1_",
+    "alza": 1.2
+   }
+  },
+  {
+   "fase": "davanti_bianco_25",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "VIDEO_25"
+   ],
+   "mira": {
+    "gruppo": "B1_",
+    "alza": 1.2
+   }
+  },
+  {
+   "fase": "davanti_bianco_15",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "VIDEO_15"
+   ],
+   "mira": {
+    "gruppo": "B1_",
+    "alza": 1.2
+   }
+  },
+  {
+   "fase": "davanti_nero_50",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "FLIR_NERO",
+    "VIDEO_50"
+   ],
+   "mira": {
+    "gruppo": "B1_",
+    "alza": 1.2
+   }
+  },
+  {
+   "fase": "davanti_nero_35",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "VIDEO_35"
+   ],
+   "mira": {
+    "gruppo": "B1_",
+    "alza": 1.2
+   }
+  },
+  {
+   "fase": "davanti_nero_25",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "VIDEO_25"
+   ],
+   "mira": {
+    "gruppo": "B1_",
+    "alza": 1.2
+   }
+  },
+  {
+   "fase": "davanti_nero_15",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "VIDEO_15"
+   ],
+   "mira": {
+    "gruppo": "B1_",
+    "alza": 1.2
+   }
+  }
+ ],
+ "ora_s": 81000
+}

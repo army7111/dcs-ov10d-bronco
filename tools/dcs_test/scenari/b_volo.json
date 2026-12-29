@@ -1,0 +1,23 @@
+{
+  "nome": "b_volo", "descr": "Assi, volo livellato a 150 kt, decelerazione al minimo con condition in NORMAL FLIGHT e poi in T.O./LAND",
+  "partenza": "aria", "quota_ft": 5000, "kt": 150, "carburante_kg": 600, "limite_s": 350,
+  "passi": [
+    {"fase": "prova_assi", "durata": 7, "pilota": "prova_assi", "kt": 150},
+    {"fase": "assesta", "durata": 25, "pilota": "livella", "quota": "nuova", "kt": 150, "comandi": ["COND_NORMALE"]},
+    {"fase": "livellato", "durata": 40, "pilota": "livella", "kt": 150, "foto": ["esterna", "cabina", "sinistra", "davanti", "sotto"]},
+    {"fase": "accelera_1", "durata": 60, "pilota": "livella", "kt": 185, "finche": {"campo": "kt", "piu": 182}},
+    {"fase": "decel_normale", "durata": 80, "pilota": "livella", "manetta": 0, "finche": {"campo": "kt", "meno": 110}},
+    {"fase": "accelera_2", "durata": 60, "pilota": "livella", "kt": 185, "comandi": ["COND_TOL"], "finche": {"campo": "kt", "piu": 182}},
+    {"fase": "decel_tol", "durata": 60, "pilota": "livella", "manetta": 0, "finche": {"campo": "kt", "meno": 110}},
+    {"fase": "riprende", "durata": 10, "pilota": "livella", "kt": 140}
+  ],
+  "attese": [
+    {"evento": "ASSI|arrivano", "fonte": "senza assi le altre misure non valgono"},
+    {"fase": "livellato", "campo": "alt_m", "stat": "escursione", "max": 15, "fonte": "STIMA, banco offline"},
+    {"fase": "livellato", "campo": "rollio", "stat": "escursione", "max": 4, "fonte": "STIMA: vola dritto"},
+    {"fase": "livellato", "campo": "prua", "stat": "escursione", "max": 6, "fonte": "STIMA: vola dritto"},
+    {"fase": "decel_normale", "decelera": {"da": 170, "a": 120, "min_s": 31, "max_s": 53}, "fonte": "banco offline con la DLL del 27/12: 41.9 s; tolleranza 25% STIMA"},
+    {"fase": "decel_tol", "decelera": {"da": 170, "a": 120, "min_s": 17, "max_s": 28}, "fonte": "banco offline con la DLL del 27/12: 22.6 s, freno delle eliche al minimo in T.O./LAND; tolleranza 25% STIMA"},
+    {"fase": "livellato", "campo": "barra", "stat": "media", "min": -0.15, "max": 0.15, "fonte": "assetto atteso: a 150 kt barra quasi al centro"}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+ "nome": "l_smontato",
+ "descr": "Casella dell'editor Cargo Door Removed: portellone gia' smontato alla partenza, FLIR spento",
+ "facoltativo": true,
+ "partenza": "terra",
+ "carburante_kg": 600,
+ "limite_s": 60,
+ "proprieta": {
+  "CargoDoorRemoved": true
+ },
+ "passi": [
+  {
+   "fase": "smontato",
+   "durata": 24,
+   "pilota": "fermo",
+   "foto": [
+    "coda_alta",
+    "vano",
+    "dietro",
+    "cabina"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "registro": "PORTELLONE smontato dall'editor",
+   "fonte": "AddPropAircraft di OV-10D.lua; la riga dice quale delle due strade ha funzionato"
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "nome": "z_completa",
+ "descr": "La missione della prova completa si carica: a freddo a Kutaisi, bersagli e JTAC al loro posto, kneeboard sfogliabile",
+ "facoltativo": true,
+ "completa": true,
+ "partenza": "terra",
+ "limite_s": 70,
+ "passi": [
+  {
+   "fase": "fermo",
+   "durata": 5,
+   "pilota": "fermo",
+   "comandi": [],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "kneeboard",
+   "durata": 5,
+   "pilota": "fermo",
+   "comandi": [
+    "KNEEBOARD"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "pagina_2",
+   "durata": 5,
+   "pilota": "fermo",
+   "comandi": [
+    "KNEEBOARD_AVANTI"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "pagina_3",
+   "durata": 5,
+   "pilota": "fermo",
+   "comandi": [
+    "KNEEBOARD_AVANTI"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "pagina_4",
+   "durata": 5,
+   "pilota": "fermo",
+   "comandi": [
+    "KNEEBOARD_AVANTI"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "pagina_5",
+   "durata": 5,
+   "pilota": "fermo",
+   "comandi": [
+    "KNEEBOARD_AVANTI"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "pagina_6",
+   "durata": 5,
+   "pilota": "fermo",
+   "comandi": [
+    "KNEEBOARD_AVANTI"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "pagina_7",
+   "durata": 5,
+   "pilota": "fermo",
+   "comandi": [
+    "KNEEBOARD_AVANTI"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 256" width="1000" height="256">
+<rect width="1000" height="256" rx="14" fill="#ECEAE0"/>
+<rect x="16.0" y="14.0" width="478.0" height="228.0" rx="12" fill="#fff" stroke="#B3261E" stroke-width="3" />
+<text x="34.0" y="48.0" font-size="23" text-anchor="start" font-family="Consolas,'Courier New',monospace" fill="#B3261E" font-weight="700">STORES EMER REL</text>
+<text x="476.0" y="48.0" font-size="17" text-anchor="end" font-family="Consolas,'Courier New',monospace" fill="#24282A" font-weight="700">LCtrl + LShift + J</text>
+<rect x="37.0" y="72.0" width="54.0" height="54.0" rx="8" fill="#B3261E" />
+<text x="64.0" y="107.0" font-size="22" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#fff" font-weight="700">LW</text>
+<path d="M64.0 130.0 L64.0 157.0" fill="none" stroke="#B3261E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M64.0 168.0 L58.0 157.0 L70.0 157.0 Z" fill="#B3261E" stroke="#B3261E" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="101.0" y="72.0" width="54.0" height="54.0" rx="8" fill="#B3261E" />
+<text x="128.0" y="107.0" font-size="22" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#fff" font-weight="700">1</text>
+<path d="M128.0 130.0 L128.0 157.0" fill="none" stroke="#B3261E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M128.0 168.0 L122.0 157.0 L134.1 157.0 Z" fill="#B3261E" stroke="#B3261E" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="165.0" y="72.0" width="54.0" height="54.0" rx="8" fill="#B3261E" />
+<text x="192.0" y="107.0" font-size="22" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#fff" font-weight="700">2</text>
+<path d="M192.0 130.0 L192.0 157.0" fill="none" stroke="#B3261E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M192.0 168.0 L185.9 157.0 L198.1 157.0 Z" fill="#B3261E" stroke="#B3261E" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="229.0" y="72.0" width="54.0" height="54.0" rx="8" fill="#B3261E" />
+<text x="256.0" y="107.0" font-size="22" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#fff" font-weight="700">3</text>
+<path d="M256.0 130.0 L256.0 157.0" fill="none" stroke="#B3261E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M256.0 168.0 L249.9 157.0 L262.1 157.0 Z" fill="#B3261E" stroke="#B3261E" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="293.0" y="72.0" width="54.0" height="54.0" rx="8" fill="#B3261E" />
+<text x="320.0" y="107.0" font-size="22" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#fff" font-weight="700">4</text>
+<path d="M320.0 130.0 L320.0 157.0" fill="none" stroke="#B3261E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M320.0 168.0 L313.9 157.0 L326.1 157.0 Z" fill="#B3261E" stroke="#B3261E" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="357.0" y="72.0" width="54.0" height="54.0" rx="8" fill="#B3261E" />
+<text x="384.0" y="107.0" font-size="22" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#fff" font-weight="700">5</text>
+<path d="M384.0 130.0 L384.0 157.0" fill="none" stroke="#B3261E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M384.0 168.0 L377.9 157.0 L390.1 157.0 Z" fill="#B3261E" stroke="#B3261E" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="421.0" y="72.0" width="54.0" height="54.0" rx="8" fill="#B3261E" />
+<text x="448.0" y="107.0" font-size="22" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#fff" font-weight="700">RW</text>
+<path d="M448.0 130.0 L448.0 157.0" fill="none" stroke="#B3261E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M448.0 168.0 L441.9 157.0 L454.1 157.0 Z" fill="#B3261E" stroke="#B3261E" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="34.0" y="206.0" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">Tutte e sette, tranne AIM-9 e GPU-2/A.</text>
+<text x="34.0" y="228.5" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">Solo in volo. Funziona dalla batteria.</text>
+<rect x="506.0" y="14.0" width="478.0" height="228.0" rx="12" fill="#fff" stroke="#C98A00" stroke-width="3" />
+<text x="524.0" y="48.0" font-size="23" text-anchor="start" font-family="Consolas,'Courier New',monospace" fill="#C98A00" font-weight="700">EMER ST JETT</text>
+<text x="966.0" y="48.0" font-size="17" text-anchor="end" font-family="Consolas,'Courier New',monospace" fill="#24282A" font-weight="700">LCtrl + LAlt + J</text>
+<rect x="527.0" y="72.0" width="54.0" height="54.0" rx="8" fill="#E4E2D6" />
+<text x="554.0" y="107.0" font-size="22" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#8A8F86" font-weight="700">LW</text>
+<text x="554.0" y="158.0" font-size="20" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#8A8F86" font-weight="400">—</text>
+<rect x="591.0" y="72.0" width="54.0" height="54.0" rx="8" fill="#C98A00" />
+<text x="618.0" y="107.0" font-size="22" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#fff" font-weight="700">1</text>
+<path d="M618.0 130.0 L618.0 157.0" fill="none" stroke="#C98A00" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M618.0 168.0 L612.0 157.0 L624.0 157.0 Z" fill="#C98A00" stroke="#C98A00" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="655.0" y="72.0" width="54.0" height="54.0" rx="8" fill="#C98A00" />
+<text x="682.0" y="107.0" font-size="22" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#fff" font-weight="700">2</text>
+<path d="M682.0 130.0 L682.0 157.0" fill="none" stroke="#C98A00" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M682.0 168.0 L676.0 157.0 L688.0 157.0 Z" fill="#C98A00" stroke="#C98A00" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="719.0" y="72.0" width="54.0" height="54.0" rx="8" fill="#E4E2D6" />
+<text x="746.0" y="107.0" font-size="22" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#8A8F86" font-weight="700">3</text>
+<text x="746.0" y="158.0" font-size="20" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#8A8F86" font-weight="400">—</text>
+<rect x="783.0" y="72.0" width="54.0" height="54.0" rx="8" fill="#C98A00" />
+<text x="810.0" y="107.0" font-size="22" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#fff" font-weight="700">4</text>
+<path d="M810.0 130.0 L810.0 157.0" fill="none" stroke="#C98A00" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M810.0 168.0 L804.0 157.0 L816.0 157.0 Z" fill="#C98A00" stroke="#C98A00" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="847.0" y="72.0" width="54.0" height="54.0" rx="8" fill="#C98A00" />
+<text x="874.0" y="107.0" font-size="22" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#fff" font-weight="700">5</text>
+<path d="M874.0 130.0 L874.0 157.0" fill="none" stroke="#C98A00" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M874.0 168.0 L868.0 157.0 L880.0 157.0 Z" fill="#C98A00" stroke="#C98A00" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="911.0" y="72.0" width="54.0" height="54.0" rx="8" fill="#E4E2D6" />
+<text x="938.0" y="107.0" font-size="22" text-anchor="middle" font-family="Consolas,'Courier New',monospace" fill="#8A8F86" font-weight="700">RW</text>
+<text x="938.0" y="158.0" font-size="20" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#8A8F86" font-weight="400">—</text>
+<text x="524.0" y="206.0" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">Solo gli sponsoni: 1, 2, 4 e 5.</text>
+<text x="524.0" y="228.5" font-size="18" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" fill="#24282A" font-weight="400">Meccanica: va anche a terra e senza corrente.</text>
+</svg>

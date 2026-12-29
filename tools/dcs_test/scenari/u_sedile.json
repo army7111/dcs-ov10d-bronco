@@ -1,0 +1,68 @@
+{
+ "nome": "u_sedile",
+ "descr": "Sedili da vicino: la vista la decide Views.lua",
+ "facoltativo": true,
+ "partenza": "aria",
+ "quota_ft": 3000,
+ "kt": 150,
+ "carburante_kg": 600,
+ "limite_s": 60,
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 150
+  },
+  {
+   "fase": "accende",
+   "durata": 6,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [],
+   "comandi": [
+    "FLIR_MANTRK"
+   ],
+   "quota": "nuova"
+  },
+  {
+   "fase": "davanti",
+   "durata": 6,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "cambio",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [],
+   "comandi": [
+    "POSTO_DIETRO"
+   ]
+  },
+  {
+   "fase": "dietro",
+   "durata": 6,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "fase": "davanti",
+   "campo": "rollio",
+   "stat": "max_assoluto",
+   "max": 5,
+   "fonte": "STIMA: vola dritto mentre si guarda"
+  }
+ ]
+}

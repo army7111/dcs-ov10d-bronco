@@ -1,0 +1,126 @@
+{
+ "nome": "mil_mira",
+ "descr": "Bomba come la sgancia un pilota: sedile alzato, 265 mil, picchiata a 30 gradi, sgancio quando il punto arriva sul bersaglio. Misura di quanto sbaglia la tabella del manuale",
+ "facoltativo": true,
+ "partenza": "aria",
+ "carburante_kg": 600,
+ "quota_ft": 6170,
+ "kt": 150,
+ "limite_s": 170,
+ "minimo_m": 150,
+ "carichi": {
+  "2": "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}",
+  "4": "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}"
+ },
+ "poligono": {
+  "raggi": [
+   300
+  ],
+  "anticipo_s": 1,
+  "mire": [
+   {
+    "avanti_m": 3847,
+    "reticolo": {
+     "tipo": "camion",
+     "da_m": -24,
+     "a_m": 24,
+     "passo_m": 12,
+     "file": 5,
+     "fianco_m": 12
+    }
+   }
+  ]
+ },
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 160,
+   "comandi": [
+    "CARRELLO_SU",
+    "SEDILE_SU"
+   ]
+  },
+  {
+   "fase": "arma",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "SEDILE_LASCIA",
+    "MASTER_ARM",
+    "BOMB_ARM",
+    "MIRINO_265"
+   ]
+  },
+  {
+   "pilota": "bombarda",
+   "angolo": 29.3,
+   "manetta": 0,
+   "mira": 1,
+   "fase": "affonda",
+   "durata": 60,
+   "finche": {
+    "campo": "agl",
+    "meno": 1650
+   }
+  },
+  {
+   "pilota": "bombarda",
+   "angolo": 29.3,
+   "manetta": 0,
+   "mira": 1,
+   "fase": "avvicina",
+   "durata": 20,
+   "foto": [
+    "cabina"
+   ],
+   "finche": {
+    "campo": "mira_mil",
+    "piu": 258
+   }
+  },
+  {
+   "pilota": "bombarda",
+   "angolo": 29.3,
+   "manetta": 0,
+   "mira": 1,
+   "fase": "sgancia",
+   "durata": 3,
+   "comandi": [
+    "STA_2_SGANCIO",
+    "SGANCIO",
+    "SGANCIO_VIA"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "richiama",
+   "durata": 16,
+   "pilota": "rimetti",
+   "nome": "dopo",
+   "g": 3,
+   "kt": 160,
+   "manetta": 1,
+   "foto_scoppio": {
+    "vista": "zenit_200",
+    "a_s": [
+     0.1,
+     1,
+     3
+    ],
+    "entro_s": 20
+   }
+  }
+ ],
+ "attese": [
+  {
+   "evento": "S_EVENT_SHOT",
+   "fonte": "Scripting: evento di missione",
+   "volte": 1
+  }
+ ]
+}

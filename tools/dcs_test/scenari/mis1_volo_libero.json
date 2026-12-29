@@ -1,0 +1,22 @@
+{
+ "nome": "mis1_volo_libero",
+ "descr": "Missione della mod, si carica e parte: OV-10D - Caucasus - Free Flight.miz",
+ "facoltativo": true,
+ "miz": "mod/OV-10D/Missions/QuickStart/OV-10D - Caucasus - Free Flight.miz",
+ "partenza": "aria",
+ "limite_s": 70,
+ "passi": [
+  {
+   "fase": "guarda",
+   "durata": 40,
+   "pilota": "livella",
+   "foto": [
+    "cabina",
+    "tre_quarti_sx",
+    "davanti"
+   ],
+   "kt": 160,
+   "quota_ft": 4000
+  }
+ ]
+}

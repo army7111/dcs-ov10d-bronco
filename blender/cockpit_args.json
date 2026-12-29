@@ -1,0 +1,2590 @@
+{
+ "eye_point_blender": [
+  2.640000104904175,
+  0.0,
+  0.28999999165534973
+ ],
+ "eye_point_dcs": [
+  2.640000104904175,
+  0.28999999165534973,
+  -0.0
+ ],
+ "args": [
+  {
+   "arg": 100,
+   "name": "ASI",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "anemometro 40..400 kt"
+  },
+  {
+   "arg": 101,
+   "name": "ALT",
+   "min": 0,
+   "max": 1,
+   "meaning": "altimetro, lancetta e tamburo delle centinaia (un giro = 1000 ft)"
+  },
+  {
+   "arg": 102,
+   "name": "ALT",
+   "min": 0,
+   "max": 1,
+   "meaning": "altimetro, tamburo delle migliaia"
+  },
+  {
+   "arg": 103,
+   "name": "VSI",
+   "min": -1,
+   "max": 1,
+   "meaning": "variometro -6000..+6000 ft/min"
+  },
+  {
+   "arg": 104,
+   "name": "ADI",
+   "min": -1,
+   "max": 1,
+   "meaning": "orizzonte: beccheggio -1..1"
+  },
+  {
+   "arg": 105,
+   "name": "ADI",
+   "min": -1,
+   "max": 1,
+   "meaning": "orizzonte: rollio -1..1 = -180..180 gradi"
+  },
+  {
+   "arg": 106,
+   "name": "HSI",
+   "min": 0,
+   "max": 1,
+   "meaning": "bussola BDHI 0..1 = 0..360 gradi"
+  },
+  {
+   "arg": 107,
+   "name": "RALT",
+   "min": 0,
+   "max": 1,
+   "meaning": "radar altimetro, frazione della corsa della lancetta (scala non lineare 0..5000 ft)"
+  },
+  {
+   "arg": 108,
+   "name": "VOLT",
+   "min": 0,
+   "max": 1,
+   "meaning": "voltmetro, V/30"
+  },
+  {
+   "arg": 109,
+   "name": "AMP",
+   "min": 0,
+   "max": 1,
+   "meaning": "amperometro, A/400"
+  },
+  {
+   "arg": 110,
+   "name": "TQ_L",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "coppia motore sinistro 0..3500 lb ft"
+  },
+  {
+   "arg": 111,
+   "name": "TQ_R",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "coppia motore destro 0..3500 lb ft"
+  },
+  {
+   "arg": 112,
+   "name": "RPM_L",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "giri motore sinistro 0..120 %"
+  },
+  {
+   "arg": 113,
+   "name": "RPM_R",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "giri motore destro 0..120 %"
+  },
+  {
+   "arg": 114,
+   "name": "EGT_L",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "temperatura ingresso turbina sinistra 0..1200 C"
+  },
+  {
+   "arg": 115,
+   "name": "EGT_R",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "temperatura ingresso turbina destra 0..1200 C"
+  },
+  {
+   "arg": 116,
+   "name": "OAT",
+   "min": 0,
+   "max": 1,
+   "meaning": "aria esterna, (T + 70) / 110, T in gradi C"
+  },
+  {
+   "arg": 117,
+   "name": "G",
+   "min": 0,
+   "max": 1,
+   "meaning": "accelerometro, lancetta della massima, -4..10 g"
+  },
+  {
+   "arg": 118,
+   "name": "OIL",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "pressione olio sinistro 0..200 psi"
+  },
+  {
+   "arg": 119,
+   "name": "OIL",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "pressione olio destro 0..200 psi"
+  },
+  {
+   "arg": 120,
+   "name": "FUEL",
+   "min": 0,
+   "max": 1,
+   "meaning": "quantita' carburante 0..1800 lb"
+  },
+  {
+   "arg": 121,
+   "name": "TURN",
+   "min": -1,
+   "max": 1,
+   "meaning": "virosbandometro, lancetta"
+  },
+  {
+   "arg": 122,
+   "name": "BDHI",
+   "min": 0,
+   "max": 1,
+   "meaning": "lancetta 1 (ADF), relativa alla prua, 0..360 gradi"
+  },
+  {
+   "arg": 123,
+   "name": "BDHI",
+   "min": 0,
+   "max": 1,
+   "meaning": "lancetta 2 (TACAN), relativa alla prua, 0..360 gradi"
+  },
+  {
+   "arg": 124,
+   "name": "CLOCK",
+   "min": 0,
+   "max": 1,
+   "meaning": "orologio ore"
+  },
+  {
+   "arg": 125,
+   "name": "CLOCK",
+   "min": 0,
+   "max": 1,
+   "meaning": "orologio minuti"
+  },
+  {
+   "arg": 126,
+   "name": "G",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "accelerometro -4..10 g"
+  },
+  {
+   "arg": 127,
+   "name": "G",
+   "min": 0,
+   "max": 1,
+   "meaning": "accelerometro, lancetta della minima, -4..10 g"
+  },
+  {
+   "arg": 128,
+   "name": "FLAP",
+   "min": 0,
+   "max": 1,
+   "meaning": "indicatore flap 0 = UP, 1 = DOWN"
+  },
+  {
+   "arg": 129,
+   "name": "AOA",
+   "min": 0,
+   "max": 1,
+   "meaning": "angolo d'attacco 0..30 unita'"
+  },
+  {
+   "arg": 130,
+   "name": "control",
+   "min": 0,
+   "max": 1,
+   "meaning": "leva carrello 0 = su, 1 = giu'"
+  },
+  {
+   "arg": 131,
+   "name": "BDHI",
+   "min": 0,
+   "max": 1,
+   "meaning": "bandierina della distanza, 1 = scostata"
+  },
+  {
+   "arg": 132,
+   "name": "control",
+   "min": -1,
+   "max": 1,
+   "meaning": "barra: beccheggio (+1 = a cabrare)"
+  },
+  {
+   "arg": 133,
+   "name": "control",
+   "min": -1,
+   "max": 1,
+   "meaning": "barra: rollio (+1 = a destra)"
+  },
+  {
+   "arg": 134,
+   "name": "control",
+   "min": 0,
+   "max": 1,
+   "meaning": "manetta sinistra"
+  },
+  {
+   "arg": 135,
+   "name": "control",
+   "min": 0,
+   "max": 1,
+   "meaning": "manetta destra"
+  },
+  {
+   "arg": 136,
+   "name": "control",
+   "min": 0,
+   "max": 1,
+   "meaning": "leva condizione sinistra"
+  },
+  {
+   "arg": 137,
+   "name": "control",
+   "min": 0,
+   "max": 1,
+   "meaning": "leva condizione destra"
+  },
+  {
+   "arg": 138,
+   "name": "control",
+   "min": -1,
+   "max": 1,
+   "meaning": "pedaliera (-1 = piede sinistro avanti)"
+  },
+  {
+   "arg": 139,
+   "name": "TRIM",
+   "min": -1,
+   "max": 1,
+   "meaning": "indicatore trim di profondita' -1 = picchiare, +1 = cabrare"
+  },
+  {
+   "arg": 140,
+   "name": "control",
+   "min": 0,
+   "max": 1,
+   "meaning": "grilletto (1 = tirato)"
+  },
+  {
+   "arg": 141,
+   "name": "control",
+   "min": 0,
+   "max": 1,
+   "meaning": "pulsante sgancio bombe (1 = premuto)"
+  },
+  {
+   "arg": 142,
+   "name": "control",
+   "min": 0,
+   "max": 1,
+   "meaning": "pulsante sterzo ruotino (1 = premuto)"
+  },
+  {
+   "arg": 143,
+   "name": "control",
+   "min": -1,
+   "max": 1,
+   "meaning": "trim sull'impugnatura: beccheggio (+1 = a cabrare)"
+  },
+  {
+   "arg": 144,
+   "name": "control",
+   "min": -1,
+   "max": 1,
+   "meaning": "trim sull'impugnatura: rollio (+1 = ala destra giu')"
+  },
+  {
+   "arg": 147,
+   "name": "control",
+   "min": 0,
+   "max": 1,
+   "meaning": "pulsante LASER dell'impugnatura di tiro dell'osservatore (1 = premuto)"
+  },
+  {
+   "arg": 148,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia WHEELS"
+  },
+  {
+   "arg": 149,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia TIT_L"
+  },
+  {
+   "arg": 150,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia TOR_L"
+  },
+  {
+   "arg": 151,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia TIT_R"
+  },
+  {
+   "arg": 152,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia TOR_R"
+  },
+  {
+   "arg": 153,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia FIRE_L"
+  },
+  {
+   "arg": 154,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia FIRE_R"
+  },
+  {
+   "arg": 155,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia BOOST"
+  },
+  {
+   "arg": 156,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia IGN"
+  },
+  {
+   "arg": 157,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia FEED"
+  },
+  {
+   "arg": 158,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia GEN_L"
+  },
+  {
+   "arg": 159,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia GEN_R"
+  },
+  {
+   "arg": 160,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia LOW"
+  },
+  {
+   "arg": 161,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia CHIP_L"
+  },
+  {
+   "arg": 162,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia CHIP_R"
+  },
+  {
+   "arg": 163,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia IFF"
+  },
+  {
+   "arg": 164,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia INST"
+  },
+  {
+   "arg": 165,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia MTV_L"
+  },
+  {
+   "arg": 166,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia MTV_R"
+  },
+  {
+   "arg": 167,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia AUX_L"
+  },
+  {
+   "arg": 168,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia AUX_C"
+  },
+  {
+   "arg": 169,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia AUX_R"
+  },
+  {
+   "arg": 170,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia DOOR"
+  },
+  {
+   "arg": 171,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia GEAR"
+  },
+  {
+   "arg": 172,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia HYDP"
+  },
+  {
+   "arg": 173,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia PUMP"
+  },
+  {
+   "arg": 174,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia TRIM_R"
+  },
+  {
+   "arg": 175,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia TRIM_A"
+  },
+  {
+   "arg": 176,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia PLT"
+  },
+  {
+   "arg": 177,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia LASING"
+  },
+  {
+   "arg": 178,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia INHIB"
+  },
+  {
+   "arg": 179,
+   "name": "ALT",
+   "min": 0,
+   "max": 1,
+   "meaning": "altimetro, tamburo delle decine di migliaia"
+  },
+  {
+   "arg": 180,
+   "name": "RPM_L",
+   "min": 0,
+   "max": 1,
+   "meaning": "contagiri, quadrantino delle unita' (un giro = 10 %)"
+  },
+  {
+   "arg": 181,
+   "name": "RPM_R",
+   "min": 0,
+   "max": 1,
+   "meaning": "contagiri, quadrantino delle unita' (un giro = 10 %)"
+  },
+  {
+   "arg": 182,
+   "name": "FLAP",
+   "min": 0,
+   "max": 1,
+   "meaning": "finestrelle carrello: 0 UP, 0.5 in movimento, 1 DN"
+  },
+  {
+   "arg": 200,
+   "name": "AIR_START_L",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 ON, 0 AUTO, -1 CRANK"
+  },
+  {
+   "arg": 201,
+   "name": "AIR_START_R",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 ON, 0 AUTO, -1 CRANK"
+  },
+  {
+   "arg": 202,
+   "name": "START_L",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 START, 0 RUN, -1 ABORT"
+  },
+  {
+   "arg": 203,
+   "name": "START_R",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 START, 0 RUN, -1 ABORT"
+  },
+  {
+   "arg": 204,
+   "name": "INST_PWR",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 INV NO.1, 0 OFF, -1 INV NO.2"
+  },
+  {
+   "arg": 205,
+   "name": "BATTERY",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 EMERG, 0 ON, -1 OFF"
+  },
+  {
+   "arg": 206,
+   "name": "GEN_L",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 RESET, 0 NORM, -1 TRIP"
+  },
+  {
+   "arg": 207,
+   "name": "GEN_R",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 RESET, 0 NORM, -1 TRIP"
+  },
+  {
+   "arg": 208,
+   "name": "GUARD_AIR_L",
+   "min": 0,
+   "max": 1,
+   "meaning": "guardia, 1 aperta"
+  },
+  {
+   "arg": 209,
+   "name": "GUARD_AIR_R",
+   "min": 0,
+   "max": 1,
+   "meaning": "guardia, 1 aperta"
+  },
+  {
+   "arg": 210,
+   "name": "PARK",
+   "min": 0,
+   "max": 1,
+   "meaning": "maniglia del freno di parcheggio, 1 = tirata di 50 mm [STIMA]"
+  },
+  {
+   "arg": 211,
+   "name": "SEAT_ADJ",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 su, -1 giu'"
+  },
+  {
+   "arg": 214,
+   "name": "EXT_MASTER",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 EXT LTS & LDG LTS, 0 EXT LTS, -1 OFF"
+  },
+  {
+   "arg": 215,
+   "name": "RUD_TRIM",
+   "min": -1,
+   "max": 1,
+   "meaning": "-1 NL, +1 NR"
+  },
+  {
+   "arg": 216,
+   "name": "ALT_ELEV",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 ND (in alto), -1 NU"
+  },
+  {
+   "arg": 217,
+   "name": "ALT_AIL",
+   "min": -1,
+   "max": 1,
+   "meaning": "-1 LWD, +1 RWD"
+  },
+  {
+   "arg": 218,
+   "name": "ALT_FLAPS",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 UP, 0 HOLD, -1 DOWN"
+  },
+  {
+   "arg": 219,
+   "name": "YAW_DAMP",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 ON, 0 OFF, -1 TEST"
+  },
+  {
+   "arg": 220,
+   "name": "ALT_RUD",
+   "min": -1,
+   "max": 1,
+   "meaning": "-1 NL, +1 NR"
+  },
+  {
+   "arg": 221,
+   "name": "TRIM_SEL",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 NORM, 0 ALT"
+  },
+  {
+   "arg": 222,
+   "name": "FLAP",
+   "min": 0,
+   "max": 1,
+   "meaning": "leva dei flap: 0 UP, .333 HOLD, .667 T/O, 1 DOWN"
+  },
+  {
+   "arg": 223,
+   "name": "XFER_L",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 ON"
+  },
+  {
+   "arg": 224,
+   "name": "XFER_C",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 ON"
+  },
+  {
+   "arg": 225,
+   "name": "XFER_R",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 ON"
+  },
+  {
+   "arg": 226,
+   "name": "FUEL_SOV_L",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 SHUT OFF (in basso: STIMA)"
+  },
+  {
+   "arg": 227,
+   "name": "FUEL_SOV_R",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 SHUT OFF (in basso: STIMA)"
+  },
+  {
+   "arg": 228,
+   "name": "GAGE_SEL",
+   "min": 0,
+   "max": 1,
+   "meaning": "0 FEED, .5 INT, 1 CTR EXT"
+  },
+  {
+   "arg": 229,
+   "name": "GAGE_TEST",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 TEST"
+  },
+  {
+   "arg": 230,
+   "name": "TACAN_PWR",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 NORM, 0 ALT"
+  },
+  {
+   "arg": 231,
+   "name": "GYRO_ERECT",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 premuto"
+  },
+  {
+   "arg": 232,
+   "name": "LTS_TEST",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 WARN LTS, -1 FIRE DET"
+  },
+  {
+   "arg": 233,
+   "name": "MASTER_ARM",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 ON"
+  },
+  {
+   "arg": 234,
+   "name": "LASER_ENABLE",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 ON"
+  },
+  {
+   "arg": 235,
+   "name": "FLIR_CMD",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 NARROW, 0 WIDE, -1 OPERATOR"
+  },
+  {
+   "arg": 236,
+   "name": "GUNS_L",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 READY"
+  },
+  {
+   "arg": 237,
+   "name": "GUNS_R",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 READY"
+  },
+  {
+   "arg": 238,
+   "name": "BOMB_ARM",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 NOSE & TAIL, 0 SAFE, -1 TAIL"
+  },
+  {
+   "arg": 239,
+   "name": "STA_LW",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 FIRE, 0 SAFE, -1 DROP"
+  },
+  {
+   "arg": 240,
+   "name": "STA_1",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 FIRE, 0 SAFE, -1 DROP"
+  },
+  {
+   "arg": 241,
+   "name": "STA_2",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 FIRE, 0 SAFE, -1 DROP"
+  },
+  {
+   "arg": 242,
+   "name": "STA_3",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 FIRE, 0 SAFE, -1 DROP"
+  },
+  {
+   "arg": 243,
+   "name": "STA_4",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 FIRE, 0 SAFE, -1 DROP"
+  },
+  {
+   "arg": 244,
+   "name": "STA_5",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 FIRE, 0 SAFE, -1 DROP"
+  },
+  {
+   "arg": 245,
+   "name": "STA_RW",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 FIRE, 0 SAFE, -1 DROP"
+  },
+  {
+   "arg": 246,
+   "name": "EMER_REL",
+   "min": 0,
+   "max": 1,
+   "meaning": "STORES EMER REL, 1 premuto"
+  },
+  {
+   "arg": 247,
+   "name": "EMER_JETT",
+   "min": 0,
+   "max": 1,
+   "meaning": "maniglia EMER ST JETT, 1 = tirata di 76 mm"
+  },
+  {
+   "arg": 248,
+   "name": "AM_SEL",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 NO.1 GEN, 0 NO.2 GEN"
+  },
+  {
+   "arg": 249,
+   "name": "BLEED_L",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 NORM (in basso)"
+  },
+  {
+   "arg": 250,
+   "name": "BLEED_R",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 NORM (in basso)"
+  },
+  {
+   "arg": 251,
+   "name": "PITOT_HEAT",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 ON"
+  },
+  {
+   "arg": 252,
+   "name": "ANTI_COLL",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 ON"
+  },
+  {
+   "arg": 253,
+   "name": "FORM",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 BRT, 0 OFF, -1 DIM"
+  },
+  {
+   "arg": 254,
+   "name": "WING_TAIL",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 BRT, 0 OFF, -1 DIM"
+  },
+  {
+   "arg": 255,
+   "name": "CONSOLES",
+   "min": 0,
+   "max": 1,
+   "meaning": "0 OFF .. 1 BRT"
+  },
+  {
+   "arg": 256,
+   "name": "INSTRUMENTS",
+   "min": 0,
+   "max": 1,
+   "meaning": "0 OFF .. 1 BRT"
+  },
+  {
+   "arg": 257,
+   "name": "FLT_INSTR",
+   "min": 0,
+   "max": 1,
+   "meaning": "0 OFF .. 1 BRT"
+  },
+  {
+   "arg": 258,
+   "name": "FLOOD",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 BRT, 0 OFF, -1 DIM"
+  },
+  {
+   "arg": 259,
+   "name": "HIGH_INT",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 ON"
+  },
+  {
+   "arg": 260,
+   "name": "STBY_COMP",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 ON"
+  },
+  {
+   "arg": 261,
+   "name": "INDEXER",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 MDM, 0 DIM"
+  },
+  {
+   "arg": 262,
+   "name": "TEMP",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 fuori, corsa 30 mm [STIMA]"
+  },
+  {
+   "arg": 263,
+   "name": "RAM_AIR",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 fuori"
+  },
+  {
+   "arg": 264,
+   "name": "CKPT_AIR",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 fuori"
+  },
+  {
+   "arg": 265,
+   "name": "WIPER",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 ON, 0 OFF, -1 PARK"
+  },
+  {
+   "arg": 266,
+   "name": "WIPER_FAST",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 FAST"
+  },
+  {
+   "arg": 270,
+   "name": "FLIR_MODE",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "OFF, STBY, MAN TRK, CPTR TRK, POS, FWD"
+  },
+  {
+   "arg": 271,
+   "name": "FLIR_FOV",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 WIDE, 0 NAR"
+  },
+  {
+   "arg": 272,
+   "name": "FLIR_POL",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 WHT HOT"
+  },
+  {
+   "arg": 273,
+   "name": "FLIR_GRAY",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 ON"
+  },
+  {
+   "arg": 274,
+   "name": "FLIR_POS_AZ",
+   "min": 0,
+   "max": 1,
+   "meaning": "azimut -200..+200 gradi"
+  },
+  {
+   "arg": 275,
+   "name": "FLIR_POS_EL",
+   "min": 0,
+   "max": 1,
+   "meaning": "elevazione +15..-84 gradi, antioraria come sulla foto"
+  },
+  {
+   "arg": 276,
+   "name": "FLIR_GAIN",
+   "min": 0,
+   "max": 1,
+   "meaning": "0..1"
+  },
+  {
+   "arg": 277,
+   "name": "FLIR_LEVEL",
+   "min": 0,
+   "max": 1,
+   "meaning": "0..1"
+  },
+  {
+   "arg": 278,
+   "name": "FLIR_RTCL",
+   "min": 0,
+   "max": 1,
+   "meaning": "0..1"
+  },
+  {
+   "arg": 279,
+   "name": "FLIR_FOCUS",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "300, 700, 2000, 5000 ft, infinito [8-9]"
+  },
+  {
+   "arg": 280,
+   "name": "LASER_ARM",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 ARM"
+  },
+  {
+   "arg": 281,
+   "name": "RANGE_DISP",
+   "min": 0,
+   "max": 1,
+   "meaning": "0 DIM .. 1 BRT"
+  },
+  {
+   "arg": 282,
+   "name": "VIDEO_PWR",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 ON"
+  },
+  {
+   "arg": 283,
+   "name": "VIDEO_BRT",
+   "min": 0,
+   "max": 1,
+   "meaning": "0..1"
+  },
+  {
+   "arg": 284,
+   "name": "VIDEO_CON",
+   "min": 0,
+   "max": 1,
+   "meaning": "0..1"
+  },
+  {
+   "arg": 285,
+   "name": "FLIR_DEPR",
+   "min": 0,
+   "max": 1,
+   "meaning": "0..995 mil, tre giri [STIMA]"
+  },
+  {
+   "arg": 286,
+   "name": "TRACK_SENS",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "0,4,5,6,7,8,9,10,11,12"
+  },
+  {
+   "arg": 287,
+   "name": "INV3_CB",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 tirato"
+  },
+  {
+   "arg": 288,
+   "name": "R_LTS_TEST",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 TEST"
+  },
+  {
+   "arg": 289,
+   "name": "COMP_SLAVE",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 SLAVED, 0 FREE"
+  },
+  {
+   "arg": 290,
+   "name": "ALT",
+   "min": 0,
+   "max": 1,
+   "meaning": "altimetro, regolazione barometrica, cifra 1 (valore = cifra / 10)"
+  },
+  {
+   "arg": 291,
+   "name": "ALT",
+   "min": 0,
+   "max": 1,
+   "meaning": "altimetro, regolazione barometrica, cifra 2 (valore = cifra / 10)"
+  },
+  {
+   "arg": 292,
+   "name": "ALT",
+   "min": 0,
+   "max": 1,
+   "meaning": "altimetro, regolazione barometrica, cifra 3 (valore = cifra / 10)"
+  },
+  {
+   "arg": 293,
+   "name": "ALT",
+   "min": 0,
+   "max": 1,
+   "meaning": "altimetro, regolazione barometrica, cifra 4 (valore = cifra / 10)"
+  },
+  {
+   "arg": 298,
+   "name": "BARO",
+   "min": 0,
+   "max": 1,
+   "meaning": "regolazione barometrica, senza fine"
+  },
+  {
+   "arg": 300,
+   "name": "G_RESET",
+   "min": 0,
+   "max": 1,
+   "meaning": "azzeramento accelerometro"
+  },
+  {
+   "arg": 301,
+   "name": "BDHI",
+   "min": 0,
+   "max": 1,
+   "meaning": "distanza TACAN, cifra 1, valore = cifra / 10"
+  },
+  {
+   "arg": 302,
+   "name": "BDHI",
+   "min": 0,
+   "max": 1,
+   "meaning": "distanza TACAN, cifra 2, valore = cifra / 10"
+  },
+  {
+   "arg": 303,
+   "name": "BDHI",
+   "min": 0,
+   "max": 1,
+   "meaning": "distanza TACAN, cifra 3, valore = cifra / 10"
+  },
+  {
+   "arg": 304,
+   "name": "Drum_TCN_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di TCN, valore = cifra / 10"
+  },
+  {
+   "arg": 305,
+   "name": "Drum_TCN_1",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 2 di TCN, valore = cifra / 10"
+  },
+  {
+   "arg": 306,
+   "name": "Drum_TCN_2",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 3 di TCN, valore = cifra / 10"
+  },
+  {
+   "arg": 307,
+   "name": "TCN_TENS",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "decine 0..12"
+  },
+  {
+   "arg": 308,
+   "name": "TCN_UNITS",
+   "min": 0,
+   "max": 1,
+   "meaning": "unita', valore = cifra / 10"
+  },
+  {
+   "arg": 309,
+   "name": "TCN_FUNC",
+   "min": 0,
+   "max": 1,
+   "meaning": "OFF, REC, T/R, A/A"
+  },
+  {
+   "arg": 310,
+   "name": "TCN_VOL",
+   "min": 0,
+   "max": 1,
+   "meaning": "0..1"
+  },
+  {
+   "arg": 311,
+   "name": "Drum_UHF_D1_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di UHF_D1, valore = cifra / 10"
+  },
+  {
+   "arg": 312,
+   "name": "Drum_UHF_D2_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di UHF_D2, valore = cifra / 10"
+  },
+  {
+   "arg": 313,
+   "name": "Drum_UHF_D3_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di UHF_D3, valore = cifra / 10"
+  },
+  {
+   "arg": 314,
+   "name": "Drum_UHF_D4_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di UHF_D4, valore = cifra / 10"
+  },
+  {
+   "arg": 315,
+   "name": "Drum_UHF_D5_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di UHF_D5, valore = cifra / 10"
+  },
+  {
+   "arg": 316,
+   "name": "UHF_MHZ10",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "22..39"
+  },
+  {
+   "arg": 317,
+   "name": "UHF_MHZ1",
+   "min": 0,
+   "max": 1,
+   "meaning": "0..9, valore = cifra / 10"
+  },
+  {
+   "arg": 318,
+   "name": "UHF_KHZ",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": ".00...95"
+  },
+  {
+   "arg": 319,
+   "name": "UHF_PRESET",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "canale 1..20"
+  },
+  {
+   "arg": 320,
+   "name": "Drum_UHF_CH_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di UHF_CH, valore = cifra / 19"
+  },
+  {
+   "arg": 321,
+   "name": "UHF_MODE",
+   "min": 0,
+   "max": 1,
+   "meaning": "PRESET, MAN, GD XMIT"
+  },
+  {
+   "arg": 322,
+   "name": "UHF_FUNC",
+   "min": 0,
+   "max": 1,
+   "meaning": "OFF, T/R, T/R+G, ADF"
+  },
+  {
+   "arg": 323,
+   "name": "UHF_VOL",
+   "min": 0,
+   "max": 1,
+   "meaning": "0..1"
+  },
+  {
+   "arg": 324,
+   "name": "UHF_SQ",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 ON"
+  },
+  {
+   "arg": 325,
+   "name": "Drum_CODE_1_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di CODE_1, valore = cifra / 10"
+  },
+  {
+   "arg": 326,
+   "name": "Drum_CODE_2_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di CODE_2, valore = cifra / 10"
+  },
+  {
+   "arg": 327,
+   "name": "Drum_CODE_3_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di CODE_3, valore = cifra / 10"
+  },
+  {
+   "arg": 328,
+   "name": "Drum_CODE_4_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di CODE_4, valore = cifra / 10"
+  },
+  {
+   "arg": 330,
+   "name": "LT_CONS",
+   "min": 0,
+   "max": 1,
+   "meaning": "luce interna del circuito"
+  },
+  {
+   "arg": 331,
+   "name": "LT_INST",
+   "min": 0,
+   "max": 1,
+   "meaning": "luce interna del circuito"
+  },
+  {
+   "arg": 332,
+   "name": "LT_FLT",
+   "min": 0,
+   "max": 1,
+   "meaning": "luce interna del circuito"
+  },
+  {
+   "arg": 333,
+   "name": "LT_FLOOD",
+   "min": 0,
+   "max": 1,
+   "meaning": "riflettori rossi"
+  },
+  {
+   "arg": 334,
+   "name": "LT_HIGH",
+   "min": 0,
+   "max": 1,
+   "meaning": "luci bianche"
+  },
+  {
+   "arg": 335,
+   "name": "LT_RCONS",
+   "min": 0,
+   "max": 1,
+   "meaning": "luce interna del circuito"
+  },
+  {
+   "arg": 336,
+   "name": "LT_RINST",
+   "min": 0,
+   "max": 1,
+   "meaning": "luce interna del circuito"
+  },
+  {
+   "arg": 338,
+   "name": "R_CONSOLES",
+   "min": 0,
+   "max": 1,
+   "meaning": "posto dietro, 0 DIM .. 1 BRT"
+  },
+  {
+   "arg": 339,
+   "name": "R_INSTR",
+   "min": 0,
+   "max": 1,
+   "meaning": "posto dietro, 0 DIM .. 1 BRT"
+  },
+  {
+   "arg": 340,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia IDX_SLOW"
+  },
+  {
+   "arg": 341,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia IDX_ON"
+  },
+  {
+   "arg": 342,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia IDX_FAST"
+  },
+  {
+   "arg": 343,
+   "name": "COMP_SET",
+   "min": 0,
+   "max": 1,
+   "meaning": "PUSH TO SET"
+  },
+  {
+   "arg": 344,
+   "name": "RALT_KNOB",
+   "min": 0,
+   "max": 1,
+   "meaning": "0 OFF .. 1"
+  },
+  {
+   "arg": 345,
+   "name": "RALT",
+   "min": 0,
+   "max": 1,
+   "meaning": "indice della quota minima, stessa scala dell'arg 107"
+  },
+  {
+   "arg": 347,
+   "name": "LOCK_FL",
+   "min": 0,
+   "max": 1,
+   "meaning": "maniglia della porta: 0 chiusa, 1 aperta; apre la sua porta"
+  },
+  {
+   "arg": 348,
+   "name": "LOCK_FR",
+   "min": 0,
+   "max": 1,
+   "meaning": "maniglia della porta: 0 chiusa, 1 aperta; apre la sua porta"
+  },
+  {
+   "arg": 349,
+   "name": "LOCK_RL",
+   "min": 0,
+   "max": 1,
+   "meaning": "maniglia della porta: 0 chiusa, 1 aperta; apre la sua porta"
+  },
+  {
+   "arg": 350,
+   "name": "LOCK_RR",
+   "min": 0,
+   "max": 1,
+   "meaning": "maniglia della porta: 0 chiusa, 1 aperta; apre la sua porta"
+  },
+  {
+   "arg": 351,
+   "name": "Drum_MILS_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di MILS, valore = cifra / 10"
+  },
+  {
+   "arg": 352,
+   "name": "Drum_MILS_1",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 2 di MILS, valore = cifra / 10"
+  },
+  {
+   "arg": 353,
+   "name": "Drum_MILS_2",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 3 di MILS, valore = cifra / 10"
+  },
+  {
+   "arg": 354,
+   "name": "bussola di riserva",
+   "min": 0,
+   "max": 1,
+   "meaning": "rosa, 0..360 gradi"
+  },
+  {
+   "arg": 355,
+   "name": "SIGHT_DEPR",
+   "min": 0,
+   "max": 1,
+   "meaning": "0..1 = 0..270 mil, tre giri [STIMA]"
+  },
+  {
+   "arg": 356,
+   "name": "SIGHT_BRT",
+   "min": 0,
+   "max": 1,
+   "meaning": "0 OFF .. 1"
+  },
+  {
+   "arg": 357,
+   "name": "SIGHT_FIL",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 NO.1, 0 NO.2"
+  },
+  {
+   "arg": 360,
+   "name": "CM_PWR",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 SALVO FLARE, 0 PWR, -1 OFF"
+  },
+  {
+   "arg": 361,
+   "name": "CM_CHF",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "O, S, P, R"
+  },
+  {
+   "arg": 362,
+   "name": "CM_FLR",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "O, S, M, O, P, G, O, R"
+  },
+  {
+   "arg": 363,
+   "name": "CM_JMR",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "O, S, P, R"
+  },
+  {
+   "arg": 364,
+   "name": "CM_INIT_F",
+   "min": 0,
+   "max": 1,
+   "meaning": "INITIATE FLARE"
+  },
+  {
+   "arg": 365,
+   "name": "CM_INIT_CJ",
+   "min": -1,
+   "max": 1,
+   "meaning": "-1 CHF, +1 JMR"
+  },
+  {
+   "arg": 366,
+   "name": "Drum_CM_CHF_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di CM_CHF, valore = cifra / 10"
+  },
+  {
+   "arg": 367,
+   "name": "Drum_CM_CHF_1",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 2 di CM_CHF, valore = cifra / 10"
+  },
+  {
+   "arg": 368,
+   "name": "Drum_CM_FLR_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di CM_FLR, valore = cifra / 10"
+  },
+  {
+   "arg": 369,
+   "name": "Drum_CM_FLR_1",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 2 di CM_FLR, valore = cifra / 10"
+  },
+  {
+   "arg": 370,
+   "name": "Drum_CM_JMR_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di CM_JMR, valore = cifra / 10"
+  },
+  {
+   "arg": 371,
+   "name": "Drum_CM_JMR_1",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 2 di CM_JMR, valore = cifra / 10"
+  },
+  {
+   "arg": 374,
+   "name": "PTT_PUMP",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia da premere"
+  },
+  {
+   "arg": 375,
+   "name": "PTT_HYDP",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia da premere"
+  },
+  {
+   "arg": 376,
+   "name": "PTT_TRIM_R",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia da premere"
+  },
+  {
+   "arg": 377,
+   "name": "PTT_TRIM_A",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia da premere"
+  },
+  {
+   "arg": 378,
+   "name": "ADI",
+   "min": 0,
+   "max": 1,
+   "meaning": "bandierina OFF, 1 = visibile"
+  },
+  {
+   "arg": 379,
+   "name": "RALT",
+   "min": 0,
+   "max": 1,
+   "meaning": "bandierina, 1 = visibile"
+  },
+  {
+   "arg": 380,
+   "name": "AOA",
+   "min": 0,
+   "max": 1,
+   "meaning": "bandierina, 1 = visibile"
+  },
+  {
+   "arg": 381,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia RALT"
+  },
+  {
+   "arg": 382,
+   "name": "LT_SCOMP",
+   "min": 0,
+   "max": 1,
+   "meaning": "luce interna del circuito"
+  },
+  {
+   "arg": 384,
+   "name": "SLIP",
+   "min": -1,
+   "max": 1,
+   "meaning": "palline dello sbandamento (cruscotto, mirino, posto dietro), +-14 gradi di verticale apparente, +1 = a destra"
+  },
+  {
+   "arg": 385,
+   "name": "FLIR_BIT",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia da premere"
+  },
+  {
+   "arg": 386,
+   "name": "FLIR_SYSGO",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia da premere"
+  },
+  {
+   "arg": 387,
+   "name": "LRD_TST",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia da premere"
+  },
+  {
+   "arg": 388,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia NOTRDY"
+  },
+  {
+   "arg": 389,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia COOL"
+  },
+  {
+   "arg": 390,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia RCVR"
+  },
+  {
+   "arg": 391,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia OTEMP"
+  },
+  {
+   "arg": 392,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia SERVO"
+  },
+  {
+   "arg": 393,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia PSFAIL"
+  },
+  {
+   "arg": 394,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia BIT"
+  },
+  {
+   "arg": 395,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia SYSGO"
+  },
+  {
+   "arg": 396,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia LRDF"
+  },
+  {
+   "arg": 397,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia DES"
+  },
+  {
+   "arg": 398,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia LOWP"
+  },
+  {
+   "arg": 399,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia CODEF"
+  },
+  {
+   "arg": 400,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia RNGF"
+  },
+  {
+   "arg": 401,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia TST"
+  },
+  {
+   "arg": 402,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia TOFF"
+  },
+  {
+   "arg": 403,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia TON"
+  },
+  {
+   "arg": 404,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia TGO"
+  },
+  {
+   "arg": 405,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia STAT"
+  },
+  {
+   "arg": 406,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia STAT_P"
+  },
+  {
+   "arg": 409,
+   "name": "COMP_ANN",
+   "min": -1,
+   "max": 1,
+   "meaning": "annunciatore della bussola, +1 = verso il +"
+  },
+  {
+   "arg": 423,
+   "name": "PLT_BRT",
+   "min": 0,
+   "max": 1,
+   "meaning": "schermo del pilota, 0..1"
+  },
+  {
+   "arg": 424,
+   "name": "PLT_CTRS",
+   "min": 0,
+   "max": 1,
+   "meaning": "schermo del pilota, 0..1"
+  },
+  {
+   "arg": 425,
+   "name": "RALT_TEST",
+   "min": 0,
+   "max": 1,
+   "meaning": "PUSH TO TEST, corsa 1.5 mm [STIMA]"
+  },
+  {
+   "arg": 440,
+   "name": "OV10_BREAK_F",
+   "min": 0,
+   "max": 1,
+   "meaning": "eiezione, pannello del tetto del pilota: 0 intero, poi frammenti in volo, 1 resta l'orlo"
+  },
+  {
+   "arg": 441,
+   "name": "OV10_BREAK_R",
+   "min": 0,
+   "max": 1,
+   "meaning": "eiezione, pannello del tetto dell'osservatore: 0 intero, poi frammenti in volo, 1 resta l'orlo"
+  },
+  {
+   "arg": 500,
+   "name": "FM1_MHZ",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "30..75 MHz"
+  },
+  {
+   "arg": 501,
+   "name": "FM1_KHZ",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": ".00...95"
+  },
+  {
+   "arg": 502,
+   "name": "FM1_MODE",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "OFF, PTT, RETRAN, HOME"
+  },
+  {
+   "arg": 503,
+   "name": "FM1_SQ",
+   "min": 0,
+   "max": 1,
+   "meaning": "0 CARR, 1 DIS"
+  },
+  {
+   "arg": 504,
+   "name": "FM1_VOL",
+   "min": 0,
+   "max": 1,
+   "meaning": "0..1"
+  },
+  {
+   "arg": 505,
+   "name": "RFM1_MHZ",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "30..75 MHz"
+  },
+  {
+   "arg": 506,
+   "name": "RFM1_KHZ",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": ".00...95"
+  },
+  {
+   "arg": 507,
+   "name": "RFM1_MODE",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "OFF, PTT, RETRAN, HOME"
+  },
+  {
+   "arg": 508,
+   "name": "RFM1_SQ",
+   "min": 0,
+   "max": 1,
+   "meaning": "0 CARR, 1 DIS"
+  },
+  {
+   "arg": 509,
+   "name": "RFM1_VOL",
+   "min": 0,
+   "max": 1,
+   "meaning": "0..1"
+  },
+  {
+   "arg": 510,
+   "name": "FM_CMD",
+   "min": 0,
+   "max": 1,
+   "meaning": "VHF-FM TAKE CMD"
+  },
+  {
+   "arg": 511,
+   "name": "RFM_CMD",
+   "min": 0,
+   "max": 1,
+   "meaning": "FM TAKE CMD dell'osservatore"
+  },
+  {
+   "arg": 512,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia FM_CMD"
+  },
+  {
+   "arg": 513,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia RFM_CMD"
+  },
+  {
+   "arg": 514,
+   "name": "FM2_MHZ10",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "3..7"
+  },
+  {
+   "arg": 515,
+   "name": "FM2_MHZ1",
+   "min": 0,
+   "max": 1,
+   "meaning": "0..9, valore = cifra / 10"
+  },
+  {
+   "arg": 516,
+   "name": "FM2_KHZ100",
+   "min": 0,
+   "max": 1,
+   "meaning": "decimi, valore = cifra / 10"
+  },
+  {
+   "arg": 517,
+   "name": "FM2_KHZ50",
+   "min": 0,
+   "max": 1,
+   "meaning": ".00 / .05"
+  },
+  {
+   "arg": 518,
+   "name": "FM2_MODE",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "OFF, T/R, RETRAN, HOME"
+  },
+  {
+   "arg": 519,
+   "name": "FM2_SQ",
+   "min": 0,
+   "max": 1,
+   "meaning": "0 CARR, 1 DIS"
+  },
+  {
+   "arg": 520,
+   "name": "FM2_VOL",
+   "min": 0,
+   "max": 1,
+   "meaning": "0..1"
+  },
+  {
+   "arg": 521,
+   "name": "Drum_FM2_D1_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di FM2_D1, valore = cifra / 10"
+  },
+  {
+   "arg": 522,
+   "name": "Drum_FM2_D2_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di FM2_D2, valore = cifra / 10"
+  },
+  {
+   "arg": 523,
+   "name": "Drum_FM2_D3_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di FM2_D3, valore = cifra / 10"
+  },
+  {
+   "arg": 524,
+   "name": "Drum_FM2_D4_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di FM2_D4, valore = cifra / 10"
+  },
+  {
+   "arg": 525,
+   "name": "Drum_FM1_MHZ_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di FM1_MHZ, valore = cifra / 10"
+  },
+  {
+   "arg": 526,
+   "name": "Drum_FM1_MHZ_1",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 2 di FM1_MHZ, valore = cifra / 10"
+  },
+  {
+   "arg": 527,
+   "name": "Drum_FM1_KHZ_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di FM1_KHZ, valore = cifra / 10"
+  },
+  {
+   "arg": 528,
+   "name": "Drum_FM1_KHZ_1",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 2 di FM1_KHZ, valore = cifra / 10"
+  },
+  {
+   "arg": 529,
+   "name": "Drum_RFM1_MHZ_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di RFM1_MHZ, valore = cifra / 10"
+  },
+  {
+   "arg": 530,
+   "name": "Drum_RFM1_MHZ_1",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 2 di RFM1_MHZ, valore = cifra / 10"
+  },
+  {
+   "arg": 531,
+   "name": "Drum_RFM1_KHZ_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di RFM1_KHZ, valore = cifra / 10"
+  },
+  {
+   "arg": 532,
+   "name": "Drum_RFM1_KHZ_1",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 2 di RFM1_KHZ, valore = cifra / 10"
+  },
+  {
+   "arg": 533,
+   "name": "HF_MHZ",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "2..29 MHz"
+  },
+  {
+   "arg": 534,
+   "name": "HF_K100",
+   "min": 0,
+   "max": 1,
+   "meaning": "centinaia di kHz, valore = cifra / 10"
+  },
+  {
+   "arg": 535,
+   "name": "HF_K10",
+   "min": 0,
+   "max": 1,
+   "meaning": "decine di kHz"
+  },
+  {
+   "arg": 536,
+   "name": "HF_K1",
+   "min": 0,
+   "max": 1,
+   "meaning": "kHz"
+  },
+  {
+   "arg": 537,
+   "name": "HF_MODE",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "OFF, USB, LSB, AM, DATA, CW"
+  },
+  {
+   "arg": 538,
+   "name": "HF_SENS",
+   "min": 0,
+   "max": 1,
+   "meaning": "0..1"
+  },
+  {
+   "arg": 539,
+   "name": "Drum_HF_D1_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di HF_D1, valore = cifra / 10"
+  },
+  {
+   "arg": 540,
+   "name": "Drum_HF_D2_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di HF_D2, valore = cifra / 10"
+  },
+  {
+   "arg": 541,
+   "name": "Drum_HF_D3_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di HF_D3, valore = cifra / 10"
+  },
+  {
+   "arg": 542,
+   "name": "Drum_HF_D4_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di HF_D4, valore = cifra / 10"
+  },
+  {
+   "arg": 543,
+   "name": "Drum_HF_D5_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di HF_D5, valore = cifra / 10"
+  },
+  {
+   "arg": 544,
+   "name": "ICS_XMIT",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "INT, UHF, VHF n. 1, HF, VHF n. 2"
+  },
+  {
+   "arg": 545,
+   "name": "ICS_INT",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 tirato = si ascolta, corsa 6 mm [STIMA]"
+  },
+  {
+   "arg": 546,
+   "name": "ICS_UHF",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 tirato = si ascolta, corsa 6 mm [STIMA]"
+  },
+  {
+   "arg": 547,
+   "name": "ICS_VHF1",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 tirato = si ascolta, corsa 6 mm [STIMA]"
+  },
+  {
+   "arg": 548,
+   "name": "ICS_HF",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 tirato = si ascolta, corsa 6 mm [STIMA]"
+  },
+  {
+   "arg": 549,
+   "name": "ICS_HM",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 tirato = si ascolta, corsa 6 mm [STIMA]"
+  },
+  {
+   "arg": 550,
+   "name": "ICS_VHF2",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 tirato = si ascolta, corsa 6 mm [STIMA]"
+  },
+  {
+   "arg": 551,
+   "name": "ICS_TCN",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 tirato = si ascolta, corsa 6 mm [STIMA]"
+  },
+  {
+   "arg": 552,
+   "name": "ICS_MSL",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 tirato = si ascolta, corsa 6 mm [STIMA]"
+  },
+  {
+   "arg": 553,
+   "name": "ICS_INT_V",
+   "min": 0,
+   "max": 1,
+   "meaning": "volume, 0..1"
+  },
+  {
+   "arg": 554,
+   "name": "ICS_UHF_V",
+   "min": 0,
+   "max": 1,
+   "meaning": "volume, 0..1"
+  },
+  {
+   "arg": 555,
+   "name": "ICS_VHF1_V",
+   "min": 0,
+   "max": 1,
+   "meaning": "volume, 0..1"
+  },
+  {
+   "arg": 556,
+   "name": "ICS_HF_V",
+   "min": 0,
+   "max": 1,
+   "meaning": "volume, 0..1"
+  },
+  {
+   "arg": 557,
+   "name": "ICS_HM_V",
+   "min": 0,
+   "max": 1,
+   "meaning": "volume, 0..1"
+  },
+  {
+   "arg": 558,
+   "name": "ICS_VHF2_V",
+   "min": 0,
+   "max": 1,
+   "meaning": "volume, 0..1"
+  },
+  {
+   "arg": 559,
+   "name": "ICS_TCN_V",
+   "min": 0,
+   "max": 1,
+   "meaning": "volume, 0..1"
+  },
+  {
+   "arg": 560,
+   "name": "ICS_MSL_V",
+   "min": 0,
+   "max": 1,
+   "meaning": "volume, 0..1"
+  },
+  {
+   "arg": 561,
+   "name": "ICS_HOT",
+   "min": 0,
+   "max": 1,
+   "meaning": "HOT MIKE (TALK), 1 tirato"
+  },
+  {
+   "arg": 562,
+   "name": "ICS_VOL",
+   "min": 0,
+   "max": 1,
+   "meaning": "0..1"
+  },
+  {
+   "arg": 563,
+   "name": "ICS_CALL",
+   "min": 0,
+   "max": 1,
+   "meaning": "CALL, 1 premuto"
+  },
+  {
+   "arg": 564,
+   "name": "IFF_MASTER",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "OFF, STBY, LOW, NORM, EMER"
+  },
+  {
+   "arg": 565,
+   "name": "IFF_MASTER_P",
+   "min": 0,
+   "max": 1,
+   "meaning": "MASTER tirata (serve per EMER)"
+  },
+  {
+   "arg": 566,
+   "name": "IFF_CODE",
+   "min": 0.0,
+   "max": 1.0,
+   "meaning": "ZERO, B, A, HOLD"
+  },
+  {
+   "arg": 567,
+   "name": "IFF_CODE_P",
+   "min": 0,
+   "max": 1,
+   "meaning": "CODE tirata (serve per ZERO)"
+  },
+  {
+   "arg": 568,
+   "name": "IFF_AUDIO",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 AUDIO, 0 OUT, -1 LIGHT"
+  },
+  {
+   "arg": 569,
+   "name": "IFF_M1",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 TEST, 0 ON, -1 OUT"
+  },
+  {
+   "arg": 570,
+   "name": "IFF_M2",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 TEST, 0 ON, -1 OUT"
+  },
+  {
+   "arg": 571,
+   "name": "IFF_M3",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 TEST, 0 ON, -1 OUT"
+  },
+  {
+   "arg": 572,
+   "name": "IFF_MC",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 TEST, 0 ON, -1 OUT"
+  },
+  {
+   "arg": 573,
+   "name": "IFF_RAD",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 RAD TEST, 0 OUT, -1 MON"
+  },
+  {
+   "arg": 574,
+   "name": "IFF_IDENT",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 IDENT, 0 OUT, -1 MIC"
+  },
+  {
+   "arg": 575,
+   "name": "IFF_M4",
+   "min": 0,
+   "max": 1,
+   "meaning": "MODE 4: 1 ON, 0 OUT"
+  },
+  {
+   "arg": 576,
+   "name": "Drum_IFF_576_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di IFF_576, valore = cifra / 10"
+  },
+  {
+   "arg": 577,
+   "name": "Drum_IFF_577_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di IFF_577, valore = cifra / 10"
+  },
+  {
+   "arg": 578,
+   "name": "Drum_IFF_578_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di IFF_578, valore = cifra / 10"
+  },
+  {
+   "arg": 579,
+   "name": "Drum_IFF_579_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di IFF_579, valore = cifra / 10"
+  },
+  {
+   "arg": 580,
+   "name": "Drum_IFF_580_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di IFF_580, valore = cifra / 10"
+  },
+  {
+   "arg": 581,
+   "name": "Drum_IFF_581_0",
+   "min": 0,
+   "max": 1,
+   "meaning": "tamburo 1 di IFF_581, valore = cifra / 10"
+  },
+  {
+   "arg": 582,
+   "name": "IFF_REPLY_P",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia da premere"
+  },
+  {
+   "arg": 583,
+   "name": "IFF_TEST_P",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia da premere"
+  },
+  {
+   "arg": 584,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia IFF_REPLY"
+  },
+  {
+   "arg": 585,
+   "name": "lamp",
+   "min": 0,
+   "max": 1,
+   "meaning": "spia IFF_TEST"
+  },
+  {
+   "arg": 586,
+   "name": "IFF_ANT",
+   "min": -1,
+   "max": 1,
+   "meaning": "+1 TOP, 0 BOTH, -1 BOTTOM"
+  },
+  {
+   "arg": 587,
+   "name": "IFF_EMER_G",
+   "min": 0,
+   "max": 1,
+   "meaning": "guardia dell'EMERGENCY IFF, 1 aperta"
+  },
+  {
+   "arg": 588,
+   "name": "IFF_EMER",
+   "min": 0,
+   "max": 1,
+   "meaning": "1 ON, 0 NORMAL"
+  },
+  {
+   "arg": 589,
+   "name": "ALT",
+   "min": 0,
+   "max": 1,
+   "meaning": "bandierina, 1 = visibile"
+  },
+  {
+   "arg": 590,
+   "name": "STICK_HIDE_F",
+   "min": 0,
+   "max": 1,
+   "meaning": "barra: 0 visibile, 1 nascosta"
+  },
+  {
+   "arg": 591,
+   "name": "STICK_HIDE_R",
+   "min": 0,
+   "max": 1,
+   "meaning": "barra: 0 visibile, 1 nascosta"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "nome": "t_suoni",
+ "descr": "Sotto la pioggia: il dato di DCS arriva alla DLL? Poi finale, appoggio, corsa e inversione: suoni e vibrazioni nel registro",
+ "partenza": "aria",
+ "finale_m": 8000,
+ "quota_ft": 1100,
+ "kt": 125,
+ "carburante_kg": 415,
+ "limite_s": 340,
+ "facoltativo": true,
+ "nuvole": "RainyPreset2",
+ "nuvole_base_m": 1600,
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 5,
+   "pilota": "prova_assi",
+   "kt": 125
+  },
+  {
+   "fase": "configura",
+   "durata": 25,
+   "pilota": "atterraggio",
+   "kias": 105,
+   "comandi": [
+    "COND_TOL",
+    "CARRELLO_GIU",
+    "FLAP20"
+   ],
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "finale",
+   "durata": 220,
+   "pilota": "atterraggio",
+   "kias": "11-59",
+   "comandi": [
+    "FLAP40"
+   ],
+   "finche": {
+    "campo": "dist",
+    "piu": -500
+   }
+  },
+  {
+   "fase": "corto",
+   "durata": 40,
+   "pilota": "atterraggio",
+   "kias": "11-59",
+   "finche": {
+    "campo": "luce",
+    "meno": -0.01
+   }
+  },
+  {
+   "fase": "corsa",
+   "durata": 40,
+   "pilota": "atterraggio",
+   "kias": "11-59",
+   "finche": {
+    "campo": "gs",
+    "meno": 1,
+    "almeno_s": 3
+   }
+  },
+  {
+   "fase": "arresto",
+   "durata": 8,
+   "pilota": "atterraggio",
+   "kias": "11-59"
+  }
+ ],
+ "attese": [
+  {
+   "evento": "ASSI|arrivano",
+   "fonte": "senza assi le altre misure non valgono"
+  },
+  {
+   "fonte": "API/include/FM/wHumanCustomPhysicsAPI.h: DCS chiama ed_fm_set_clouds_density. DA VEDERE: se manca, niente suono della pioggia. Le righe danno anche la scala",
+   "registro_re": "PIOGGIA (0\\.[1-9]|[1-9])"
+  },
+  {
+   "registro": "APPOGGIO 3",
+   "fonte": "tre gambe, un appoggio l'una: fm/src/ov10_vibration.h"
+  },
+  {
+   "misura": "contatto_fpm",
+   "min": 30,
+   "max": 600,
+   "fonte": "ND 3-17 e 1-64: non oltre 600 ft/min; va confrontato con la velocita' scritta in APPOGGIO"
+  }
+ ]
+}

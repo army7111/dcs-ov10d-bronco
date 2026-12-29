@@ -1,0 +1,153 @@
+- id: limiti_velocita
+  scheda: limiti
+  it: "Limiti: velocità e g"
+  en: "Limits: speed and g"
+  fonte: "NAVAIR 01-OV10D-1, 1-62, 1-64, fig. 1-29, 1-30"
+  blocchi:
+  - disegno: anemometro
+  - dati: ["Velocità, KIAS", "Speed, KIAS"]
+    voci:
+    - ["Massima, con o senza carichi", "Maximum, with or without stores", "350"]
+    - ["Massima a 20 000 ft", "Maximum at 20,000 ft", "315"]
+    - ["Carrello fuori o in movimento", "Gear down or moving", "158"]
+    - ["Flap 20", "Flaps 20", "158"]
+    - ["Sgancio dei serbatoi, livellato a 1 g", "Tank jettison, level at 1 g", "150"]
+    - ["Flap 40", "Flaps 40", "130"]
+    - ["Inversione, a terra", "Reverse, on the ground", "100"]
+    - ["Vento al traverso", "Crosswind", "20"]
+  - dati: ["Fattore di carico", "Load factor"]
+    voci:
+    - ["Fino a 13 142 lb", "Up to 13,142 lb", "-1.0 / +4.5 g"]
+    - ["A 14 444 lb", "At 14,444 lb", "-1.0 / +4.0 g"]
+    - ["Richiamata in rollio", "Rolling pull-out", "0 / +3.6 g"]
+    - ["A zero o sotto zero g", "At zero or negative g", "MAX 10 s"]
+  - attenzione: ["Oltre il limite la cellula scricchiola, poi l'ala resta storta e infine si stacca.",
+                 "Beyond the limit the airframe creaks, then the wing bends for good, and finally it comes off."]
+
+- id: limiti_motore
+  scheda: limiti
+  it: "Limiti: motori"
+  en: "Limits: engines"
+  fonte: "NAVAIR 01-OV10D-1, 1-59 - 1-62, fig. 1-27, 1-28"
+  blocchi:
+  - disegno: motore
+  - tabella: ["Regimi", "Ratings"]
+    colonne: [["", ""], "TIT °C", ["coppia lb-ft", "torque lb-ft"], ["tempo", "time"]]
+    righe:
+    - [["Continuo", "Continuous"], "1034", "2625", ["libero", "no limit"]]
+    - [["Militare", "Military"], "1108", "3282", "30 min"]
+    - [["Transitorio", "Transient"], "1129", "3348", "1 min / 45 s"]
+    - [["Inversione", "Reverse"], "1129", "2640", "5 s"]
+  - dati: ["Da ricordare", "Remember"]
+    voci:
+    - ["Giri senza limite di tempo", "Rpm without time limit", "101 %"]
+    - ["Differenza di coppia fra i motori", "Torque split between engines", "MAX 200 lb-ft"]
+    - ["Olio al minimo", "Oil at idle", "MIN 48 psi"]
+    - ["Olio sopra il 91 % dei giri", "Oil above 91 % rpm", "90-120 psi"]
+    - ["EGT in avviamento, per 1 s", "EGT during start, for 1 s", "MAX 815 °C"]
+  - attenzione: ["Spia rossa TIT e tono a 1125 °C: riduci subito. Oltre un minuto sopra 1129 °C la turbina perde potenza per sempre (stima).",
+                 "Red TIT light and tone at 1125 °C: reduce at once. More than a minute above 1129 °C and the turbine loses power for good (estimate)."]
+
+- id: limiti_pesi
+  scheda: limiti
+  it: "Limiti: pesi e stazioni"
+  en: "Limits: weights and stations"
+  fonte: "NAVAIR 01-OV10D-1, 1-20, 1-64; carichi ammessi da OV-10D.lua"
+  blocchi:
+  - disegno: stazioni_peso
+  - dati: ["Pesi, lb", "Weights, lb"]
+    voci:
+    - ["Decollo", "Take-off", "MAX 14 444"]
+    - ["Atterraggio", "Landing", "MAX 13 000"]
+    - ["Carichi sulle stazioni 1-5, in tutto", "Stores on stations 1-5, total", "MAX 3600"]
+    - ["Carburante interno", "Internal fuel", "1622"]
+    - ["Baricentro", "Centre of gravity", "19.0-28.5 % MAC"]
+  - tabella: ["Che cosa va dove", "What goes where"]
+    colonne: [["Carico", "Store"], "1, 5", "2, 4", "3", ["ali", "wings"]]
+    righe:
+    - ["LAU-68, LAU-10 Zuni", "●", "●", "", "●"]
+    - ["LAU-61", "●", "●", "", ""]
+    - ["Mk 81, Mk 82, CBU-55", "●", "●", "●", ""]
+    - ["SUU-25", "●", "●", "●", ""]
+    - ["SUU-11", "●", "●", "", ""]
+    - [["GPU-2/A, 1, 3 e 5 vuote", "GPU-2/A, 1, 3, 5 empty"], "", "●", "", ""]
+    - ["AIM-9", "", "", "", "●"]
+    - [["Serbatoio 150 / 230 gal", "150 / 230 gal tank"], "", "", "●", ""]
+    - [["Serbatoio 100 gal", "100 gal tank"], "", "", "", "●"]
+
+- id: limiti_carichi
+  scheda: limiti
+  it: "Limiti: carichi esterni"
+  en: "Limits: external stores"
+  fonte: "NWP 55-6 Vol. I, A-3 - A-8, 3-9, 3-11, 4-18, 4-20; NATOPS 1-69"
+  blocchi:
+  - tabella: ["Velocità massime, KIAS", "Maximum speeds, KIAS"]
+    colonne: [["Carico", "Store"], ["lancio, sgancio", "launch, release"], ["g al lancio", "g at launch"], ["picchiata", "dive"], ["emergenza", "emergency"]]
+    righe:
+    - ["Mk 81", 300, "0.7/1", "45°", 300]
+    - ["Mk 82", 350, "0.7/1", "45°", 350]
+    - ["CBU-55", 300, "0.5/4", "60°", 300]
+    - [["Razzi, sponsoni", "Rockets, sponsons"], 325, "0.7/4", "45°", 150]
+    - [["Razzi, ali", "Rockets, wings"], "200-350", "0.7/1", "45°", ["150, pieno 200", "150, full 200"]]
+    - ["SUU-11", 350, "0.5/4", "70°", 150]
+    - ["GPU-2/A", 350, "0.5/4", "60°", 250]
+    - ["SUU-25", 250, "1", "10°", 200]
+    - ["AIM-9", "-", "1/1.5", "-", ["mai", "never"]]
+    - [["Serbatoi", "Tanks"], "-", "-", "-", 150]
+  - dati: ["Da ricordare", "Remember"]
+    voci:
+    - ["In volo coi carichi", "Carriage", "MAX 350 KIAS"]
+    - ["In volo coi carichi; SUU-11 da 0.5 g", "Carriage; SUU-11 from 0.5 g", "0 / +4.5 g"]
+    - ["Raffica dei cannoni", "Gun burst", "1.5 s, MAX 5 s"]
+    - ["Fuoco del GPU-2/A", "GPU-2/A firing range", "MAX 2000 ft"]
+    - ["Quota dei bengala", "Flare release height", "MAX 3000 ft AGL"]
+  - nota: ["Emergenza: sempre livellato, a 1 g. La mod non fa rispettare questi limiti.",
+           "Emergency: always level, at 1 g. The mod does not enforce these limits."]
+
+- id: stallo
+  scheda: limiti
+  it: "Stallo e vite"
+  en: "Stall and spin"
+  fonte: "NAVAIR 01-OV10D-1, 4-3 - 4-7, fig. 4-1"
+  blocchi:
+  - tabella: ["Velocità di stallo a 1 g, KIAS, motori al minimo (manuale vero, fig. 4-1)", "Stall speed at 1 g, KIAS, power off (real manual, fig. 4-1)"]
+    colonne: [["Flap e carrello", "Flaps and gear"], "10 000 lb", "12 000 lb", "14 000 lb"]
+    righe: [[["0, su", "0, up"], 84, 92, 99], [["0, giù", "0, down"], 91, 100, 109], [["20, giù", "20, down"], 76, 88, 98], [["40, giù", "40, down"], 68, 79, 90]]
+  - nota: ["A 60° di inclinazione stalla circa il 40 % più veloce. La pedaliera trema poco prima dello stallo.",
+           "At 60° of bank it stalls about 40 % faster. The pedals shake just before the stall."]
+  - lista: ["Uscita dallo stallo", "Stall recovery"]
+    voci:
+    - ["Barra", "Stick", "AVANTI", "FORWARD"]
+    - ["Manette avanti insieme", "Power levers forward together", "MILITARY"]
+    - ["Ali livellate, con i pedali", "Wings level, using the pedals", "RIPRENDI", "RECOVER"]
+  - lista: ["Uscita dalla vite", "Spin recovery"]
+    voci:
+    - ["Manette", "Power levers", "FLIGHT IDLE"]
+    - ["Pedale contro la rotazione", "Pedal against the rotation", "TUTTO", "FULL"]
+    - ["Barra, poco avanti", "Stick, slightly forward", "ALETTONI AL CENTRO", "AILERONS NEUTRAL"]
+    - ["Carrello e flap", "Gear and flaps", "SU", "UP"]
+    - ["Rotazione ferma: pedali", "Rotation stopped: pedals", "AL CENTRO", "NEUTRAL"]
+    - ["Richiama piano", "Pull out gently", "SOTTO 4.5 g", "BELOW 4.5 g"]
+  - attenzione: ["La vite volontaria è vietata. Per tornare livellati servono fra 1500 e 1750 ft dopo tre giri, circa 3400 dopo sei; il manuale vero dice circa 2500.",
+                 "Intentional spins are prohibited. Getting back to level flight takes 1500 to 1750 ft after three turns, about 3400 after six; the real manual says about 2500."]
+
+- id: un_motore
+  scheda: limiti
+  it: "Un motore solo"
+  en: "Single engine"
+  fonte: "NAVAIR 01-OV10D-1, 5-8, 5-9, 5-16, 11-30, 11-69, fig. 11-15"
+  blocchi:
+  - disegno: un_motore
+  - tabella: ["Velocità con un motore, KIAS", "Single-engine speeds, KIAS"]
+    colonne: [["Peso, lb", "Weight, lb"], ["salita, flap 0", "climb, flaps 0"], ["avvicinam. minimo", "minimum approach"]]
+    righe: [["10 000", 114, 110], ["11 000", 117, 115], ["12 000", 120, 120], ["13 000", 123, 125], ["14 000", 125, 130]]
+  - lista: ["Atterraggio con un motore", "Single-engine landing"]
+    voci:
+    - ["Sottovento, almeno 1000 ft", "Downwind, at least 1000 ft", "MIN 120 kt"]
+    - ["Flap", "Flaps", "UP"]
+    - ["Carrello, di fianco alla soglia della pista", "Gear, abeam the runway threshold", "GIÙ", "DOWN"]
+    - ["Leva di condizione del motore buono", "Condition lever, good engine", "T.O./LAND"]
+    - ["Finale: velocità della tabella", "Final: speed from the table", "TIENI", "HOLD"]
+    - ["Inversione, con poca forza", "Reverse, gently", "PEDALI PRONTI", "PEDALS READY"]
+  - nota: ["La mod perdona più dell'aereo vero: con un motore sale meglio e si controlla qualche nodo più lenta.",
+           "The mod is more forgiving than the real aircraft: on one engine it climbs better and stays controllable a few knots slower."]

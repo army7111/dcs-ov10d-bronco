@@ -1,0 +1,94 @@
+{
+ "nome": "z_tacan_nave",
+ "descr": "TACAN su due navi: la Tarawa ferma sul canale 45X e una portaerei in moto sul 74X; poi un canale vuoto",
+ "facoltativo": true,
+ "partenza": "aria",
+ "carburante_kg": 600,
+ "limite_s": 130,
+ "quota_ft": 8000,
+ "kt": 170,
+ "prua": 225,
+ "navi": [
+  {
+   "tipo": "LHA_Tarawa",
+   "x": -60000,
+   "y": 230000,
+   "canale": 45,
+   "sigla": "TAR"
+  },
+  {
+   "tipo": "Stennis",
+   "x": -75000,
+   "y": 260000,
+   "canale": 74,
+   "sigla": "STN",
+   "ms": 13,
+   "prua": 270
+  }
+ ],
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 170
+  },
+  {
+   "fase": "tarawa",
+   "durata": 19,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "TACAN_D4",
+    "TACAN_U5"
+   ]
+  },
+  {
+   "fase": "tarawa_foto",
+   "durata": 6,
+   "pilota": "livella",
+   "kt": 170,
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "stennis",
+   "durata": 19,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "TACAN_D7",
+    "TACAN_U4"
+   ]
+  },
+  {
+   "fase": "stennis_foto",
+   "durata": 6,
+   "pilota": "livella",
+   "kt": 170,
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "vuoto",
+   "durata": 14,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "TACAN_D9",
+    "TACAN_U9"
+   ]
+  },
+  {
+   "fase": "vuoto_foto",
+   "durata": 6,
+   "pilota": "livella",
+   "kt": 170,
+   "foto": [
+    "cabina"
+   ]
+  }
+ ]
+}

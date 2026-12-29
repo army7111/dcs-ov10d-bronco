@@ -1,0 +1,49 @@
+- id: notte
+  scheda: notte
+  it: "Volo di notte"
+  en: "Night flying"
+  fonte: "NAVAIR 01-OV10D-1, 1-35 - 1-37"
+  blocchi:
+  - lista: ["Prima del decollo", "Before take-off"]
+    voci:
+    - ["Prova spie `WARN LTS` {LightsTestOn}", "`WARN LTS` test {LightsTestOn}", "ACCESE", "ON"]
+    - ["Luci interne {IntLtsCycle}", "Interior lights {IntLtsCycle}", "35-70 %"]
+    - ["`FLOOD`", "`FLOOD`", "DIM"]
+    - ["Luce della bussola, `STBY COMPASS`", "Compass light, `STBY COMPASS`", "ON"]
+    - ["Schermo del FLIR, `BRT`", "FLIR screen, `BRT`", "BASSO", "LOW"]
+    - ["Mirino {SightBrightDown}", "Gunsight {SightBrightDown}", "BASSO", "LOW"]
+    - ["`INDEXER`", "`INDEXER`", "DIM"]
+  - lista: ["Luci esterne", "Exterior lights"]
+    voci:
+    - ["`EXT LTS MASTER` {ExtLtsMaster}", "`EXT LTS MASTER` {ExtLtsMaster}", "EXT LTS"]
+    - ["`WING` e `TAIL` {WingTailLts}", "`WING` and `TAIL` {WingTailLts}", "BRT"]
+    - ["`ANTI COLLISION` {AntiColl}", "`ANTI COLLISION` {AntiColl}", "ON"]
+    - ["`FORM`, in formazione {FormLts}", "`FORM`, in formation {FormLts}", "DIM"]
+    - ["Faro, per decollo e atterraggio {ExtLtsMaster}", "Landing light, take-off and landing {ExtLtsMaster}", "EXT LTS & LDG LTS"]
+    - ["Zona di combattimento: `EXT LTS MASTER`", "Combat area: `EXT LTS MASTER`", "OFF"]
+  - disegno: luci
+  - nota: ["Con `BRT` al minimo lo schermo del FLIR diventa quasi nero. {ExtLtsMaster} gira fra spento, luci, luci e faro.",
+           "With `BRT` at minimum the FLIR screen goes almost black. {ExtLtsMaster} cycles through off, lights, lights and landing light."]
+
+- id: pioggia
+  scheda: notte
+  it: "Pioggia"
+  en: "Rain"
+  fonte: "NAVAIR 01-OV10D-1, 1-39"
+  blocchi:
+  - disegno: pioggia
+  - lista: ["Quando comincia a piovere", "When the rain starts"]
+    voci:
+    - ["Velocità con il tergicristallo, sotto", "Speed with the wiper on, below", "200 kt"]
+    - ["`WIPER`", "`WIPER`", "ON"]
+    - ["`WIPER`, velocità", "`WIPER` speed", "SLOW / FAST"]
+    - ["`PITOT HEAT`", "`PITOT HEAT`", "ON"]
+    - ["Luci esterne {ExtLtsMaster}", "Exterior lights {ExtLtsMaster}", "EXT LTS"]
+  - lista: ["Quando smette", "When it stops"]
+    voci:
+    - ["`WIPER`, finché la racchetta è a posto", "`WIPER`, until the blade is parked", "PARK"]
+    - ["Poi `WIPER`", "Then `WIPER`", "OFF"]
+    - ["`PITOT HEAT`", "`PITOT HEAT`", "OFF"]
+  - attenzione: ["Mai il tergicristallo sul vetro asciutto.", "Never run the wiper on dry glass."]
+  - nota: ["Nella mod il ghiaccio non c'è: `PITOT HEAT` assorbe solo corrente. Gli interruttori del tergicristallo non hanno un tasto di serie.",
+           "There is no icing in the mod: `PITOT HEAT` only draws current. The wiper switches have no default key."]

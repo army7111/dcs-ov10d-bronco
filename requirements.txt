@@ -1,0 +1,8 @@
+# Pacchetti Python per tools/ (Python 3.12). Fra parentesi la versione con cui si lavora.
+numpy              # 2.4: texture, suoni, controlli
+matplotlib         # 3.10: grafici del manuale
+Pillow             # 13.0: immagini, texture DDS
+PyMuPDF            # 2.3: PDF del manuale e delle checklist
+markdown-it-py     # 4.2: manuale
+PyYAML             # 6.0: kneeboard e checklist
+# Solo per tools/dcs_test/registra_audio.py: pyaudiowpatch

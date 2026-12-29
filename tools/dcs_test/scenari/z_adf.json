@@ -1,0 +1,16 @@
+{
+  "nome": "z_adf", "descr": "ADF UHF: due radiofari a rilevamenti noti (253.00 a +75 gradi dal muso, 251.00 a -45), poi una frequenza vuota",
+  "partenza": "aria", "quota_ft": 8000, "kt": 170, "prua": 225, "carburante_kg": 600, "limite_s": 110, "radio": true, "facoltativo": true,
+  "missione": [
+    {"tipo": "faro", "t": 1, "mhz": 253.0, "gradi": 300, "km": 30, "nome": "FARO1"},
+    {"tipo": "faro", "t": 1.5, "mhz": 251.0, "gradi": 180, "km": 30, "nome": "FARO2"}
+  ],
+  "passi": [
+    {"fase": "tr", "durata": 8, "pilota": "livella", "quota": "nuova", "kt": 170, "comandi": ["UHF_MAN", "UHF_MHZ25", "UHF_MHZ3", "UHF_KHZ00", "UHF_TR"], "foto": ["cabina"]},
+    {"fase": "faro1", "durata": 22, "pilota": "livella", "kt": 170, "comandi": ["UHF_ADF"], "foto": ["cabina"]},
+    {"fase": "vuota", "durata": 14, "pilota": "livella", "kt": 170, "comandi": ["UHF_KHZ05"], "foto": ["cabina"]},
+    {"fase": "faro2", "durata": 22, "pilota": "livella", "kt": 170, "comandi": ["UHF_CH1", "UHF_PRESET"], "foto": ["cabina"]},
+    {"fase": "guardia", "durata": 10, "pilota": "livella", "kt": 170, "comandi": ["UHF_GUARDIA"], "foto": ["cabina"]},
+    {"fase": "spenta", "durata": 6, "pilota": "livella", "kt": 170, "comandi": ["UHF_OFF"], "foto": ["cabina"]}
+  ]
+}

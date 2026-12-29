@@ -1,0 +1,27 @@
+{
+  "nome": "v_radio_fm", "descr": "VHF-FM n. 1 e n. 2 vere in volo: Krymsk (39.00 MHz, che DCS dichiara in AM) chiamata sulla frequenza sbagliata (39.05), sulla giusta, poi con ICS su INT (non deve rispondere) e infine col n. 2",
+  "partenza": "aria", "quota_ft": 3000, "kt": 150, "carburante_kg": 600, "limite_s": 209, "radio": true, "facoltativo": true,
+  "passi": [
+    {"fase": "assesta", "durata": 14, "pilota": "livella", "kt": 150, "quota": "nuova", "comandi": ["FM1_MHZ39", "FM1_KHZ05", "FM1_PTT", "FM2_30", "FM2_9", "FM2_KHZ00", "ICS_VHF1"]},
+    {"fase": "elenco_sbagliata", "durata": 7, "pilota": "livella", "kt": 150, "comandi": ["MENU", "MENU_F5"], "foto": ["cabina", "cabina"]},
+    {"fase": "chiama_sbagliata", "durata": 16, "pilota": "livella", "kt": 150, "comandi": ["MENU_F1", "MENU_F1"], "foto": ["cabina", "cabina", "cabina", "cabina"]},
+    {"fase": "giusta", "durata": 10, "pilota": "livella", "kt": 150, "comandi": ["MENU_F12", "FM1_KHZ00"]},
+    {"fase": "elenco_giusta", "durata": 7, "pilota": "livella", "kt": 150, "comandi": ["MENU", "MENU_F5"], "foto": ["cabina", "cabina"]},
+    {"fase": "chiama_giusta", "durata": 22, "pilota": "livella", "kt": 150, "comandi": ["MENU_F1", "MENU_F1"], "foto": ["cabina", "cabina", "cabina", "cabina", "cabina"]},
+    {"fase": "interno", "durata": 4, "pilota": "livella", "kt": 150, "comandi": ["MENU_F12", "ICS_INT"]},
+    {"fase": "elenco_interno", "durata": 7, "pilota": "livella", "kt": 150, "comandi": ["MENU", "MENU_F5"], "foto": ["cabina", "cabina"]},
+    {"fase": "chiama_interno", "durata": 16, "pilota": "livella", "kt": 150, "comandi": ["MENU_F1", "MENU_F1"], "foto": ["cabina", "cabina", "cabina", "cabina"]},
+    {"fase": "numero_2", "durata": 4, "pilota": "livella", "kt": 150, "comandi": ["MENU_F12", "ICS_VHF2"]},
+    {"fase": "elenco_numero_2", "durata": 7, "pilota": "livella", "kt": 150, "comandi": ["MENU", "MENU_F5"], "foto": ["cabina", "cabina"]},
+    {"fase": "chiama_numero_2", "durata": 22, "pilota": "livella", "kt": 150, "comandi": ["MENU_F1", "MENU_F1"], "foto": ["cabina", "cabina", "cabina", "cabina", "cabina"]},
+    {"fase": "spenta", "durata": 6, "pilota": "livella", "kt": 150, "comandi": ["MENU_F12", "FM1_OFF", "ICS_VHF1"]},
+    {"fase": "elenco_spenta", "durata": 7, "pilota": "livella", "kt": 150, "comandi": ["MENU", "MENU_F5"], "foto": ["cabina", "cabina"]}
+  ],
+  "attese": [
+    {"evento": "RADIO|FM1 accesa true, frequenza 3905", "fonte": "testata davanti a 39.05 MHz, FM [ND 7-6]"},
+    {"evento": "RADIO|FM1 accesa true, frequenza 39000", "fonte": "manopola a 39.00: arriva dopo 5 s [ND 7-7]"},
+    {"evento": "RADIO|FM2 accesa true, frequenza 39000", "fonte": "n. 2 a 39.00 MHz [ND 7-6]"},
+    {"evento": "RADIO|FM1 accesa false", "fonte": "modo su OFF [ND 7-7]"},
+    {"evento": "RADIO|HF accesa true, frequenza 39000", "fonte": "nasce a 03.900 MHz [contratto]"}
+  ]
+}

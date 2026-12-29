@@ -1,0 +1,105 @@
+{
+ "nome": "arm_cbu55",
+ "descr": "CBU-55/B, tre volte da 2000 ft livellati: apertura, caduta e distanza fra le BLU-73, danno, aspetto",
+ "facoltativo": true,
+ "partenza": "aria",
+ "carburante_kg": 600,
+ "quota_ft": 2000,
+ "kt": 170,
+ "limite_s": 175,
+ "carichi": {
+  "1": "{OV10_CBU55}",
+  "3": "{OV10_CBU55}",
+  "5": "{OV10_CBU55}"
+ },
+ "poligono": {
+  "raggi": [5, 10, 15, 20, 30, 40, 60, 80],
+  "anticipo_s": 4,
+  "ripiego": {
+   "arma": "CBU",
+   "tipo": "fanteria",
+   "da_m": 60,
+   "a_m": 460,
+   "passo_m": 20,
+   "file": 5,
+   "fianco_m": 20,
+   "dopo_s": 42
+  }
+ },
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 170
+  },
+  {
+   "fase": "arma",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "MASTER_ARM",
+    "BOMB_ARM"
+   ]
+  },
+  {
+   "fase": "cbu_1",
+   "durata": 50,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "STA_3_SGANCIO",
+    "SGANCIO",
+    "SGANCIO_VIA",
+    "STA_3_SICURA"
+   ],
+   "foto_scoppio": {
+    "vista": "scoppio_200",
+    "a_s": [0.1, 0.5, 1, 3, 8],
+    "entro_s": 48
+   }
+  },
+  {
+   "fase": "cbu_2",
+   "durata": 50,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "STA_1_SGANCIO",
+    "SGANCIO",
+    "SGANCIO_VIA",
+    "STA_1_SICURA"
+   ],
+   "foto_scoppio": {
+    "vista": "scoppio_200",
+    "a_s": [0.1, 0.5, 1, 3, 8],
+    "entro_s": 48
+   }
+  },
+  {
+   "fase": "cbu_3",
+   "durata": 50,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "STA_5_SGANCIO",
+    "SGANCIO",
+    "SGANCIO_VIA",
+    "STA_5_SICURA"
+   ],
+   "foto_scoppio": {
+    "vista": "zenit_200",
+    "a_s": [0.1, 0.5, 1, 3, 8],
+    "entro_s": 48
+   }
+  }
+ ],
+ "attese": [
+  {
+   "evento": "S_EVENT_SHOT",
+   "fonte": "Scripting: evento di missione",
+   "volte": 3
+  }
+ ]
+}

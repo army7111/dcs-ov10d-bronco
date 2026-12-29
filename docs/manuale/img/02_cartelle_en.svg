@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 280" width="1000" height="280"><rect x="0" y="0" width="1000" height="280" rx="10" fill="#F6F5EF"/>
+<rect x="24" y="24" width="300" height="232" rx="8" fill="#fff" stroke="#CFCCBD" stroke-width="1"/>
+<text x="44" y="58" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="21" fill="#34463A" text-anchor="start" font-weight="700" xml:space="preserve">1. The extracted zip</text>
+<text x="44" y="96" font-family="Consolas, monospace" font-size="17" fill="#24282A" text-anchor="start" font-weight="700" xml:space="preserve">OV-10D_Bronco_.../</text>
+<text x="72" y="126" font-family="Consolas, monospace" font-size="17" fill="#24282A" text-anchor="start" font-weight="700" xml:space="preserve">OV-10D-Open/</text>
+<text x="100" y="154" font-family="Consolas, monospace" font-size="17" fill="#666B69" text-anchor="start" font-weight="700" xml:space="preserve">entry.lua</text>
+<text x="100" y="179" font-family="Consolas, monospace" font-size="17" fill="#666B69" text-anchor="start" font-weight="700" xml:space="preserve">bin/</text>
+<text x="100" y="204" font-family="Consolas, monospace" font-size="17" fill="#666B69" text-anchor="start" font-weight="700" xml:space="preserve">Cockpit/</text>
+<text x="100" y="229" font-family="Consolas, monospace" font-size="17" fill="#666B69" text-anchor="start" font-weight="700" xml:space="preserve">Input/   Shapes/ ...</text>
+<path d="M84,133 V228 M84,148 H96 M84,173 H96 M84,198 H96 M84,223 H96" fill="none" stroke="#CFCCBD" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="62" y="106" width="132" height="28" rx="5" fill="none" stroke="#D9772B" stroke-width="3"/>
+<line x1="334" y1="140" x2="416" y2="140" stroke="#D9772B" stroke-width="6" stroke-linecap="butt"/>
+<polygon points="430.0,140.0 410.2,130.4 410.2,149.6" fill="#D9772B"/>
+<text x="382" y="118" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="18" fill="#D9772B" text-anchor="middle" font-weight="700" xml:space="preserve">copy</text>
+<rect x="440" y="24" width="536" height="232" rx="8" fill="#fff" stroke="#CFCCBD" stroke-width="1"/>
+<text x="460" y="58" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="21" fill="#34463A" text-anchor="start" font-weight="700" xml:space="preserve">2. Your DCS saved-games folder</text>
+<text x="460" y="96" font-family="Consolas, monospace" font-size="17" fill="#24282A" text-anchor="start" font-weight="700" xml:space="preserve">Saved Games/</text>
+<text x="488" y="124" font-family="Consolas, monospace" font-size="17" fill="#24282A" text-anchor="start" font-weight="700" xml:space="preserve">DCS/     or     DCS.openbeta/</text>
+<text x="516" y="152" font-family="Consolas, monospace" font-size="17" fill="#24282A" text-anchor="start" font-weight="700" xml:space="preserve">Mods/</text>
+<text x="544" y="180" font-family="Consolas, monospace" font-size="17" fill="#24282A" text-anchor="start" font-weight="700" xml:space="preserve">aircraft/</text>
+<text x="572" y="212" font-family="Consolas, monospace" font-size="18" fill="#D9772B" text-anchor="start" font-weight="700" xml:space="preserve">OV-10D-Open/</text>
+<rect x="562" y="190" width="150" height="32" rx="5" fill="none" stroke="#D9772B" stroke-width="3"/>
+<text x="728" y="212" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="start" xml:space="preserve">inside it: entry.lua</text>
+<path d="M472,102 V118 H484 M500,130 V146 H512 M528,158 V174 H540 M556,186 V206 H560" fill="none" stroke="#CFCCBD" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>

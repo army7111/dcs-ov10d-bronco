@@ -1,0 +1,9 @@
+wave = "Effects/Aircrafts/OV-10D-Open/exhaust"
+inner_radius = 15
+outer_radius = 1500
+gain = 0.7
+direction = {-1, 0, 0}
+cone_inner_angle = 90
+cone_outer_angle = 220
+cone_outer_gain = 0.3
+position = {-0.52, -0.04, 2.77}

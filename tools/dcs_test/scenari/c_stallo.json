@@ -1,0 +1,18 @@
+{
+  "nome": "c_stallo", "descr": "Stallo pulito al minimo a 8000 ft e recupero",
+  "partenza": "aria", "quota_ft": 8000, "kt": 140, "carburante_kg": 600, "limite_s": 240,
+  "passi": [
+    {"fase": "prova_assi", "durata": 7, "pilota": "prova_assi", "kt": 140},
+    {"fase": "assesta", "durata": 20, "pilota": "livella", "quota": "nuova", "kt": 130, "comandi": ["COND_NORMALE"]},
+    {"fase": "stallo", "durata": 90, "pilota": "stallo", "manetta": 0, "finche": {"stallo": true, "almeno_s": 5}},
+    {"fase": "recupero", "durata": 30, "pilota": "recupero", "manetta": 1, "finche": {"campo": "kt", "piu": 115, "almeno_s": 2}},
+    {"fase": "livella", "durata": 25, "pilota": "livella", "quota": "nuova", "kt": 140, "foto": ["esterna", "cabina"]}
+  ],
+  "attese": [
+    {"evento": "ASSI|arrivano", "fonte": "senza assi le altre misure non valgono"},
+    {"evento": "STALLO|", "fonte": "lo stallo deve arrivare"},
+    {"fase": "stallo", "campo": "kt", "stat": "min", "stallo_kt": 85.0, "peso_lb": 10000, "tolleranza": 0.08, "fonte": "flight_results_D.txt: 85.0 kt equivalenti pulito al minimo a 10000 lb; va con la radice del peso; tolleranza STIMA"},
+    {"fase": "recupero", "campo": "rollio", "stat": "max_assoluto", "max": 45, "fonte": "ND 4-7: 45 gradi di rovesciamento non accettabili"},
+    {"fase": "livella", "campo": "rollio", "stat": "fine_assoluto", "max": 5, "fonte": "STIMA: torna livellato"}
+  ]
+}

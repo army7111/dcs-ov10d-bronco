@@ -1,0 +1,61 @@
+{
+ "nome": "v_radio_meccanici",
+ "descr": "Personale di terra dal menu radio con la radio vera e le comunicazioni facilitate spente",
+ "partenza": "terra",
+ "carburante_kg": 600,
+ "limite_s": 120,
+ "radio": true,
+ "facoltativo": true,
+ "passi": [
+  {
+   "fase": "nasce",
+   "durata": 8,
+   "pilota": "fermo",
+   "comandi": []
+  },
+  {
+   "fase": "terra",
+   "durata": 6,
+   "pilota": "fermo",
+   "comandi": [
+    "MENU", "MENU_F11", "MENU_F11",
+    "MENU_F8"
+   ],
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "corrente",
+   "durata": 6,
+   "pilota": "fermo",
+   "comandi": [
+    "MENU_F2"
+   ],
+   "foto": [
+    "cabina",
+    "cabina"
+   ]
+  },
+  {
+   "fase": "corrente_si",
+   "durata": 15,
+   "pilota": "fermo",
+   "comandi": [
+    "MENU_F1"
+   ],
+   "foto": [
+    "cabina",
+    "cabina",
+    "cabina"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "RADIO|accesa true",
+   "fonte": "FUNC su T/R a caldo [ND 7-6]"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "nome": "v_radio_serie", "descr": "Controllo: un aereo di serie (Su-25T) chiama Krymsk con la stessa missione. Dice se la torre risponde qualunque sia l'aereo",
+  "tipo": "Su-25T", "partenza": "aria", "quota_ft": 6000, "kt": 250, "carburante_kg": 2000, "limite_s": 160, "radio": true, "facoltativo": true,
+  "passi": [
+    {"fase": "assesta", "durata": 6, "pilota": "mani_libere", "manetta": 0.7},
+    {"fase": "elenco", "durata": 5, "pilota": "mani_libere", "manetta": 0.7, "comandi": ["MENU", "MENU_F5"], "foto": ["cabina"]},
+    {"fase": "chiama", "durata": 40, "pilota": "mani_libere", "manetta": 0.7, "comandi": ["MENU_F1", "MENU_F1"], "foto": ["cabina", "cabina", "cabina", "cabina", "cabina", "cabina", "cabina", "cabina"]}
+  ],
+  "attese": []
+}

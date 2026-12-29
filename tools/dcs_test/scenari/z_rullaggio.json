@@ -1,0 +1,146 @@
+{
+ "nome": "z_rullaggio",
+ "descr": "Sterzo a 8 nodi: pedali sempre attivi, poi come l'aereo vero (ruotino libero, pulsante, freno di sinistra)",
+ "partenza": "terra",
+ "carburante_kg": 600,
+ "limite_s": 200,
+ "facoltativo": true,
+ "passi": [
+  {
+   "fase": "parte",
+   "durata": 14,
+   "pilota": "rulla",
+   "gs": 8,
+   "comandi": [
+    "COND_TOL"
+   ]
+  },
+  {
+   "fase": "destra",
+   "durata": 9,
+   "pilota": "rulla",
+   "gs": 8,
+   "pedali": 1
+  },
+  {
+   "fase": "sinistra",
+   "durata": 9,
+   "pilota": "rulla",
+   "gs": 8,
+   "pedali": -1
+  },
+  {
+   "fase": "dritto",
+   "durata": 6,
+   "pilota": "rulla",
+   "gs": 8
+  },
+  {
+   "fase": "libero",
+   "durata": 8,
+   "pilota": "rulla",
+   "gs": 8,
+   "pedali": 1,
+   "comandi": [
+    "STERZO_MODO"
+   ]
+  },
+  {
+   "fase": "pulsante_dx",
+   "durata": 9,
+   "pilota": "rulla",
+   "gs": 8,
+   "pedali": 1,
+   "comandi": [
+    "STERZO_ON"
+   ]
+  },
+  {
+   "fase": "pulsante_sx",
+   "durata": 9,
+   "pilota": "rulla",
+   "gs": 8,
+   "pedali": -1
+  },
+  {
+   "fase": "freno_sx",
+   "durata": 9,
+   "pilota": "rulla",
+   "gs": 8,
+   "pedali": 0,
+   "freno_sx": 0.35,
+   "comandi": [
+    "STERZO_OFF"
+   ]
+  },
+  {
+   "fase": "ferma",
+   "durata": 6,
+   "pilota": "fermo"
+  }
+ ],
+ "attese": [
+  {
+   "fase": "destra",
+   "campo": "imbardata_gs",
+   "stat": "media",
+   "salta_s": 3,
+   "min": 10,
+   "max": 85,
+   "fonte": "geometria: passo 3.55 m, 55 gradi a 6-8 kt: circa 70 gradi/s; tolleranza STIMA"
+  },
+  {
+   "fase": "sinistra",
+   "campo": "imbardata_gs",
+   "stat": "media",
+   "salta_s": 3,
+   "min": -85,
+   "max": -10,
+   "fonte": "come a destra"
+  },
+  {
+   "fase": "dritto",
+   "campo": "imbardata_gs",
+   "stat": "media",
+   "salta_s": 3,
+   "min": -2,
+   "max": 2,
+   "fonte": "pedali al centro"
+  },
+  {
+   "fase": "libero",
+   "campo": "imbardata_gs",
+   "stat": "media",
+   "salta_s": 3,
+   "min": -1,
+   "max": 8,
+   "fonte": "ND 1-33: senza pulsante la ruota e' libera; restano i timoni"
+  },
+  {
+   "fase": "pulsante_dx",
+   "campo": "imbardata_gs",
+   "stat": "media",
+   "salta_s": 3,
+   "min": 10,
+   "max": 85,
+   "fonte": "ND 1-33: col pulsante sterza"
+  },
+  {
+   "fase": "pulsante_sx",
+   "campo": "imbardata_gs",
+   "stat": "media",
+   "salta_s": 3,
+   "min": -40,
+   "max": -3,
+   "fonte": "ND 4-2: a sinistra lo sterzo e' molto debole; 0.6 STIMA"
+  },
+  {
+   "fase": "freno_sx",
+   "campo": "imbardata_gs",
+   "stat": "media",
+   "salta_s": 3,
+   "max": -3,
+   "fonte": "ruota libera: gira col freno di un lato"
+  }
+ ]
+}

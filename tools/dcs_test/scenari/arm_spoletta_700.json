@@ -1,0 +1,85 @@
+{
+ "nome": "arm_spoletta_700",
+ "descr": "Spoletta a 8 s dei carichi pronti, da 700 ft livellati: la Mk 82 non esplode",
+ "facoltativo": true,
+ "partenza": "aria",
+ "carburante_kg": 600,
+ "kt": 170,
+ "quota_ft": 700,
+ "limite_s": 60,
+ "carichi": {
+  "2": "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}"
+ },
+ "poligono": {
+  "raggi": [
+   5,
+   10,
+   15,
+   20,
+   30,
+   40,
+   60,
+   80,
+   120
+  ],
+  "anticipo_s": 4,
+  "senza": [
+   4,
+   5
+  ]
+ },
+ "spoletta": {
+  "NFP_PRESID": "MDRN_B_A_GPLD",
+  "NFP_PRESVER": 2,
+  "NFP_fuze_type_nose": "M904E4",
+  "00_prfx_arm_delay_ctrl_M904E4": 8,
+  "00_prfx_function_delay_ctrl_M904E4": 0,
+  "NFP_VIS_DrawArgNo_56": 0,
+  "NFP_fuze_type_tail": "EMPTY_TAIL",
+  "NFP_VIS_DrawArgNo_55": 0.1
+ },
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 170
+  },
+  {
+   "fase": "arma",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "MASTER_ARM",
+    "BOMB_ARM",
+    "STA_2_SGANCIO"
+   ]
+  },
+  {
+   "fase": "sgancio",
+   "durata": 16,
+   "pilota": "livella",
+   "kt": 170,
+   "comandi": [
+    "SGANCIO",
+    "SGANCIO_VIA"
+   ],
+   "foto_scoppio": {
+    "vista": "scoppio_200",
+    "a_s": [
+     0.1,
+     1,
+     3
+    ]
+   }
+  }
+ ],
+ "attese": [
+  {
+   "evento": "S_EVENT_SHOT",
+   "fonte": "Scripting: evento di missione",
+   "volte": 1
+  }
+ ]
+}

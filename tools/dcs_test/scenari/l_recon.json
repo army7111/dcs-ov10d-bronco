@@ -1,0 +1,217 @@
+{
+ "nome": "l_recon",
+ "descr": "Squadra da ricognizione: portellone smontato a terra, tre paracadutisti salgono, decollo, lancio in volo livellato a 105 KIAS e 1000 ft",
+ "facoltativo": true,
+ "partenza": "terra",
+ "carburante_kg": 410,
+ "peso_lb": 11600,
+ "limite_s": 400,
+ "truppe": {
+  "tipo": "Soldier M4",
+  "quanti": 3,
+  "dietro_m": 25,
+  "raggio_m": 100
+ },
+ "missione": [
+  {
+   "tipo": "truppe",
+   "t": 4,
+   "fa": "guarda"
+  },
+  {
+   "tipo": "truppe",
+   "t": 26,
+   "fa": "imbarca"
+  },
+  {
+   "tipo": "truppe",
+   "t": 52,
+   "fa": "guarda"
+  },
+  {
+   "tipo": "truppe",
+   "t": 100,
+   "fa": "sbarca",
+   "quando": {
+    "sopra_m": 270,
+    "sotto_kt": 115,
+    "vs_max": 1.5
+   },
+   "entro": 150,
+   "poi": [
+    2,
+    5,
+    10,
+    20,
+    40,
+    60,
+    80
+   ],
+   "nota": "il TACMAN 10-99 vuole almeno 700 ft e 100-110 KIAS; la velocita' qui e' quella al suolo, senza vento"
+  }
+ ],
+ "passi": [
+  {
+   "fase": "smonta",
+   "durata": 22,
+   "pilota": "fermo",
+   "comandi": [
+    "PORTELLONE_VIA"
+   ],
+   "foto": [
+    "coda_alta",
+    "vano"
+   ]
+  },
+  {
+   "fase": "imbarco",
+   "durata": 34,
+   "pilota": "fermo",
+   "foto": [
+    "vano",
+    "dietro"
+   ]
+  },
+  {
+   "fase": "freni",
+   "durata": 10,
+   "pilota": "fermo",
+   "comandi": [
+    "COND_TOL",
+    "FLAP20"
+   ]
+  },
+  {
+   "fase": "corsa",
+   "durata": 40,
+   "pilota": "decollo",
+   "kias": "11-7",
+   "finche": {
+    "campo": "luce",
+    "piu": 3
+   }
+  },
+  {
+   "fase": "stacco",
+   "durata": 30,
+   "pilota": "decollo",
+   "kias": "11-7",
+   "comandi": [
+    "CARRELLO_SU"
+   ],
+   "finche": {
+    "campo": "kt",
+    "piu": 113
+   }
+  },
+  {
+   "fase": "salita",
+   "durata": 60,
+   "pilota": "decollo",
+   "kias": "11-7",
+   "salita_kias": 120,
+   "comandi": [
+    "FLAP0"
+   ],
+   "finche": {
+    "campo": "agl",
+    "piu": 290
+   }
+  },
+  {
+   "fase": "rallenta",
+   "durata": 40,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1066,
+   "finche": {
+    "campo": "kt",
+    "meno": 113,
+    "almeno_s": 2
+   }
+  },
+  {
+   "fase": "lancio",
+   "durata": 110,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1066,
+   "foto": [
+    "vano",
+    "dietro",
+    "sotto",
+    "dietro",
+    "coda_alta",
+    "lato_lontano",
+    "dietro"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "registro": "PORTELLONE smontato",
+   "fonte": "TACMAN 10-98: cargo bay door REMOVED"
+  },
+  {
+   "evento": "|TRUPPE|checkOpenRamp|risponde|true",
+   "fonte": "a portellone smontato l'argomento 86 resta a 1"
+  },
+  {
+   "evento": "|TRUPPE|a bordo 3",
+   "fonte": "squadra di 3, scelta della mod: InternalCargo.para_unit_point di OV-10D.lua. getDescentCapacity dice unit_point, 6"
+  },
+  {
+   "evento": "|TRUPPE|lancio|",
+   "fonte": "TACMAN 10-99: lancio livellato, 100-110 KIAS, almeno 700 ft sul suolo"
+  },
+  {
+   "evento": "|TRUPPE|dopo lo sbarco a bordo 0",
+   "fonte": "DA PROVARE: disembarking in volo li fa uscire"
+  },
+  {
+   "evento": "|TRUPPE|in aria 3",
+   "fonte": "DA PROVARE: escono in volo, non compaiono a terra. Se DCS non elenca i soldati sotto il paracadute questa riga e la prossima mancano anche a lancio riuscito: guardare le foto"
+  },
+  {
+   "evento": "|TRUPPE|col paracadute 3",
+   "fonte": "DA PROVARE: tutti e tre visti scendere fra 2 e 12 m/s [STIMA], non in caduta libera ne' ancora a bordo"
+  },
+  {
+   "evento": "|TRUPPE|a terra vivi 3",
+   "fonte": "DA PROVARE: arrivano vivi"
+  },
+  {
+   "massa_persa": {
+    "min": 240,
+    "max": 300
+   },
+   "dopo_s": 100,
+   "fonte": "DCS toglie il peso della squadra: 3 x 90 kg, il peso visto in l_truppe il 27/12"
+  },
+  {
+   "fase": "lancio",
+   "campo": "kt",
+   "stat": "media",
+   "min": 100,
+   "max": 113,
+   "fonte": "TACMAN 10-99: 100-110 KIAS; il gancio legge la calibrata, 2.8 kt in piu' [ND fig. 11-3]",
+   "salta_s": 8
+  },
+  {
+   "fase": "lancio",
+   "campo": "agl_m",
+   "stat": "min",
+   "min": 213,
+   "fonte": "TACMAN 10-99: almeno 700 ft con la fune di vincolo",
+   "salta_s": 8
+  },
+  {
+   "fase": "lancio",
+   "campo": "rollio",
+   "stat": "max_assoluto",
+   "max": 8,
+   "fonte": "STIMA: vola dritto",
+   "salta_s": 8
+  }
+ ]
+}

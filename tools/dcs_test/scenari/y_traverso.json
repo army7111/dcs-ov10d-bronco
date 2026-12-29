@@ -1,0 +1,26 @@
+{
+  "nome": "y_traverso", "descr": "Atterraggio con 15 kt al traverso da destra su Krymsk 03, flap 20, circa 11000 lb, inversione e freni (limite 20 kt [ND 1-62])",
+  "partenza": "aria", "finale_m": 8000, "quota_ft": 1100, "kt": 125, "carburante_kg": 415, "limite_s": 330, "facoltativo": true, "vento": [7.717, 309.52],
+  "nota": "vento = m/s e direzione verso cui va: 39.52 - 90 gradi, cioe' soffia da destra",
+  "passi": [
+    {"fase": "prova_assi", "durata": 5, "pilota": "prova_assi", "kt": 125, "vento": true},
+    {"fase": "configura", "durata": 25, "pilota": "atterraggio", "kias": 105, "comandi": ["COND_TOL", "CARRELLO_GIU", "FLAP20"]},
+    {"fase": "finale", "durata": 200, "pilota": "atterraggio", "kias": "11-57", "foto": ["dietro"], "finche": {"campo": "dist", "piu": -500}},
+    {"fase": "corto", "durata": 40, "pilota": "atterraggio", "kias": "11-57", "foto": ["dietro", "davanti"], "finche": {"campo": "luce", "meno": -0.01}},
+    {"fase": "corsa", "durata": 40, "pilota": "atterraggio", "kias": "11-57", "foto": ["dietro"], "finche": {"campo": "gs", "meno": 1, "almeno_s": 3}},
+    {"fase": "arresto", "durata": 5, "pilota": "atterraggio", "kias": "11-57", "foto": ["tre_quarti_sx"]}
+  ],
+  "attese": [
+    {"evento": "ASSI|arrivano", "fonte": "senza assi le altre misure non valgono"},
+    {"fase": "corto", "campo": "traverso_kt", "stat": "media", "min": -18, "max": -10, "fonte": "la missione: 15 kt da destra al suolo (negativo = verso sinistra); dice anche se la direzione del vento e' letta giusta"},
+    {"fase": "corto", "campo": "kt", "stat": "media", "min": 90, "max": 101, "fonte": "ND fig. 11-57, p305: 94 KIAS a 11000 lb (calibrata 96); tolleranza STIMA"},
+    {"fase": "corto", "campo": "pedali", "stat": "max_assoluto", "max": 0.95, "fonte": "ND 4-2: il timone basta fino a 20 kt al traverso"},
+    {"fase": "corto", "campo": "alettoni", "stat": "max_assoluto", "max": 0.95, "fonte": "STIMA: autorita' sufficiente"},
+    {"misura": "contatto_fpm", "min": 30, "max": 600, "fonte": "ND 3-17 e 1-64: non oltre 600 ft/min"},
+    {"misura": "contatto_storta_gradi", "min": -5, "max": 5, "fonte": "ND 3-15: ala bassa, prua sulla pista; 5 gradi STIMA"},
+    {"misura": "contatto_lato_m", "min": -8, "max": 8, "fonte": "STIMA: pista larga 60 m"},
+    {"misura": "scarto_corsa_m", "max": 8, "fonte": "STIMA, come fm/test/flight.cpp"},
+    {"fase": "corsa", "campo": "rollio", "stat": "max_assoluto", "max": 8, "fonte": "STIMA: l'ala sopravento non si alza"},
+    {"misura": "corsa_atterraggio_ft", "min": 760, "max": 1320, "fonte": "ND fig. 11-57: 1015 ft a 11000 lb, inversione piena e freni; il vento e' tutto di lato; tolleranza -25 +30% STIMA"}
+  ]
+}

@@ -1,0 +1,100 @@
+{
+ "nome": "z_frecce",
+ "descr": "Tastiera: le frecce muovono barra e alettoni con una rampa",
+ "partenza": "aria",
+ "quota_ft": 6000,
+ "kt": 170,
+ "carburante_kg": 600,
+ "limite_s": 90,
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 170
+  },
+  {
+   "fase": "assesta",
+   "durata": 12,
+   "pilota": "livella",
+   "quota": "nuova",
+   "kt": 170
+  },
+  {
+   "fase": "libero",
+   "durata": 2,
+   "pilota": "mani_libere",
+   "kt": 170
+  },
+  {
+   "fase": "destra",
+   "durata": 1,
+   "pilota": "mani_libere",
+   "kt": 170,
+   "comandi": [
+    "FRECCIA_DESTRA"
+   ]
+  },
+  {
+   "fase": "destra_via",
+   "durata": 2,
+   "pilota": "mani_libere",
+   "kt": 170,
+   "comandi": [
+    "FRECCIA_DESTRA_VIA"
+   ]
+  },
+  {
+   "fase": "sinistra",
+   "durata": 1,
+   "pilota": "mani_libere",
+   "kt": 170,
+   "comandi": [
+    "FRECCIA_SINISTRA"
+   ]
+  },
+  {
+   "fase": "sinistra_via",
+   "durata": 2,
+   "pilota": "mani_libere",
+   "kt": 170,
+   "comandi": [
+    "FRECCIA_SINISTRA_VIA"
+   ]
+  },
+  {
+   "fase": "giu",
+   "durata": 1,
+   "pilota": "mani_libere",
+   "kt": 170,
+   "comandi": [
+    "FRECCIA_GIU"
+   ]
+  },
+  {
+   "fase": "giu_via",
+   "durata": 2,
+   "pilota": "mani_libere",
+   "kt": 170,
+   "comandi": [
+    "FRECCIA_GIU_VIA"
+   ]
+  },
+  {
+   "fase": "fine",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 170
+  }
+ ],
+ "attese": [
+  {
+   "fase": "giu",
+   "campo": "ny",
+   "stat": "max",
+   "min": 1.4,
+   "max": 3.5,
+   "fonte": "freccia giu' = muso su"
+  }
+ ]
+}

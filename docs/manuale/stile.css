@@ -1,0 +1,176 @@
+/* Manuale dell'OV-10D: aspetto delle pagine. Lo usa tools/make_manual.py (Edge senza finestra, formato A4).
+   Testatina, linguette sul bordo e numeri di pagina li aggiunge make_manual.py sul PDF.
+
+   Segni nel Markdown (i nomi sono anche in REGOLE.md):
+     ![didascalia](../img/x.jpg)             meta' larghezza; il testo le scorre accanto se ce n'e' abbastanza
+     ![didascalia](../img/x.jpg){.larga}     tutta la larghezza
+     ![didascalia](../img/x.jpg){.piccola}   un terzo
+     ![didascalia](../img/x.jpg){.apertura}  prima del primo "##": immagine d'apertura del capitolo, senza didascalia
+     due immagini di seguito                 affiancate (tre se .piccola)
+     > **IN BREVE** / **AT A GLANCE**, ATTENZIONE / WARNING, NOTA / NOTE, SUGGERIMENTO / TIP
+     ```checklist                            lista di procedura: titolo, "azione .. POSIZIONE", "# nota"
+     `RShift + K`                            tasto (se esiste davvero); ogni altra cosa fra apici inversi e' una scritta di pannello */
+
+:root {
+  --verde: #34463A; --sabbia: #ECEAE0; --arancio: #D9772B; --rosso: #B3261E; --ambra: #C98A00; --testo: #24282A;
+  --verde2: #5C7263; --verde3: #A9B7AC; --sabbia2: #F6F5EF; --riga: #CFCCBD; --tenue: #666B69;
+  --titoli: "Bahnschrift", "Segoe UI Semibold", sans-serif; --pannelli: "Consolas", monospace;
+}
+@page { size: 210mm 297mm; margin: 23mm 22mm 19mm 20mm; }
+@page piena { margin: 0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 9.8pt/1.5 "Segoe UI", sans-serif; color: var(--testo); hyphens: auto; }
+p { margin: 0 0 2.6mm; orphans: 3; widows: 3; }
+a { color: inherit; text-decoration: none; }
+p a, li a, td a { border-bottom: .3pt solid var(--arancio); }
+a .pg { color: #A9540F; font-size: .86em; white-space: nowrap; }
+strong { font-weight: 700; }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin-bottom: 1mm; }
+li > p { margin-bottom: 1mm; }
+ul > li::marker { content: "\25AA\2002"; color: var(--arancio); }
+ol > li::marker { font-family: var(--titoli); color: #A9540F; }
+hr { border: 0; border-top: .6pt solid var(--riga); margin: 5mm 0; }
+
+/* scritte dei pannelli e tasti */
+code { font: 700 .9em var(--pannelli); color: #1B2A20; background: var(--sabbia); border-radius: .7mm; padding: .1mm .9mm; white-space: nowrap; }
+code.lunga { white-space: normal; }
+kbd { font: 600 .84em var(--titoli); color: var(--testo); background: #fff; border: .5pt solid #8D938F; border-bottom-width: 1.5pt; border-radius: .9mm;
+      padding: 0 1.2mm; white-space: nowrap; }
+kbd.segno { font-size: 1.12em; font-weight: 700; padding: 0 1.7mm; line-height: 1; }
+.combo { white-space: nowrap; }
+.combo i { font-style: normal; color: var(--tenue); padding: 0 .5mm; font-size: .85em; }
+
+/* titoli */
+h1, h2, h3, h4 { font-family: var(--titoli); font-weight: 600; line-height: 1.15; break-after: avoid; hyphens: none; }
+h2 { clear: both; font-size: 19pt; color: var(--verde); margin: 9mm 0 3.5mm; padding-top: 2.6mm; border-top: 2pt solid var(--verde); }
+h2 .n { color: var(--arancio); margin-right: 3mm; }
+.corpo > h2:first-child { margin-top: 0; }
+h2.piccolo { font-size: 12.5pt; margin-top: 7mm; padding-top: 2mm; border-top-width: 1pt; }
+h3 { clear: both; font-size: 12.8pt; color: var(--verde); margin: 5.5mm 0 2mm; }
+h4 { font-size: 10.6pt; color: var(--testo); margin: 3.5mm 0 1mm; }
+h2 code, h3 code, h4 code { font-size: .92em; background: none; padding: 0; color: inherit; }
+h2 + h3 { margin-top: 0; }
+
+/* figure */
+figure { margin: 3mm 0 4.5mm; break-inside: avoid; clear: both; }
+figure img { display: block; width: 100%; max-height: 205mm; object-fit: contain; border-radius: 1mm; }
+figure.foto img { border: .3pt solid #9AA39D; }
+figcaption { font-size: 8.3pt; line-height: 1.38; color: #4B514E; margin-top: 1.5mm; hyphens: none; }
+figcaption b { font-family: var(--titoli); font-weight: 600; color: #A9540F; margin-right: 1.2mm; }
+figure.centro { width: 72%; margin-left: auto; margin-right: auto; }
+figure.piccola.centro { width: 46%; }
+figure.lato { float: right; clear: right; width: 49.5%; margin: 1mm 0 3mm 6mm; }
+figure.piccola.lato { width: 34%; }
+.fila { display: flex; gap: 5mm; clear: both; align-items: flex-start; break-inside: avoid; margin: 3mm 0 4.5mm; }
+.fila figure { flex: 1 1 0; margin: 0; }
+
+/* tabelle */
+table { clear: both; width: 100%; border-collapse: collapse; margin: 2.5mm 0 4.5mm; font-size: 8.8pt; line-height: 1.36; hyphens: none; }
+table.corta { break-inside: avoid; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; } tbody tr:first-child, tbody tr:nth-child(2), tbody tr:nth-last-child(2) { break-after: avoid; }
+p:has(+ table), h2 + p:has(+ p + table) { break-after: avoid; }      /* la frase che presenta una tabella non resta sola in fondo alla pagina */
+th { background: var(--verde); color: #fff; font: 600 8.6pt/1.25 var(--titoli); text-align: left; padding: 1.5mm 2mm; vertical-align: bottom; }
+th code { background: none; color: #fff; padding: 0; }
+td { padding: 1.15mm 2mm; vertical-align: top; border-bottom: .4pt solid var(--riga); }
+tbody tr:nth-child(even) td { background: var(--sabbia2); }
+td:first-child { font-weight: 600; }
+table.densa { font-size: 7.9pt; } table.densa td, table.densa th { padding-left: 1.2mm; padding-right: 1.2mm; }
+table.comandi td:first-child { width: 40%; }
+table.tasti td:first-child { width: 17%; white-space: nowrap; } table.tasti td:nth-child(2) { width: 33%; }
+
+/* riquadri */
+.avviso { display: flow-root; position: relative; break-inside: avoid; margin: 3mm 0 4mm; padding: 2.4mm 4mm 2.2mm 15mm; border-left: 1.6mm solid; border-radius: .6mm; }
+.avviso .t { font: 600 9.4pt/1.2 var(--titoli); letter-spacing: .5pt; margin-bottom: .8mm; }
+.avviso svg { position: absolute; left: 3.6mm; top: 2.7mm; width: 7.6mm; height: 7.6mm; }
+.avviso p:last-child, .avviso ul:last-child, .avviso ol:last-child { margin-bottom: 0; }
+.avviso.pericolo { border-color: var(--rosso); background: #FBECEA; } .avviso.pericolo .t { color: var(--rosso); }
+.avviso.nota { border-color: var(--ambra); background: #FCF5E3; } .avviso.nota .t { color: #8A5F00; }
+.avviso.consiglio { border-color: var(--verde2); background: #EDF2EE; } .avviso.consiglio .t { color: var(--verde); }
+.citazione { margin: 3mm 0; padding: 2mm 4mm; border-left: 1mm solid var(--verde3); color: #4B514E; }
+.breve { break-inside: avoid; background: var(--sabbia); border-top: 1.4mm solid var(--arancio); padding: 4mm 5mm 3mm; margin: 0 0 4mm; }
+.breve .t { font: 600 13pt/1.1 var(--titoli); color: var(--verde); margin-bottom: 2mm; }
+.breve ul { padding-left: 4.5mm; margin: 0; } .breve li { margin-bottom: 1.3mm; }
+.breve code { background: #fff; }
+
+/* liste di procedura: come le pagine della tavoletta */
+.lista { clear: both; background: var(--sabbia); margin: 3.5mm 0 5mm; padding-bottom: 2mm; border-radius: .8mm; overflow: hidden; }
+.lista.corta { break-inside: avoid; }
+.lista .t { background: var(--verde); color: #fff; font: 600 11pt/1.2 var(--titoli); padding: 1.9mm 4mm; display: flex; justify-content: space-between; align-items: baseline;
+            margin-bottom: 1.6mm; break-after: avoid; }
+.lista .t span { font-size: 8.4pt; color: #CDD6C8; font-weight: 400; }
+.lista .v { display: flex; align-items: baseline; padding: .75mm 4mm; break-inside: avoid; hyphens: none; }
+.lista .v .n { flex: 0 0 7mm; font: 400 8pt var(--titoli); color: var(--tenue); }
+.lista .v .a { flex: 0 1 auto; max-width: 66%; }
+.lista .v .p { flex: 1 1 8mm; min-width: 8mm; border-bottom: 1.1pt dotted #8E8F85; margin: 0 2mm; }
+.lista .v .s { flex: 0 1 auto; max-width: 48%; text-align: right; font-weight: 700; }
+.lista code { background: none; padding: 0; color: inherit; }
+.lista .c { font-size: 8.4pt; line-height: 1.4; color: #565A55; padding: .5mm 4mm .9mm 11mm; }
+.lista .h { font: 600 10pt var(--titoli); color: var(--verde); margin: 2mm 4mm 1mm; padding-bottom: .6mm; border-bottom: 1pt solid var(--verde); break-after: avoid; }
+
+/* capitolo un filo piu' fitto: lo decide make_manual.py quando l'ultima pagina resterebbe quasi vuota */
+.stretto { line-height: 1.43; } .stretto p { margin-bottom: 2.1mm; } .stretto h2 { margin-top: 7mm; } .stretto h2.piccolo { margin-top: 5mm; } .stretto figure { margin-top: 2.4mm; margin-bottom: 3.4mm; }
+.stretto.due { font-size: 9.5pt; line-height: 1.38; } .stretto.due h2 { margin-top: 5.5mm; margin-bottom: 2.6mm; } .stretto.due .fonti { font-size: 7.9pt; line-height: 1.32; }
+
+/* fonti in fondo al capitolo */
+.fonti { font-size: 8.4pt; line-height: 1.42; color: #4B514E; }
+.fonti ul { columns: 2; column-gap: 8mm; }
+
+/* copertina */
+.copertina { page: piena; position: relative; width: 210mm; height: 296.8mm; background: var(--verde); overflow: hidden; break-after: page; color: #fff; }
+.copertina .foto { position: absolute; left: 0; top: 0; width: 210mm; height: 164mm; background-size: cover; background-position: 22% 45%; }
+.copertina .bordo { position: absolute; left: 0; top: 164mm; width: 210mm; height: 2.2mm; background: var(--arancio); }
+.copertina h1 { position: absolute; left: 20mm; top: 178mm; margin: 0; font-size: 74pt; line-height: .92; letter-spacing: -1pt; font-weight: 700; }
+.copertina h1 span { display: block; font-size: 45pt; font-weight: 300; letter-spacing: 9.5pt; color: var(--sabbia); margin-top: 2.5mm; }
+.copertina .sotto { position: absolute; left: 20.5mm; top: 229mm; font: 400 15.5pt/1.25 var(--titoli); color: #fff; }
+.copertina .avv { position: absolute; left: 20.5mm; bottom: 13mm; width: 118mm; font-size: 8.6pt; line-height: 1.45; color: #C9D3CB; border-top: .5pt solid #7E9284; padding-top: 2.5mm; hyphens: none; }
+.copertina .ver { position: absolute; right: 20mm; bottom: 13mm; text-align: right; font: 400 9.4pt/1.45 var(--titoli); color: #fff; }
+
+/* apertura di capitolo */
+.apertura { page: piena; width: 210mm; height: 296.8mm; display: flex; flex-direction: column; break-before: page; break-after: page; }
+.apertura .foto { flex: 1 1 128mm; min-height: 60mm; max-height: 138mm; background-size: cover; background-position: 50% 50%; }
+.apertura .fascia { flex: none; position: relative; background: var(--verde); color: #fff; padding: 7mm 24mm 7mm 53mm; min-height: 36mm; display: flex; align-items: center; }
+.apertura .fascia.due { padding-left: 80mm; }
+.apertura .num { position: absolute; left: 18mm; bottom: 3.5mm; font: 700 122pt/.8 var(--titoli); color: var(--arancio); letter-spacing: -4pt; }
+.apertura h1 { margin: 0; font-size: 28pt; line-height: 1.08; }
+.apertura .sotto { flex: 1 0 auto; display: grid; grid-template-columns: 1.55fr 1fr; gap: 9mm; padding: 9mm 22mm 14mm 20mm; align-items: start; align-content: start; }
+.apertura .guida { font-size: 10.6pt; line-height: 1.5; color: #3B423E; }
+.apertura .guida p { margin-bottom: 3mm; }
+.apertura .breve { margin: 0; }
+.mini .t { font: 600 11pt var(--titoli); color: var(--verde); border-bottom: 1.5pt solid var(--verde); padding-bottom: 1.4mm; margin-bottom: 1mm; }
+.mini a { display: flex; gap: 2mm; align-items: baseline; font-size: 9pt; line-height: 1.3; padding: 1.05mm 0; border-bottom: .4pt solid var(--riga); hyphens: none; }
+.mini a span:first-child { flex: 1; } .mini a .q { font: 600 9pt var(--titoli); color: #A9540F; }
+.mini.fitta a { font-size: 8.2pt; padding: .7mm 0; }
+.corpo { display: flow-root; }
+
+/* pagine di servizio: indice, trova subito, indice analitico */
+.servizio { break-before: page; }
+.servizio > h1 { font-size: 27pt; color: var(--verde); margin: 0 0 6mm; padding-bottom: 3mm; border-bottom: 2pt solid var(--verde); }
+.servizio > .intro { color: #4B514E; margin: -2mm 0 5mm; }
+.indice { columns: 2; column-gap: 10mm; }
+.indice .cap { break-inside: avoid; margin-bottom: 3.6mm; }
+.indice .cap > a:first-child { display: flex; align-items: baseline; font: 600 12pt/1.2 var(--titoli); color: var(--verde); border-bottom: 1.2pt solid var(--verde); padding-bottom: 1mm; margin-bottom: 1mm; }
+.indice .cap > a:first-child .n { color: var(--arancio); width: 8.5mm; flex: none; } .indice .cap > a:first-child .x { flex: 1; }
+.indice .s { display: flex; align-items: baseline; font-size: 8.6pt; line-height: 1.26; padding: .22mm 0 .22mm 8.5mm; hyphens: none; }
+.indice .s .x { flex: 0 1 auto; } .indice .s .p { flex: 1 1 4mm; min-width: 4mm; border-bottom: .8pt dotted #A5A89F; margin: 0 1.2mm; }
+.indice .q { font-family: var(--titoli); }
+.trova { columns: 2; column-gap: 7mm; }
+.trova .g { break-inside: avoid; background: var(--sabbia2); border-left: 1.6mm solid var(--verde); padding: 2.2mm 4mm 1.6mm; margin-bottom: 3.4mm; }
+.trova .g .t { display: flex; align-items: center; gap: 2.4mm; font: 600 12pt var(--titoli); color: var(--verde); margin-bottom: 1mm; }
+.trova .g .t svg { width: 5.6mm; height: 5.6mm; flex: none; }
+.trova .g a { display: flex; align-items: baseline; font-size: 9.1pt; line-height: 1.3; padding: .5mm 0; border-top: .4pt solid var(--riga); hyphens: none; }
+.trova .g a .x { flex: 1; padding-right: 3mm; } .trova .g a .q { font: 600 10.5pt var(--titoli); color: #A9540F; }
+.trova .g.rosso { border-color: var(--rosso); background: #FBECEA; } .trova .g.rosso .t { color: var(--rosso); }
+.legenda { break-inside: avoid; margin-top: 1mm; display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 7mm; font-size: 8.9pt; border-top: 1.2pt solid var(--verde); padding-top: 3mm; }
+.legenda .t { grid-column: 1 / -1; font: 600 12pt var(--titoli); color: var(--verde); }
+.legenda div { display: flex; gap: 3mm; align-items: baseline; } .legenda div > span:first-child { flex: 0 0 29mm; }
+.legenda .bol { display: inline-block; width: 3.4mm; height: 3.4mm; border-radius: .5mm; margin-right: 1.4mm; vertical-align: -.4mm; }
+.analitico { columns: 3; column-gap: 6mm; font-size: 8pt; line-height: 1.3; hyphens: none; }
+.analitico .l { font: 700 14pt/1 var(--titoli); color: var(--arancio); margin: 2.6mm 0 .8mm; break-after: avoid; }
+.analitico .l:first-child { margin-top: 0; }
+.analitico p { margin: 0 0 .5mm; padding-left: 3.5mm; text-indent: -3.5mm; orphans: 1; widows: 1; }
+.analitico a { border: 0; }
+.analitico code { background: none; padding: 0; font-size: .95em; }
+.analitico b { color: #A9540F; font-weight: 700; }

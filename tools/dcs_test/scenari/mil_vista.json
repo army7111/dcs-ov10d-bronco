@@ -1,0 +1,163 @@
+{
+ "nome": "mil_vista",
+ "descr": "Reticolo a 0, 60, 100, 150, 200 e 240 mil, col sedile alla quota di partenza e alzato: fin dove si vede e se scende di quanto dice la ghiera",
+ "facoltativo": true,
+ "partenza": "aria",
+ "quota_ft": 3000,
+ "kt": 160,
+ "carburante_kg": 600,
+ "limite_s": 110,
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 160,
+   "comandi": [
+    "CARRELLO_SU"
+   ]
+  },
+  {
+   "fase": "base_0",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 160,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "MIRINO_0"
+   ]
+  },
+  {
+   "fase": "base_60",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 160,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "MIRINO_60"
+   ]
+  },
+  {
+   "fase": "base_100",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 160,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "MIRINO_100"
+   ]
+  },
+  {
+   "fase": "su",
+   "durata": 2.2,
+   "pilota": "livella",
+   "kt": 160,
+   "foto": [],
+   "comandi": [
+    "SEDILE_SU"
+   ]
+  },
+  {
+   "fase": "fermo",
+   "durata": 2,
+   "pilota": "livella",
+   "kt": 160,
+   "foto": [],
+   "comandi": [
+    "SEDILE_LASCIA"
+   ]
+  },
+  {
+   "fase": "alto_100",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 160,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "MIRINO_100"
+   ]
+  },
+  {
+   "fase": "alto_150",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 160,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "MIRINO_150"
+   ]
+  },
+  {
+   "fase": "su2",
+   "durata": 2,
+   "pilota": "livella",
+   "kt": 160,
+   "foto": [],
+   "comandi": [
+    "SEDILE_SU"
+   ]
+  },
+  {
+   "fase": "fermo2",
+   "durata": 2,
+   "pilota": "livella",
+   "kt": 160,
+   "foto": [],
+   "comandi": [
+    "SEDILE_LASCIA"
+   ]
+  },
+  {
+   "fase": "piu_150",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 160,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "MIRINO_150"
+   ]
+  },
+  {
+   "fase": "piu_200",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 160,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "MIRINO_200"
+   ]
+  },
+  {
+   "fase": "piu_240",
+   "durata": 5,
+   "pilota": "livella",
+   "kt": 160,
+   "foto": [
+    "cabina"
+   ],
+   "comandi": [
+    "MIRINO_240"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "ASSI|arrivano",
+   "fonte": "senza assi le altre misure non valgono"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "nome": "j_picchiata", "descr": "Picchiata: solo scuotimento sotto 1.15 volte il limite, pezzi che si staccano oltre 1.25",
+  "partenza": "aria", "quota_ft": 24000, "kt": 200, "carburante_kg": 700, "minimo_m": 900, "facoltativo": true, "puo_cadere": true,
+  "passi": [
+    {"fase": "prova_assi", "durata": 7, "pilota": "prova_assi", "kt": 200, "comandi": ["CARRELLO_SU"]},
+    {"fase": "affonda", "durata": 60, "pilota": "picchia", "angolo": 66, "manetta": 1, "comandi": ["COND_NORMALE"], "finche": {"campo": "volte", "piu": 1.0}},
+    {"fase": "scuote", "durata": 20, "pilota": "picchia", "angolo": 66, "manetta": 1, "finche": {"campo": "volte", "piu": 1.13}},
+    {"fase": "oltre", "durata": 30, "pilota": "picchia", "angolo": 66, "manetta": 1, "finche": {"campo": "volte", "piu": 1.235}},
+    {"fase": "tiene", "durata": 6, "pilota": "picchia", "angolo": 66, "gradi_s": 3, "manetta": 1},
+    {"fase": "rimette", "foto": ["dietro"], "durata": 40, "pilota": "rimetti", "nome": "dopo", "g": 3, "kt": 160, "manetta": 0, "finche": {"campo": "fatto", "piu": 0.5}}
+  ],
+  "attese": [
+    {"evento": "ASSI|arrivano", "fonte": "senza assi le altre misure non valgono"},
+    {"fase": "scuote", "campo": "kt", "stat": "max", "min": 350, "fonte": "sopra il limite di ND 1-62"},
+    {"mai": "VELOCITA'", "in_fase": "scuote", "fonte": "solo banco: sotto 1.15 volte il limite, 402 KIAS a quota zero, soltanto scuotimento"},
+    {"registro_re": "VELOCITA' \\d+ KIAS, 1\\.\\d+ volte il limite: usura", "fonte": "oltre 1.15 volte c'e' usura; STIMA"},
+    {"registro_re": "VELOCITA' \\d+ KIAS: (piano di coda|ala esterna)", "fonte": "oltre 1.25 volte, 437 KIAS a quota zero, si stacca un pezzo; STIMA"},
+    {"tra": ["VELOCITA' \\d+ KIAS, 1\\.(2[5-9]|[3-9]\\d) volte", "VELOCITA' \\d+ KIAS: (piano di coda|ala esterna)"], "min_s": 2.5, "max_s": 5.5, "fonte": "solo banco: 4 s oltre 1.25 volte; la prima riga del registro arriva a scatti di usura"}
+  ]
+}

@@ -1,0 +1,51 @@
+{
+ "facoltativo": true,
+ "partenza": "aria",
+ "kt": 170,
+ "carburante_kg": 600,
+ "ora_s": 81000,
+ "nome": "z_luci_ia",
+ "descr": "Luci esterne di un OV-10 dell'IA di notte: argomenti e foto",
+ "gregario": {
+  "avanti_m": 60,
+  "destra_m": 40
+ },
+ "missione": [
+  {
+   "tipo": "argomenti",
+   "t": 8,
+   "unita": "GREGARIO",
+   "lista": [
+    190,
+    191,
+    192,
+    193,
+    194,
+    200
+   ],
+   "volte": 60,
+   "ogni": 0.1
+  }
+ ],
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 160
+  },
+  {
+   "fase": "gregario",
+   "durata": 14,
+   "pilota": "livella",
+   "kt": 160,
+   "foto": [
+    "gregario_sx*3",
+    "gregario_dietro*2",
+    "gregario_100*2"
+   ]
+  }
+ ],
+ "quota_ft": 5000,
+ "limite_s": 60
+}

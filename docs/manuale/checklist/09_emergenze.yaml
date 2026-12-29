@@ -1,0 +1,195 @@
+- id: em_fuoco
+  scheda: emergenze
+  it: "Fuoco o fumo"
+  en: "Fire or smoke"
+  fonte: "NAVAIR 01-OV10D-1, sez. V; effetti letti nel codice della mod (ov10_damage.h)"
+  blocchi:
+  - lista: ["Spia `FIRE` in volo", "`FIRE` light in flight"]
+    voci:
+    - ["Manetta del motore in fiamme", "Power lever, engine on fire", "FLIGHT IDLE"]
+    - ["Leva di condizione di quel motore", "Condition lever, same engine", "FEATHER"]
+    - ["`FUEL EMERG SHUT OFF`, stesso lato", "`FUEL EMERG SHUT OFF`, same side", "SHUT OFF"]
+    - ["Motore buono", "Good engine", "MILITARY"]
+    - ["Se brucia ancora, sotto 158 nodi: carrello", "Still burning, below 158 knots: gear", "GIÙ", "DOWN"]
+    - ["Se non si spegne", "If it does not go out", "ABBANDONA", "EJECT"]
+  - attenzione: ["Non ci sono estintori. Solo `FUEL EMERG SHUT OFF` chiude il carburante che alimenta il fuoco, e vuole la corrente: usalo prima di spegnere la batteria.",
+                 "There are no fire bottles. Only `FUEL EMERG SHUT OFF` cuts the fuel feeding the fire, and it needs power: use it before switching the battery off."]
+  - lista: ["Fumo in cabina", "Smoke in the cockpit"]
+    voci:
+    - ["`BLEED AIR` del lato danneggiato", "`BLEED AIR`, damaged side", "EMERG OFF"]
+    - ["Se non cambia: altro lato", "If no change: other side", "EMERG OFF"]
+  - nota: ["Procedura dell'aereo vero: nella mod il fumo in cabina è calcolato, ma per ora non si vede.",
+           "Real aircraft procedure: the mod works out the smoke in the cockpit but does not show it yet."]
+  - lista: ["Fuoco a terra", "Fire on the ground"]
+    voci:
+    - ["Leve di condizione", "Condition levers", "FUEL SHUT-OFF"]
+    - ["`FUEL EMERG SHUT OFF` L e R", "`FUEL EMERG SHUT OFF` L and R", "SHUT OFF"]
+    - ["`BATTERY`", "`BATTERY`", "OFF"]
+
+- id: em_motore
+  scheda: emergenze
+  it: "Avaria di un motore"
+  en: "Engine failure"
+  fonte: "NAVAIR 01-OV10D-1, 4-8, 5-7 - 5-9, 11-69, fig. 11-15"
+  blocchi:
+  - lista: ["Subito", "At once"]
+    voci:
+    - ["Motore buono", "Good engine", "MILITARY"]
+    - ["Pedale e barra verso il motore buono", "Pedal and stick to the good side", "DRITTO", "STRAIGHT"]
+    - ["Carrello {iCommandPlaneGear}", "Gear {iCommandPlaneGear}", "SU", "UP"]
+    - ["Motore fermo in bandiera: sinistro {iCommandLeftEngineStop}, destro {iCommandRightEngineStop}", "Feather the dead engine: left {iCommandLeftEngineStop}, right {iCommandRightEngineStop}", "FEATHER"]
+    - ["Sopra 110 nodi: flap {iCommandPlaneFlapsOff}", "Above 110 knots: flaps {iCommandPlaneFlapsOff}", "UP"]
+    - ["Accelera fino a", "Accelerate to", "120 kt"]
+    - ["`FUEL EMERG SHUT OFF` del motore fermo", "`FUEL EMERG SHUT OFF`, dead engine", "SHUT OFF"]
+    - ["Carichi, se non sali {JettisonStores}", "Stores, if no climb {JettisonStores}", "SGANCIA", "JETTISON"]
+  - disegno: un_motore
+  - attenzione: ["Durante la corsa di decollo: manette indietro, freni, inversione con poca forza. In aria sotto 120 nodi: muso giù, sali dritto fino a 1000 ft.",
+                 "During the take-off roll: power levers back, brakes, gentle reverse. Airborne below 120 knots: nose down, climb straight ahead to 1000 ft."]
+  - dati: ["Tutti e due fermi", "Both engines out"]
+    voci:
+    - ["Planata, tutte e due in bandiera", "Glide, both feathered", "130 kt"]
+    - ["Strada per ogni 5000 ft (stima)", "Distance per 5000 ft (estimate)", "7 nm"]
+
+- id: em_riavviamento
+  scheda: emergenze
+  it: "Riavviamento in volo"
+  en: "In-flight restart"
+  fonte: "NAVAIR 01-OV10D-1, 1-14, 5-10"
+  blocchi:
+  - lista: ["A mano", "By hand"]
+    voci:
+    - ["Quota, sotto", "Altitude, below", "20 000 ft"]
+    - ["Fuoco o danni al motore", "Fire or engine damage", "NESSUNO", "NONE"]
+    - ["`FUEL EMERG SHUT OFF`", "`FUEL EMERG SHUT OFF`", "NORM"]
+    - ["Leva di condizione", "Condition lever", "FUEL SHUT-OFF"]
+    - ["Manetta di quel motore", "Power lever, that engine", "FLIGHT IDLE"]
+    - ["Guardia `AIR START`: aperta; interruttore", "`AIR START` guard: open; switch", "ON"]
+    - ["Elica che gira, 10 % dei giri: leva di condizione", "Propeller turning, 10 % rpm: condition lever", "NORMAL FLIGHT"]
+    - ["Accensione: la temperatura", "Light-off: temperature", "SALE", "RISES"]
+    - ["Sopra il 50 %: `AIR START`", "Above 50 %: `AIR START`", "AUTO"]
+    - ["Spia `GEN`", "`GEN` light", "SPENTA", "OUT"]
+  - tasti: ["Da tastiera", "By key"]
+    voci:
+    - ["Motore sinistro", "Left engine", iCommandLeftEngineStart]
+    - ["Motore destro", "Right engine", iCommandRightEngineStart]
+  - attenzione: ["Mai riaccendere un motore che ha preso fuoco. Con le leve su `FEATHER` il motore non parte.",
+                 "Never restart an engine that has been on fire. With the lever at `FEATHER` the engine will not start."]
+
+- id: em_elettrico
+  scheda: emergenze
+  it: "Avarie elettriche"
+  en: "Electrical failures"
+  fonte: "NAVAIR 01-OV10D-1, 1-23 - 1-27; durata della batteria stimata"
+  blocchi:
+  - lista: ["Una spia `GEN`", "One `GEN` light"]
+    voci:
+    - ["Interruttore del generatore, tieni", "Generator switch, hold", "RESET"]
+    - ["Se la spia resta accesa", "If the light stays on", "TRIP"]
+    - ["L'altro generatore basta per tutto", "The other one carries everything", "CONTINUA", "CONTINUE"]
+  - lista: ["Tutte e due le spie `GEN`", "Both `GEN` lights"]
+    voci:
+    - ["Generatori L e R", "Generators L and R", "RESET"]
+    - ["Se non tornano: `BATTERY`", "If they stay off: `BATTERY`", "EMERG"]
+    - ["Luci esterne, se puoi", "Exterior lights, if you can", "OFF"]
+    - ["Atterra entro", "Land within", "20 min"]
+  - tabella: ["Senza generatori", "Without generators"]
+    colonne: [["Perdi", "Lost"], ["Resta con `BATTERY` `EMERG`", "Kept with `BATTERY` `EMERG`"]]
+    righe:
+    - [["FLIR e laser", "FLIR and laser"], ["radio UHF", "UHF radio"]]
+    - [["TACAN", "TACAN"], ["luci esterne", "exterior lights"]]
+    - [["armi e smorzatore", "weapons and yaw damper"], ["strumenti (`INV NO.1`)", "instruments (`INV NO.1`)"]]
+  - lista: ["Spia `INST PWR`", "`INST PWR` light"]
+    voci:
+    - ["`INST PWR`", "`INST PWR`", "INV NO.2"]
+    - ["Orizzonte e strumenti", "Attitude and instruments", "TORNANO", "RETURN"]
+
+- id: em_idraulico
+  scheda: emergenze
+  it: "Avaria idraulica e flap"
+  en: "Hydraulic and flap failure"
+  fonte: "NAVAIR 01-OV10D-1, 1-28, 1-31, sez. V"
+  blocchi:
+  - lista: ["Spia `HYD PRESS`", "`HYD PRESS` light"]
+    voci:
+    - ["Carrello: vedi pagina seguente", "Gear: see next page", "PER GRAVITÀ", "FREE FALL"]
+    - ["Flap: metodo alternato, qui sotto", "Flaps: alternate method, below", "ALT FLAPS"]
+    - ["Sterzo del ruotino", "Nose wheel steering", "ASSENTE", "LOST"]
+    - ["In pista: pedali, poi freni", "On the runway: pedals, then brakes", "FUNZIONANO", "AVAILABLE"]
+  - nota: ["La spia si accende solo mentre muovi carrello, flap o sterzo: è lì che manca la pressione.",
+           "The light comes on only while you move gear, flaps or steering: that is when the pressure is missing."]
+  - lista: ["Flap con il sistema alternato", "Flaps on the alternate system"]
+    voci:
+    - ["Velocità, 20 / 40 gradi", "Speed, 20 / 40 degrees", "< 158 / 130 kt"]
+    - ["Leva dei flap", "Flap lever", "HOLD"]
+    - ["`ALT FLAPS`", "`ALT FLAPS`", "DOWN"]
+    - ["Alla posizione voluta: `ALT FLAPS`", "At the setting you want: `ALT FLAPS`", "HOLD"]
+    - ["Tempo per 40 gradi, fino a", "Time to 40 degrees, up to", "60 s"]
+  - attenzione: ["Riattaccata: per ritirarli tieni `ALT FLAPS` su `UP`. Il carrello invece non rientra più.",
+                 "Go-around: hold `ALT FLAPS` at `UP` to raise them. The gear, however, will not come back up."]
+
+- id: em_carrello
+  scheda: emergenze
+  it: "Carrello che non esce"
+  en: "Gear will not extend"
+  fonte: "NAVAIR 01-OV10D-1, 1-31, 1-32, sez. V"
+  blocchi:
+  - lista: ["Spia `WHEELS` che lampeggia", "`WHEELS` light flashing"]
+    voci:
+    - ["Velocità, sotto", "Speed, below", "120 kt"]
+    - ["Maniglia del carrello {iCommandPlaneGear}", "Gear handle {iCommandPlaneGear}", "DOWN"]
+    - ["Volo livellato, aspetta che si blocchi", "Level flight, wait for it to lock", "TIENI 120 kt", "HOLD 120 kt"]
+    - ["Spia `WHEELS`", "`WHEELS` light", "SPENTA", "OUT"]
+    - ["Maniglia del carrello", "Gear handle", "NON TOCCARE", "DO NOT TOUCH"]
+  - disegno: carrello
+  - nota: ["Senza pressione le gambe scendono per gravità. Sopra 120 nodi l'aria le tiene indietro e non si bloccano.",
+           "Without pressure the legs fall by gravity. Above 120 knots the airflow holds them back and they do not lock."]
+  - lista: ["Dopo l'uscita per gravità", "After a free fall"]
+    voci:
+    - ["Sterzo del ruotino", "Nose wheel steering", "ASSENTE", "LOST"]
+    - ["Dritto con pedali e freni", "Keep straight with pedals and brakes", "PRONTI", "READY"]
+    - ["Pista più lunga che puoi", "Longest runway you can reach", "SCEGLI", "CHOOSE"]
+
+- id: em_olio
+  scheda: emergenze
+  it: "Olio e carburante"
+  en: "Oil and fuel"
+  fonte: "NAVAIR 01-OV10D-1, 1-12, 1-21, 1-62; tempi di grippaggio e consumo stimati"
+  blocchi:
+  - lista: ["Spia `CHIP` o olio basso", "`CHIP` light or low oil"]
+    voci:
+    - ["Pressione dell'olio", "Oil pressure", "< 48 psi"]
+    - ["Manetta di quel motore", "Power lever, that engine", "FLIGHT IDLE"]
+    - ["Leva di condizione, prima che grippi", "Condition lever, before it seizes", "FEATHER"]
+    - ["Tempo che hai, circa", "Time you have, about", "60 s"]
+    - ["Poi: pagina \"Avaria di un motore\"", "Then: \"Engine failure\" page", "SEGUI", "FOLLOW"]
+  - lista: ["Spia `FUEL LOW`", "`FUEL LOW` light"]
+    voci:
+    - ["Restano meno di", "Remaining, less than", "220 lb"]
+    - ["A potenza continua, al mare, circa", "At continuous power, sea level, about", "12 min"]
+    - ["Pista più vicina", "Nearest runway", "ORA", "NOW"]
+    - ["`EXT FUEL TRANS`, se hai ancora serbatoi", "`EXT FUEL TRANS`, if tanks remain", "ON"]
+  - lista: ["Spia `FUEL FEED`", "`FUEL FEED` light"]
+    voci:
+    - ["Restano meno di", "Remaining, less than", "50 lb"]
+    - ["Atterra o abbandona con i motori accesi", "Land or eject with the engines running", "SUBITO", "NOW"]
+
+- id: em_abbandono
+  scheda: emergenze
+  it: "Abbandono dell'aereo"
+  en: "Ejection"
+  fonte: "NAVAIR 01-OV10D-1, 1-43 - 1-50"
+  blocchi:
+  - tasti: ["Eiezione", "Eject"]
+    voci:
+    - ["Tre volte di seguito", "Three times in a row", iCommandPlaneEject]
+  - lista: ["Se hai tempo", "If you have time"]
+    voci:
+    - ["Ali", "Wings", "LIVELLATE", "LEVEL"]
+    - ["Muso", "Nose", "IN SALITA", "CLIMBING"]
+    - ["Velocità", "Speed", "RIDUCI", "REDUCE"]
+    - ["Zona sotto di te", "Area below", "LIBERA", "CLEAR"]
+    - ["{iCommandPlaneEject} {iCommandPlaneEject} {iCommandPlaneEject}", "{iCommandPlaneEject} {iCommandPlaneEject} {iCommandPlaneEject}", "ABBANDONA", "EJECT"]
+  - disegno: abbandono
+  - attenzione: ["Decidi presto. In picchiata o rovescio serve molta più quota: a 60° di picchiata centinaia di piedi, a volo livellato poche decine.",
+                 "Decide early. Diving or inverted you need far more height: hundreds of feet in a 60° dive, a few tens in level flight."]
+  - nota: ["Nella mod esce solo il pilota. Sull'aereo vero parte prima l'osservatore, come nel disegno.", "In the mod only the pilot leaves. On the real aircraft the observer goes first, as drawn."]

@@ -1,0 +1,122 @@
+{
+ "nome": "mil_foto",
+ "descr": "Il punto a 265 mil che sale sul bersaglio, col sedile alzato di 2.4 secondi: tre foto per il manuale, senza sganciare",
+ "facoltativo": true,
+ "partenza": "aria",
+ "carburante_kg": 600,
+ "quota_ft": 6170,
+ "kt": 150,
+ "limite_s": 170,
+ "minimo_m": 150,
+ "carichi": {
+  "2": "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}",
+  "4": "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}"
+ },
+ "poligono": {
+  "raggi": [
+   300
+  ],
+  "anticipo_s": 1,
+  "mire": [
+   {
+    "avanti_m": 3847,
+    "reticolo": {
+     "tipo": "camion",
+     "da_m": -24,
+     "a_m": 24,
+     "passo_m": 12,
+     "file": 5,
+     "fianco_m": 12
+    }
+   }
+  ]
+ },
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 5.6,
+   "pilota": "prova_assi",
+   "kt": 160,
+   "comandi": [
+    "CARRELLO_SU"
+   ]
+  },
+  {
+   "fase": "sedile",
+   "durata": 2.4,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "SEDILE_SU"
+   ]
+  },
+  {
+   "fase": "arma",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 150,
+   "comandi": [
+    "SEDILE_LASCIA",
+    "MASTER_ARM",
+    "BOMB_ARM",
+    "MIRINO_265"
+   ]
+  },
+  {
+   "pilota": "bombarda",
+   "angolo": 29.3,
+   "manetta": 0,
+   "mira": 1,
+   "fase": "affonda",
+   "durata": 60,
+   "finche": {
+    "campo": "agl",
+    "meno": 1520
+   }
+  },
+  {
+   "pilota": "bombarda",
+   "angolo": 29.3,
+   "manetta": 0,
+   "mira": 1,
+   "fase": "punto_90",
+   "durata": 3,
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "pilota": "bombarda",
+   "angolo": 29.3,
+   "manetta": 0,
+   "mira": 1,
+   "fase": "aspetta",
+   "durata": 20,
+   "finche": {
+    "campo": "mira_mil",
+    "piu": 236
+   }
+  },
+  {
+   "pilota": "bombarda",
+   "angolo": 29.3,
+   "manetta": 0,
+   "mira": 1,
+   "fase": "punto_0",
+   "durata": 3,
+   "foto": [
+    "cabina"
+   ]
+  },
+  {
+   "fase": "richiama",
+   "durata": 16,
+   "pilota": "rimetti",
+   "nome": "dopo",
+   "g": 3,
+   "kt": 160,
+   "manetta": 1
+  }
+ ],
+ "attese": []
+}

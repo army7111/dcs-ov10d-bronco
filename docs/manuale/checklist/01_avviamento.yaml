@@ -1,0 +1,148 @@
+- id: freddo_prima
+  scheda: avvio
+  it: "A freddo 1: prima di dare corrente"
+  en: "Cold start 1: before power"
+  fonte: "NAVAIR 01-OV10D-1, 3-6"
+  blocchi:
+  - lista: ["Posto di pilotaggio", "Cockpit"]
+    voci:
+    - ["Porte, quattro maniglie {Canopy}", "Doors, four handles {Canopy}", "CHIUSE", "CLOSED"]
+    - ["Freno di parcheggio", "Parking brake", "TIRATO", "PULLED"]
+    - ["Manette", "Power levers", "GROUND IDLE"]
+    - ["Leve di condizione", "Condition levers", "FUEL SHUT-OFF"]
+    - ["Leva dei flap", "Flap lever", "UP"]
+    - ["`TRIM SELECT`", "`TRIM SELECT`", "NORM"]
+    - ["`AIR START` L e R, guardie chiuse", "`AIR START` L and R, guards closed", "AUTO"]
+    - ["`FUEL EMERG SHUT OFF` L e R", "`FUEL EMERG SHUT OFF` L and R", "NORM"]
+    - ["`EXT FUEL TRANS`, tre interruttori", "`EXT FUEL TRANS`, three switches", "OFF"]
+    - ["`GAGE SEL`", "`GAGE SEL`", "INT"]
+    - ["`MSTR ARM` e `LASER ENABLE`", "`MSTR ARM` and `LASER ENABLE`", "OFF"]
+    - ["`FLR CMD`", "`FLR CMD`", "OPERATOR"]
+    - ["`INST PWR`", "`INST PWR`", "OFF"]
+  - attenzione: ["Mai avviare con la leva di condizione già su `NORMAL FLIGHT`: si sposta solo quando l'elica gira.",
+                 "Never start with the condition lever already at `NORMAL FLIGHT`: move it only once the propeller is turning."]
+  - nota: ["A freddo la mod ti consegna l'aereo già così, con le porte aperte. Questa pagina serve a controllare.",
+           "From a cold start the mod already hands you the aircraft in this state, doors open. Use this page as a check."]
+
+- id: freddo_primo
+  scheda: avvio
+  it: "A freddo 2: primo motore"
+  en: "Cold start 2: first engine"
+  fonte: "NAVAIR 01-OV10D-1, 1-19, 1-59, 3-8"
+  blocchi:
+  - disegno: avviamento
+  - lista: ["Un motore alla volta", "One engine at a time"]
+    voci:
+    - ["`BATTERY`", "`BATTERY`", "ON"]
+    - ["`TEST`: prima `FIRE DET`, poi `WARN LTS`", "`TEST`: `FIRE DET`, then `WARN LTS`", "SPIE ACCESE", "LIGHTS ON"]
+    - ["`START`, un colpo solo", "`START`, one press", "START"]
+    - ["Al 10 % dei giri: leva di condizione", "At 10 % rpm: condition lever", "NORMAL FLIGHT"]
+    - ["Accensione entro 15 s: EGT", "Light-off within 15 s: EGT", "SALE", "RISING"]
+    - ["Picco della EGT, per 1 s", "EGT peak, for 1 s", "MAX 815 °C"]
+    - ["Al 50 %: spia `START IGN`", "At 50 %: `START IGN` light", "SPENTA", "OUT"]
+    - ["Minimo a terra", "Ground idle", "65 %"]
+    - ["`INST PWR`", "`INST PWR`", "INV NO.1"]
+    - ["Spie `BOOST PUMP`, `GEN`, `INST PWR`", "`BOOST PUMP`, `GEN`, `INST PWR` lights", "SPENTE", "OUT"]
+  - attenzione: ["Non si accende entro 15 s, o i giri si fermano sotto il 50 %: leva di condizione `FUEL SHUT-OFF`, poi `START` su `ABORT`.",
+                 "No light-off within 15 s, or rpm hangs below 50 %: condition lever `FUEL SHUT-OFF`, then `START` to `ABORT`."]
+  - nota: ["Fra un tentativo e l'altro aspetta 1, 2, poi 10 minuti. Dopo il quarto, 60.",
+           "Between attempts wait 1, 2, then 10 minutes. After the fourth, 60."]
+
+- id: freddo_secondo
+  scheda: avvio
+  it: "A freddo 3: secondo motore"
+  en: "Cold start 3: second engine"
+  fonte: "NAVAIR 01-OV10D-1, 1-19, 3-8"
+  blocchi:
+  - lista: ["Secondo motore", "Second engine"]
+    voci:
+    - ["`AM SEL` sul motore acceso", "`AM SEL` on the running engine", "NO.1 / NO.2"]
+    - ["Amperometro", "Ammeter", "< 100 A"]
+    - ["`START`, un colpo solo", "`START`, one press", "START"]
+    - ["Al 10 % dei giri: leva di condizione", "At 10 % rpm: condition lever", "NORMAL FLIGHT"]
+    - ["Minimo; spie `GEN`", "Idle; `GEN` lights", "65 %; SPENTE", "65 %; OUT"]
+    - ["Manette poco avanti, poi inversione {ReverseOn} per un attimo", "Power levers slightly forward, then a touch of reverse {ReverseOn}", "ELICHE LIBERE", "PROPS UNLOCKED"]
+  - attenzione: ["Senza il colpo d'inversione le eliche restano sui blocchi e l'aereo non si muove. Lo ricorda il messaggio \"on the start locks\".",
+                 "Without that touch of reverse the propellers stay on the start locks and the aircraft will not move. A message reminds you."]
+  - lista: ["Accendi il resto", "Switch on the rest"]
+    voci:
+    - ["UHF e `TACAN`", "UHF and `TACAN`", "T/R"]
+    - ["Radaraltimetro, scalda in 3 min", "Radar altimeter, 3 min warm-up", "ON"]
+    - ["`FLIR MODE`, raffredda in 8 min {FlirModeNext}", "`FLIR MODE`, 8 min to cool {FlirModeNext}", "STBY"]
+    - ["`ANTI COLLISION` {AntiColl}", "`ANTI COLLISION` {AntiColl}", "ON"]
+    - ["`EXT LTS MASTER` {ExtLtsMaster}", "`EXT LTS MASTER` {ExtLtsMaster}", "EXT LTS"]
+    - ["Altimetro", "Altimeter", "REGOLATO", "SET"]
+
+- id: automatico
+  scheda: avvio
+  it: "Avviamento automatico"
+  en: "Automatic start"
+  blocchi:
+  - tasti: ["Avvia", "Start"]
+    voci:
+    - ["Tutti e due i motori", "Both engines", iCommandEnginesStart]
+    - ["Solo il sinistro", "Left only", iCommandLeftEngineStart]
+    - ["Solo il destro", "Right only", iCommandRightEngineStart]
+  - nota: ["Fa da solo: batteria, motori, inverter, blocchi delle eliche, travasi, smorzatore d'imbardata, radaraltimetro, luci esterne. Aspetta il messaggio di fine avviamento.",
+           "Done for you: battery, engines, inverter, propeller locks, fuel transfer, yaw damper, radar altimeter, exterior lights. Wait for the end-of-start message."]
+  - lista: ["Restano a te", "Left for you to do"]
+    voci:
+    - ["Giri dei due motori", "Rpm, both engines", "65 %"]
+    - ["Spie `GEN`, `INST PWR`, `BOOST PUMP`", "`GEN`, `INST PWR`, `BOOST PUMP` lights", "SPENTE", "OUT"]
+    - ["Porte {Canopy}", "Doors {Canopy}", "CHIUSE", "CLOSED"]
+    - ["UHF e `TACAN`", "UHF and `TACAN`", "T/R"]
+    - ["`FLIR MODE`, se serve {FlirModeNext}", "`FLIR MODE`, if needed {FlirModeNext}", "STBY"]
+    - ["AN/ALE-39 {CmPower}", "AN/ALE-39 {CmPower}", "PWR"]
+    - ["`MODE SEL`: `CHF` e `FLR`", "`MODE SEL`: `CHF` and `FLR`", "S"]
+    - ["Mirino, luminosità {SightBrightUp}", "Gunsight brightness {SightBrightUp}", "REGOLATA", "SET"]
+    - ["Trim di beccheggio, a picchiare", "Pitch trim, nose down", "½"]
+  - tasti: ["Ferma, a terra o in volo", "Stop, on the ground or in flight"]
+    voci:
+    - ["Tutti e due i motori", "Both engines", iCommandEnginesStop]
+    - ["Sinistro / destro", "Left / right", iCommandLeftEngineStop, iCommandRightEngineStop]
+
+- id: rullaggio
+  scheda: avvio
+  it: "Rullaggio"
+  en: "Taxi"
+  fonte: "NAVAIR 01-OV10D-1, 1-62, 3-11"
+  blocchi:
+  - lista: ["Prima di muovere", "Before moving"]
+    voci:
+    - ["Porte {Canopy}", "Doors {Canopy}", "CHIUSE", "CLOSED"]
+    - ["Barra e pedali", "Stick and pedals", "LIBERI", "FREE"]
+    - ["Flap: giù {iCommandPlaneFlapsOn}, poi su {iCommandPlaneFlapsOff}", "Flaps: down {iCommandPlaneFlapsOn}, then up {iCommandPlaneFlapsOff}", "PROVATI", "CHECKED"]
+    - ["Leve di condizione", "Condition levers", "NORMAL FLIGHT"]
+    - ["Premi i freni {iCommandPlaneWheelBrakeOn}: la maniglia `PARK`", "Press the brakes {iCommandPlaneWheelBrakeOn}: `PARK` handle", "RIENTRA", "RETRACTS"]
+  - lista: ["In movimento", "Rolling"]
+    voci:
+    - ["Freni, un tocco", "Brakes, one touch", "PROVATI", "CHECKED"]
+    - ["Sterzo, con i pedali", "Steering, with the pedals", "PROVATO", "CHECKED"]
+    - ["Per rallentare: inversione {ReverseOn}", "To slow down: reverse {ReverseOn}", "PREFERITA", "PREFERRED"]
+    - ["Inversione da fermo", "Reverse while stopped", "MAX 1 min"]
+  - disegno: sterzo
+  - nota: ["Lo sterzo segue i pedali fino a circa 25 nodi; sopra, il ruotino è libero e torna ai pedali sotto 20. Con {SteerMode} lo vuoi solo a pulsante premuto {SteerOn}, come sull'aereo vero.",
+           "Steering follows the pedals up to about 25 knots; above that the nose wheel castors, and it returns to the pedals below 20. Press {SteerMode} to have it only while the button {SteerOn} is held, as on the real aircraft."]
+
+- id: prima_decollo
+  scheda: avvio
+  it: "Prima del decollo"
+  en: "Before take-off"
+  fonte: "NAVAIR 01-OV10D-1, 1-19, 1-21, 3-11, 4-2"
+  blocchi:
+  - lista: ["Allineato in pista", "Lined up"]
+    voci:
+    - ["Porte e `DOOR OPEN`", "Doors and `DOOR OPEN`", "CHIUSE; SPENTA", "CLOSED; OUT"]
+    - ["Serbatoio `FEED`, pieno", "`FEED` tank, full", "248 lb"]
+    - ["Flap {iCommandPlaneFlapsOn}", "Flaps {iCommandPlaneFlapsOn}", "UP / 20"]
+    - ["Trim di rollio e imbardata", "Roll and yaw trim", "NEUTRO", "NEUTRAL"]
+    - ["Trim di beccheggio, a picchiare", "Pitch trim, nose down", "½"]
+    - ["`EXT FUEL TRANS`", "`EXT FUEL TRANS`", "OFF"]
+    - ["`MSTR ARM` e `LASER ENABLE`", "`MSTR ARM` and `LASER ENABLE`", "OFF"]
+    - ["Torretta, se il FLIR è acceso: `FLIR MODE`", "Turret, if the FLIR is on: `FLIR MODE`", "FWD"]
+    - ["Leve di condizione {CondToggle}", "Condition levers {CondToggle}", "T.O./LAND"]
+    - ["Giri", "Rpm", "94-96 %"]
+    - ["Spie rosse e ambra", "Red and amber lights", "SPENTE", "OUT"]
+  - disegno: trim
+  - attenzione: ["In `T.O./LAND` i giri restano alti e la potenza arriva subito. Decolla e atterra sempre così.",
+                 "In `T.O./LAND` rpm stays high and power comes at once. Always take off and land this way."]

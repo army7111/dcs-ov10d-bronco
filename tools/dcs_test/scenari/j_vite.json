@@ -1,0 +1,28 @@
+{
+  "nome": "j_vite", "descr": "Vite diritta e vite rovescia, rimesse con la procedura di ND 4-7",
+  "partenza": "aria", "quota_ft": 20000, "kt": 130, "carburante_kg": 400, "minimo_m": 1000, "facoltativo": true,
+  "passi": [
+    {"fase": "prova_assi", "durata": 7, "pilota": "prova_assi", "kt": 130, "comandi": ["CARRELLO_SU"]},
+    {"fase": "vite", "durata": 70, "pilota": "vite", "nome": "vite", "verso": 1, "giri": 6, "kt": 90, "comandi": ["COND_TOL"], "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "rimette", "durata": 40, "pilota": "rimetti", "nome": "dopo_vite", "g": 2.5, "kt": 130, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "rallenta", "durata": 60, "pilota": "livella", "quota": "nuova", "manetta": 0, "finche": {"campo": "kt", "meno": 124}},
+    {"fase": "rovescia", "durata": 40, "pilota": "rovescio", "nome": "entra", "negativi_s": 1.5, "manetta": 0, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "vite_rovescia", "durata": 40, "pilota": "vite", "nome": "rovescia", "rovescia": true, "verso": 1, "giri": 3, "tieni_s": 20, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "rimette_2", "durata": 45, "pilota": "rimetti", "nome": "dopo_rovescia", "g": 2.5, "kt": 140, "finche": {"campo": "fatto", "piu": 0.5}}
+  ],
+  "attese": [
+    {"evento": "ASSI|arrivano", "fonte": "senza assi le altre misure non valgono"},
+    {"misura": "vite_giri", "min": 5.5, "fonte": "la vite deve reggere"},
+    {"misura": "vite_gradi_s", "min": 120, "max": 200, "fonte": "solo banco, estremi.cpp: 158 gradi/s; tolleranza STIMA"},
+    {"misura": "vite_incidenza", "min": 30, "max": 55, "fonte": "solo banco: 42 gradi; tolleranza STIMA"},
+    {"misura": "vite_ft_giro", "min": 300, "max": 700, "fonte": "ND 4-6: 300-700 ft per giro"},
+    {"misura": "vite_giri_rimessa", "max": 1.5, "fonte": "ND 4-6: circa mezzo giro; banco 0.72; soglia STIMA"},
+    {"misura": "dopo_vite_persi_ft", "min": 1500, "max": 4500, "fonte": "ND 4-6: circa 2500 ft; banco 3000; soglia STIMA"},
+    {"misura": "rovescia_giri", "min": 2, "fonte": "la vite rovescia deve reggere"},
+    {"misura": "rovescia_gradi_s", "min": 90, "max": 200, "fonte": "fonti 100-144 gradi/s, banco 157-186 (difetto noto)"},
+    {"misura": "rovescia_ny", "max": -0.5, "fonte": "g negativi: e' davvero rovescia"},
+    {"misura": "rovescia_giri_rimessa", "max": 1.5, "fonte": "ND 4-7: pedale contrario e barra al centro; soglia STIMA"},
+    {"misura": "dopo_rovescia_persi_ft", "min": 1500, "max": 5000, "fonte": "solo banco: 3300 ft; soglia STIMA"},
+    {"mai": "FLAP a", "fonte": "carrello e flap su prima della rimessa [ND 4-7]: non si rompe niente"}
+  ]
+}

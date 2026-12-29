@@ -1,0 +1,24 @@
+{
+  "nome": "j_verticale", "descr": "Salita verticale fino a fermarsi, scivolata di coda e rimessa; poi flap 40 oltre 160 KIAS",
+  "partenza": "aria", "quota_ft": 5000, "kt": 200, "carburante_kg": 400, "minimo_m": 500, "facoltativo": true,
+  "passi": [
+    {"fase": "prova_assi", "durata": 7, "pilota": "prova_assi", "kt": 200, "comandi": ["CARRELLO_SU"]},
+    {"fase": "affonda", "durata": 60, "pilota": "picchia", "angolo": 12, "manetta": 1, "comandi": ["COND_NORMALE"], "finche": {"campo": "kt", "piu": 260}},
+    {"fase": "sale", "durata": 60, "pilota": "verticale_su", "nome": "coda", "g": 3.2, "manetta": 1, "lascia_kt": 60, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "rimette", "durata": 40, "pilota": "rimetti", "nome": "dopo_coda", "g": 2.5, "kt": 140, "finche": {"campo": "fatto", "piu": 0.5}},
+    {"fase": "rallenta", "durata": 90, "pilota": "livella", "quota": "nuova", "manetta": 0, "comandi": ["COND_TOL"], "finche": {"campo": "kt", "meno": 118, "almeno_s": 3}},
+    {"fase": "flap_40", "durata": 14, "pilota": "livella", "kt": 110, "comandi": ["FLAP40"]},
+    {"fase": "oltre_160", "durata": 60, "pilota": "picchia", "angolo": 12, "manetta": 1, "finche": {"campo": "kt", "piu": 165}},
+    {"fase": "rotto", "foto": ["dietro"], "durata": 30, "pilota": "rimetti", "nome": "rotto", "kt": 115}
+  ],
+  "attese": [
+    {"evento": "ASSI|arrivano", "fonte": "senza assi le altre misure non valgono"},
+    {"misura": "coda_assetto", "min": 75, "fonte": "la salita dev'essere davvero verticale"},
+    {"misura": "coda_indietro_kt", "min": 5, "max": 100, "fonte": "solo banco, estremi.cpp: 36-75 kt indietro al minimo; criterio STIMA"},
+    {"misura": "coda_muso_giu_s", "max": 20, "fonte": "solo banco: muso sotto l'orizzonte di 30 gradi in 7.4-9.1 s; criterio STIMA"},
+    {"fase": "rimette", "campo": "rollio", "stat": "fine_assoluto", "max": 10, "fonte": "torna livellato; soglia STIMA"},
+    {"registro_re": "FLAP a 40 gradi e (1[67]\\d) KIAS", "in_fase": "oltre_160", "fonte": "ND 1-62: 130 KIAS con flap 40; cede a 1.5 volte la pressione, 160 KIAS, STIMA"},
+    {"fase": "rotto", "foto": ["dietro"], "campo": "rollio", "stat": "max_assoluto", "max": 60, "fonte": "rolla ma si tiene; soglia STIMA"},
+    {"fase": "rotto", "foto": ["dietro"], "campo": "rollio", "stat": "fine_assoluto", "max": 10, "fonte": "torna livellato; soglia STIMA"}
+  ]
+}

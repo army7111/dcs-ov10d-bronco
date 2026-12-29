@@ -1,0 +1,22 @@
+* text=auto
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.ps1 text
+*.blend binary
+*.dds binary
+*.dll binary
+*.edm binary
+*.fbx binary
+*.jpg binary
+*.miz binary
+*.pdf binary
+*.png binary
+*.wav binary
+docs/** linguist-documentation
+reference/** linguist-documentation
+# l'updater deve venire uguale, byte per byte, per chiunque lo compili
+tools/updater/** text eol=lf
+tools/updater/**/*.png binary
+tools/updater/*.jpg binary
+tools/updater/*.ico binary
+tools/updater/*.syso binary

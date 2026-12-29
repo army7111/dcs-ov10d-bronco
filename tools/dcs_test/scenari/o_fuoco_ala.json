@@ -1,0 +1,95 @@
+{
+ "nome": "o_fuoco_ala",
+ "descr": "Fuoco dell'ala: gondola sinistra in fiamme col serbatoio sinistro che perde e nessuna procedura",
+ "facoltativo": true,
+ "partenza": "aria",
+ "quota_ft": 9000,
+ "kt": 150,
+ "carburante_kg": 600,
+ "limite_s": 240,
+ "puo_cadere": true,
+ "avarie": [
+  {
+   "id": "L_FIRE",
+   "minuto": 1,
+   "entro_min": 0.02
+  },
+  {
+   "id": "L_FUEL_LEAK",
+   "minuto": 1,
+   "entro_min": 0.02
+  }
+ ],
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 150
+  },
+  {
+   "fase": "intatto",
+   "durata": 62,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [],
+   "quota": "nuova"
+  },
+  {
+   "fase": "fuoco",
+   "durata": 40,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "motore_sx",
+    "dietro",
+    "cabina"
+   ],
+   "timone": true
+  },
+  {
+   "fase": "ala",
+   "durata": 50,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "tre_quarti_sx",
+    "motore_sx",
+    "dietro",
+    "sotto"
+   ],
+   "timone": true
+  },
+  {
+   "fase": "dopo",
+   "durata": 60,
+   "pilota": "livella",
+   "kt": 150,
+   "foto": [
+    "tre_quarti_sx",
+    "dietro",
+    "esterna"
+   ],
+   "timone": true
+  }
+ ],
+ "attese": [
+  {
+   "registro": "AVARIA L_FIRE",
+   "fonte": "avaria programmata"
+  },
+  {
+   "registro": "AVARIA L_FUEL_LEAK",
+   "fonte": "avaria programmata"
+  },
+  {
+   "danni": {
+    "min_celle": 1,
+    "celle": [
+     35
+    ]
+   },
+   "fonte": "il fuoco consuma l'ala interna"
+  }
+ ]
+}

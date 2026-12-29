@@ -1,0 +1,7 @@
+model = {
+	lods = {
+		{ "ov10_tank_230gal.edm", 200.0 };
+		{ "ov10_tank_230gal_lod1.edm", 20000.0 };
+	};
+	collision_shell = "";
+}

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 505" width="1000" height="505"><rect x="0" y="0" width="1000" height="505" rx="10" fill="#F6F5EF"/>
+<text x="30" y="40" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="22" fill="#34463A" text-anchor="start" font-weight="700" xml:space="preserve">How many g it takes, pulling without rolling</text>
+<path d="M90.0,440.0 L184.4,440.0 L278.9,440.0 L400.3,440.0 L554.4,440.0 L643.1,440.0 L730.0,440.0 L730.0,288.0 L643.1,278.6 L554.4,269.0 L400.3,269.0 L278.9,269.0 L184.4,269.0 L90.0,269.0Z" fill="#34463A" opacity="0.85"/>
+<path d="M90.0,269.0 L184.4,269.0 L278.9,269.0 L400.3,269.0 L554.4,269.0 L643.1,278.6 L730.0,288.0 L730.0,265.2 L643.1,254.4 L554.4,243.3 L400.3,218.9 L278.9,199.7 L184.4,177.8 L90.0,155.9Z" fill="#C98A00" opacity="0.75"/>
+<path d="M90.0,155.9 L184.4,177.8 L278.9,199.7 L400.3,218.9 L554.4,243.3 L643.1,254.4 L730.0,265.2 L730.0,212.0 L643.1,197.9 L554.4,183.5 L400.3,151.6 L278.9,126.5 L184.4,98.0 L90.0,69.5Z" fill="#D9772B" opacity="0.9"/>
+<path d="M90.0,69.5 L184.4,98.0 L278.9,126.5 L400.3,151.6 L554.4,183.5 L643.1,197.9 L730.0,212.0 L730.0,60.0 L643.1,60.0 L554.4,60.0 L400.3,60.0 L278.9,60.0 L184.4,60.0 L90.0,60.0Z" fill="#B3261E" opacity="0.9"/>
+<line x1="84" y1="440" x2="90" y2="440" stroke="#666B69" stroke-width="2" stroke-linecap="butt"/>
+<text x="78" y="446" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="end" xml:space="preserve">0 g</text>
+<line x1="84" y1="364" x2="90" y2="364" stroke="#666B69" stroke-width="2" stroke-linecap="butt"/>
+<text x="78" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="end" xml:space="preserve">2 g</text>
+<line x1="84" y1="288" x2="90" y2="288" stroke="#666B69" stroke-width="2" stroke-linecap="butt"/>
+<text x="78" y="294" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="end" xml:space="preserve">4 g</text>
+<line x1="84" y1="212" x2="90" y2="212" stroke="#666B69" stroke-width="2" stroke-linecap="butt"/>
+<text x="78" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="end" xml:space="preserve">6 g</text>
+<line x1="84" y1="136" x2="90" y2="136" stroke="#666B69" stroke-width="2" stroke-linecap="butt"/>
+<text x="78" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="end" xml:space="preserve">8 g</text>
+<line x1="84" y1="60" x2="90" y2="60" stroke="#666B69" stroke-width="2" stroke-linecap="butt"/>
+<text x="78" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="end" xml:space="preserve">10 g</text>
+<line x1="90" y1="440" x2="90" y2="447" stroke="#666B69" stroke-width="2" stroke-linecap="butt"/>
+<text x="90" y="468" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="middle" xml:space="preserve">9,700</text>
+<line x1="278.87" y1="440" x2="278.87" y2="447" stroke="#666B69" stroke-width="2" stroke-linecap="butt"/>
+<text x="278.87" y="468" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="middle" xml:space="preserve">11,100</text>
+<line x1="554.351" y1="440" x2="554.351" y2="447" stroke="#666B69" stroke-width="2" stroke-linecap="butt"/>
+<text x="554.351" y="468" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="middle" xml:space="preserve">13,142</text>
+<line x1="730" y1="440" x2="730" y2="447" stroke="#666B69" stroke-width="2" stroke-linecap="butt"/>
+<text x="730" y="468" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="middle" xml:space="preserve">14,444</text>
+<text x="730" y="490" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#666B69" text-anchor="end" xml:space="preserve">lb</text>
+<text x="251.889" y="356.4" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="20" fill="#fff" text-anchor="middle" font-weight="700" xml:space="preserve">normal</text>
+<text x="251.889" y="238.6" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="20" fill="#fff" text-anchor="middle" font-weight="700" xml:space="preserve">it creaks</text>
+<text x="251.889" y="158.8" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="20" fill="#fff" text-anchor="middle" font-weight="700" xml:space="preserve">bent wing</text>
+<text x="251.889" y="86.6" font-family="Bahnschrift, Segoe UI Semibold, Arial, sans-serif" font-size="20" fill="#fff" text-anchor="middle" font-weight="700" xml:space="preserve">wing breaks</text>
+<rect x="752" y="62" width="14" height="14" rx="2" fill="#34463A"/>
+<text x="776" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#24282A" text-anchor="start" xml:space="preserve">Operating limit: 4.5 g</text>
+<text x="776" y="97.76" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#24282A" text-anchor="start" xml:space="preserve">up to 13,142 lb, 4 g at</text>
+<text x="776" y="119.52" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#24282A" text-anchor="start" xml:space="preserve">14,444 lb</text>
+<rect x="752" y="158" width="14" height="14" rx="2" fill="#C98A00"/>
+<text x="776" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#24282A" text-anchor="start" xml:space="preserve">Noises and shaking:</text>
+<text x="776" y="193.76" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#24282A" text-anchor="start" xml:space="preserve">no damage</text>
+<rect x="752" y="254" width="14" height="14" rx="2" fill="#D9772B"/>
+<text x="776" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#24282A" text-anchor="start" xml:space="preserve">The wing stays bent: the</text>
+<text x="776" y="289.76" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#24282A" text-anchor="start" xml:space="preserve">aircraft pulls to one side</text>
+<rect x="752" y="350" width="14" height="14" rx="2" fill="#B3261E"/>
+<text x="776" y="364" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#24282A" text-anchor="start" xml:space="preserve">After a quarter of a second</text>
+<text x="776" y="385.76" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#24282A" text-anchor="start" xml:space="preserve">one outer wing comes off</text></svg>

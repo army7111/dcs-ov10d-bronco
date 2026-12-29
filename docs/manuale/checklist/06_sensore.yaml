@@ -1,0 +1,69 @@
+- id: flir_accensione
+  scheda: sensore
+  it: "FLIR: accensione"
+  en: "FLIR: power-up"
+  fonte: "NAVAIR 01-OV10D-1, 8-7 - 8-9, 8-15"
+  blocchi:
+  - disegno: raffreddamento
+  - lista: ["Accensione, meglio se a terra", "Power-up, best done on the ground"]
+    voci:
+    - ["Una spia `GEN`", "One `GEN` light", "SPENTA", "OUT"]
+    - ["`FLR CMD` {FlirCmd}", "`FLR CMD` {FlirCmd}", "OPERATOR"]
+    - ["`FLIR MODE` {FlirModeNext}", "`FLIR MODE` {FlirModeNext}", "STBY"]
+    - ["Interruttore `PWR` del video, posto dietro", "Video `PWR` switch, rear seat", "ON"]
+    - ["Spie `NOT READY` e `COOLING`, dopo 8 min", "`NOT READY` and `COOLING` lights, after 8 min", "SPENTE", "OUT"]
+    - ["`FLIR MODE` {FlirModeNext}", "`FLIR MODE` {FlirModeNext}", "FWD"]
+    - ["Schermo del pilota: `BRT` e `CTRS`", "Pilot screen: `BRT` and `CTRS`", "REGOLATI", "SET"]
+  - tabella: ["`FLIR MODE`: che cosa fa la torretta", "`FLIR MODE`: what the turret does"]
+    colonne: [["Posizione", "Position"], ["Torretta", "Turret"]]
+    righe:
+    - ["`STBY`", ["riposta, girata indietro", "stowed, facing aft"]]
+    - ["`FWD`", ["dritta avanti, da 0° a 57° in giù", "straight ahead, 0° to 57° down"]]
+    - ["`MAN TRK`", ["la muovi tu; può agganciare", "you slew it; can lock"]]
+    - ["`CPTR TRK`", ["resta sul punto a terra", "stays on the ground point"]]
+    - ["`POS`", ["va dove dicono le manopole", "goes where the knobs say"]]
+  - nota: ["Sopra 15 000 ft il sensore vero non si usa. Il tasto {FlirModePrev} torna alla posizione precedente.",
+           "The real sensor is not used above 15,000 ft. The {FlirModePrev} key goes back one position."]
+
+- id: flir_aggancio
+  scheda: sensore
+  it: "FLIR: cercare e agganciare"
+  en: "FLIR: search and lock"
+  fonte: "NAVAIR 01-OV10D-1, 8-7 - 8-10; campi visivi stimati"
+  blocchi:
+  - disegno: schermo_flir
+  - lista: ["Cerca e aggancia", "Search and lock"]
+    voci:
+    - ["`FLR CMD` {FlirCmd}", "`FLR CMD` {FlirCmd}", "OPERATOR"]
+    - ["`FLIR MODE` {FlirModeNext}", "`FLIR MODE` {FlirModeNext}", "MAN TRK"]
+    - ["Campo largo {FlirFov}", "Wide field {FlirFov}", "WIDE"]
+    - ["Muovi {FlirSlewUp} {FlirSlewDown} {FlirSlewLeft} {FlirSlewRight}", "Slew {FlirSlewUp} {FlirSlewDown} {FlirSlewLeft} {FlirSlewRight}", "SUL BERSAGLIO", "ON TARGET"]
+    - ["Campo stretto {FlirFov}, poi `FOCUS`", "Narrow field {FlirFov}, then `FOCUS`", "NAR"]
+    - ["Caldo bianco o nero {FlirPolarity}", "White or black hot {FlirPolarity}", "IL PIÙ CHIARO", "CLEARER ONE"]
+    - ["Aggancia / lascia {FlirTrigger}", "Lock / break lock {FlirTrigger}", "RIQUADRO", "BOX SHOWN"]
+  - nota: ["Aggancia un punto del terreno, non un veicolo: se il bersaglio si muove, esce dal riquadro.",
+           "It locks a point on the ground, not a vehicle: a moving target drives out of the box."]
+  - attenzione: ["Il pilota comanda per primo: `FLR CMD` {FlirCmd} su `NARROW` o `WIDE` riporta la torretta avanti e toglie l'aggancio.",
+                 "The pilot has priority: `FLR CMD` {FlirCmd} on `NARROW` or `WIDE` swings the turret forward and breaks the lock."]
+
+- id: laser
+  scheda: sensore
+  it: "Laser: misura della distanza"
+  en: "Laser: range finding"
+  fonte: "NAVAIR 01-OV10D-1, 8-8, 8-13, 8-14, 8-17 - 8-19"
+  blocchi:
+  - lista: ["Misura", "Ranging"]
+    voci:
+    - ["FLIR freddo, bersaglio al centro", "FLIR cooled, target centred", "AGGANCIATO", "LOCKED"]
+    - ["Carrello", "Gear", "UP"]
+    - ["Quota barometrica, sotto", "Pressure altitude, below", "15 000 ft"]
+    - ["`LASER ENABLE`, pilota {LaserEnable}", "`LASER ENABLE`, pilot {LaserEnable}", "ON"]
+    - ["`LASER`, osservatore {LaserArm}", "`LASER`, observer {LaserArm}", "ARM"]
+    - ["Fuoco {LaserFireOn}, tieni premuto", "Fire {LaserFireOn}, hold", "LASING"]
+    - ["Distanza, in metri", "Range, in metres", "LEGGI", "READ"]
+    - ["Fine: `LASER` e `LASER ENABLE`", "When done: `LASER` and `LASER ENABLE`", "OFF"]
+  - disegno: laser
+  - attenzione: ["Il laser della mod misura e basta: non guida bombe né missili, e il codice impostato non lo legge nessuno.",
+                 "The mod's laser only measures: it guides no bomb or missile, and nothing reads the code you set."]
+  - nota: ["La distanza è giusta sul terreno piano. In collina sbaglia. Massimo 9999 m.",
+           "Range is right over flat ground. Over hills it is wrong. Maximum 9999 m."]

@@ -1,0 +1,226 @@
+{
+ "nome": "arm_cannoni",
+ "descr": "M60C, SUU-11 e GPU-2/A in tuffo leggero da 1250 m su un tappeto di carri: i colpi contati carro per carro danno la dispersione",
+ "facoltativo": true,
+ "partenza": "aria",
+ "carburante_kg": 600,
+ "quota_ft": 2000,
+ "kt": 160,
+ "limite_s": 364,
+ "carichi": {
+  "2": "{OV10_SUU11}",
+  "4": "{OV10_GPU2A}"
+ },
+ "poligono": {
+  "mire": [
+   {
+    "avanti_m": 5500,
+    "reticolo": {
+     "tipo": "carro",
+     "da_m": -140,
+     "a_m": 20,
+     "passo_m": 20,
+     "file": 11,
+     "fianco_m": 4
+    }
+   },
+   {
+    "avanti_m": 11200,
+    "reticolo": {
+     "tipo": "carro",
+     "da_m": -140,
+     "a_m": 20,
+     "passo_m": 20,
+     "file": 11,
+     "fianco_m": 4
+    }
+   },
+   {
+    "avanti_m": 16900,
+    "reticolo": {
+     "tipo": "carro",
+     "da_m": -140,
+     "a_m": 20,
+     "passo_m": 20,
+     "file": 11,
+     "fianco_m": 4
+    }
+   }
+  ]
+ },
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 7,
+   "pilota": "prova_assi",
+   "kt": 160
+  },
+  {
+   "fase": "arma",
+   "durata": 4,
+   "pilota": "livella",
+   "kt": 160,
+   "comandi": [
+    "MASTER_ARM",
+    "CANNONI"
+   ]
+  },
+  {
+   "fase": "scende_1",
+   "durata": 70,
+   "pilota": "tuffo",
+   "mira": 1,
+   "angolo": 10,
+   "kt": 180,
+   "finche": {
+    "campo": "mira_m",
+    "meno": 1250
+   }
+  },
+  {
+   "fase": "m60c",
+   "durata": 2.5,
+   "pilota": "tuffo",
+   "mira": 1,
+   "kt": 180,
+   "comandi": [
+    "GRILLETTO"
+   ],
+   "foto_scoppio": {
+    "vista": "zenit_80",
+    "a_s": [0.7, 1.5, 2.5, 4, 7],
+    "da": "passo",
+    "mira": 1
+   }
+  },
+  {
+   "fase": "m60c_via",
+   "durata": 1,
+   "pilota": "tuffo",
+   "mira": 1,
+   "kt": 180,
+   "comandi": [
+    "GRILLETTO_VIA"
+   ]
+  },
+  {
+   "fase": "sale_1",
+   "durata": 60,
+   "pilota": "sali",
+   "quota_ft": 1650,
+   "kt": 130,
+   "comandi": [
+    "STA_2_FUOCO"
+   ],
+   "finche": {
+    "campo": "alt",
+    "piu": 480
+   }
+  },
+  {
+   "fase": "scende_2",
+   "durata": 70,
+   "pilota": "tuffo",
+   "mira": 2,
+   "angolo": 10,
+   "kt": 180,
+   "finche": {
+    "campo": "mira_m",
+    "meno": 1250
+   }
+  },
+  {
+   "fase": "suu11",
+   "durata": 2.5,
+   "pilota": "tuffo",
+   "mira": 2,
+   "kt": 180,
+   "comandi": [
+    "SGANCIO"
+   ],
+   "foto_scoppio": {
+    "vista": "zenit_80",
+    "a_s": [0.7, 1.5, 2.5, 4, 7],
+    "da": "passo",
+    "mira": 2
+   }
+  },
+  {
+   "fase": "suu11_via",
+   "durata": 1,
+   "pilota": "tuffo",
+   "mira": 2,
+   "kt": 180,
+   "comandi": [
+    "SGANCIO_VIA"
+   ]
+  },
+  {
+   "fase": "sale_2",
+   "durata": 60,
+   "pilota": "sali",
+   "quota_ft": 1650,
+   "kt": 130,
+   "comandi": [
+    "STA_2_SICURA",
+    "STA_4_FUOCO"
+   ],
+   "finche": {
+    "campo": "alt",
+    "piu": 480
+   }
+  },
+  {
+   "fase": "scende_3",
+   "durata": 70,
+   "pilota": "tuffo",
+   "mira": 3,
+   "angolo": 10,
+   "kt": 180,
+   "finche": {
+    "campo": "mira_m",
+    "meno": 1250
+   }
+  },
+  {
+   "fase": "gpu2",
+   "durata": 2.5,
+   "pilota": "tuffo",
+   "mira": 3,
+   "kt": 180,
+   "comandi": [
+    "SGANCIO"
+   ],
+   "foto_scoppio": {
+    "vista": "zenit_80",
+    "a_s": [0.7, 1.5, 2.5, 4, 7],
+    "da": "passo",
+    "mira": 3
+   }
+  },
+  {
+   "fase": "gpu2_via",
+   "durata": 1,
+   "pilota": "tuffo",
+   "mira": 3,
+   "kt": 180,
+   "comandi": [
+    "SGANCIO_VIA"
+   ]
+  },
+  {
+   "fase": "sale_3",
+   "durata": 9,
+   "pilota": "sali",
+   "quota_ft": 1650,
+   "kt": 130,
+   "comandi": []
+  }
+ ],
+ "attese": [
+  {
+   "evento": "S_EVENT_SHOOTING_START",
+   "fonte": "Scripting: evento di missione"
+  }
+ ]
+}
