@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
+	"hash/crc32"
 	"io"
 	"math"
 	"os"
@@ -16,6 +17,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"syscall"
 	"time"
 )
 
@@ -453,32 +455,56 @@ func mancante(i *infoZip, dove string) (string, error) {
 
 // --- scambio -----------------------------------------------------------------------------------------------------------------------------------
 
-type percorsi struct{ base, mod, nuova, riserva, uscita, elenco, tuoi, buttare, missioni, segno string }
+type percorsi struct{ base, mod, nuova, riserva, uscita, elenco, tuoi, buttare, missioni, segno, nostre string }
 
-const timbri = "file_installati.txt" // dentro la mod: i file messi da questo programma e la loro data, per riconoscere quelli cambiati dal pilota
+const timbri = "file_installati.txt" // dentro la mod: i file messi da questo programma con data, misura e impronta, per riconoscere quelli cambiati dal pilota e quelli spariti
 
 func percorsiDi(dcs, nome string) percorsi {
 	b := filepath.Join(dcs, lavori)
 	return percorsi{b, destinazione(dcs, nome), filepath.Join(b, "nuova", nome), filepath.Join(b, "copia_di_riserva", nome), filepath.Join(b, "in_uscita", nome),
 		filepath.Join(b, "file_della_mod.txt"), filepath.Join(b, "file_tuoi"),
-		filepath.Join(b, "da_buttare"), filepath.Join(b, "missioni"), filepath.Join(b, "da_finire.txt")} // l'elenco raccoglie i file di tutte le versioni installate da qui
+		filepath.Join(b, "da_buttare"), filepath.Join(b, "missioni"), filepath.Join(b, "da_finire.txt"), filepath.Join(b, "missioni_nostre.txt")} // l'elenco raccoglie i file di tutte le versioni installate da qui
 }
 
 var nomeNuovo = strings.NewReplacer("OV-10A", "OV-10D", "OV10A_", "OV10D_", "ov10a_", "ov10d_").Replace // un file nostro col nome di prima
 
-// segnaFile scrive dentro la mod appena estratta quali file ci sono e la loro data, e li aggiunge all'elenco di tutti i nostri.
-func segnaFile(p percorsi) error {
+func crcDi(p string) (string, error) {
+	f, err := os.Open(p)
+	if err != nil {
+		return "", err
+	}
+	defer f.Close()
+	h := crc32.NewIEEE()
+	_, err = io.Copy(h, f)
+	return fmt.Sprintf("%08x", h.Sum32()), err
+}
+
+// segnaFile scrive dentro la mod appena estratta la versione e quali file ci sono, e li aggiunge all'elenco di tutti i nostri.
+func segnaFile(p percorsi, i *infoZip) error {
+	z, err := zip.OpenReader(i.file) // le impronte ci sono gia'
+	if err != nil {
+		return err
+	}
+	defer z.Close()
+	crc := map[string]string{}
+	for _, f := range z.File {
+		crc[strings.ToLower(filepath.FromSlash(strings.TrimPrefix(voce(f), i.mod)))] = fmt.Sprintf("%08x", f.CRC32)
+	}
+	if crc["entry.lua"], err = crcDi(filepath.Join(p.nuova, "entry.lua")); err != nil { // puo' essere cambiata: FLIR_DLL
+		return err
+	}
 	file, _, err := elencoFile(p.nuova)
 	if err != nil {
 		return err
 	}
 	var b strings.Builder
+	fmt.Fprintf(&b, "versione %s\r\n", i.versione)
 	for _, r := range file {
 		s, err := os.Lstat(filepath.Join(p.nuova, r))
 		if err != nil {
 			return err
 		}
-		fmt.Fprintf(&b, "%d %s\r\n", s.ModTime().Unix(), r)
+		fmt.Fprintf(&b, "%d %d %s %s\r\n", s.ModTime().Unix(), s.Size(), crc[strings.ToLower(r)], r)
 	}
 	if err := os.WriteFile(filepath.Join(p.nuova, timbri), []byte(b.String()), 0o666); err != nil {
 		return err
@@ -491,15 +517,73 @@ func segnaFile(p percorsi) error {
 	return errors.Join(err, f.Close())
 }
 
-func leggiTimbri(dir string) map[string]int64 {
-	r := map[string]int64{}
+type timbro struct {
+	nome          string
+	quando, lungo int64
+	crc           string
+}
+
+// leggiTimbri rende niente se la mod non l'ha messa questo programma, o se dopo ci hanno copiato sopra a mano un'altra versione.
+func leggiTimbri(dir string) map[string]timbro {
 	b, _ := os.ReadFile(filepath.Join(dir, timbri))
-	for _, x := range strings.Split(string(b), "\n") {
-		if d, n, ok := strings.Cut(strings.TrimSpace(x), " "); ok {
-			if s, err := strconv.ParseInt(d, 10, 64); err == nil {
-				r[strings.ToLower(n)] = s
+	righe := strings.Split(strings.ReplaceAll(string(b), "\r", ""), "\n")
+	if righe[0] != "versione "+installata(dir) {
+		return nil
+	}
+	r := map[string]timbro{}
+	for _, x := range righe[1:] {
+		if c := strings.SplitN(x, " ", 4); len(c) == 4 {
+			q, e1 := strconv.ParseInt(c[0], 10, 64)
+			n, e2 := strconv.ParseInt(c[1], 10, 64)
+			if e1 == nil && e2 == nil {
+				r[strings.ToLower(c[3])] = timbro{c[3], q, n, c[2]}
 			}
 		}
+	}
+	return r
+}
+
+// rotta rende un file della mod che non c'e' piu', se ne manca uno: di solito l'ha tolto l'antivirus.
+func rotta(dir string) string {
+	m := ""
+	for _, x := range leggiTimbri(dir) {
+		if !esiste(filepath.Join(dir, x.nome)) && (m == "" || x.nome < m) {
+			m = x.nome
+		}
+	}
+	return m
+}
+
+// cambiato: la data da sola non basta, un altro disco o una copia la spostano.
+func (x timbro) cambiato(p string) (bool, error) {
+	s, err := os.Lstat(p)
+	if err != nil {
+		return false, err
+	}
+	if s.Size() != x.lungo {
+		return true, nil
+	}
+	if d := s.ModTime().Unix() - x.quando; d >= -2 && d <= 2 {
+		return false, nil
+	}
+	h, err := crcDi(p)
+	return h != x.crc, err
+}
+
+// ritoccati: in una mod copiata a mano non ci sono timbri, ma un file modificato sul posto e' piu' recente di quando e' stato creato.
+func ritoccati(dir string, file []string) map[string]bool {
+	r := map[string]bool{}
+	for _, f := range file {
+		s, err := os.Lstat(filepath.Join(dir, f))
+		if err != nil {
+			continue
+		}
+		if w, ok := s.Sys().(*syscall.Win32FileAttributeData); ok && s.ModTime().UnixNano()-w.CreationTime.Nanoseconds() > int64(2*time.Minute) {
+			r[f] = true
+		}
+	}
+	if len(r) > len(file)/2 { // quasi tutti: le date non dicono niente
+		return nil
 	}
 	return r
 }
@@ -520,6 +604,10 @@ func (l *lavoro) salvaTuoi(p percorsi, da, ora string) error {
 	if err != nil {
 		return err
 	}
+	var toccati map[string]bool
+	if len(messi) == 0 {
+		toccati = ritoccati(da, file)
+	}
 	v := installata(da)
 	if v == "" {
 		v = "altro"
@@ -528,14 +616,16 @@ func (l *lavoro) salvaTuoi(p percorsi, da, ora string) error {
 	n := 0
 	for _, r := range file {
 		q := nomeNuovo(r)
-		if quando, si := messi[strings.ToLower(r)]; si {
-			s, err := os.Lstat(filepath.Join(da, r))
-			if err != nil {
+		if strings.EqualFold(r, timbri) {
+			continue
+		}
+		if x, si := messi[strings.ToLower(r)]; si {
+			if si, err = x.cambiato(filepath.Join(da, r)); err != nil {
 				return err
-			}
-			if d := s.ModTime().Unix() - quando; d >= -2 && d <= 2 { // com'era: un altro disco puo' arrotondare la data
+			} else if !si {
 				continue
 			}
+		} else if len(messi) > 0 || toccati[r] { // non l'abbiamo messo noi, o ci ha messo le mani
 		} else if nostri[strings.ToLower(r)] || nostri[strings.ToLower(q)] || esiste(filepath.Join(p.mod, r)) || esiste(filepath.Join(ora, q)) || (da != p.uscita && esiste(filepath.Join(p.uscita, r))) {
 			continue
 		}
@@ -551,32 +641,32 @@ func (l *lavoro) salvaTuoi(p percorsi, da, ora string) error {
 }
 
 // butta: prima si toglie di mezzo tutta insieme, poi si cancella. Se un file e' in uso resta intera dov'era.
-func butta(p percorsi, dir string) error {
+func butta(p percorsi, dir string, volte int) error {
 	if !cartellaEsiste(dir) {
 		return nil
 	}
-	if err := sposta(dir, libero(filepath.Join(p.buttare, filepath.Base(dir))), 5); err != nil {
+	if err := sposta(dir, libero(filepath.Join(p.buttare, filepath.Base(dir))), volte); err != nil {
 		return err
 	}
 	rimuovi(p.buttare) // quello che resta si riprova la prossima volta
 	return nil
 }
 
-// conserva: la versione uscita diventa la copia di riserva. Se e' la stessa appena rimessa, vale di piu' la riserva che c'e'.
+// conserva: la versione uscita diventa la copia di riserva. Se e' la stessa appena rimessa, o le manca un file, vale di piu' la riserva che c'e'.
 func (l *lavoro) conserva(p percorsi) error {
 	if !cartellaEsiste(p.uscita) {
 		return nil
 	}
-	if v := installata(p.uscita); v == "" || (v == installata(p.mod) && installata(p.riserva) != "") {
+	if v := installata(p.uscita); v == "" || ((v == installata(p.mod) || rotta(p.uscita) != "") && installata(p.riserva)+installata(filepath.Join(filepath.Dir(p.riserva), nomePrima)) != "") {
 		if err := l.salvaTuoi(p, p.uscita, p.mod); err != nil {
 			return err
 		}
-		return butta(p, p.uscita)
+		return butta(p, p.uscita, 5)
 	}
 	if err := l.salvaTuoi(p, p.riserva, p.mod); err != nil {
 		return err
 	}
-	if err := butta(p, p.riserva); err != nil {
+	if err := butta(p, p.riserva, 5); err != nil {
 		return err
 	}
 	return sposta(p.uscita, p.riserva, 5)
@@ -590,6 +680,11 @@ func (l *lavoro) riprendi(p percorsi, altra bool) error {
 	}
 	if !cartellaEsiste(p.uscita) {
 		return nil
+	}
+	if rotta(p.mod) != "" { // quella nuova e' rimasta a meta': si torna a quella di prima
+		if l.salvaTuoi(p, p.mod, p.uscita) != nil || butta(p, p.mod, 5) != nil {
+			return ferma(1, t("cartinuso", p.mod))
+		}
 	}
 	if esiste(p.mod) || altra {
 		if l.conserva(p) != nil {
@@ -606,7 +701,7 @@ func (l *lavoro) riprendi(p percorsi, altra bool) error {
 
 // daSolo: un'installazione alla volta, anche fra due programmi aperti.
 func (l *lavoro) daSolo(cosa func() error) error {
-	lascia, ok := unico(`Local\OV10D_Bronco_aggiorna`)
+	lascia, ok := unico(`Local\OV10D_Bronco_aggiorna` + l.o.api) // api: vuoto, tranne nelle prove
 	if !ok {
 		return ferma(1, t("occupato"))
 	}
@@ -617,7 +712,7 @@ func (l *lavoro) daSolo(cosa func() error) error {
 // recupera: se l'ultima volta il PC si e' spento a meta' dello scambio, la mod di prima torna subito al suo posto, anche senza rete.
 func (l *lavoro) recupera(dcs string) error {
 	p, v := percorsiDi(dcs, nome), percorsiDi(dcs, nomePrima)
-	if (!cartellaEsiste(p.uscita) || esiste(p.mod)) && (!cartellaEsiste(v.uscita) || esiste(v.mod) || esiste(p.mod)) {
+	if (!cartellaEsiste(p.uscita) || (esiste(p.mod) && rotta(p.mod) == "")) && (!cartellaEsiste(v.uscita) || esiste(v.mod) || esiste(p.mod)) {
 		return nil
 	}
 	if err := controllaDestinazione(dcs); err != nil {
@@ -642,11 +737,30 @@ func daFinire(dcs string) bool {
 	if installata(destinazione(dcs, nome)) == "" {
 		return false
 	}
-	return esiste(percorsiDi(dcs, nome).segno) || daCopiare(dcs, `Config\Input`) || daCopiare(dcs, "Liveries")
+	return esiste(percorsiDi(dcs, nome).segno) || daCopiare(dcs, `Config\Input`, "tasti") || daCopiare(dcs, "Liveries", "livree")
 }
 
-func daCopiare(dcs, dentro string) bool {
-	if !cartellaEsiste(filepath.Join(dcs, dentro, nomePrima)) {
+// giaCopiati: una volta sola. Chi dopo cancella le livree copiate non se le ritrova.
+func giaCopiati(dcs, chiave string) (string, bool) {
+	f := filepath.Join(dcs, lavori, "nome_nuovo.txt")
+	b, _ := os.ReadFile(f)
+	return f, strings.Contains(string(b), chiave)
+}
+
+func segnaCopiati(dcs, chiave string) {
+	f, gia := giaCopiati(dcs, chiave)
+	if gia {
+		return
+	}
+	os.MkdirAll(filepath.Dir(f), 0o777)
+	if h, err := os.OpenFile(f, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o666); err == nil {
+		h.WriteString(chiave + "\r\n")
+		h.Close()
+	}
+}
+
+func daCopiare(dcs, dentro, chiave string) bool {
+	if _, gia := giaCopiati(dcs, chiave); gia || !cartellaEsiste(filepath.Join(dcs, dentro, nomePrima)) {
 		return false
 	}
 	file, _, err := elencoFile(filepath.Join(dcs, dentro, nomePrima))
@@ -674,7 +788,7 @@ func (l *lavoro) togliPrima(p, v percorsi) (bool, error) {
 	if err := l.salvaTuoi(v, v.riserva, p.mod); err != nil {
 		return false, err
 	}
-	if err := butta(v, v.riserva); err != nil || !c {
+	if err := butta(v, v.riserva, 5); err != nil || !c {
 		return false, err
 	}
 	return true, sposta(v.mod, v.riserva, 5)
@@ -684,7 +798,7 @@ func (l *lavoro) togliPrima(p, v percorsi) (bool, error) {
 func (l *lavoro) copiaNome(dcs, dentro, chiave string, avvisa bool) {
 	da, a := filepath.Join(dcs, dentro, nomePrima), filepath.Join(dcs, dentro, nome)
 	tmp := a + ".copia_in_corso" // nella stessa cartella: Liveries puo' stare su un altro disco
-	if !cartellaEsiste(da) {
+	if _, gia := giaCopiati(dcs, chiave); gia || !cartellaEsiste(da) {
 		return
 	}
 	err := func() error {
@@ -696,6 +810,7 @@ func (l *lavoro) copiaNome(dcs, dentro, chiave string, avvisa bool) {
 			if avvisa && chiave == "tasti" {
 				l.nota(t("giatasti", da))
 			}
+			segnaCopiati(dcs, chiave)
 			return nil
 		}
 		if len(collegate) > 0 && (avvisa || len(file) > 0) {
@@ -723,6 +838,7 @@ func (l *lavoro) copiaNome(dcs, dentro, chiave string, avvisa bool) {
 			return err
 		}
 		l.nota(t(chiave))
+		segnaCopiati(dcs, chiave)
 		return nil
 	}()
 	if err != nil {
@@ -770,11 +886,29 @@ func preparaMissioni(i *infoZip, p percorsi) error {
 	return nil
 }
 
-// copiaMissioni: se la tua copia e' diversa resta accanto, col nome .miz.vecchia.
+// le missioni delle versioni uscite prima di questo programma: chi non le ha toccate non ne deve ritrovare la copia
+const missioniPrima = "a1f50687 142c0b91 f35f5bd3 ea616ccd b0b60054 34452e7e"
+
+// copiaMissioni: se la tua copia l'hai cambiata tu resta accanto, col nome .miz.vecchia.
 func (l *lavoro) copiaMissioni(dcs string, p percorsi) {
 	dir := filepath.Join(dcs, "Missions")
 	pronte, _ := os.ReadDir(p.missioni)
 	n := 0
+	mie, _ := os.ReadFile(p.nostre)
+	nostre := missioniPrima + " " + string(mie)
+	segna := func(b []byte) error {
+		h := fmt.Sprintf("%08x", crc32.ChecksumIEEE(b))
+		if strings.Contains(nostre, h) {
+			return nil
+		}
+		nostre += " " + h
+		f, err := os.OpenFile(p.nostre, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o666)
+		if err != nil {
+			return err
+		}
+		_, err = f.WriteString(h + "\r\n")
+		return errors.Join(err, f.Close())
+	}
 	err := func() error {
 		for _, e := range pronte {
 			m := e.Name()
@@ -789,14 +923,23 @@ func (l *lavoro) copiaMissioni(dcs string, p percorsi) {
 				return err
 			}
 			f := filepath.Join(dir, m)
-			if qui, err := os.ReadFile(f); err == nil && bytes.Equal(qui, b) {
+			qui, err := os.ReadFile(f)
+			if err == nil && bytes.Equal(qui, b) {
+				if err := segna(b); err != nil {
+					return err
+				}
 				n++
 				continue
 			}
+			nostra := err == nil && strings.Contains(nostre, fmt.Sprintf("%08x", crc32.ChecksumIEEE(qui)))
 			if err := os.WriteFile(f+".nuova", b, 0o666); err != nil {
 				return err
 			}
-			if esiste(f) {
+			if nostra {
+				if err := rimuovi(f); err != nil {
+					return err
+				}
+			} else if esiste(f) {
 				q := f + ".vecchia"
 				for k := 2; esiste(q); k++ { // mai sopra una conservata prima: puo' essere del pilota
 					q = fmt.Sprintf("%s.vecchia%d", f, k)
@@ -806,7 +949,7 @@ func (l *lavoro) copiaMissioni(dcs string, p percorsi) {
 				}
 				l.nota(t("missionetua", m, filepath.Base(q)))
 			}
-			if err := sposta(f+".nuova", f, 5); err != nil {
+			if err := errors.Join(sposta(f+".nuova", f, 5), segna(b)); err != nil {
 				return err
 			}
 			n++
@@ -935,7 +1078,7 @@ func (l *lavoro) scambia(dcs string, p, v percorsi, i *infoZip) error {
 	if installata(p.nuova) != i.versione {
 		return ferma(4, t("ziprotto"))
 	}
-	if err := errors.Join(l.riportaFLIR(p, v), segnaFile(p), preparaMissioni(i, p)); err != nil {
+	if err := errors.Join(l.riportaFLIR(p, v), segnaFile(p, i), preparaMissioni(i, p)); err != nil {
 		return ferma(1, t("nonmessa", err))
 	}
 	if err := controllaDestinazione(dcs); err != nil { // lo scaricamento dura minuti: si ricontrolla
@@ -950,7 +1093,7 @@ func (l *lavoro) scambia(dcs string, p, v percorsi, i *infoZip) error {
 	if m, err := mancante(i, p.nuova); err != nil {
 		return err
 	} else if m != "" {
-		return ferma(1, t("mancafile", m))
+		return ferma(1, t("mancafile", m)+" "+t("nulla"))
 	}
 	if err := l.blocca(); err != nil {
 		return err
@@ -992,7 +1135,10 @@ func (l *lavoro) scambia(dcs string, p, v percorsi, i *infoZip) error {
 		rimuovi(p.segno)
 	}
 	if esiste(p.mod) { // via tutta insieme, cosi' in Mods non restano pezzi
-		if e := butta(p, p.mod); e != nil {
+		if e := butta(p, p.mod, 25); e != nil {
+			if !uscita {
+				return ferma(1, t("restarotta", err))
+			}
 			return ferma(1, t("nonrimessa", p.uscita, err))
 		}
 	}

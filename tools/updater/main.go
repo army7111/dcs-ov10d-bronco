@@ -166,7 +166,7 @@ func (l *lavoro) faiInstalla(dcs string) (string, error) {
 		}
 		v = l.rel.Versione
 	}
-	if c := confronta(v, ora); ora != "" && !l.o.forza && c <= 0 && !(due && c == 0 && !esiste(percorsiDi(dcs, nome).segno)) { // due copie: si reinstalla, e la vecchia si toglie
+	if c := confronta(v, ora); ora != "" && !l.o.forza && c <= 0 && !(c == 0 && (rotta(destinazione(dcs, nome)) != "" || (due && !esiste(percorsiDi(dcs, nome).segno)))) { // due copie: si reinstalla, e la vecchia si toglie
 		l.codice = 10
 		if due {
 			l.nota(t("doppia", destinazione(dcs, nomePrima)))
@@ -174,6 +174,10 @@ func (l *lavoro) faiInstalla(dcs string) (string, error) {
 		if !l.o.prova {
 			finita := false
 			err := l.daSolo(func() error { // se ce n'e' gia' uno in corso ci pensa lui
+				if err := l.blocca(); err != nil {
+					return err
+				}
+				defer l.sblocca()
 				if finita = esiste(percorsiDi(dcs, nome).segno); finita {
 					l.finisci(dcs)
 				} else {
@@ -181,6 +185,9 @@ func (l *lavoro) faiInstalla(dcs string) (string, error) {
 				}
 				return nil
 			})
+			if l.annullato() {
+				return "", ferma(1, t("annullato"))
+			}
 			if err != nil {
 				l.nota(err.Error())
 			}
@@ -205,7 +212,7 @@ func (l *lavoro) faiInstalla(dcs string) (string, error) {
 		defer rimuovi(tmp)
 		f := filepath.Join(tmp, l.rel.Zip.Nome)
 		mb := (l.rel.Zip.Byte + 500000) / 1000000
-		err = l.scarica(l.rel.Zip, f, func(n int64) {
+		err = l.scarica(l.rel.Zip, f, l.o.pazienza(), func(n int64) {
 			l.di(t("scarico", v, (n+500000)/1000000, mb), int(100*float64(n)/float64(max(l.rel.Zip.Byte, 1))))
 		})
 		if err != nil {
@@ -265,7 +272,7 @@ func (l *lavoro) aggiornaMe() bool {
 	nuovo, vecchio := io+".nuovo", io+".vecchio"
 	rimuovi(nuovo)
 	defer rimuovi(nuovo)
-	if err := l.scarica(f, nuovo, func(int64) {}); err != nil {
+	if err := l.scarica(f, nuovo, min(l.o.pazienza(), 10*time.Second), nil); err != nil {
 		return false
 	}
 	if rimuovi(vecchio) != nil || l.blocca() != nil {
@@ -293,9 +300,15 @@ func (l *lavoro) tornaMe() {
 	l.nota(t("nonme"))
 }
 
-func riavvia() *exec.Cmd {
+// riavvia con gli stessi argomenti e con la cartella scelta nella finestra.
+func riavvia(dcs string) *exec.Cmd {
 	io, _ := os.Executable()
-	c := exec.Command(io, append([]string{"-riavviato"}, os.Args[1:]...)...)
+	n := len(os.Args) - flag.NArg()
+	x := append([]string{"-riavviato"}, os.Args[1:n]...)
+	if dcs != "" { // dopo le altre opzioni, cosi' vince lei, e prima dello zip trascinato
+		x = append(x, "-cartella", dcs)
+	}
+	c := exec.Command(io, append(x, os.Args[n:]...)...)
 	c.Stdout, c.Stderr = os.Stdout, os.Stderr
 	return c
 }
@@ -368,7 +381,7 @@ func main() {
 				return "", err
 			}
 			if w.aggiornaMe() {
-				c := riavvia()
+				c := riavvia(o.cartella)
 				if c.Run(); c.ProcessState != nil {
 					os.Exit(c.ProcessState.ExitCode())
 				}

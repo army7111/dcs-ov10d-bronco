@@ -167,7 +167,11 @@ func impronta(s string) string {
 }
 
 // scarica un file della release in dove. Se la linea cade riprende da dove era arrivato; alla fine controlla misura e impronta.
-func (l *lavoro) scarica(f file, dove string, dico func(fatti int64)) error {
+func (l *lavoro) scarica(f file, dove string, pazienza time.Duration, dico func(fatti int64)) error {
+	zitto := dico == nil
+	if zitto {
+		dico = func(int64) {}
+	}
 	if f.Hash == "" {
 		return ferma(4, t("nohash"))
 	}
@@ -199,10 +203,12 @@ func (l *lavoro) scarica(f file, dove string, dico func(fatti int64)) error {
 		if err == nil {
 			err = io.ErrUnexpectedEOF
 		}
-		if time.Since(buono) > l.o.pazienza() || errors.Is(err, errDefinitivo) {
+		if time.Since(buono) > pazienza || errors.Is(err, errDefinitivo) {
 			return ferma(2, t("interrotto"))
 		}
-		l.di(t("riprovo"), -1)
+		if !zitto {
+			l.di(t("riprovo"), -1)
+		}
 		select {
 		case <-l.ctx.Done():
 		case <-time.After(l.o.attesa(prova)):

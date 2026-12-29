@@ -74,6 +74,7 @@ type app struct {
 	rel       *release
 	cartelle  []string
 	dcs       string
+	scelta    string // con Cambia, a mano
 	stato     string
 	colore    color.RGBA
 	perc      int
@@ -194,6 +195,9 @@ func finestra(o *opzioni) int {
 	u("SetTimer", a.h, 1, 60, 0)
 	var m msg
 	for int32(u("GetMessageW", uintptr(unsafe.Pointer(&m)), 0, 0, 0)) > 0 {
+		if m.m == 0x100 && m.w == 0x0D && m.l&(1<<30) != 0 { // Invio tenuto premuto: vale una volta, se no annulla quello che ha appena avviato
+			continue
+		}
 		if m.m == 0x100 && m.w == 0x1B { // Esc: il riquadro delle novita' altrimenti chiuderebbe tutto
 			a.comando(idChiudi)
 			continue
@@ -417,6 +421,7 @@ func (a *app) scegliCartella() {
 	} else {
 		return
 	}
+	a.scelta = a.dcs
 	a.mostra()
 }
 
@@ -523,7 +528,7 @@ func (a *app) finito() {
 	a.metti(idChiudi, t("chiudi"), false)
 	if a.azione == "controlla" {
 		if l.codice == 0 && l.esito == "riavvia" {
-			if riavvia().Start() == nil {
+			if riavvia(a.scelta).Start() == nil {
 				u("DestroyWindow", a.h)
 				return
 			}
@@ -576,7 +581,13 @@ func (a *app) mostra() {
 	come := 0
 	due := a.dcs != "" && dueCopie(a.dcs)
 	finire := uguale && (esiste(percorsiDi(a.dcs, nome).segno) || (!due && daFinire(a.dcs)))
-	if finire {
+	manca := ""
+	if uguale && !finire && confronta(v, ora) == 0 {
+		manca = rotta(destinazione(a.dcs, nome))
+	}
+	if manca != "" {
+		k = "ripara"
+	} else if finire {
 		k = "completa"
 	} else if uguale && !due {
 		come = 1 // niente da fare: il pulsante non chiama
@@ -594,8 +605,14 @@ func (a *app) mostra() {
 	switch {
 	case a.dcs == "":
 		a.di(t("nocartella"), cRosso)
+	case manca != "":
+		a.di(t("manca", manca, t(k)), cAmbra)
 	case finire:
-		a.di(t("dafinire", t(k)), cAmbra)
+		s := "dariportare"
+		if esiste(percorsiDi(a.dcs, nome).segno) {
+			s = "dafinire"
+		}
+		a.di(t(s, t(k)), cAmbra)
 	case due && confronta(v, ora) < 0: // il pulsante e' spento
 		a.di(t("doppia", destinazione(a.dcs, nomePrima)), cAmbra)
 	case due:
