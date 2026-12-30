@@ -533,6 +533,8 @@ local cbu = { CLSID = "{OV10_CBU55}", count = 1, weapon = { level1 = 4, level2 =
 seven(nil, nil, nil, cbu) check(drop() == "launch 6,launch 7,launch 1,launch 5,launch 3,launch 2,launch 4", "ordine di sgancio con una CBU-55 sulla 4: " .. seq())
 for _, s in ipairs(STA) do C(s, 0) end
 -- AIM-9M col suo attacco: resistenza, tono, lancio, niente sgancio
+do local di = param.OV10_STORES_DI local was = world.stores world.stores = { [8] = { CLSID = "{OV10_DOOR_OFF}", count = 0 } } run_for(1.1, w) check(param.OV10_STA_DOOR == 1 and param.OV10_STORES_DI == 15 * param.OV10_WING_PYLONS, "portellone dal riarmo: " .. param.OV10_STA_DOOR .. ", resistenza " .. param.OV10_STORES_DI)
+   calls = {} K("JettisonStores") C("EMER_JETT", 1) run_for(1, w) check(count_calls("jett 8") == 0 and count_calls("launch 8") == 0, "portellone: non si sgancia") C("EMER_JETT", 0) world.stores = {} run_for(1.1, w) check(param.OV10_STA_DOOR == 0, "portellone rimontato dal riarmo") world.stores = was run_for(1.1, w) end
 world.stores = { [6] = mis("{OV10_AIM9M}"), [7] = mis("{OV10_AIM9M}") } run_for(1.1, w) check(param.OV10_STORES_DI == 47, "AIM-9M: resistenza " .. param.OV10_STORES_DI)
 calls = {} C("STA_RW", 1) run_for(0.1, w) check(param.OV10_AIM9_TONE == 1 and count_calls("select 7") == 1, "AIM-9M in ricerca") K("PickleOn") run_for(0.3, w) K("PickleOff") check(count_calls("launch 7") == 1, "AIM-9M: parte")
 C("STA_RW", 0) C("STA_LW", -1) K("PickleOn") run_for(0.3, w) K("PickleOff") K("JettisonStores") run_for(0.5, w) check(world.stores[6] and world.stores[6].count == 1 and count_calls("jett 6") == 0, "AIM-9M: non si sgancia: " .. seq()) run_for(1.1, w) check(param.OV10_STORES_DI == 37, "AIM-9M: lanciatore vuoto " .. param.OV10_STORES_DI)

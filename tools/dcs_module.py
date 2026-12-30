@@ -23,7 +23,7 @@ predefined_warhead = function(n) return {mass = n:match("^Zuni") and 22 or 4.4, 
 got.weapon = {}
 declare_weapon = function(t) assert(t.name and t.wsTypeOfWeapon, "declare_weapon") got.weapon[#got.weapon + 1] = t; t.wsTypeOfWeapon[4] = 100 + #got.weapon; t.descriptor = {t.name} end
 declare_loadout = function(t) got.loadout[#got.loadout + 1] = t end
-add_aircraft = function(t) got.aircraft = t end
+add_aircraft = function(t) if got.aircraft then got.helper = t else got.aircraft = t end end
 -- DCS vero, aircraft_gun_mounts.lua:44: "shells" dentro la chiamata ferma l'avvio del gioco se quel colpo non ha ancora round_mass (i 7,62) [29/12/2026]
 gun_mount = function(n, a, b) assert(not a.shells, "gun_mount(" .. n .. "): shells dentro la chiamata, DCS non si avvia; metterli in .supply dopo") b.type = n; b.count = a.count; b.supply = {count = a.count, mixes = a.mixes}; return b end
 smoke_effect = function() return {name = "SmokeEffect"} end

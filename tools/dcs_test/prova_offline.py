@@ -68,7 +68,7 @@ for n = 9, 12 do local function f(k) return function() return W.radio[n] and W.r
 Export = { LoSetCommand = function(c, v) W.cmd[#W.cmd + 1] = c .. ' ' .. (v or 1); if c == 83 then W.lanci = (W.lanci or 0) + 1; if W.lanci == 3 then W.espulsi() end end end, LoSetCameraPosition = function(p) for _, k in ipairs({'x', 'y', 'z'}) do local a = p[k]; assert(math.abs(a.x ^ 2 + a.y ^ 2 + a.z ^ 2 - 1) < 1e-6) end assert(p.x.y == p.x.y and p.p.x) W.camera = true end,
     LoGetSelfData = function() if W.morto then return nil end return { Name = 'OV-10D-Open', Position = { x = M.x, y = M.y, z = M.z }, Heading = M.pru, Pitch = M.bec * VERSO, Bank = M.rol * VERSO } end,
     LoGetMagneticYaw = function() return (M.pru - math.rad(MAGVAR)) % (2 * math.pi) end,
-    LoGetIndicatedAirSpeed = function() return M.ias end, LoGetTrueAirSpeed = function() return M.tas end, LoGetAltitudeAboveSeaLevel = function() return M.y end, LoGetAltitudeAboveGroundLevel = function() return M.y - 20 end,
+    LoGetIndicatedAirSpeed = function() return M.ias end, LoGetTrueAirSpeed = function() return M.tas end, LoGetAltitudeAboveSeaLevel = function() return M.y end, LoGetAltitude = function() return 20 end, LoGetAltitudeAboveGroundLevel = function() return M.y - 20 end,
     LoGetVectorWindVelocity = function() return { x = M.vn, y = 0, z = M.ve } end, LoGetVerticalVelocity = function() return M.vs end, LoGetAngleOfAttack = function() return M.alfa end, LoGetAngleOfSideSlip = function() return M.beta end, LoGetAccelerationUnits = function() return { x = M.nx, y = M.ny, z = M.nz } end,
     LoGetEngineInfo = function() return { RPM = { left = M.r1, right = M.r2 }, Temperature = { left = M.e1, right = M.e2 }, fuel_internal = M.fi, fuel_external = 0 } end,
     LoGetMechInfo = function() return { gear = { value = M.car }, flaps = { value = 0 } } end, LoGetAircraftDrawArgumentValue = function(n) return M['a' .. n] or 0 end,
@@ -93,7 +93,7 @@ local function lanciati()
     return r
 end
 local squadra = { isExist = function() return W.bordo == 0 end, getSize = quanti, embarking = function(_, id) assert(id == 77); W.bordo = quanti() end, getID = function() return 5 end, getUnits = lanciati, mai = function() W.bordo = 0 end }
-ME = { land = { getHeight = function() return 20 end }, Group = { getByName = function(n) return n == 'TRUPPE' and squadra or nil end }, coalition = { getDescentsOnBoard = function() return { squadra } end }, env = { info = function(s) W.log[#W.log + 1] = s end }, timer = { getTime = function() return W.t end, scheduleFunction = function(f, a, t) assert(type(t) == 'number'); prog[#prog + 1] = { f, a, t } end },
+ME = { land = { getHeight = function() return 20 end }, Group = { getByName = function(n) return n == 'TRUPPE' and squadra or nil end }, coalition = { getDescentsOnBoard = function() return { squadra } end }, env = { info = function(s) W.log[#W.log + 1] = s end }, timer = { getTime = function() return W.t end, scheduleFunction = function(f, a, t) assert(type(t) == 'number'); if t <= W.t then return end; prog[#prog + 1] = { f, a, t } end },
     Unit = { getByName = function(n) return n == 'OV10TEST' and nave or nil end }, world = { event = { S_EVENT_HIT = 2, S_EVENT_CRASH = 5, S_EVENT_EJECTION = 6, S_EVENT_BIRTH = 15 }, addEventHandler = function(h) W.ascolto = h end },
     trigger = { action = { explosion = function(p, kg) assert(kg > 0); W.scoppi[#W.scoppi + 1] = string.format('%.17g %.17g %.17g %.17g', p.x, p.y, p.z, kg); W.ascolto:onEvent({ id = 2, target = nave }) end, outText = function() end, radioTransmission = function() end } },
     pcall = pcall, pairs = pairs, ipairs = ipairs, tostring = tostring, select = select, string = string, table = table, math = math, type = type }
@@ -106,13 +106,13 @@ local function uomini_finti()
     local wn, we = VENTO.speed * math.cos(math.rad(VENTO.dir)), VENTO.speed * math.sin(math.rad(VENTO.dir))
     local function scende(l) local q = W.t - l.t; return { x = l.x + wn * q, y = math.max(20, l.y - 6.25 * q), z = l.z + we * q } end
     local function gruppo(g, late, x, y)
-        local o = { id = g.groupId, nome = g.name, attivo = not late, uomini = {} }; G[g.name] = o
+        local o = { id = g.groupId, nome = g.name, attivo = not late, uomini = {}, vivo = true }; G[g.name] = o
         for i, u in ipairs(g.units) do
             local m = { x = u.x, z = u.y, nome = u.name, tipo = u.type }; o.uomini[i] = m
             local function dove() if m.via then return scende(m.via) end return { x = m.x, y = 20, z = m.z } end
-            U[u.name] = { isExist = function() return true end, isActive = function() return o.attivo end, getName = function() return u.name end, getTypeName = function() return u.type end, getPoint = dove, getLife = function() return 1 end, getLife0 = function() return 1 end }
+            U[u.name] = { isExist = function() return o.vivo end, getCountry = function() return 2 end, hasAttribute = function(_, a) return a == 'Infantry' end, getVelocity = function() return { x = 0, y = 0, z = 0 } end, isActive = function() return o.attivo end, getName = function() return u.name end, getTypeName = function() return u.type end, getPoint = dove, getLife = function() return 1 end, getLife0 = function() return 1 end }
         end
-        o.api = { isExist = function() return true end, getID = function() return o.id end, getName = function() return o.nome end, getSize = function() return #o.uomini end, getUnits = function() local r = {}; for i, m in ipairs(o.uomini) do r[i] = U[m.nome] end return r end,
+        o.api = { isExist = function() return o.vivo end, destroy = function() o.vivo, o.su = false, nil end, getID = function() return o.id end, getName = function() return o.nome end, getSize = function() return #o.uomini end, getUnits = function() local r = {}; for i, m in ipairs(o.uomini) do r[i] = U[m.nome] end return r end,
             embarking = function(_, id) assert(id == 77); prog[#prog + 1] = { function() o.su = 'OV10TEST' end, nil, W.t + 10 } end }
         return o
     end
@@ -121,7 +121,7 @@ local function uomini_finti()
     local function controlla() return { pushTask = function(_, c) assert(type(c.id) == 'string' and c.params); if su then for _, o in pairs(G) do for _, i in ipairs(c.params.groupsOnBoard or c.params.groupsForEmbarking) do if i == o.id and o.su then lancia(o, mezzi[o.su]:getPoint()) end end end end end } end
     local function mezzo(n, id, dove)
         return { isExist = function() return true end, getObjectID = function() return id end, getName = function() return n end, getTypeName = function() return n end, getPoint = dove, getVelocity = function() return { x = 30, y = 0, z = 0 } end, getLife = function() return 1 end, getLife0 = function() return 1 end,
-            checkOpenRamp = function() return true end, openRamp = function() end, markDisembarkingTask = function() end, getDrawArgumentValue = function() return 1 end, getGroup = function() return { getController = controlla } end,
+            checkOpenRamp = function() return true end, openRamp = function() end, markDisembarkingTask = function() end, getDrawArgumentValue = function() return 1 end, getGroup = function() return { getController = controlla, getID = function() return 7 end } end, getController = controlla, getID = function() return id end,
             getDescentOnBoard = function() local c = 0; for _, o in pairs(G) do if o.su == n then c = c + #o.uomini end end return c, 0 end,
             disembarking = function(_, k) for _, o in pairs(G) do if o.id == k and o.su == n then local p = dove(); if su or p.y < 25 then lancia(o, p) end end end end }
     end
@@ -152,12 +152,29 @@ local function uomini_finti()
     end end end
     nave.getCountry = function() return 2 end
     local ascolti = {}; ME.world.addEventHandler = function(h) ascolti[#ascolti + 1] = h; W.ascolto = ascolti[1] end; ME.world.event.S_EVENT_SHOT = 1; W.ascolto_tutti = function(e) for _, h in ipairs(ascolti) do h:onEvent(e) end end
-    ME.Unit.getByName = function(k) return mezzi[k] or U[k] end; ME.Group.getByName = function(k) return G[k] and G[k].api end; ME.Group.Category = { GROUND = 2 }
+    ME.Unit.getByName = function(k) return mezzi[k] or U[k] end; ME.Group.getByName = function(k) return G[k] and G[k].api or k ~= 'OV10TEST' and mezzi[k] or nil end; ME.Group.Category = { AIRPLANE = 0, HELICOPTER = 1, GROUND = 2 }
     ME.coalition.getDescentsOnBoard = function(id) local r = {}; for k, m in pairs(mezzi) do if m:getObjectID() == id then for _, o in pairs(G) do if o.su == k then r[#r + 1] = o.api end end end end return r end
     ME.coalition.getAllDescents = function(id) assert(id == 77); local r = {}; for _, o in pairs(G) do if o.nome == 'TRUPPE' or o.nome == 'PARA_AKS' then r[#r + 1] = o.api end end return r end
-    ME.coalition.addGroup = function(p, c, g) assert(p == 2 and c == 2 and g.units[1].x and g.route.points[1].x); gruppo({ groupId = 900, name = g.name, units = g.units }) end
+    -- lo script della mod: uomini e aereo d'appoggio creati in volo. LANCIO: '' = l'appoggio lancia; 'muto' = vola e non lancia; 'tipo' = DCS non conosce l'aereo; 'rifiuta' = DCS non crea il gruppo a terra; 'orbo' = in piu' la missione non legge gli argomenti dell'aereo
+    local nuovi, muto = 900, LANCIO == 'muto'
+    ME.coalition.addGroup = function(p, c, g)
+        assert(p == 2 and g.units[1].x and g.route.points[1].x); nuovi = nuovi + 1
+        if c == 2 and LANCIO == 'rifiuta' and not g.lateActivation then return end
+        if c == 2 then gruppo({ groupId = nuovi, name = g.name, units = g.units }, g.lateActivation) return end
+        assert(c == 0); if LANCIO == 'tipo' then return end
+        local a, b, t0, vivo = g.route.points[1], g.route.points[2], W.t, true; local dx, dz = b.x - a.x, b.y - a.y; local L = math.sqrt(dx * dx + dz * dz)
+        local m = mezzo(g.name, 2000 + nuovi, function() local s = a.speed * (W.t - t0); return { x = a.x + dx / L * s, y = a.alt, z = a.y + dz / L * s } end); mezzi[g.name] = m
+        m.isExist = function() return vivo end; m.destroy = function() vivo = false; mezzi[g.name] = nil end; m.getUnits = function() return { m } end
+        local d = a.task.params.tasks[1].params; local t = math.sqrt((d.x - a.x) ^ 2 + (d.y - a.y) ^ 2) / a.speed
+        prog[#prog + 1] = { function() if vivo and not muto then for _, i in ipairs(d.groupsOnBoard) do for _, o in pairs(G) do if o.id == i and o.vivo then lancia(o, m.getPoint()) end end end end end, nil, W.t + t }
+    end
+    ME.coalition.getGroups = function(_, cat) local r = {}; if cat ~= 0 and cat ~= 1 then for _, o in pairs(G) do r[#r + 1] = o.api end end if cat ~= 1 and cat ~= 2 then for k, m in pairs(mezzi) do if k ~= 'OV10TEST' and m.getUnits then r[#r + 1] = m end end end return r end
+    ME.coalition.getPlayers = function(l) return l == 2 and { nave } or {} end; ME.missionCommands = { addSubMenuForGroup = function() return {} end, addCommandForGroup = function() end, removeItemForGroup = function() end }
+    ME._G, ME.rawget, ME.tonumber, ME.assert, ME.error, ME.setmetatable = ME, rawget, tonumber, assert, error, setmetatable
+    local peso = 0; ME.trigger.action.outTextForGroup = function() end; ME.trigger.action.setUnitInternalCargo = function(n, kg) assert(n == 'OV10TEST'); peso = kg end
+    nave.getCoalition = function() return 2 end; nave.inAir = function() return M.y > 24 end; if LANCIO == 'orbo' then nave.getDrawArgumentValue = function(_, n) return n == 437 and M.a437 > .5 and 1 or 0 end end
     ME.land.getSurfaceType = function() return 1 end; ME.atmosphere = { getWind = function() return { x = wn, y = 0, z = we } end }
-    W.bordo_finto = function() local c = 0; for _, o in pairs(G) do if o.su == 'OV10TEST' then c = c + #o.uomini end end return c + carichi - n end
+    W.bordo_finto = function() local c = 0; for _, o in pairs(G) do if o.su == 'OV10TEST' then c = c + #o.uomini end end return c + carichi - n + peso / 90 end
 end
 -- poligono (arm_*): armi, bersagli e danno FINTI, solo per far girare poligono.lua, il gancio e effetti.py. Le armi cadono con forza e resistenza inventate, il danno arriva fino a 8 kg^(1/3) metri:
 -- nessuno di questi numeri dice qualcosa di DCS. LANCIO = 'niente': i sottomunizionamenti non si vedono, deve partire il ripiego
@@ -218,6 +235,7 @@ end
 function parte(script) if script:find('["tipo"] = "segui"', 1, true) then uomini_finti() end if script:find('["poligono"] = ', 1, true) then poligono_finto() end cb.onMissionLoadBegin(); cb.onMissionLoadEnd(); W.pausa = true; W.sblocco = W.os + 1; local f = assert(loadstring(script)); setfenv(f, ME); W.script = f; cb.onSimulationStart() end
 function fotogramma()
     if W.script and W.t >= 1 then W.script(); W.script = nil end
+    if SCRIPT2 and W.t >= 2 then local f = assert(loadstring(SCRIPT2)); SCRIPT2 = nil; setfenv(f, ME); f() end      -- lo script della mod, come nel trigger della missione
     for i = #prog, 1, -1 do local p = prog[i]; if W.t >= p[3] then local n = p[1](p[2], W.t); if n then p[3] = n else table.remove(prog, i) end end end
     cb.onSimulationFrame(); giro(); if W.bordo_finto then W.bordo = W.bordo_finto() end
     local r = table.concat(W.cmd, ';') .. '|' .. table.concat(W.scoppi, ';') .. '|' .. (W.pausa and 1 or 0) .. '|' .. (W.ferma and 1 or 0) .. '|' .. table.concat(W.leve, ';') .. '|' .. W.bordo; W.cmd, W.scoppi, W.leve = {}, {}, {}; return r
@@ -249,13 +267,15 @@ class Cabina:
     """SYSTEMS e NAVCOM veri (Systems/systems.lua, navcom.lua) su tools/cockpit_stub.lua, unito alla DLL dal finto CockpitBase.dll di fm/test.ps1: come fm/test/cold_start.py"""
     LEVE = {136: "COND_L", 137: "COND_R", 226: "FUEL_SOV_L", 222: "FLAP", 130: "GEAR", 289: "COMP_SLAVE", 343: "COMP_SET", 347: "LOCK_FL", 348: "LOCK_FR", 349: "LOCK_RL", 350: "LOCK_RR", 265: "WIPER", 266: "WIPER_FAST"}; STRUMENTI = {106: "HSI", 123: "BDHI_2", 354: "STBY_COMP", 409: "COMP_ANN", 110: "TQ_L", 111: "TQ_R", 139: "TRIM_E"}
     RADIO = {9: "UHF", 10: "FM1", 11: "FM2", 12: "HF"}                # accese se lo dice OV10_<nome>_ON, sintonizzate dai pannelli veri; che DCS dia loro corrente e risponda NON si prova qui
-    def __init__(s, cb, nascita, wow):
+    def __init__(s, cb, nascita, wow, armi=False):
         s.cb, s.L, s.t, s.presi = cb, Lua(), 0.0, {}; cb.fake_get.restype = D
         s.L(f"R=[[{DCS.as_posix()}/]] M=[[{(RAD / 'mod/OV-10D').as_posix()}/]] S=M..'Cockpit/Scripts/'"); banco = (RAD / "tools/cockpit_stub.lua").read_text(encoding="utf-8")
         assert banco.count("n == 9 and world.radio_dev or nil") == 1; s.L(banco.replace("n == 9 and world.radio_dev or nil", "world.sets[n]"))
         s.L("world.sets = {} for _, n in ipairs({ %s }) do local r = { hz = 0, mod = 0 } world.sets[n] = r r.set_frequency = function(_, x) r.hz = x end r.set_modulation = function(_, x) r.mod = x end r.is_on = function() return false end end" % ", ".join(map(str, s.RADIO)))
         s.leve = s.LEVE | {int(a): n for a, n in re.findall(r'\{ (\d+), "(\w+)", "NAV"', (RAD / "mod/OV-10D/Cockpit/Scripts/controls.lua").read_text(encoding="utf-8")) if 316 <= int(a) <= 324 or int(a) >= 500}
-        s.L(f"world.wow = {wow} for c = 3001, 3999 do elements_ok[c] = true end world.magvar = 5.2 SYS = device('SYS', 'Systems/systems.lua', '{nascita}') NAV = device('NAV', 'Systems/navcom.lua', '{nascita}')"); s.passo(0)
+        s.L(f"world.wow = {wow} for c = 3001, 3999 do elements_ok[c] = true end world.magvar = 5.2 SYS = device('SYS', 'Systems/systems.lua', '{nascita}') NAV = device('NAV', 'Systems/navcom.lua', '{nascita}')"); s.armi = armi
+        if armi: s.L(f"WPN = device('WPN', 'Systems/weapon_system.lua', '{nascita}', 'weapon') param.OV10_BUS_BAT = param.OV10_BUS_BAT or 0")      # luci di lancio. La barra va chiesta subito: qui un parametro della DLL arriva solo un giro dopo la prima richiesta, in DCS no
+        s.passo(0)
     def tasto(s, c): s.L(f"for _, q in ipairs(listeners) do if q.keys[{c}] then q.env.SetCommand({c}, 1) end end"); s.manda()
     def leva(s, c, v): s.L(f"for _, q in ipairs({{ SYS, NAV }}) do q.env.GetSelf():performClickableAction({c}, {v}) end"); s.manda()
     def manda(s):                                          # subito: altrimenti il giro dopo rimette i valori vecchi letti dalla DLL
@@ -263,7 +283,7 @@ class Cabina:
     def passo(s, t, prua=0.0):                                       # 20 volte al secondo: i parametri della Lua alla DLL e quelli della DLL alla Lua
         if t < s.t: return
         s.t = t + .05
-        s.L(" ".join(f"param['{n}']={v!r}" for n in s.presi for v in [s.cb.fake_get(n.encode())] if v == v) + f" world.hdg = {prua!r} run_for(0.05, SYS, NAV)")
+        s.L(" ".join(f"param['{n}']={v!r}" for n in s.presi for v in [s.cb.fake_get(n.encode())] if v == v) + f" world.hdg = {prua!r} run_for(0.05, SYS, NAV{', WPN' if s.armi else ''})")
         s.manda()
     def radio(s):
         v = [x.split("/") for x in s.L("local t = {} for n, r in pairs(world.sets) do t[#t + 1] = string.format('%d/%.0f/%d', n, r.hz, r.mod) end return table.concat(t, ' ')").split()]
@@ -294,14 +314,17 @@ class Finto:
         s.pioggia = .55 if s.L("return mission.weather.clouds.preset or ''").startswith("Rainy") else -1.0      # FINTO: che DCS vero mandi il dato, e su che scala, resta da vedere
         prop = s.L("for _, q in ipairs(mission.coalition.blue.country) do for _, g in ipairs(q.plane and q.plane.group or {}) do for _, u in ipairs(g.units) do local t = {} for k, v in pairs(u.AddPropAircraft or {}) do t[#t + 1] = k .. '=' .. (v == true and 1 or tonumber(v) or 0) end return table.concat(t, ' ') end end end return ''")
         for x in prop.split(): k, v = x.split("="); s.dll.ed_fm_set_property_numeric(k.encode(), C.c_float(float(v)))      # FINTO: che DCS vero la chiami, e con quali nomi, lo dice il registro di l_smontato
+        q = [x for x in z.namelist() if x.startswith("l10n/DEFAULT/") and x.endswith(".lua") and not x.endswith("/ov10_missione.lua")]; s.armi = bool(q)
+        if q: s.L(f"SCRIPT2 = [==[{z.read(q[0]).decode('utf-8')}]==]")
         s.nasce(*n, terra); w = p[7].split(); avarie = sorted((float(t), n) for n, t in zip(w[::2], w[1::2]))
         s.L(f"SCRIPT = [==[{s.script}]==]"); s.misure(); s.L(f"W.os = {orologio} parte(SCRIPT)")
         dt, n, pausa, stop = .02, 0, True, False
         while orologio < 900:
             orologio += dt; s.misure(); s.L(f"W.os = {orologio:.3f} W.t = {s.t:.4f}")
-            cmd, sc, pausa, ferma, leve, bordo = s.L("return fotogramma()").split("|"); s.m += 90 * (int(bordo) - s.bordo); s.bordo = int(bordo)       # 90 kg a testa, visti in DCS il 27/12
+            cmd, sc, pausa, ferma, leve, bordo = s.L("return fotogramma()").split("|"); s.m += 90 * (float(bordo) - s.bordo); s.bordo = float(bordo)       # 90 kg a testa, visti in DCS il 27/12
             for x in filter(None, cmd.split(";")): a, v = x.split(); s.c("set_command", int(a), C.c_float(float(v))); (s.cab and not 2000 < int(a) < 3000) and s.cab.tasto(int(a))
             for x in filter(None, leve.split(";")): s.cab and s.cab.leva(*x.split())
+            if s.armi and s.cab: s.cab.L(f"world.ias = {s.V * math.sqrt(s.rho / 1.225) * 1.94384!r} world.wow = {int(sum(s.cx) > 0)}")
             if s.cab and pausa != "1": s.cab.passo(s.t, s.pru); s.L(s.cab.argomenti())
             for x in filter(None, sc.split(";")): s.scoppio(*map(float, x.split()))
             while avarie and s.t >= avarie[0][0]: s.c("on_planned_failure", avarie.pop(0)[1].encode())
@@ -319,7 +342,7 @@ class Finto:
         c, q, k, j = math.cos(h), math.sin(h), math.cos(a), math.sin(a); s.R = [[k * c, -j * c, -q], [j, k, 0.0], [k * q, -j * q, c]]     # colonne: avanti, alto, destra
         s.v, s.w, s.acc = [v * k, -v * j, 0.0], [0.0] * 3, [0.0, 9.81, 0.0]; s.v = s.v if terra else [s.v[k] + sum(s.R[i][k] * s.vento[i] for i in range(3)) for k in range(3)]; s.bordo, s.m, s.cg = 0, 4560.0, [.032, .045, 0.0]; s.vita = 1.0; s.celle = {}
         s.mondo(); s.c("set_internal_fuel", fuel); s.c("hot_start" if terra else "hot_start_in_air"); s.massa()
-        if s.cb: s.cab = Cabina(s.cb, "GROUND_HOT" if terra else "AIR_HOT", int(terra))
+        if s.cb: s.cab = Cabina(s.cb, "GROUND_HOT" if terra else "AIR_HOT", int(terra), s.armi)
     def massa(s):
         s.dll.ed_fm_change_mass.restype = C.c_bool
         for _ in range(50):
@@ -395,7 +418,7 @@ class Finto:
     def misure(s):
         a = (C.c_float * 600)(); s.dll.ed_fm_set_draw_args_v2(a, C.c_size_t(600)); q = lambda i: s.leggi("get_param", C.c_uint(i))
         m = dict(x=s.x, y=s.y, z=s.z, pru=s.pru, bec=s.bec, rol=s.rol, ias=s.V * math.sqrt(s.rho / 1.225), tas=s.V, vs=s.vw[1], alfa=math.degrees(s.al), beta=math.degrees(s.be), vn=s.vento[0], ve=s.vento[2], car=q(2002), a1=s.cx[0], a6=s.cx[1], a4=s.cx[2], nx=s.acc[0] / 9.80665, ny=s.acc[1] / 9.80665, nz=s.acc[2] / 9.80665,
-                 r1=100 * q(101), r2=100 * q(201), e1=0.0, e2=0.0, fi=s.leggi("get_internal_fuel"), a38=a[38], a9=a[9], a11=a[11], a86=a[86], a87=a[87], a426=a[426], a427=a[427], a428=a[428], a437=a[437], a190=a[190], a193=a[193], a194=a[194], a200=a[200], a208=a[208])
+                 r1=100 * q(101), r2=100 * q(201), e1=0.0, e2=0.0, fi=s.leggi("get_internal_fuel"), a38=a[38], a9=a[9], a11=a[11], a86=a[86], a87=a[87], a426=a[426], a427=a[427], a428=a[428], a437=a[437], a438=a[438], a190=a[190], a193=a[193], a194=a[194], a200=a[200], a208=a[208])
         ax = " ".join(f"a{n}={{x={s.R[0][k]!r},y={s.R[1][k]!r},z={s.R[2][k]!r}}}," for k, n in enumerate("xyz"))
         s.L("M={" + ",".join(f"{k}={float(v)!r}" for k, v in m.items()) + "," + ax + f"}} W.vita={s.vita!r}")
     def scoppio(s, x, y, z, kg):
@@ -446,7 +469,7 @@ def main():
         if s.get("poligono"): casi[f.stem] = dict(abitacolo=True)
         if s.get("miz") or a and f.stem not in a: continue
         out = tmp / "uscita" / f.stem; out.mkdir(parents=True); (saved / "ov10_collaudo").mkdir(exist_ok=True); shutil.copy(f, out / "scenario.json")
-        bm.scrivi_consegna(s, miz, saved / "ov10_collaudo", out, 600); k = casi.get(f.stem, dict(abitacolo=True) if f.stem.startswith(("v_radio", "j_")) else {})
+        bm.scrivi_consegna(s, miz, saved / "ov10_collaudo", out, 600); k = casi.get(f.stem, dict(abitacolo=True) if f.stem.startswith(("v_radio", "j_", "l_para_")) else {})
         amb = s.get("ambiente", {}) if f.stem.startswith("k_") else {}; os.environ.update(amb)      # come run.ps1
         try: r = Finto(saved, lib, cb=cb, **k).gioca(gancio)
         except RuntimeError as e: r = f"errore: {e}"
@@ -468,6 +491,20 @@ def main():
         f = QUI / f"scenari/{n}.json"; s = bm.leggi(f); out = tmp / "uscita" / f"{n}_{q}"; out.mkdir(parents=True); shutil.copy(f, out / "scenario.json"); bm.scrivi_consegna(s, bm.scrivi_miz(s, tmp / "miz"), saved / "ov10_collaudo", out, 600)
         r = Finto(saved, lib, cb=cb, lancio=q, abitacolo=n.startswith("arm_")).gioca(gancio); shutil.copy(saved / "Logs/dcs.log", out); shutil.rmtree(saved / "ScreenShots", ignore_errors=True)
         x = (out / "dcs.log").read_text(encoding="utf-8"); ok(r == "uscito" and all(v in x for v in vuole) and mai not in x and "|ERRORE|" not in x, n, "nel mondo finto", q, [v for v in vuole if v not in x], re.findall(r"\|ERRORE\|.*", x)[:2])
+    # lancio standard: le attese devono accorgersi dei guasti, e lo script non deve perdere ne' raddoppiare nessuno
+    for n, q, tolto, vuole, boccia in (("l_para_aria", "muto", None, ("FAILED: 3 men not out", "|ESITO|Mista1|COMPARSO_A_TERRA|Soldier M249|", "|LANDED|OV10TEST|Visibile|road virtual|alive 3", "|CONTA|fine|uomini vivi 18|appoggi 0|"), ("|ESITO|Mista1|LANCIATO_VIVO", "|Indietro|road carrier")),
+                                       ("l_para_aria", "tipo", None, ("aircraft not created", "|CONTA|fine|uomini vivi 18|appoggi 0|"), ("|ESITO|Corta3|LANCIATO_VIVO", "|Mista|road carrier")),
+                                       ("l_para_aria", "rifiuta", None, ("|ERROR|group not created", "|LANDED|OV10TEST|Calcolata -2|road virtual|alive 0|lost 3|NO GROUP"), ("mai OV10TROOPS", "|LANDED|OV10TEST|Calcolata", "|CONTA|fine|uomini vivi 18")),
+                                       ("l_para_terra", "orbo", None, ("RISERVA: la luce non si e' letta|partito", "|ESITO|TRUPPE1|LANCIATO_VIVO|"), ("|LIGHT|OV10TEST|JUMP|", "|LIGHT|OV10TEST|READY|")),
+                                       ("l_para_chiuso", "", True, ("|JUMP|OV10TEST|", "|ESITO|Ferma1|ANCORA_IN_ARIA_COL_PARACADUTE|"), ("|REFUSED|OV10TEST|door", "|USCITO|"))):
+        if a and n not in a: continue
+        f = QUI / f"scenari/{n}.json"; s = bm.leggi(f); s.update(proprieta={"CargoDoorRemoved": True}) if tolto else None; out = tmp / "uscita" / f"{n}_{q or 'smontato'}"; out.mkdir(parents=True); shutil.copy(f, out / "scenario.json")
+        bm.scrivi_consegna(s, bm.scrivi_miz(s, tmp / "miz"), saved / "ov10_collaudo", out, 600); r = Finto(saved, lib, cb=cb, lancio=q, abitacolo=True).gioca(gancio)
+        for x in (saved / "Logs").glob("*.log"): shutil.copy(x, out)
+        shutil.rmtree(saved / "ScreenShots", ignore_errors=True)
+        with contextlib.redirect_stdout(io.StringIO()): report.rapporto(out)
+        x = (out / "dcs.log").read_text(encoding="utf-8"); e = [y for y in (out / "rapporto.txt").read_text(encoding="utf-8").splitlines() if y.startswith("ERR")]
+        ok(r == "uscito" and all(v in x for v in vuole) and all(any(b in y for y in e) for b in boccia) and (q == "rifiuta" or "|ERROR" not in x), n, "nel mondo guasto", q or "portellone smontato", [v for v in vuole if v not in x], [b for b in boccia if not any(b in y for y in e)], "ERR:", len(e))
     if not a or "l_lancio" in a:                             # le attese di l_lancio devono accorgersi di un lancio andato male
         f = QUI / "scenari/l_lancio.json"
         for q, vuole in (("niente", "a bordo 0"), ("a_terra", "in aria 3"), ("caduta", "col paracadute 3"), ("a_bordo", "col paracadute 3")):

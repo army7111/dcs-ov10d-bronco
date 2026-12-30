@@ -65,6 +65,7 @@ struct CargoDoor {
     void toggle(bool wow, double gs) { if (wow && gs < V_MAX && !off && !removed) open = !open; }
     void remove(bool wow, double gs) { if (wow && gs < V_MAX) { off = !off; open = true; } }
     void strip() { pos = work = 1; open = off = removed = true; }                   // gia' smontato alla partenza (casella dell'editor)
+    void refit() { if (removed || off) { pos = 1; work = 0; open = true; off = removed = false; } }      // rimontato dal riarmo: aperto, come col tasto
     void step(bool wow, double gs, double dt) {
         if (!wow || gs >= V_MAX) return;
         const double m = dt / TIME; pos += std::max(-m, std::min(m, (open ? 1.0 : 0.0) - pos));

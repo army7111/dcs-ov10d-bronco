@@ -1,0 +1,119 @@
+{
+ "nome": "l_para_chiuso",
+ "descr": "Lancio standard, caso contrario: portellone montato, non esce nessuno ne' con la luce ne' chiamando lo script",
+ "facoltativo": true,
+ "partenza": "aria",
+ "finale_m": -3000,
+ "quota_ft": 1070,
+ "kt": 112,
+ "carburante_kg": 410,
+ "limite_s": 80,
+ "script": "Missions/OV10_troops.lua",
+ "missione": [
+  {
+   "tipo": "squadra",
+   "t": 5,
+   "nome": "Ferma",
+   "tipi": [
+    "Soldier M4",
+    "Soldier M4",
+    "Soldier M4"
+   ]
+  },
+  {
+   "tipo": "segui",
+   "t": 3,
+   "ogni": 0.5,
+   "fino": 62
+  },
+  {
+   "tipo": "salta",
+   "t": 26,
+   "nome": "Ferma"
+  },
+  {
+   "tipo": "conta",
+   "t": 61,
+   "nome": "fine"
+  }
+ ],
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 5,
+   "pilota": "prova_assi",
+   "kt": 112
+  },
+  {
+   "fase": "assetto",
+   "durata": 10,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1070,
+   "comandi": [
+    "CARRELLO_SU"
+   ],
+   "foto": [
+    "vano"
+   ]
+  },
+  {
+   "fase": "salto",
+   "durata": 50,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1070,
+   "comandi": [
+    "PARA_PRONTI",
+    "PARA_SALTA"
+   ],
+   "foto": [
+    "dietro",
+    "dietro",
+    "dietro"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "|LIGHT|OV10TEST|READY|",
+   "fonte": "DA PROVARE: l'ambra si accende anche a portellone montato. Senza questa riga il tasto o la lettura della luce non funzionano, e il 'mai JUMP' qui sotto non prova niente"
+  },
+  {
+   "evento": "|REFUSED|OV10TEST|door",
+   "fonte": "TACMAN 10-98: il portellone si smonta a terra; lo script rifiuta"
+  },
+  {
+   "evento": "|SALTA|Ferma|dalla missione|rifiutato: door",
+   "fonte": "e chi chiama riceve il motivo"
+  },
+  {
+   "evento": "|CONTA|fine|uomini vivi 0|appoggi 0|a bordo per lo script 3|",
+   "fonte": "i tre sono ancora a bordo e nessuno e' comparso fuori"
+  },
+  {
+   "non_evento": "|LIGHT|OV10TEST|JUMP|",
+   "fonte": "l'abitacolo non accende la verde a portellone montato"
+  },
+  {
+   "non_evento": "|USCITO|",
+   "fonte": "nessuno in aria"
+  },
+  {
+   "non_evento": "|JUMP|OV10TEST|",
+   "fonte": "nessun lancio partito"
+  },
+  {
+   "non_evento_re": "OV10TROOPS\\|[\\d.]+\\|ERROR",
+   "fonte": "nessun errore dello script della mod"
+  },
+  {
+   "non_evento": "|ERRORE|",
+   "fonte": "nessun errore dello script di collaudo"
+  },
+  {
+   "non_evento": "|EVENTO|S_EVENT_HIT",
+   "fonte": "DA PROVARE: l'aereo d'appoggio e gli uomini non urtano il Bronco"
+  }
+ ]
+}

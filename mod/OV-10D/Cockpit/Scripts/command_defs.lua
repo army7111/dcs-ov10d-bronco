@@ -36,7 +36,7 @@ Keys = {
 	CondToggle      = 10059,
 	LightsTestOn    = 10060,   -- interruttore LTS TEST su WARN LTS, finche' il tasto e' premuto
 	LightsTestOff   = 10061,
-	-- Tasti nuovi: reference/dcs/07_contratto.md, par. 4.2 (fra parentesi chi li gestisce). Primo libero: 10108, tranne 10110-10118 e 10120-10125
+	-- Tasti nuovi: reference/dcs/07_contratto.md, par. 4.2 (fra parentesi chi li gestisce). Primo libero: 10118, poi 10126
 	SteerOn         = 10062,   -- [DLL] premuto: sterzo del ruotino; scrive OV10_NWS (arg 142)
 	SteerOff        = 10063,   -- [DLL] rilasciato
 	StationNext     = 10064,   -- [WPN] sceglie la stazione successiva (solo selezione, messaggio a schermo)
@@ -65,6 +65,8 @@ Keys = {
 	BombArm         = 10087,   -- [WPN] ciclo 0, +1, -1 -> 238
 	CargoDoor       = 10089,   -- [DLL] apre e chiude il portellone di carico, solo a terra da fermi
 	CargoDoorOff    = 10107,   -- [DLL] smonta e rimonta il portellone per i lanci, solo a terra da fermi
+	JumpSignal      = 10108,   -- [WPN] luce verde DROP-JUMP: gli uomini escono (Missions/OV10_troops.lua) -> OV10_JUMP
+	JumpReady       = 10109,   -- [WPN] luce ambra READY -> OV10_JUMP
 	CondAxis        = 10090,   -- [SYS] asse: le due leve di condizione insieme, NORMAL FLIGHT .. T.O./LAND -> 136 e 137
 	CondAxisL       = 10091,   -- [SYS] asse -> 136
 	CondAxisR       = 10092,   -- [SYS] asse -> 137

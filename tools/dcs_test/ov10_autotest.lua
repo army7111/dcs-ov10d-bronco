@@ -668,13 +668,19 @@ local VISTE = {                                                  -- metri dall'a
 	-- attorno al punto dello scoppio, o alla mira: assi della rotta dello scenario, si guarda sempre il centro
 	scoppio_25 = { -5, 5, 25, 'PUNTO' }, scoppio_50 = { -10, 9, 49, 'PUNTO' }, scoppio_100 = { -20, 18, 98, 'PUNTO' }, scoppio_200 = { -40, 35, 196, 'PUNTO' }, scoppio_500 = { -100, 90, 490, 'PUNTO' },
 	zenit_80 = { -1, 80, 0, 'PUNTO' }, zenit_200 = { -2, 200, 0, 'PUNTO' },
+	-- attorno a un paracadutista (di = numero nella squadra), non all'aereo: dov'e' lo scrive missione.lua, righe PARA. Senza uomini in aria si guarda l'aereo da dietro
+	para1_vicino = { 9, 1.5, -6, di = 1 }, para1_lontano = { 24, 5, -20, di = 1 }, para1_sotto = { 6, -8, -4, di = 1 }, para1_fila = { -30, 12, -60, di = 1 }, para1_terra = { 7, 2.2, -6, di = 1 },
 }
+local uomini = {}                                               -- numero -> { t, posizione, velocita' }: fra una riga e l'altra si va avanti con la velocita'
+local function uomo(n, t) local u = uomini[n]; if not u or t - u.t > 5 then return nil end; local s = math.min(t - u.t, 1); return { x = u.x + u.vx * s, y = u.y + u.vy * s, z = u.z + u.vz * s } end
 local coda_f, foto, n_foto = {}, nil, 0
 local fuoco, ripresa = {}, nil                                   -- fuoco.dove = { x, y, z, pru } inquadrato dalle viste "PUNTO"; ripresa = foto a tempo sullo scoppio, vedi riprendi()
 local function vers(a) local l = math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z); return { x = a.x / l, y = a.y / l, z = a.z / l } end
 local function croce(a, b) return { x = a.y * b.z - a.z * b.y, y = a.z * b.x - a.x * b.z, z = a.x * b.y - a.y * b.x } end
-local function camera(v)
-	local b = d
+local function camera(v, t)
+	local q, alto = v.di and uomo(v.di, t), 0
+	if v.di and not q then v = { -20, 2, -6 } end
+	local b = q and { x = q.x, y = q.y, z = q.z, pru = d.pru } or d
 	if v[4] == 'PUNTO' then b = fuoco.dove; if not b then return end
 	elseif v[4] then                                                  -- [Export.lua, LoGetWorldObjects: UnitName, Heading in radianti, Position]
 		b = nil
@@ -683,7 +689,10 @@ local function camera(v)
 	end
 	local c, s = math.cos(b.pru), math.sin(b.pru)
 	local o = { x = v[1] * c - v[3] * s, y = v[2], z = v[1] * s + v[3] * c }
-	local x = vers({ x = -o.x, y = -o.y, z = -o.z })
+	if q then                                                    -- mai sotto terra, e la mira e' al petto
+		local h = E('LoGetAltitude', q.x + o.x, q.z + o.z); if type(h) == 'number' then o.y = math.max(o.y, h + 1.5 - q.y) end; alto = 1
+	end
+	local x = vers({ x = -o.x, y = alto - o.y, z = -o.z })
 	local z = vers(croce(x, math.abs(x.y) > .98 and { x = c, y = 0, z = s } or { x = 0, y = 1, z = 0 }))
 	E('LoSetCameraPosition', { x = x, y = croce(z, x), z = z, p = { x = b.x + o.x, y = b.y + o.y, z = b.z + o.z } })
 	return true
@@ -697,7 +706,7 @@ local function fotografa(t)
 		if not d.perso then cmd(foto.v == 'cabina' and 7 or foto.v == 'esterna' and 8 or 158) end    -- F1, F2, vista libera [Export.lua]
 	end
 	local v = VISTE[foto.v]
-	local vista = not v or d.perso or camera(v)
+	local vista = not v or d.perso or camera(v, t)
 	if foto.resta > 0 and t > foto.prossima then
 		-- raffica: 0.75 s = un lampo e un ottavo dell'anticollisione (1.5 Hz), cosi' otto foto ne percorrono tutto il giro anche se DCS e' lento a salvarle
 		n_foto = n_foto + 1; foto.resta = foto.resta - 1; foto.prossima = foto.prossima + (foto.ogni or .75)
@@ -897,7 +906,9 @@ S.setUserCallbacks({
 			local ok, r, n = pcall(S.getLogHistory, indice)
 			if ok and type(r) == 'table' then
 				indice = n or indice
-				for _, l in ipairs(r) do local m = type(l) == 'table' and tostring(l[4] or l.message or ''); if m and m:find('^OV10TEST|') then scrivi('MISSIONE', m); if ripresa then ascolta(m) end end end
+				for _, l in ipairs(r) do local m = type(l) == 'table' and tostring(l[4] or l.message or ''); if m and m:find('^OV10TEST|[^|]*|PARA|') then
+					local a = {}; for x in m:gmatch('[^|]+') do a[#a + 1] = tonumber(x) or 0 end; uomini[a[4]] = { t = a[2], x = a[5], y = a[6], z = a[7], vx = a[8], vy = a[9], vz = a[10] }
+				elseif m and (m:find('^OV10TROOPS|') or m:find('^OV10TEST|')) then scrivi('MISSIONE', m); if ripresa then ascolta(m) end end end
 			end
 		end
 	end,

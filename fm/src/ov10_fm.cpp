@@ -105,7 +105,7 @@ enum { S_ALIVE, S_START_L, S_START_R, S_AIR_L, S_AIR_R, S_COND_L, S_COND_R, S_SO
        S_CONSOLES, S_INSTRUMENTS, S_FLT_INSTR, S_FLOOD, S_HIGH_INT, S_R_CONSOLES, S_R_INSTR, S_STBY_COMP, S_INDEXER, S_RALT_KNOB, S_GAGE_SEL, S_GAGE_TEST, S_AM_SEL, S_G_RESET, S_GYRO_ERECT, S_LTS_TEST, S_R_LTS_TEST, S_PTT_PUMP, S_PTT_HYDP, S_PTT_TRIM_R, S_PTT_TRIM_A,
        S_GEAR, S_BLEED_L, S_BLEED_R, S_TEMP, S_PITOT,
        S_COMP_SLAVE, S_COMP_SET, S_MAG_OK, S_MAG_VAR, S_MAG_DIP, S_MAG_LAT, S_PROPS_L, S_PROPS_R,      // bussola: tutti di navcom.lua, che scrive S_MAG_OK = 1; gradi
-       S_LOCK_FR, S_LOCK_FL, S_LOCK_RR, S_LOCK_RL, S_WIPER, S_WIPER_FAST, S_RALT_TEST, S_DOOR_PROP, S_COUNT };      // DOOR_PROP: casella CargoDoorRemoved dell'editor, riletta da systems.lua
+       S_LOCK_FR, S_LOCK_FL, S_LOCK_RR, S_LOCK_RL, S_WIPER, S_WIPER_FAST, S_RALT_TEST, S_DOOR_PROP, S_JUMP, S_DOOR_STA, S_COUNT };      // DOOR_PROP: casella CargoDoorRemoved dell'editor, riletta da systems.lua; JUMP: luce di lancio, weapon_system.lua
 const char* SWNAME[S_COUNT] = {"OV10_SW_ALIVE", "OV10_SW_START_L", "OV10_SW_START_R", "OV10_SW_AIR_START_L", "OV10_SW_AIR_START_R", "OV10_SW_COND_L", "OV10_SW_COND_R",
        "OV10_SW_FUEL_SOV_L", "OV10_SW_FUEL_SOV_R", "OV10_SW_XFER_L", "OV10_SW_XFER_C", "OV10_SW_XFER_R", "OV10_SW_YAW_DAMP", "OV10_SW_PARK", "OV10_SW_RUD_TRIM", "OV10_SW_ALT_ELEV",
        "OV10_SW_ALT_AIL", "OV10_SW_ALT_RUD", "OV10_SW_TRIM_SEL", "OV10_TANK_L", "OV10_TANK_C", "OV10_TANK_R",
@@ -114,7 +114,7 @@ const char* SWNAME[S_COUNT] = {"OV10_SW_ALIVE", "OV10_SW_START_L", "OV10_SW_STAR
        "OV10_SW_CONSOLES", "OV10_SW_INSTRUMENTS", "OV10_SW_FLT_INSTR", "OV10_SW_FLOOD", "OV10_SW_HIGH_INT", "OV10_SW_R_CONSOLES", "OV10_SW_R_INSTR", "OV10_SW_STBY_COMP", "OV10_SW_INDEXER", "OV10_SW_RALT_KNOB", "OV10_SW_GAGE_SEL", "OV10_SW_GAGE_TEST", "OV10_SW_AM_SEL", "OV10_SW_G_RESET", "OV10_SW_GYRO_ERECT", "OV10_SW_LTS_TEST", "OV10_SW_R_LTS_TEST", "OV10_SW_PTT_PUMP", "OV10_SW_PTT_HYDP", "OV10_SW_PTT_TRIM_R", "OV10_SW_PTT_TRIM_A",
        "OV10_SW_GEAR", "OV10_SW_BLEED_L", "OV10_SW_BLEED_R", "OV10_SW_TEMP", "OV10_SW_PITOT_HEAT",
        "OV10_SW_COMP_SLAVE", "OV10_SW_COMP_SET", "OV10_MAG_OK", "OV10_MAG_VAR", "OV10_MAG_DIP", "OV10_MAG_LAT", "OV10_SW_PROPS_L", "OV10_SW_PROPS_R",     // PROPS: systems.lua porta la leva di potenza in inversione da se' (blocchi di passo piatto)
-       "OV10_SW_LOCK_FR", "OV10_SW_LOCK_FL", "OV10_SW_LOCK_RR", "OV10_SW_LOCK_RL", "OV10_SW_WIPER", "OV10_SW_WIPER_FAST", "OV10_SW_RALT_TEST", "OV10_PROP_DOOR_OFF"};
+       "OV10_SW_LOCK_FR", "OV10_SW_LOCK_FL", "OV10_SW_LOCK_RR", "OV10_SW_LOCK_RL", "OV10_SW_WIPER", "OV10_SW_WIPER_FAST", "OV10_SW_RALT_TEST", "OV10_PROP_DOOR_OFF", "OV10_JUMP", "OV10_STA_DOOR"};
 double sw[S_COUNT] = {};
 bool sw_alive = false;
 // parametro dell'abitacolo: un valore non finito vale come non letto
@@ -162,6 +162,7 @@ Doors canopy;
 Wiper wiper;
 CargoDoor cargo;
 CargoOpen cargo_open;
+bool door_sta = false;                               // stazione 8 all'ultimo passo: 'portellone smontato' scelto nella finestra di riarmo
 bool door_prop = false, door_prop_done = false;      // portellone smontato gia' alla partenza: chiesto nell'editor, gia' fatto
 double mass_dcs = 0;     // ultima massa totale detta da DCS; 0 = non ancora
 double ground_speed = 0;                  // m/s rispetto alla Terra
@@ -589,6 +590,11 @@ static void sound_update(double dt) {
 // Casella "Cargo Door Removed" dell'editor (AddPropAircraft di OV-10D.lua). Due strade, perche' nessun file di DCS dice quali nomi arrivino a ed_fm_set_property_numeric:
 // quella e systems.lua (OV10_PROP_DOOR_OFF). Vale una volta per missione: poi il portellone si puo' rimontare
 static void door_prop_apply() {
+    // stazione 8, finestra di riarmo: conta solo il cambio, cosi' il tasto e la casella restano padroni. In volo non si rimonta niente
+    if (const bool s = sw_alive && sw[S_DOOR_STA] > 0.5; sw_alive && s != door_sta && (s || wow.on)) {
+        door_sta = s; if (s) cargo.strip(); else cargo.refit();
+        dbg_event("PORTELLONE %s dalla finestra di riarmo", s ? "smontato" : "rimontato");
+    }
     if (door_prop_done || !(door_prop || (sw_alive && sw[S_DOOR_PROP] > 0.5))) return;
     door_prop_done = true; cargo.strip(); dbg_event("PORTELLONE smontato dall'editor (%s)", door_prop ? "ed_fm_set_property_numeric" : "systems.lua");
 }
@@ -936,7 +942,11 @@ void ed_fm_set_draw_args_v2(float* a, size_t size) {
     set(426, canopy.d[2].pos); set(427, canopy.d[3].pos);          // porte dietro, destra e sinistra
     set(428, wiper.pos());                                         // tergicristallo, 0 a riposo a destra .. 1
     set(86, cargo.pos);                                            // portellone di carico, 0..1; smontato resta a 1
-    set(437, cargo.removed ? 1.0 : 0.0);                           // portellone smontato: il modello lo nasconde
+    // luce di lancio: 0 spenta, 0.5 ambra, 1 verde. La leggono gli script di missione, anche sul server: Missions/OV10_troops.lua. Il modello non ha niente sul 438: che DCS lo dia lo stesso
+    // alla missione e' DA PROVARE, percio' con la verde anche il 437 passa da 1 a 0.75 (il portellone resta nascosto: soglia 0.5). Quello dei due che non serve va tolto dopo la prova
+    const double jump = sw_alive ? clampd(sw[S_JUMP], 0, 1) : 0;
+    set(438, jump);
+    set(437, !cargo.removed ? 0.0 : jump > 0.9 ? 0.75 : 1.0);      // portellone smontato: il modello lo nasconde
     // luci esterne: vetro, alone e luce vera del modello seguono lo stesso argomento (blender/scripts/exterior_lights.py); con l'ala staccata si spegne la sua
     for (int k = 0; k < 3; k++) { set(190 + k, k < 2 && damage.torn(k) ? 0.0 : ext_lights.nav); set(195 + k, ext_lights.app[k]); }
     for (int k = 0; k < 2; k++) set(193 + k, ext_lights.beacon(k));      // anticollisione: il lampo lo da' la DLL
@@ -1232,7 +1242,7 @@ void ed_fm_release() {
     damage.restart(1); damage_fresh();                                     // DCS da' il carburante PRIMA della partenza: un'ala persa nella missione di prima non deve ridurre la capienza
     for (double& p : mass_prev) p = 0;
     mass_sum = 0; mass_it = 0; mass_ready = false; n_int_set = n_ext_set = 0;      // la prossima missione riparte dai valori di DCS
-    door_prop = false; wing_pylons = 0; model.c.stores_di = model.c.stores_di_y = 0; mass_dcs = 0;
+    door_prop = door_sta = false; wing_pylons = 0; model.c.stores_di = model.c.stores_di_y = 0; mass_dcs = 0;
     unlimited_fuel = false;                                                // lo ridice DCS alla partenza [DA VERIFICARE col registro, righe unlimited_fuel]
 }
 bool ed_fm_enable_debug_info() { return false; }

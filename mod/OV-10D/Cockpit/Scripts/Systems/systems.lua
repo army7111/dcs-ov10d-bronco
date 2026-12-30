@@ -72,7 +72,7 @@ local function door_off_step()
 	local now = p_off:get() > 0.5
 	if now and not off_was then
 		say("Cargo door REMOVED: FLIR off, max 300 KIAS." .. (p_tank_c:get() > 0.5 and " Remove the centerline tank." or "") ..
-			"\nParadrop in flight: not available yet.", 15)
+			"\nParadrop: READY light, then green JUMP light.", 15)
 	elseif off_was and not now then say("Cargo door refitted, still open: close it before takeoff.") end
 	off_was = now
 end

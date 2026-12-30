@@ -5,7 +5,7 @@
 Questo capitolo esce dallo stesso file che DCS legge: tasti e nomi sono quelli del gioco. I nomi restano in inglese, così li ritrovi nella schermata dei comandi.
 
 > **IN BREVE**
-> - 969 comandi, 89 con un tasto già assegnato.
+> - 971 comandi, 91 con un tasto già assegnato.
 > - Per volare bene serve un joystick. Frecce, `Z` e `X` muovono barra e pedali, ma con poca precisione: vanno verso il fondo corsa finché tieni premuto.
 > - Gli stessi comandi ci sono tutti anche per i pulsanti del joystick, senza assegnazione.
 > - Ogni interruttore dei pannelli ha una voce per posizione, comoda per una scatola di comandi.
@@ -71,6 +71,8 @@ La L e la R davanti a `Shift`, `Ctrl` e `Alt` vogliono dire sinistro e destro: n
 | `LShift + S` | Nose Wheel Steering: with pedals (up to 25 kt) / only with STEER button | Sceglie se lo sterzo segue i pedali da solo, fino a circa 25 nodi (com’è alla partenza), o solo col pulsante, come sull’aereo vero. |
 | `RAlt + C` | Cargo Door Open/Close (on ground, stopped) | Apre o chiude il portellone di carico, solo a terra da fermo. |
 | `RAlt + RShift + C` | Cargo Door Remove/Refit (on ground, stopped) | Smonta o rimonta il portellone per i lanci, solo a terra da fermo. Smontato, il FLIR resta spento. |
+| `RAlt + RCtrl + J` | Paradrop READY light - ON/OFF (amber) | Luce ambra per i paracadutisti: l’avviso dei due minuti. Dice anche chi è a bordo, se la missione ha lo script dei lanci. |
+| `RAlt + RShift + J` | Paradrop JUMP light - ON/OFF (green: the men exit) | Luce verde: gli uomini a bordo escono. Solo in volo e a portellone smontato; non servono `MASTER ARM` né carichi. Funziona se la missione ha lo script dei lanci. |
 | `LCtrl + C` | Canopy Side Doors Open/Close (on ground) | Apre tutte e quattro le porte del tettuccio; se una è aperta, le chiude. |
 | `LCtrl + E` | Eject (3 times) | Lancio. Premi tre volte. |
 | `LAlt + 1` | EXT FUEL TRANS switch LEFT - ON/OFF | Travaso dal serbatoio alare sinistro, acceso o spento. |

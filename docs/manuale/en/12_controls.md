@@ -5,7 +5,7 @@
 This chapter is generated from the same file DCS reads, so keys and names are the ones you see in the game. Look for these names in the controls screen.
 
 > **AT A GLANCE**
-> - 969 commands, 89 of them with a key already assigned.
+> - 971 commands, 91 of them with a key already assigned.
 > - You need a joystick to fly it well. The arrow keys, `Z` and `X` move stick and pedals, but coarsely: they travel towards full deflection for as long as you hold them.
 > - Every command is also available for joystick buttons, with nothing assigned.
 > - Each panel switch has one entry per position, handy for a button box.
@@ -71,6 +71,8 @@ L and R before `Shift`, `Ctrl` and `Alt` mean left and right: the two are not in
 | `LShift + S` | Nose Wheel Steering: with pedals (up to 25 kt) / only with STEER button | Selects whether steering follows the pedals by itself, up to about 25 knots (the default), or only with the button held, as on the real aircraft. |
 | `RAlt + C` | Cargo Door Open/Close (on ground, stopped) | Opens or closes the cargo door, only when stopped on the ground. |
 | `RAlt + RShift + C` | Cargo Door Remove/Refit (on ground, stopped) | Removes or refits the cargo door for paradrops, only when stopped on the ground. With the door off the FLIR stays off. |
+| `RAlt + RCtrl + J` | Paradrop READY light - ON/OFF (amber) | Amber light for the paratroopers: the two-minute warning. It also tells who is on board, if the mission has the paradrop script. |
+| `RAlt + RShift + J` | Paradrop JUMP light - ON/OFF (green: the men exit) | Green light: the men on board exit. Only in flight with the cargo door removed; neither `MASTER ARM` nor a loadout is needed. It works if the mission has the paradrop script. |
 | `LCtrl + C` | Canopy Side Doors Open/Close (on ground) | Opens all four canopy doors; if any is open, closes them. |
 | `LCtrl + E` | Eject (3 times) | Ejection. Press three times. |
 | `LAlt + 1` | EXT FUEL TRANS switch LEFT - ON/OFF | Transfer from the left wing tank, on or off. |

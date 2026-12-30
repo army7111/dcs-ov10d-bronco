@@ -1,0 +1,255 @@
+{
+ "nome": "l_para_terra",
+ "descr": "Lancio standard da terra: tre soldati saliti col menu di DCS, portellone smontato, decollo, luce ambra e verde, script della mod fino alla squadra viva",
+ "facoltativo": true,
+ "partenza": "terra",
+ "carburante_kg": 410,
+ "peso_lb": 11600,
+ "limite_s": 395,
+ "proprieta": {
+  "CargoDoorRemoved": true
+ },
+ "script": "Missions/OV10_troops.lua",
+ "truppe": {
+  "tipo": "Soldier M4",
+  "quanti": 3,
+  "dietro_m": 25,
+  "raggio_m": 100
+ },
+ "missione": [
+  {
+   "tipo": "sali",
+   "t": 5,
+   "gruppi": [
+    "TRUPPE"
+   ]
+  },
+  {
+   "tipo": "conta",
+   "t": 30,
+   "nome": "imbarcati"
+  },
+  {
+   "tipo": "segui",
+   "t": 3,
+   "ogni": 0.5,
+   "fino": 226
+  },
+  {
+   "tipo": "salta",
+   "t": 60,
+   "riserva": true,
+   "attesa": 16,
+   "entro": 170,
+   "quando": {
+    "sopra_m": 270,
+    "sotto_kt": 115,
+    "vs_max": 1.5
+   },
+   "nota": "se la luce dell'abitacolo non si legge, parte lo stesso dalla missione"
+  },
+  {
+   "tipo": "conta",
+   "t": 225,
+   "nome": "fine"
+  }
+ ],
+ "passi": [
+  {
+   "fase": "imbarco",
+   "durata": 32,
+   "pilota": "fermo",
+   "foto": [
+    "vano",
+    "dietro"
+   ]
+  },
+  {
+   "fase": "freni",
+   "durata": 10,
+   "pilota": "fermo",
+   "comandi": [
+    "COND_TOL",
+    "FLAP20"
+   ]
+  },
+  {
+   "fase": "corsa",
+   "durata": 40,
+   "pilota": "decollo",
+   "kias": "11-7",
+   "finche": {
+    "campo": "luce",
+    "piu": 3
+   }
+  },
+  {
+   "fase": "stacco",
+   "durata": 30,
+   "pilota": "decollo",
+   "kias": "11-7",
+   "comandi": [
+    "CARRELLO_SU"
+   ],
+   "finche": {
+    "campo": "kt",
+    "piu": 113
+   }
+  },
+  {
+   "fase": "salita",
+   "durata": 60,
+   "pilota": "decollo",
+   "kias": "11-7",
+   "salita_kias": 120,
+   "comandi": [
+    "FLAP0"
+   ],
+   "finche": {
+    "campo": "agl",
+    "piu": 290
+   }
+  },
+  {
+   "fase": "rallenta",
+   "durata": 40,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1066,
+   "finche": {
+    "campo": "kt",
+    "meno": 113,
+    "almeno_s": 2
+   }
+  },
+  {
+   "fase": "pronti",
+   "durata": 4,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1070,
+   "comandi": [
+    "PARA_PRONTI"
+   ]
+  },
+  {
+   "fase": "salto",
+   "durata": 26,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1070,
+   "comandi": [
+    "PARA_SALTA"
+   ],
+   "foto": [
+    "dietro",
+    "vano",
+    "dietro",
+    "dietro",
+    "dietro",
+    "dietro",
+    "para1_vicino"
+   ]
+  },
+  {
+   "fase": "discesa",
+   "durata": 22,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1070,
+   "foto": [
+    "para1_vicino",
+    "para1_fila",
+    "para1_lontano",
+    "para1_sotto"
+   ]
+  },
+  {
+   "fase": "a_terra",
+   "durata": 96,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1070,
+   "foto": [
+    "para1_lontano",
+    "para1_terra",
+    "para1_terra"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "|CONTA|imbarcati|uomini vivi 3|appoggi 0|a bordo per lo script 3|a bordo per DCS 3",
+   "fonte": "tre saliti col meccanismo di DCS; lo script li vede"
+  },
+  {
+   "evento": "|LIGHT|OV10TEST|READY|",
+   "fonte": "DA PROVARE: lo script di missione legge l'ambra (argomento 438 a 0.5; il 437 non la dice)"
+  },
+  {
+   "evento": "|LIGHT|OV10TEST|JUMP|",
+   "fonte": "DA PROVARE: lo script di missione legge la luce verde (argomento 438 o 437)"
+  },
+  {
+   "evento": "|DCS AFTER|OV10TEST|TRUPPE|removed|",
+   "fonte": "DA PROVARE: tolto il gruppo, DCS li leva da bordo"
+  },
+  {
+   "evento": "|ESITO|TRUPPE1|LANCIATO_VIVO|Soldier M4|",
+   "fonte": "DA PROVARE: uscito in volo, sceso col paracadute e vivo a terra"
+  },
+  {
+   "evento": "|ESITO|TRUPPE2|LANCIATO_VIVO|Soldier M4|",
+   "fonte": "DA PROVARE: uscito in volo, sceso col paracadute e vivo a terra"
+  },
+  {
+   "evento": "|ESITO|TRUPPE3|LANCIATO_VIVO|Soldier M4|",
+   "fonte": "DA PROVARE: uscito in volo, sceso col paracadute e vivo a terra"
+  },
+  {
+   "evento": "|LANDED|OV10TEST|TRUPPE|road carrier|alive 3|lost 0|",
+   "fonte": "DA PROVARE: prima strada, senza ripiego"
+  },
+  {
+   "evento": "|CONTA|fine|uomini vivi 3|appoggi 0|a bordo per lo script 0|a bordo per DCS 0",
+   "fonte": "DA PROVARE: nessun doppione, nessun aereo d'appoggio rimasto, DCS non conta piu' nessuno a bordo"
+  },
+  {
+   "massa_persa": {
+    "min": 240,
+    "max": 300
+   },
+   "dopo_s": 60,
+   "fonte": "DA PROVARE: tolto il gruppo DCS leva i 3 x 90 kg"
+  },
+  {
+   "non_evento_re": "OV10TROOPS\\|[\\d.]+\\|ERROR",
+   "fonte": "nessun errore dello script della mod"
+  },
+  {
+   "non_evento": "|ERRORE|",
+   "fonte": "nessun errore dello script di collaudo"
+  },
+  {
+   "non_evento": "|EVENTO|S_EVENT_HIT",
+   "fonte": "DA PROVARE: l'aereo d'appoggio e gli uomini non urtano il Bronco"
+  },
+  {
+   "numeri": "\\|OUT\\|.*\\|(\\d+) m from the aircraft",
+   "nome": "distanza dal Bronco all'uscita, m",
+   "quanti": 3,
+   "min": 35,
+   "max": 5000,
+   "fonte": "nessuno esce addosso al Bronco (35 m = near dello script, STIMA)"
+  },
+  {
+   "non_evento": "SAFETY TIMEOUT",
+   "fonte": "l'aereo d'appoggio l'ha tolto il giro normale, non la sicurezza"
+  }
+ ],
+ "da_guardare": [
+  "salto: gli uomini escono dietro il Bronco, l'aereo d'appoggio non si vede",
+  "discesa: calotta aperta su ognuno",
+  "a_terra: tre soldati in piedi"
+ ]
+}

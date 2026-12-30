@@ -19,7 +19,7 @@ for k, v in d.items():
         p = v.split("|")[1]; ok(pathlib.Path(p).is_dir(), "cartella montata che non c'e'", p)
 na = [int(v) for k, v in d.items() if k.startswith("aircraft.net_animation.")]
 # 38: limite nostro, da provare con due computer. Il 32 di prima era una prudenza (A-4E-C)
-ok(len(na) <= 52 and len(na) == len(set(na)), "net_animation", len(na))
+ok(len(na) <= 53 and len(na) == len(set(na)), "net_animation", len(na))
 
 # eiezione [NATOPS 1-41, 1-43]: due sedili, prima l'osservatore; Bailout per tutti e due e nessuno sgancio del tettuccio
 c = {k[len("aircraft."):]: v for k, v in d.items() if k.startswith(("aircraft.crew_members.", "aircraft.mechanimations.Door"))}
@@ -64,7 +64,7 @@ for k, v in d.items():
                 r = x[:-len("station")] + "loadout."; f[int(d[x])] = {d[y] for y in d if y.startswith(r)} or None
         sta.setdefault(int(d[f"aircraft.Pylons.{m[1]}.number"]), {})[v] = f
 nostri = {v for k, v in d.items() if k.startswith("loadout.") and k.endswith(".CLSID")}
-ok(len(sta) == 7, "stazioni", sorted(sta))
+ok(len(sta) == 8 and set(sta[8]) == {"{OV10_DOOR_OFF}"} and not any("{OV10_DOOR_OFF}" in sta[n] for n in range(1, 8)), "stazioni", sorted(sta))
 ok(all(c in nostri for s in sta.values() for c in s if c.startswith("{OV10_")), "carico nostro non dichiarato")
 pay = (MOD / "UnitPayloads/OV-10D-Open.lua").read_text(encoding="utf-8").split('["name"] = ')[2:]
 ok(len(pay) >= 8, "carichi predefiniti", len(pay))

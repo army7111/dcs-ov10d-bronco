@@ -116,7 +116,7 @@ non che sia stato visto in DCS. L'ordine e' un giudizio: prima cio' che il pilot
    - Perche' conta: Serve alle procedure complete, poco durante il volo.
    - Dove: blender/scripts/cockpit_trim.py, cockpit_panels.py, cockpit_sight.py; Systems/countermeasures.lua, Systems/iff_panel.lua. NATOPS 7-12..7-16.
 
-27. **Secondo giocatore in rete**. Il posto dell'osservatore non e' occupabile da un altro giocatore (can_be_playable=false).
+27. **Secondo giocatore in multiplayer**. Il posto dell'osservatore non e' occupabile da un altro giocatore (can_be_playable=false).
    - Perche' conta: FLIR e laser sono comandi dell'osservatore. Da soli il posto dietro si usa gia' col tasto 2.
    - Dove: mod/OV-10D/OV-10D.lua. Il posto dietro e' stato visto in DCS.
 

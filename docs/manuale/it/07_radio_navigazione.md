@@ -234,7 +234,7 @@ Con SRS funzionano anche alcuni comandi che in DCS non hanno un effetto proprio:
 > La voce di DCS e SRS rispondono allo stesso tasto. Se sono accesi insieme parli su tutti e due: spegnine uno.
 
 > **NOTA**
-> Il collegamento è stato controllato con SRS 2.5.0.1, ma fuori da DCS. Manca ancora una prova in rete con altre persone. Se trovi un difetto, segnalalo.
+> Il collegamento è stato controllato con SRS 2.5.0.1, ma fuori da DCS. Manca ancora una prova in multiplayer con altre persone. Se trovi un difetto, segnalalo.
 
 ## IFF
 
@@ -431,7 +431,7 @@ Non ha bisogno di corrente. Leggila solo in volo diritto, livellato e a velocit�
 | Comunicazioni facilitate: la radio va da sola sulla torre | Gregari e JTAC via radio |
 | Personale di terra dal menu radio | Radio usata ad aereo freddo |
 | Bussola in `SLAVED`, in `FREE` e bussola di riserva | Aggancio del TACAN su Batumi e Kobuleti |
-| `ADF` su due radiofari | VHF-FM e HF: torri, unità e voce in rete |
+| `ADF` su due radiofari | VHF-FM e HF: torri, unità e voce in multiplayer |
 | TACAN di Kutaisi, della Tarawa e di una portaerei | SRS in volo, con altre persone; IFF letto da un controllore |
 
 ## Fonti

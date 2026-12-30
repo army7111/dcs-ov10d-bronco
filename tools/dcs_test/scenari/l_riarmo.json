@@ -1,0 +1,42 @@
+{
+ "nome": "l_riarmo",
+ "descr": "Portellone smontato dalla stazione 8 (carico {OV10_DOOR_OFF}); poi quattro minuti fermo a terra: la finestra di riarmo si apre a mano",
+ "facoltativo": true,
+ "partenza": "terra",
+ "carburante_kg": 410,
+ "limite_s": 420,
+ "carichi": {
+  "8": "{OV10_DOOR_OFF}"
+ },
+ "passi": [
+  {
+   "fase": "carico",
+   "durata": 20,
+   "pilota": "fermo",
+   "foto": [
+    "dietro",
+    "vano"
+   ]
+  },
+  {
+   "fase": "riarmo",
+   "durata": 330,
+   "pilota": "fermo"
+  },
+  {
+   "fase": "fine",
+   "durata": 8,
+   "pilota": "fermo",
+   "foto": [
+    "dietro",
+    "vano"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "non_evento": "|ERRORE|",
+   "fonte": "nessun errore dello script di collaudo"
+  }
+ ]
+}

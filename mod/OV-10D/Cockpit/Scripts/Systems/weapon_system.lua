@@ -84,6 +84,8 @@ local DI = {
 local WING_PYLONS_DI = 15             -- i due piloni alari, contati quando almeno uno e' carico
 local p_di, p_di_y = get_param_handle("OV10_STORES_DI"), get_param_handle("OV10_STORES_DI_Y")   -- totale, e somma di indice per distanza laterale (+ a destra)
 local p_wing = get_param_handle("OV10_WING_PYLONS")   -- 1 = almeno un pilone alare carico: il modello di volo li mostra
+local p_sta_door = get_param_handle("OV10_STA_DOOR")   -- stazione 8: 1 = "portellone smontato" scelto nel riarmo. La DLL agisce quando cambia
+p_sta_door:set(0)
 local di_timer = 0
 local wing_shown, wing_dropped = false, false   -- i piloni sono imbullonati e non si sganciano [8-1]: restano anche dopo il lancio del carico
 local TANK = { ["{OV10_TANK_150GAL}"] = true, ["{OV10_TANK_230GAL}"] = true, ["{OV10_TANK_100GAL}"] = true }
@@ -131,6 +133,8 @@ local function update_drag_index()
 	if wing then wing_shown, wing_dropped = true, false
 	elseif not wing_dropped and on_ground() then wing_shown = false end      -- tolto il carico dal personale di terra
 	if wing_shown then total = total + WING_PYLONS_DI end
+	local door = dev:get_station_info(7)
+	p_sta_door:set(door and door.CLSID == "{OV10_DOOR_OFF}" and 1 or 0)
 	p_di:set(total)
 	p_di_y:set(side)
 	p_wing:set(wing_shown and 1 or 0)
@@ -282,6 +286,45 @@ for _i, k in ipairs({ "MasterArm", "TriggerOn", "TriggerOff", "PickleOn", "Pickl
 	dev:listen_command(Keys[k])
 end
 
+-- ------------------------------------------------------------------ luci di lancio dei paracadutisti [TACMAN 10-95..10-101]
+-- Il vero ha sulla console sinistra del pilota la levetta DROP-JUMP e nel vano due luci: READY ambra e DROP-JUMP verde [NATOPS OV-10A fig. 1-2, 1-5, 1-23 e 1-50]. Sul D la levetta
+-- non e' disegnata: due tasti e i messaggi a schermo. Qui si accende solo la luce: chi c'e' a bordo e chi esce lo sa la missione (Missions/OV10_troops.lua), che la vede dall'argomento 438.
+-- MASTER ARM e carichi non c'entrano. Bloccano solo portellone montato, aereo a terra e batteria morta [barra BATTERY: STIMA]; velocita' e quota avvisano e basta.
+local V_MAX, V_LOW, V_HIGH = 130, 100, 110      -- KIAS: mai oltre 130 [10-99]; consigliati 100-110 livellati; in cabrata si esce prima di scendere sotto 100 [10-100]
+local AGL_MIN = 700                              -- ft sul terreno, fune di vincolo [10-99]
+local GREEN_TIME = 15                            -- s, poi la verde si spegne da sola: STIMA, quattro uomini escono in 5 s [10-100]
+local p_jump, p_door_off = get_param_handle("OV10_JUMP"), get_param_handle("OV10_DOOR_OFF")      -- 0 spente, 0.5 ambra, 1 verde: la DLL lo porta sull'argomento 438
+local base = get_base_data()
+local jump, green_left = 0, 0
+local function lamp(x) jump = x; p_jump:set(x) end
+local function jump_key(command)
+	local want = command == Keys.JumpSignal and 1 or 0.5
+	if jump == want then lamp(0); return say(want == 1 and "JUMP light off" or "READY light off") end
+	if not bus("BAT") then return say("Jump signal lights: no electrical power") end
+	if want == 0.5 then
+		lamp(0.5)
+		return say(p_door_off:get() < 0.5 and "READY light (amber) - the cargo door is still fitted: remove it on the ground" or "READY light (amber): two minutes")
+	end
+	if p_door_off:get() < 0.5 then return say("Cannot jump: the cargo door must be removed on the ground") end
+	if on_ground() then return say("Cannot jump: aircraft on the ground") end
+	lamp(1); green_left = GREEN_TIME
+	say("JUMP, JUMP, JUMP (green light)")            -- il pilota lo dice tre volte [10-100]
+	local kias, agl = (base.getIndicatedAirSpeed() or 0) * 1.943844, (base.getRadarAltitude() or 0) / 0.3048
+	if kias > V_MAX then say(string.format("WARNING: %.0f KIAS - never drop above %d KIAS, parachute strength", kias, V_MAX))
+	elseif kias < V_LOW then say(string.format("CAUTION: %.0f KIAS - recover before %d KIAS", kias, V_LOW))
+	elseif kias > V_HIGH then say(string.format("Advisory: %.0f KIAS - level drops are best at %d to %d KIAS", kias, V_LOW, V_HIGH)) end
+	if agl < AGL_MIN then say(string.format("WARNING: %.0f ft above the ground - static line minimum %d ft", agl, AGL_MIN)) end
+end
+local function run_jump(dt)
+	if jump == 0 then return end
+	if not bus("BAT") then return lamp(0) end
+	if jump == 1 then
+		green_left = green_left - dt
+		if green_left <= 0 or on_ground() then lamp(0) end
+	end
+end
+for _i, k in ipairs({ "JumpReady", "JumpSignal" }) do dev:listen_command(Keys[k]) end
+
 local MODE = { [1] = "FIRE", [0] = "SAFE", [-1] = "DROP" }
 local function tell_station()
 	local q = PANEL[picked]
@@ -298,6 +341,7 @@ function post_initialize()
 	p_tone:set(0)
 	p_guns:set(0)
 	p_rockets:set(0)
+	p_jump:set(0)
 	for _n, p in pairs(p_tank) do p:set(0) end
 	sw.birth()
 	p_arm:set(sw.v.MASTER_ARM)
@@ -305,7 +349,8 @@ end
 
 function SetCommand(command, value)
 	if sw.command(command, value) then return end
-	if command == Keys.MasterArm then sw.toggle("MASTER_ARM")
+	if command == Keys.JumpReady or command == Keys.JumpSignal then jump_key(command)
+	elseif command == Keys.MasterArm then sw.toggle("MASTER_ARM")
 	elseif command == Keys.TriggerOn then trigger = true
 	elseif command == Keys.TriggerOff then trigger = false
 	elseif command == Keys.PickleOn then
@@ -368,6 +413,7 @@ function update()
 	end
 	p_guns:set(shake)
 	update_seeker(on)
+	run_jump(update_time_step)
 	if not on then drops, ripple = {}, {} end
 	drop_timer = drop_timer - update_time_step
 	if drops[1] and drop_timer <= 0 then

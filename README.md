@@ -51,7 +51,7 @@ Per togliere la mod cancella `Saved Games\DCS\Mods\aircraft\OV-10D-Open` (su alc
 - Il laser misura la distanza come se il terreno fosse piatto e non illumina bersagli per le armi. L'inseguitore resta fisso su un punto del terreno, non su un oggetto: se un veicolo si muove, esce dal reticolo.
 - L'immagine del FLIR usa funzioni di DCS non documentate: un aggiornamento del gioco potrebbe farla sparire. Si può disattivare, e la simbologia resta visibile.
 - Con un solo motore l'aereo è più generoso di quello vero: per esempio, arriva a una quota più alta.
-- Il lancio dei paracadutisti in volo non funziona ancora. A terra i soldati salgono e scendono.
+- Il lancio dei paracadutisti è stato provato solo in giocatore singolo. Serve uno script nella missione: lo trovi nella cartella `Missions` della mod.
 - I codici dell'IFF li vede solo SRS, perché DCS non simula il transponder.
 - Una parte dei dati è stimata: nel codice è contrassegnata con `STIMA`.
 

@@ -39,6 +39,8 @@ local keys = {
 	{combos = k('S', 'LShift'), down = Keys.SteerMode, name = _('Nose Wheel Steering: with pedals (up to 25 kt) / only with STEER button'), category = SYS},
 	{combos = k('C', 'RAlt'), down = Keys.CargoDoor, name = _('Cargo Door Open/Close (on ground, stopped)'), category = SYS},
 	{combos = k('C', 'RAlt', 'RShift'), down = Keys.CargoDoorOff, name = _('Cargo Door Remove/Refit (on ground, stopped)'), category = SYS},
+	{combos = k('J', 'RAlt', 'RCtrl'), down = Keys.JumpReady, name = _('Paradrop READY light - ON/OFF (amber)'), category = SYS},
+	{combos = k('J', 'RAlt', 'RShift'), down = Keys.JumpSignal, name = _('Paradrop JUMP light - ON/OFF (green: the men exit)'), category = SYS},
 	{combos = k('C', 'LCtrl'), down = Keys.Canopy, name = _('Canopy Side Doors Open/Close (on ground)'), category = SYS},
 	{combos = defaultDeviceAssignmentFor("plane_eject"), down = iCommandPlaneEject, name = _('Eject (3 times)'), category = SYS},
 	{combos = k('1', 'LAlt'), down = Keys.XferL, name = _('EXT FUEL TRANS switch LEFT - ON/OFF'), category = SYS},

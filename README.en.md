@@ -51,7 +51,7 @@ To remove the mod, delete `Saved Games\DCS\Mods\aircraft\OV-10D-Open` (on some P
 - The laser measures range as if the ground were flat and does not designate targets for weapons. The tracker holds a point on the ground, not an object: if a vehicle moves, it leaves the reticle.
 - The FLIR picture uses undocumented DCS interfaces: a game update could make it disappear. You can switch it off, and the symbology stays.
 - On one engine the aircraft is more forgiving than the real one: for example, it reaches a higher altitude.
-- Dropping paratroops in flight does not work yet. On the ground soldiers board and leave.
+- The paratroop drop has been tested in single player only. The mission needs a script: it is in the `Missions` folder of the mod.
 - Only SRS sees the IFF, because DCS has no transponder.
 - Some of the data are estimates: they are marked `STIMA` in the code.
 

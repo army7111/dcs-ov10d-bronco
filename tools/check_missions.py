@@ -16,7 +16,7 @@ d, _ = load()
 STAZIONI = {}
 for k, v in d.items():
     if m := re.fullmatch(r"aircraft\.Pylons\.(\d+)\.stores\.(\d+)\.CLSID", k): STAZIONI.setdefault(int(float(d[f"aircraft.Pylons.{m[1]}.number"])), set()).add(v)
-ok(d.get("done") == "1" and len(STAZIONI) == 7, "entry.lua o stazioni non lette")
+ok(d.get("done") == "1" and len(STAZIONI) == 8, "entry.lua o stazioni non lette")
 ok(re.search(r'Missions\s*=\s*\{\s*\{.*dir\s*=\s*"Missions"', (RAD / "mod/OV-10D/entry.lua").read_text(encoding="utf-8")), "Missions manca in entry.lua")
 paesi = (DCS / "Scripts/Database/db_countries.lua").read_text(encoding="utf-8", errors="replace")
 torri = (DCS / "Mods/terrains/Caucasus/Radio.lua").read_text(encoding="utf-8", errors="replace")

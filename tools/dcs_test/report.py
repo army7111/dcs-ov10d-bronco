@@ -38,7 +38,7 @@ def rapporto(d):
     # ---- errori nel registro di DCS: solo i nostri; gli altri moduli si contano soltanto
     if not dcs: dico("??", "dcs.log manca")
     else:
-        e = [r for r in dcs.splitlines() if re.search(r"\b(ERROR|ERROR_ONCE|ALERT)\b", r)]; noi = [r for r in e if NOSTRO.search(r) and "BRONCO_V1" not in r and "OV10TEST|" not in r]
+        e = [r for r in dcs.splitlines() if re.search(r"\b(ERROR|ERROR_ONCE|ALERT)\b", r)]; noi = [r for r in e if NOSTRO.search(r) and "BRONCO_V1" not in r and "OV10TEST|" not in r and "OV10TROOPS|" not in r]
         dico("ERR" if noi else "ok", f"errori del modulo in dcs.log: {len(noi)} (degli altri: {len(e) - len(noi)})")
         for r in list(dict.fromkeys(re.sub(r"^\S+ \S+ ", "", x) for x in noi))[:12]: info(r[:400])
         if "OV10TEST|" not in dcs: dico("ERR", "lo script di missione non ha scritto niente")
@@ -89,12 +89,21 @@ def rapporto(d):
             continue
         if "mai" in a: c = [x for x in (reg + ev + dcs).splitlines() if a["mai"] in x]; dico("ERR" if c or not reg else "ok", "non deve succedere:", a["mai"], c[0][:200] if c else "", fonte); continue
         if "registro_re" in a: dico("ok" if re.search(a["registro_re"], in_fase(a)) else "ERR", "registro della DLL:", a["registro_re"], *([f"in {a['in_fase']}"] if "in_fase" in a else []), fonte); continue
+        if "non_evento" in a: dico("ERR" if a["non_evento"] in ev or a["non_evento"] in dcs else "ok", "mai", a["non_evento"], fonte); continue
+        if "non_evento_re" in a:                            # come sopra ma con un'espressione: serve quando in mezzo alla riga c'e' l'ora
+            m = re.search(a["non_evento_re"] + ".*", ev) or re.search(a["non_evento_re"] + ".*", dcs); dico("ERR" if m else "ok", "mai", a["non_evento_re"], m[0][:200] if m else "", fonte); continue
+        if "numeri" in a:                                   # gruppo 1 dell'espressione, in ogni riga che torna: almeno "quanti", tutti fra min e max
+            x = [float(m[1]) for m in re.finditer(a["numeri"], dcs)]; nome = a.get("nome", a["numeri"])
+            dico("ok" if len(x) >= a.get("quanti", 1) and all(a["min"] <= v <= a["max"] for v in x) else "ERR", nome, x, f"[{a.get('quanti', 1)} valori fra {a['min']} e {a['max']}]", fonte); continue
         if "registro" in a: # "dopo_s": le righe piu' vecchie non contano (a t 0.01 il carburante iniziale fa gia' un salto di massa)
             c = any(a["registro"] in l and float((re.match(r"t (-?[\d.]+)", l) or [0, "-1"])[1]) >= a.get("dopo_s", 0) for l in reg.splitlines()) if "dopo_s" in a else a["registro"] in reg
             dico("ok" if c else "ERR", "registro della DLL:", a["registro"], fonte); continue
         if "massa_persa" in a:                              # kg tolti da DCS a scatti dopo "dopo_s": un salto qualunque non basta a dire che la squadra e' uscita
             q = a["massa_persa"]; x = sum(float(m) - float(n) for t, m, n in re.findall(r"^t (-?[\d.]+) .*MASSA di colpo (\d+) -> (\d+) kg", reg, re.M) if float(t) >= a.get("dopo_s", 0))
             dico("ok" if q["min"] <= x <= q["max"] else "ERR", f"massa tolta da DCS dopo {a.get('dopo_s', 0)} s:", f"{x:.0f} kg [{q['min']} .. {q['max']}]", fonte); continue
+        if "massa_scatti" in a:                             # quante volte la massa e' SCESA di una squadra: la somma e "MASSA di colpo" da sole non distinguono chi sale da chi scende
+            q = a["massa_scatti"]; x = [float(m) - float(n) for t, m, n in re.findall(r"^t (-?[\d.]+) .*MASSA di colpo (\d+) -> (\d+) kg", reg, re.M) if float(t) >= a.get("dopo_s", 0)]; giu = [y for y in x if y > 0]
+            dico("ok" if sum(q["min"] <= y <= q["max"] for y in giu) == q["quanti"] == len(giu) else "ERR", f"massa scesa {len(giu)} volte su {q['quanti']}:", giu, f"kg [{q['min']} .. {q['max']}]", fonte); continue
         if "carico" in a:
             x = resta.get(a["fase"], {}).get(a["carico"]); nome = f"{a['carico']} a fine {a['fase']}:"
             if x is None: dico("??", nome, "non misurato", fonte)
@@ -132,8 +141,9 @@ def rapporto(d):
         c = [(t, x.removeprefix("EVENTO ")) for t, x in righe if x.removeprefix("EVENTO ").startswith(k + " ")]
         for t, x in c[:3] + c[3:][-1:]: info(f"t {t:.1f} {x[:300]}")
         if len(c) > 4: info(f"    ({k}: {len(c)} righe)")
-    for r in dict.fromkeys(re.findall(r"OV10TEST\|([\d.]+\|(?:SCOPPIO|VITA|SCALA|EVENTO|TRUPPE|SALI|CHIAMATA|DOPO|UOMO|ESITO|CARICO_\w+)\|.*)", dcs or ev)): info("missione", r[:260])
+    for r in dict.fromkeys(re.findall(r"OV10TEST\|([\d.]+\|(?:SCOPPIO|VITA|SCALA|EVENTO|TRUPPE|SALI|CHIAMATA|DOPO|UOMO|ESITO|USCITO|SQUADRA|SALTA|CONTA|CARICO_\w+)\|.*)", dcs or ev)): info("missione", r[:260])
     for r in re.findall(r"\|(STALLO|ASSI|AVVISO|LIMITE|SICUREZZA)\|(.*)", ev): info(*r)
+    for r in dict.fromkeys(re.findall(r"OV10TROOPS\|(.*)", dcs or ev)): info("script della mod", r[:260])
     m = re.findall(r"\|MISURA\|([^|]*)\|(.*)", ev)
     if m: info("misure del pilota:", "  ".join(f"{a} {b}" for a, b in m))
     if s.get("poligono"):                                   # arm_*: tabella arma -> distanza -> danno, in effetti.txt

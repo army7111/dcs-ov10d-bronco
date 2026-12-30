@@ -31,6 +31,21 @@ tank("{OV10_TANK_230GAL}", "ov10_tank_230gal", "OV-10 centerline fuel tank 230 g
 -- serbatoio alare da 100 galloni P/N 8478-16100-1: 1538 lb pieni e 232 lb vuoti la coppia, indice 27 la coppia
 tank("{OV10_TANK_100GAL}", "ov10_tank_100gal", "OV-10 wing fuel tank 100 gal", 769, 116, 0.0009)
 
+---------------------------------------------------------------- portellone di carico smontato [TACMAN 10-98], stazione 8
+-- Non e' un'arma: la finestra di riarmo di DCS cambia solo quello che sta sulle stazioni. Senza forma e senza peso (nessun dato); forma vuota come IAFS_ComboPak
+-- di AircraftWeaponPack/FuelTanks.lua, attributi come {SA342_Dipole} di SA342_Weapons.lua. La legge weapon_system.lua, che lo dice alla DLL (OV10_STA_DOOR)
+declare_loadout({
+	category     = CAT_PODS,
+	CLSID        = "{OV10_DOOR_OFF}",
+	attribute    = { wsType_Weapon, wsType_GContainer, wsType_Support, WSTYPE_PLACEHOLDER },
+	Picture      = "ov10_door_off.png",
+	displayName  = _("OV-10 cargo door removed (paradrop, no FLIR)"),
+	Weight       = 0,
+	Cx_pil       = 0,
+	shape_table_data = { { name = "ov10_door_off", file = "", username = _("OV-10 cargo door removed"), index = WSTYPE_PLACEHOLDER } },
+	Elements     = { { ShapeName = "" } },
+})
+
 ---------------------------------------------------------------- Zuni al fosforo in LAU-10: il carico documentato dell'OV-10D nel Golfo
 -- Motore, volo e modello dello Zuni di DCS; testata: schema fumogeno di serie, lunghezza e calibro della Mk 24 [STIMA].
 -- Mk 34 Mod 0: 51 lb, fumo per 4-5 minuti, qui 270 s [TACMAN 4-7]; razzo intero 130.4 lb [4-14]. Intensita' 3, il massimo delle testate fumogene di serie

@@ -1,6 +1,7 @@
 -- Script di collaudo dentro la missione. Gira nell'ambiente di missione, dove os, io e lfs sono tolti: scrive solo con env.info, cioe' in dcs.log.
 -- Righe: OV10TEST|tempo|TIPO|...   Le leggono il gancio (Sim.getLogHistory) e report.py.
 --@DATI@
+if DATI.impostazioni then OV10_TROOPS = { settings = DATI.impostazioni } end      -- lo script della mod si carica un secondo dopo questo (build_mission.py, campo "script")
 local T0 = timer.getTime()
 local function dico(tipo, ...)
 	local r = { 'OV10TEST', string.format('%.2f', timer.getTime()), tipo }
@@ -127,7 +128,15 @@ local function a_bordo(mezzo, g)
 end
 local function sul_suolo(u) local p = prova(u.getPoint, u); return p and p.y - suolo(p), p end
 local schede = {}
-local function guarda_uomo(k, q, sopra)                             -- k = nome, q = { gruppo, mezzo }, sopra = quota sul suolo dell'aereo
+-- chi e' in aria nell'ultima squadra uscita: la telecamera lo segue (viste para1_* del gancio). "PARA" non va nel rapporto
+local in_vista
+local function per_la_camera(q, i, o, uscito_ora)
+	if uscito_ora then in_vista = q.gruppo end
+	if in_vista ~= q.gruppo then return end
+	local p, v = prova(o.getPoint, o), prova(o.getVelocity, o) or { x = 0, y = 0, z = 0 }
+	if p then dico('PARA', i, string.format('%.2f|%.2f|%.2f|%.2f|%.2f|%.2f', p.x, p.y, p.z, v.x, v.y, v.z)) end
+end
+local function guarda_uomo(k, q, sopra, i)                             -- k = nome, q = { gruppo, mezzo }, sopra = quota sul suolo dell'aereo
 	local s, o, t = schede[k], Unit.getByName(k), timer.getTime()
 	if not s then s = { visti = {}, giu = 0, n = 0, max = 0, tipo = o and prova(o.getTypeName, o) or '?' }; schede[k] = s end
 	local st, z, p = 'sparito', 0, nil
@@ -145,8 +154,15 @@ local function guarda_uomo(k, q, sopra)                             -- k = nome,
 		w = (s.p.y - p.y) / (t - s.t); s.max = math.max(s.max, w)
 		if w >= 2 and w <= 12 then s.giu, s.n = s.giu + w, s.n + 1 end      -- discesa da paracadute: STIMA, come in l_lancio
 	end
+	if o and st ~= 'sparito' then s.tipo = prova(o.getTypeName, o) or s.tipo end      -- il tipo puo' cambiare: chi non ha la calotta scende come Soldier M4 e a terra torna se stesso
+	if s.visti['in aria'] or st == 'in aria' then per_la_camera(q, i, o, st == 'in aria' and s.st ~= 'in aria') end
 	if st ~= s.st then
-		if st == 'in aria' then s.uscita, s.t_uscita = p, t end
+		if st == 'in aria' then
+			s.uscita, s.t_uscita = p, t
+			local m = Unit.getByName(q.mezzo); local c = esiste(m) and prova(m.getPoint, m)
+			local a = c and prova(m.getPosition, m)
+			if a then local w = a.x; local dx, dy, dz = p.x - c.x, p.y - c.y, p.z - c.z; dico('USCITO', k, string.format('%.0f', dx * w.x + dy * w.y + dz * w.z), 'm davanti al muso (- = dietro)', string.format('%.0f m sotto', -dy), string.format('t %.1f', t)) end
+		end
 		if st == 'a terra' and (s.visti['a bordo'] or s.visti['non attivo']) and not s.visti['in aria'] then s.di_colpo = (sopra or 0) > 30 end
 		if st == 'a terra' and s.visti['in aria'] and not s.t_terra then s.t_terra, s.terra = t, p end
 	end
@@ -156,7 +172,7 @@ local function guarda_uomo(k, q, sopra)                             -- k = nome,
 	end
 	s.visti[st], s.st, s.t, s.p = true, st, t, p or s.p
 end
-local function esito_uomo(k)
+local function esito_uomo(k, q)
 	local s = schede[k]; if not s then dico('ESITO', k, 'MAI_VISTO'); return end
 	local v, st, e = s.visti, s.st, nil
 	if st == 'a bordo' then e = 'RIMASTO_A_BORDO'
@@ -165,6 +181,7 @@ local function esito_uomo(k)
 	elseif st == 'sparito' then e = v['in aria'] and 'SPARITO_IN_ARIA' or 'SPARITO'
 	elseif st == 'in aria' then e = s.n > 0 and 'ANCORA_IN_ARIA_COL_PARACADUTE' or 'ANCORA_IN_ARIA_SENZA_PARACADUTE'
 	elseif v['in aria'] then e = s.n > 0 and 'LANCIATO_VIVO' or 'CADUTO_SENZA_PARACADUTE_VIVO'
+	elseif q and q.script then e = 'COMPARSO_A_TERRA'                 -- uomo dato allo script e mai visto in aria: strada calcolata
 	elseif s.di_colpo then e = 'APPARSO_A_TERRA'
 	else e = (v['a bordo'] or v['non attivo']) and 'SBARCATO_A_TERRA' or 'MAI_SALITO' end
 	local d = s.uscita and s.terra and math.sqrt((s.terra.x - s.uscita.x) ^ 2 + (s.terra.z - s.uscita.z) ^ 2)
@@ -175,10 +192,10 @@ local function segui(a)
 	local sopra = {}
 	for _, q in ipairs(DATI.uomini or {}) do
 		local u = Unit.getByName(q.mezzo); if sopra[q.mezzo] == nil and esiste(u) then sopra[q.mezzo] = sul_suolo(u) end
-		for _, k in ipairs(q.nomi) do guarda_uomo(k, q, sopra[q.mezzo]) end
+		for i, k in ipairs(q.nomi) do guarda_uomo(k, q, sopra[q.mezzo], i) end
 	end
 	local t = timer.getTime()
-	if t >= a.fino then for _, q in ipairs(DATI.uomini or {}) do for _, k in ipairs(q.nomi) do esito_uomo(k) end end; return end
+	if t >= a.fino then for _, q in ipairs(DATI.uomini or {}) do for _, k in ipairs(q.nomi) do esito_uomo(k, q) end end; return end
 	timer.scheduleFunction(function() local ok, err = pcall(segui, a); if not ok then dico('ERRORE', 'segui', err) end end, nil, t + (a.ogni or 2))
 end
 -- "sali": ogni gruppo di a.gruppi sale sull'aereo, con la chiamata del menu radio. Se DCS non lo offre ancora si riprova ogni 2 s, cinque volte, poi si chiede lo stesso
@@ -282,7 +299,37 @@ end
 local cacciatore = {}
 function cacciatore:onEvent(e) if caccia then local ok, err = pcall(caccia, e); if not ok then dico('ERRORE', 'insegui', err) end end end
 if DATI.uomini or (function() for _, a in ipairs(DATI.azioni) do if a.tipo == 'insegui' then return true end end end)() then world.addEventHandler(cacciatore) end
+-- ------------------------------------------------------------------ lancio con lo script della mod (l_para_*)
+local function conta(a)                                            -- doppioni e resti: uomini vivi in tutto, aerei d'appoggio rimasti, chi e' ancora a bordo secondo lo script e secondo DCS
+	local uomini, appoggi, u = 0, 0, aereo()
+	for _, g in pairs(prova(coalition.getGroups, 2) or {}) do for _, o in ipairs(esiste(g) and prova(g.getUnits, g) or {}) do
+		local n = prova(o.getName, o) or ''
+		if n:find('^OV10 jump') then appoggi = appoggi + 1 elseif n ~= 'OV10TEST' and vita(o) > 0 then uomini = uomini + 1 end
+	end end
+	local b = 0; for _, q in ipairs(OV10_TROOPS and OV10_TROOPS.aboard and OV10_TROOPS.aboard('OV10TEST') or {}) do b = b + #q.units end
+	dico('CONTA', a.nome or '-', 'uomini vivi ' .. uomini, 'appoggi ' .. appoggi, 'a bordo per lo script ' .. b, 'a bordo per DCS ' .. tostring(u and prova(u.getDescentOnBoard, u)))
+end
+local function squadra_data(a)
+	local us = {}; for i, k in ipairs(a.tipi) do us[i] = { type = k, name = a.nome .. i } end
+	dico('SQUADRA', a.nome, table.concat(a.tipi, ', '), 'salita: ' .. tostring(OV10_TROOPS.board('OV10TEST', { name = a.nome, country = 2, units = us, weight = 90 * #us })))
+end
+-- "salta" senza quando: subito. Con quando: aspetta 3 s d'assetto e altri a.attesa s; se la luce dell'abitacolo ha gia' fatto partire tutti non tocca niente
+local function salta(a)
+	local u, t = aereo(), timer.getTime(); if not u then dico('SALTA', 'aereo assente'); return end
+	if a.quando then
+		local q, z, v = a.quando, sul_suolo(u), u:getVelocity()
+		a.da = (a.da or z >= q.sopra_m and math.sqrt(v.x * v.x + v.z * v.z) * 1.94384 <= q.sotto_kt and math.abs(v.y) <= q.vs_max and t) or nil
+		if not a.da and t > a.t + a.entro then dico('SALTA', 'MAI IN ASSETTO'); return end
+		if not a.da or t - a.da < a.attesa then timer.scheduleFunction(function() local ok, err = pcall(salta, a); if not ok then dico('ERRORE', 'salta', err) end end, nil, t + .5); return end
+	end
+	local n = #OV10_TROOPS.aboard('OV10TEST')
+	if a.riserva and n == 0 then dico('SALTA', 'la luce dell\'abitacolo e\' bastata'); return end
+	local o = { load = a.nome }; for k, x in pairs(a.opzioni or {}) do o[k] = x end
+	local ok, perche = OV10_TROOPS.drop('OV10TEST', o)
+	dico('SALTA', a.nome or 'tutti', a.riserva and 'RISERVA: la luce non si e\' letta' or 'dalla missione', ok and 'partito' or 'rifiutato: ' .. tostring(perche))
+end
 local fare = {
+	squadra = squadra_data, salta = salta, conta = conta,
 	truppe = function(a) if a.quando then lancio(a) else truppe(a) end end,
 	segui = segui, sali = sali, prova_lancio = prova_lancio, insegui = insegui,
 	scoppio = function(a) scoppio(a, 1, a.kg or 1) end,

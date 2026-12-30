@@ -70,6 +70,11 @@ for name, L, D, prof, fin in (("ov10_tank_150gal", 4.556, .546, "P1C", "FIN1C"),
     im = im.resize((64, 64), Image.LANCZOS)
     out = Image.new("RGBA", (64, 64), (255, 255, 255, 0)); out.putalpha(im); out.save(GUI / f"{name}.png")
 
+# portellone smontato: coda della fusoliera di fianco, il cono che manca e' solo il contorno
+im = Image.new("L", (512, 512), 0); dr = ImageDraw.Draw(im)
+dr.polygon([(16, 176), (270, 176), (270, 336), (16, 336)], fill=255); dr.line([(284, 180), (400, 214), (492, 256), (400, 304), (284, 332), (284, 180)], fill=150, width=12, joint="curve")
+im = im.resize((64, 64), Image.LANCZOS); out = Image.new("RGBA", (64, 64), (255, 255, 255, 0)); out.putalpha(im); out.save(GUI / "ov10_door_off.png")
+
 # enciclopedia
 bg = sky(1024, 576, (70, 104, 150), (176, 196, 214)); paste(bg, fit(load("volo"), 960, 500), 512, 290)
 bg.convert("RGB").save(ENC / "OV-10D-Open.png")

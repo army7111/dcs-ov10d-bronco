@@ -2,6 +2,11 @@
 
 Riassunto; dalla 0.3.2 il testo completo è nella pagina di ogni [release](https://github.com/army7111/dcs-ov10d-bronco/releases). / Summary; from 0.3.2 on, the full text is on each release page.
 
+## 0.3.4 — 30/12/2026
+
+- Lancio dei paracadutisti: si butta chi è a bordo, tre alla volta. Serve lo script `OV10_troops.lua` nella missione. / *Paratroop drop: whoever is on board jumps, three at a time. The mission needs the `OV10_troops.lua` script.*
+- Il portellone di carico si toglie e si rimette anche dalla finestra di riarmo, a motori spenti. / *The cargo door can also be removed and refitted from the rearming window, with the engines off.*
+
 ## 0.3.3 — 30/12/2026
 
 - Il ruotino si gira dalla parte in cui sterza l'aereo; prima era disegnato al contrario. / *The nose wheel turns the same way as the aircraft; it was drawn reversed.*
@@ -35,7 +40,7 @@ Riassunto; dalla 0.3.2 il testo completo è nella pagina di ogni [release](https
 
 ## 0.2.0 — 28/12/2026
 
-- Sette missioni nei menu di DCS. `AGGIORNA.cmd`, che installa e aggiorna la mod. Tasti per parlare in rete (voce di DCS e SRS). Tabella `BLUE LINE` nella kneeboard.
+- Sette missioni nei menu di DCS. `AGGIORNA.cmd`, che installa e aggiorna la mod. Tasti per parlare in multiplayer (voce di DCS e SRS). Tabella `BLUE LINE` nella kneeboard.
 - Uno schianto forte distrugge l'aereo; fuoco del motore rifatto.
 - Corretti: voci doppie dei comandi, luci esterne e interne, verso del mouse, vetro del mirino, tono dei Sidewinder, `SEAT ADJ`, scritte con le texture su medio o basso.
 

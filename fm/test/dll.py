@@ -152,7 +152,7 @@ if fake.exists():
     call("release"); start("hot_start"); a = draw()
     run(1); ok(par("BUS_ACP") == 1 and par("ALT_FLAG") == 0, "con la corrente la bandierina sparisce")
     put(IFF_CAUT=1); run(.1); on_ = par("L_IFF"); put(IFF_CAUT=0); run(.1); ok(on_ == 1 and par("L_IFF") == 0, "spia IFF: la decide l'abitacolo")
-    ok(len(net) <= 52 and {86, 87, 426, 427, 428, 437} <= set(net) and all((a[i] == -77) == (i in NET) for i in net), f"net_animation: {len(net)} voci, scritte tutte quelle della DLL"); ok(a[114] == a[1] == a[4] == a[6] == -77, "114 e ammortizzatori mai scritti")
+    ok(len(net) <= 53 and {86, 87, 426, 427, 428, 437, 438} <= set(net) and all((a[i] == -77) == (i in NET) for i in net), f"net_animation: {len(net)} voci, scritte tutte quelle della DLL"); ok(a[114] == a[1] == a[4] == a[6] == -77, "114 e ammortizzatori mai scritti")
     for n in (0, 12, 191, 209, 422, 476): b = draw(n); ok(all(x == -77 for x in b[n:]), f"array di {n}: niente scritto oltre la fine")
     ok(a[38] == 0 and a[190] == a[191] == a[192] == 1 and a[200] == a[208] == 0, "a caldo: porte chiuse, posizione accese, formazione e faro spenti")
     lampi = []
@@ -176,6 +176,9 @@ if fake.exists():
     ok(draw()[428] == 0, "tergicristallo a riposo"); put(SW_WIPER=1, SW_WIPER_FAST=1); run(.12); ok(abs(draw()[428] - 1) < .05, "FAST: a fondo corsa in 0.12 s", round(draw()[428], 3)); put(SW_WIPER=0); x = draw()[428]; run(1); ok(draw()[428] == x, "OFF: resta dov'e'"); put(SW_WIPER=-1); run(1); ok(draw()[428] == 0, "PARK: a destra"); put(SW_WIPER=0, SW_WIPER_FAST=0)
     ok(par("L_DOOR") == 0, "DOOR OPEN spenta a portellone chiuso"); call("set_command", 10089, C.c_float(1)); run(.1); ok(par("L_DOOR") > 0, "DOOR OPEN appena si stacca"); run(2.4); ok(abs(draw()[86] - .5) < .02, "tasto CargoDoor: portellone a meta' in 2.5 s", round(draw()[86], 3)); run(3); ok(draw()[86] == 1, "aperto"); call("set_command", 10089, C.c_float(1)); run(5.1); ok(draw()[86] == 0, "richiuso")
     call("set_command", 10107, C.c_float(1)); run(14); s_ = par("DOOR_OFF"), draw()[437]; run(1.2); ok(s_ == (0, 0) and par("DOOR_OFF") == draw()[437] == draw()[86] == 1 and par("L_DOOR") > 0, "tasto CargoDoorOff: smontato in 15 s, 437 e 86 a 1, DOOR OPEN accesa")
+    q_ = []
+    for j in (0, .5, 1, 0): put(JUMP=j); run(.1); q_.append((draw()[438], draw()[437], par("DOOR_OFF")))
+    ok(q_ == [(0, 1, 1), (.5, 1, 1), (1, .75, 1), (0, 1, 1)], "luce di lancio: 438 spenta, ambra, verde; con la verde il 437 va a 0.75", q_)
     call("set_command", 10107, C.c_float(1)); run(10.2); ok(par("DOOR_OFF") == draw()[437] == 0 and draw()[86] == 1, "rimontato, aperto"); call("set_command", 10089, C.c_float(1)); run(5.1); ok(draw()[86] == 0, "e richiuso")
     call("set_command", 2101, C.c_float(1)); run(.1); ok(par("BRAKE_L") == par("BRAKE_R") == 1, "pedali dei freni in cabina"); dll.ed_fm_need_to_be_repaired.restype = C.c_bool
     ok(not dll.ed_fm_need_to_be_repaired(), "aereo intero")
@@ -368,6 +371,11 @@ if fake.exists():
     for n in range(1, 13): prop(1); many += bay_flight(n, False)[4]
     ok(many == [], "smontato: flap giu' in volo senza danni"); ok(bay_flight(1, False)[1] == 0, "missione dopo: di nuovo montato")
     put(PROP_DOOR_OFF=1); start("hot_start"); run(.1); a_ = draw()[437]; call("set_command", 10107, C.c_float(1)); run(10.2); ok(a_ == 1 and draw()[437] == 0, "da systems.lua: smontato subito, e il rimontaggio vale"); put(PROP_DOOR_OFF=0); call("release")
+    # stazione 8, finestra di riarmo: conta il cambio, il tasto resta valido, in volo non si rimonta
+    start("hot_start"); run(.1); a_ = draw()[437]; put(STA_DOOR=1); run(.1); b_ = draw()[437]; put(STA_DOOR=0); run(.1); c_ = draw()[437], draw()[86]
+    ok(a_ == 0 and b_ == 1 and c_ == (0, 1), "riarmo: smontato e rimontato (aperto) subito", a_, b_, c_)
+    put(STA_DOOR=1); run(.1); call("set_command", 10107, C.c_float(1)); run(10.2); ok(draw()[437] == 0, "riarmo e poi tasto: vince l'ultimo"); put(STA_DOOR=0); run(.1); ok(draw()[437] == 0 and draw()[86] == 1, "stazione svuotata a portellone gia' rimontato: niente cambia"); call("release")
+    put(STA_DOOR=1); fly(); run(.1); a_ = draw()[437]; put(STA_DOOR=0); run(.5); ok(a_ == 1 and draw()[437] == 1, "partenza in volo gia' smontato; in volo non si rimonta"); call("release"); start("hot_start"); run(.1); ok(draw()[437] == 0, "missione dopo: montato"); call("release")
     ok(not any(bay_flight(n, immortal=True)[4] for n in range(1, 9)), "immortale: nessun danno")
     fly(); level(); run(1); y0 = forces()[4]; put(STORES_DI_Y=100); run(.1); y1 = forces()[4]; put(STORES_DI_Y=-100); run(.1); y2 = forces()[4]; put(STORES_DI_Y=0); run(.1)
     ok(y1 < y0 - 50 and abs((y1 - y0) + (y2 - y0)) < .1 * abs(y1 - y0), "STORES_DI_Y + (piu' resistenza a destra): muso a destra, momento y di DCS negativo", round(y1 - y0), round(y2 - y0), "N*m"); call("release")

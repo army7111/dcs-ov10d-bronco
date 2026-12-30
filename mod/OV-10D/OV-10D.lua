@@ -144,7 +144,7 @@ local OV10D = {
 	has_speedbrake              = false,
 	has_differential_stabilizer = false,
 	bigParkingRamp              = false,
-	stores_number               = 7,
+	stores_number               = 8,
 	tand_gear_max               = math.tan(math.rad(55)),   -- sterzo del ruotino 55 gradi [secondario]
 
 	-- ------------------------------------------------------------ carrello
@@ -229,9 +229,9 @@ local OV10D = {
 		[9] = {  0.3, 0.0,  -2.2 },
 	},
 
-	-- Animazioni trasmesse in rete: contratto, cap. 2. Sono 49; il 32 di prima era una prudenza presa dall'A-4E-C, altri moduli installati ne
+	-- Animazioni trasmesse in rete: contratto, cap. 2. Sono 50 (la 438, luce di lancio, serve a Missions/OV10_troops.lua sul server); il 32 di prima era una prudenza presa dall'A-4E-C, altri moduli installati ne
 	-- dichiarano di piu' (FA-18C 34, AH-64D 41, CH-47F 52). DA PROVARE con due computer: per questo 86 (portellone) e 87 (porte sinistre) stanno davanti. Una voce entra qui solo quando esiste nel modello esterno.
-	net_animation = { 0, 86, 87, 2, 3, 5, 9, 10, 11, 12, 15, 17, 18, 38, 50, 120, 123, 190, 191, 192, 193, 194, 200, 208, 407, 408, 413, 414, 420, 421, 422, 426, 427, 428, 437, 440, 441, 472, 475, 476, 490, 491, 492, 493, 494, 495, 496, 497, 498 },
+	net_animation = { 0, 86, 87, 2, 3, 5, 9, 10, 11, 12, 15, 17, 18, 38, 50, 120, 123, 190, 191, 192, 193, 194, 200, 208, 407, 408, 413, 414, 420, 421, 422, 426, 427, 428, 437, 438, 440, 441, 472, 475, 476, 490, 491, 492, 493, 494, 495, 496, 497, 498 },
 
 	-- Porte destre del tettuccio, quelle usate di solito [NATOPS 1-41]; 3 s e' una STIMA (sono a mano). Bailout senza JettisonCanopy ne' TearCanopy: i sedili
 	-- sfondano i pannelli superiori [1-41], porte e telai restano. Door0 = pilota, Door1 = osservatore, come C-101.lua 275-290 e MB-339A.lua 168-180 (li' tutte e due col 38, come qui).
@@ -274,10 +274,22 @@ local OV10D = {
 		far_wall_pos    = { 1.05, -0.805, 0 },		-- pavimento in fondo al vano, in mezzeria: la soglia (x -1.62) piu' 105 in; il pavimento scende di 3 gradi verso prua
 		seat_connector  = "SIT_POINT",
 		deck_connector  = "CARGO_VOLUME",
-		unit_block      = { 0.50, 0.38 },			-- ingombro di un uomo seduto a terra: STIMA, sei in due file nel vano
+		unit_block      = { 0.44, 0.74 },			-- ingombro di un uomo, valori delle prove di lancio del 28/12: STIMA. DA RIVEDERE A TERRA: con { 0.50, 0.38 } sei uomini sedevano in due file
 		out_door = {
 			cargo_generic = {
 				large = true, x = -1.62, z = 0, heading = math.rad(180),
+				mechanicals = {
+					close      = { "CargoBayGates", "Close" },
+					deploy     = { "CargoBayGates", "Open" },
+					board      = { "CargoBayGates", "Open" },
+					deployable = { { mechanism = "CargoBayGates", states = { "Open" } } },
+					boardable  = { { mechanism = "CargoBayGates", states = { "Open" } } },
+				},
+			},
+			-- Uscita dei lanci di DCS (compito ParatroopersDrop dell'IA): senza, gli uomini spariscono; con questa escono e la calotta si apre [provato il 28/12].
+			-- La usa l'aereo d'appoggio di Missions/OV10_troops.lua, che ricopia questa tabella
+			rampa = {
+				large = false, x = -1.62, z = 0, heading = math.rad(180),
 				mechanicals = {
 					close      = { "CargoBayGates", "Close" },
 					deploy     = { "CargoBayGates", "Open" },
@@ -341,6 +353,8 @@ local OV10D = {
 		-- W.S. 166.00 = 4.216 m [NR70H-570]. Order e DisplayName: nella pagina dei carichi stanno alle due estremita' (me_loadoututils.lua)
 		pylon(6, 0, -0.050, 0.050, -4.216, { DisplayName = "L", Order = 0 }, wing_stores),
 		pylon(7, 0, -0.050, 0.050,  4.216, { DisplayName = "R", Order = 8 }, wing_stores),
+		-- stazione 8: non e' un pilone. "Portellone smontato" si sceglie anche a terra, dalla finestra di riarmo (Weapons.lua, {OV10_DOOR_OFF})
+		pylon(8, 0, -3.000, -0.300, 0.00, { DisplayName = "DOOR", Order = 9 }, { { CLSID = "{OV10_DOOR_OFF}" } }),
 	},
 
 	Tasks = {
@@ -520,4 +534,17 @@ local OV10D = {
 	},
 }
 
+-- Aereo d'appoggio per i lanci: DCS non fa saltare nessuno dall'aereo di un giocatore, solo da quelli dell'IA [provato il 28/12]. Missions/OV10_troops.lua ne crea uno per pochi secondi,
+-- senza forma, senza armi e senza suoni, e poi lo toglie. Va ricopiato PRIMA di add_aircraft, che completa la tabella. Provato in volo il 30/12: tre usciti, tre vivi. In rete DA PROVARE
+local function copy(t) if type(t) ~= "table" then return t end local r = {} for k, v in pairs(t) do r[k] = copy(v) end return r end
+local JUMP = copy(OV10D)
+JUMP.Name, JUMP.DisplayName, JUMP.Shape = "OV-10D-Jump", _("OV-10D paradrop helper (do not place)"), "ov10_jump"
+JUMP.shape_table_data[1].file, JUMP.shape_table_data[1].username, JUMP.shape_table_data[1].drawonmap = "ov10_jump", "OV-10D-Jump", false
+JUMP.Pylons, JUMP.Guns, JUMP.engines_nozzles = {}, {}, copy(OV10D.engines_nozzles)
+for _i, n in ipairs(JUMP.engines_nozzles) do n.smokiness_level = 0 end
+JUMP.stores_number, JUMP.RCS, JUMP.IR_emission_coeff = 0, 0.01, 0
+for _i, k in ipairs({ "sounderName", "AddPropAircraft", "Failures", "lights_data", "net_animation", "passivCounterm", "chaff_flare_dispenser", "HumanRadio", "panelRadio", "Picture",
+	"Damage", "DamageParts" }) do JUMP[k] = nil end      -- senza forma non ci sono celle: con la tabella DCS scrive "Corrupt damage model" [30/12]. Senza tabella anche CH-47F_bl1.lua
+
 add_aircraft(OV10D)
+add_aircraft(JUMP)

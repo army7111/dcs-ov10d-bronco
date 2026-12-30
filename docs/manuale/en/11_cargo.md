@@ -12,7 +12,7 @@ The cargo door is the tail of the fuselage: it swings sideways in one piece, at 
 > - Loading and unloading troops: radio menu, `Airborne Troops`, with the cargo door open.
 > - Five soldiers weigh 450 kg: work out your take-off speed again.
 > - Cargo door removed on the ground: `RAlt + RShift + C`. The FLIR stays off.
-> - Dropping paratroopers in flight **does not work yet**: we are working on it.
+> - Paradrop: whoever is on board jumps, however they got in, 3 at a time. Cargo door removed, then green light with `RAlt + RShift + J`. The mission needs a script.
 > - Dropping crates and supplies is not available.
 
 ## The bay
@@ -76,8 +76,12 @@ Troops get in and out only with the cargo door open. When they get out, the sold
 
 ## Dropping paratroopers
 
-> **WARNING**
-> The drop in flight **does not work yet**. We tested it: DCS lets nobody out of the player’s aircraft, and the men stay on board. On the ground, parked, they get out normally. We are preparing our own way to drop any squad. What follows is the real procedure, for when it is there.
+> **NOTE**
+> The drop has been tested in DCS in single player. It has not been tested in multiplayer yet.
+
+The men are not a store you pick in the hangar. Whoever is on board can jump, wherever they got in: with the DCS `Airborne Troops` menu, with CTLD or with the server’s own script. The same team reaches the ground, alive, with the same men.
+
+The mission needs the `OV10_troops.lua` script: whoever builds the mission adds it. Without it the lights come on but nobody leaves. In flight, `Disembark` in the DCS menu does nothing: we have tested it.
 
 You drop **without the cargo door**: it has to be removed on the ground, before you leave. Opening it in flight is an emergency, not a way to drop.
 
@@ -92,7 +96,7 @@ Paratroopers .. ON BOARD
 Take-off, if the runway is long enough .. FLAPS 0
 ```
 
-It takes about 15 seconds (estimate): the door first opens, then disappears. The same key puts it back, again only when stopped. As an alternative, tick `Cargo Door Removed` among the aircraft properties in the mission editor.
+It takes about 15 seconds (estimate): the door first opens, then disappears. The same key puts it back, again only when stopped. You can also do it from the rearming window, with the engines off (with the engines running the ground crew refuses any rearming): right click on station `DOOR`, `PODS`, `OV-10 cargo door removed`. To put it back choose `REMOVE PAYLOAD`. Once refitted it stays open: close it with `RAlt + C`. Mission makers can use the same item in the editor, or the `Cargo Door Removed` box among the aircraft properties.
 
 | In flight without the cargo door | Value |
 |---|---|
@@ -102,14 +106,39 @@ It takes about 15 seconds (estimate): the door first opens, then disappears. The
 | Minimum height with static line | 700 ft above ground |
 | Minimum height in free fall | 1500 ft above ground |
 
+```checklist
+Drop, in flight
+Height and speed .. WITHIN LIMITS
+`RAlt + RCtrl + J` .. AMBER LIGHT
+Who is on board .. READ
+At the point, wings level .. `RAlt + RShift + J`
+Heading, speed and height .. STEADY
+Men away message .. READ
+```
+
+You need neither `MASTER ARM` nor the stations. The same actions are in the radio menu, `F10`, under `Paradrop`. The green light does not come on when parked or with the cargo door fitted; outside the limits in the table the mod only warns you. It goes off by itself after 15 seconds (estimate).
+
+The men leave about 6 seconds after the green light, some 400 m further on: switch it on just before the point. Fly straight until then. With more than 3 on board, the others stay for the next pass. If you land with them still inside, let them out from `F10`, `Paradrop`, `Parked: the men left over get out`: the DCS menu no longer sees them.
+
+Anyone who comes down in water is lost. Pilots rescued with a CSAR script stay on board: they never jump.
+
 **The FLIR does not work.** Its converter, video tracker and circuit breakers are in the cargo door: without the door the screen shows `FLIR OFF: CARGO DOOR REMOVED`. It works again when you put the door back, but the sensor has to cool down again.
 
 The `DOOR OPEN` light stays on (estimate). Weight, centre of gravity and drag without the door do not change in the mod: we found no data.
 
 > **NOTE**
-> In the mod the drop team is three paratroopers, by choice: the tactical manual gives four plus a safety man.
->
-> The OV-10D of this mod probably did not drop paratroopers. Its manual speaks only of cargo. The procedure comes from the 1992 tactical manual, which covers the OV-10A and OV-10D and has the FLIR cables stowed on the modernised aircraft, usually called D+. If the drop comes to the mod, it will be a liberty we take.
+> The OV-10D of this mod probably did not drop paratroopers. Its manual speaks only of cargo. The procedure comes from the 1992 tactical manual, which covers the OV-10A and OV-10D and has the FLIR cables stowed on the modernised aircraft, usually called D+. Here the drop is a liberty we have taken, and so are the three men at a time: the manual allows four, plus a safety rider.
+
+## For mission makers and servers
+
+The script is in the mod’s `Missions` folder, with a page of instructions: `OV10_troops_en.md`. It works on its own and asks nothing of the players.
+
+1. In the editor create a `ONCE` trigger with the `TIME MORE` condition, 3 seconds.
+2. As the action choose `DO SCRIPT FILE` and the file `OV10_troops.lua`.
+3. If the mission uses CTLD or MOOSE, load them first.
+
+> **NOTE**
+> The server needs the mod too. For the drop the script creates, for a few seconds, an aircraft without a shape, `OV-10D-Jump`: do not place it in the editor. If that fails it computes the descent and the team appears on the ground, with no parachutes in sight.
 
 ## Weight and take-off
 
@@ -150,4 +179,4 @@ After a cold start you find the doors already open. The automatic start closes t
 - Carrying troops: NAVAIR 01-60GCB-1, for the OV-10A, page 1-4.
 - FLIR in the cargo door: NAVAIR 01-OV10D-1, pages 1-25, 1-27 and 8-7.
 - Dropping paratroopers: NWP 55-6-OV10A/D of 1992, pages 10-95 to 10-100.
-- Times, door speed limits and capacity: code of mod version 0.3.3. Weight of the soldiers: DCS test and mission editor.
+- Times, door speed limits and capacity: code of mod version 0.3.4. Weight of the soldiers: DCS test and mission editor.

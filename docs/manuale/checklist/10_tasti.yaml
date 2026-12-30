@@ -20,6 +20,7 @@
     - ["Sterzo: pulsante / modo", "Steering: button / mode", SteerOn, SteerMode]
     - ["Porte / vano di carico", "Doors / cargo door", Canopy, CargoDoor]
     - ["Smonta il portellone", "Remove cargo door", CargoDoorOff]
+    - ["Lancio: luce ambra / verde", "Paradrop: amber / green light", JumpReady, JumpSignal]
   - tasti: ["Trim", "Trim"]
     voci:
     - ["Muso su / giù", "Nose up / down", iCommandPlaneTrimUp, iCommandPlaneTrimDown]

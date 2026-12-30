@@ -85,6 +85,7 @@ argomento; per il secondo serve un Empty padre. "Scrive" = chi da' il valore in 
 | **86** | portellone di carico: 0 chiuso .. 1 aperto a 90 gradi | ASPETTO | DLL, `cargo.pos` (comando 10089); `CargoBayGates` in `mechanimations` lo dichiara soltanto. Portellone smontato: resta a 1 | si |
 | **437** | portellone di carico smontato per i lanci [TACMAN 10-98]: 0 montato, 1 via (soglia 0.5) | ASPETTO | DLL, `cargo.removed` (comando 10107, o casella `CargoDoorRemoved` dell'editor) | si |
 | **467-470** | vampa dei quattro M60C, da sinistra a destra (`CONN_Gun_L_2`, `L_1`, `R_1`, `R_2`): 0 spenta; otto forme si alternano fra 0.01 e 1 (`blender/scripts/muzzle_flash.py`) | ASPETTO | DCS, `FireEffect` di `Guns` in `OV-10D.lua` | si, solo esterno |
+| **438** | luce di lancio: 0 spenta, 0.5 ambra, 1 verde. Niente nel modello: serve agli script di missione (`Missions/OV10_troops.lua`). DA PROVARE che DCS lo dia; intanto con la verde il 437 va a 0.75 | nessuno | DLL, `OV10_JUMP` | si |
 | **87** | porta **sinistra anteriore**, 0 chiusa .. 0.9 aperta a meta' | ASPETTO | DLL, `canopy.d[1]` | si |
 | **426, 427** | porte **posteriori**, destra e sinistra, come sopra | ASPETTO | DLL, `canopy.d[2]`, `d[3]` | si |
 | **428** | tergicristallo: 0 a riposo a destra .. 1 tutto a sinistra (22 gradi, STIMA dal vetro) | ASPETTO | DLL, `ov10_wiper.h` | si |
@@ -107,7 +108,7 @@ argomento; per il secondo serve un Empty padre. "Scrive" = chi da' il valore in 
 | 421, 422 | torretta: azimut/200, elevazione/90 (esistente). Il corpo gira tutto in azimut (421); 422 muove solo il nodo Turret_el, vuoto: il sensore sta dietro i vetri piani e da fuori non si vede | build_exterior | DLL | si' |
 | 65, 159, 161, 167, 215, 225 | gia' citati nella tabella `Damage` di `OV-10D.lua`; nessuna geometria | | DCS | no |
 
-`net_animation` (DCS): `{0,86,87,2,3,5,9,10,11,12,15,17,18,38,50,120,123,190,191,192,193,194,200,208,407,408,413,414,420,421,422,426,427,428,437,440,441,472,475,476,490,491,492,493,494,495,496,497,498}`, 49 voci. Il 32 di prima era il
+`net_animation` (DCS): `{0,86,87,2,3,5,9,10,11,12,15,17,18,38,50,120,123,190,191,192,193,194,200,208,407,408,413,414,420,421,422,426,427,428,437,438,440,441,472,475,476,490,491,492,493,494,495,496,497,498}`, 50 voci. Il 32 di prima era il
 limite prudente citato da `A4` `A-4E-C.lua:518`; altri moduli installati ne dichiarano di piu' (FA-18C 34, AH-64D 41, CH-47F 52). **Da provare con due computer**. Un argomento entra nella lista solo quando esiste nell'EDM esportato.
 La DLL scrive con il `set()` di oggi, che controlla la dimensione dell'array.
 
@@ -468,6 +469,8 @@ Connettori senza argomento, solo per le pagine: `PNT_SIGHT_CENTER`, `PNT_SIGHT_D
 | 10096, 10097 | ReverseOffL, ReverseOffR | DLL | rilascio dei due sopra |
 | 10098, 10099 | IcsXmitNext, IcsXmitPrev | NAV | ICS_XMIT alla posizione dopo o prima, coi fermi |
 | 10107 | CargoDoorOff | DLL | smonta e rimonta il portellone di carico, solo a terra da fermi |
+| 10108 | JumpSignal | WPN | luce verde di lancio -> OV10_JUMP = 1; si spegne da sola dopo 15 s [STIMA]; mai a terra, a portellone montato o senza batteria |
+| 10109 | JumpReady | WPN | luce ambra -> OV10_JUMP = 0.5 |
 | 10110 | FlirSlewUpOff | FLIR | toglie il solo tasto su; 10046 `FlirSlewStop` li toglie tutti |
 | 10111 | FlirSlewDownOff | FLIR | toglie il solo tasto giu'; 10046 `FlirSlewStop` li toglie tutti |
 | 10112 | FlirSlewLeftOff | FLIR | toglie il solo tasto sinistra; 10046 `FlirSlewStop` li toglie tutti |
@@ -541,7 +544,9 @@ Tutti numeri, prefisso `OV10_`. Restano validi quelli di oggi (3.4) e `OV10_GEAR
 | OV10_ALT_FLAG | DLL | arg 589 | 1 = bandierina OFF dell'altimetro davanti: encoder senza c.a. [7-15]. Barra PRIMARIA c.a. STIMA: FO-2 e l'elenco dei fusibili non nominano l'encoder |
 | OV10_DOOR_OFF | DLL | FLIR, SYS | 1 = portellone di carico smontato per i lanci (argomento esterno 437): FLIR spento |
 | OV10_DOOR_GROUND | DLL | SYS | 1 = le porte si possono aprire: peso sulle ruote, oppure fermo a terra di pancia |
+| OV10_JUMP | WPN | DLL: argomento 438 | 0 spente, 0.5 ambra, 1 verde |
 | OV10_PROP_DOOR_OFF | SYS | DLL | 1 = casella `CargoDoorRemoved` dell'editor; vale una volta, alla partenza |
+| OV10_STA_DOOR | WPN | DLL | 1 = `{OV10_DOOR_OFF}` sulla stazione 8 (finestra di riarmo): la DLL smonta o rimonta il portellone quando cambia; si rimonta solo a terra |
 | OV10_IFF_CAUT | NAV | DLL: spia IFF | 0/1 |
 | OV10_LASER_CODE | FLIR | armi, pagine | 1000..1999, nascita 1688 |
 | OV10_MILS_1..3 | FLIR | arg 351-353 | 0..1 |
@@ -757,8 +762,8 @@ Modello del 27/12 (`cockpit_controls.py`, tabella `CT`; `cockpit_light.py`; `coc
   Sotto 50 kt la lancetta del 100 va verso lo zero. Nessun argomento, comando o connettore nuovo. `tools/check_scales.py` confronta lancette e numeri.
 
 - **28/12, seconda aggiunta.** Blocco riservato all'abitacolo: **423-471**. Usati: 423 PLT_BRT, 424 PLT_CTRS, 425 RALT_TEST (corsa del pulsante, sullo stesso perno del 344: `PNT_344` porta due comandi), 426 e 427
-  porte posteriori. Nell'esterno 426 e 427 sono le stesse porte, 428 il tergicristallo; nessuno dei tre sta nelle liste `args` di `Damage.lua` di DCS (429-436 e 452-466 invece si'). Primo libero del blocco: **428** dentro, 438 fuori (437 = portellone smontato).
-- **29/12, vampa delle armi.** Nell'esterno presi 467-470, nessun uso negli script di DCS. Lasciati liberi 438-451 per i lavori in corso. Sono numeri del modello **esterno**: il blocco 423-471 resta dell'abitacolo.
+  porte posteriori. Nell'esterno 426 e 427 sono le stesse porte, 428 il tergicristallo; nessuno dei tre sta nelle liste `args` di `Damage.lua` di DCS (429-436 e 452-466 invece si'). Primo libero del blocco: **428** dentro, 439 fuori (437 = portellone smontato, 438 = luce di lancio).
+- **29/12, vampa delle armi.** Nell'esterno presi 467-470, nessun uso negli script di DCS. Lasciati liberi 439-451 per i lavori in corso. Sono numeri del modello **esterno**: il blocco 423-471 resta dell'abitacolo.
   Nei modelli a parte `ov10_suu11` e `ov10_gpu2a` la vampa e' il 436 (`Weapons.lua`).
   Maniglie 347-350: a freddo 1. La DLL legge OV10_SW_LOCK_* e apre solo a terra sotto 30 kt; `systems.lua` rimette al suo posto la maniglia che non puo' muovere la porta.
 - **28/12, spie del sensore.** 385-387 tasti, 388-406 spie: le accende `flir.lua` (non la DLL), con OV10_LT_DIM e la prova luci di SW_LTS_TEST e SW_R_LTS_TEST. Primo numero libero: **410** (407 e 408 sono le eliche).
@@ -836,6 +841,10 @@ Modello del 27/12 (`blender/scripts/exterior_parts.py`). Posizioni DCS (x, y, z)
   quota o velocita', decide il motore. Nel motore il paracadute dei soldati esiste (nomi in `bin/Transport.dll`: `procStartParachuting`, `waParachute`), le condizioni non si leggono. C-130J e CH-47F hanno lo stesso
   `out_door.cargo_generic` con `deployable`; in piu' dichiarano `unit_block` (ingombro di un paracadutista: 0.76 x 0.775 e 0.706 x 0.74 m), che noi abbiamo dal 28/12 (0.50 x 0.38 m, STIMA, DA PROVARE): senza, a terra si imbarca lo stesso, ma se in volo non esce
   nessuno e' la prima cosa da provare. A terra DCS toglie i cinque uomini in un colpo solo, 450 kg (registro di `l_truppe`, 27/12).
+
+- **Aggiunta LANCI STANDARD, 28/12, da confermare in DCS**: il lancio non e' un carico della mod. `Missions/OV10_troops.lua` (script di missione) lancia chiunque sia a bordo: menu di DCS, CTLD, MOOSE, script del server.
+  Dall'aereo di un giocatore DCS non lancia nessuno [provato il 28/12]: lo fa per pochi secondi un aereo dell'IA, tipo **OV-10A-Jump** (copia di OV10A senza armi, luci, suoni; forma `ov10_jump`, un triangolo di 1 cm, `blender/scripts/build_jump_helper.py`),
+  col compito `ParatroopersDrop`. Per quel compito `InternalCargo` vuole l'uscita `rampa` e `unit_block` 0.44 x 0.74 m [provati il 28/12]: senza l'uscita gli uomini spariscono. Ripiego: discesa calcolata dallo script. Prove: `tools/check_troops.py`, scenari `l_para_*`.
 
 ### Aggiunte RADIO (28/12/2026): VHF-FM n. 1 e n. 2, HF, interfono, SRS
 

@@ -1,0 +1,40 @@
+{
+ "nome": "l_riarmo_freddo",
+ "descr": "Riarmo a mano da fermo e a motori spenti: portellone tolto e rimesso dalla finestra di riarmo",
+ "facoltativo": true,
+ "miz": "mod/OV-10D/Missions/QuickStart/OV-10D - Caucasus - Cold Start.miz",
+ "partenza": "terra",
+ "limite_s": 300,
+ "passi": [
+  {
+   "fase": "carico",
+   "durata": 10,
+   "pilota": "fermo",
+   "foto": [
+    "dietro"
+   ]
+  },
+  {
+   "fase": "riarmo",
+   "durata": 170,
+   "pilota": "fermo"
+  },
+  {
+   "fase": "fine",
+   "durata": 8,
+   "pilota": "fermo",
+   "foto": [
+    "dietro"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "non_evento": "|ERRORE|",
+   "fonte": "nessun errore dello script di collaudo"
+  }
+ ],
+ "carichi": {
+  "8": "{OV10_DOOR_OFF}"
+ }
+}

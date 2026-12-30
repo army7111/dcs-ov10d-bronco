@@ -16,7 +16,7 @@ SOGLIA, PRUA_PISTA = (-7345.0, 293754.2), 39.52                    # dove DCS me
 QUOTA_PISTA = 20.01                                               # suolo letto dalla DLL a terra [a_terra/ov10_fm_debug.log: surf 20.010]
 ARIA, ROTTA = (10000.0, 300000.0), 90.0                 # x nord, y est; verso est la pianura continua per oltre 60 km
 VISTE = {"esterna", "cabina", "sinistra", "destra", "davanti", "dietro", "sopra", "sotto", "tre_quarti_sx", "tre_quarti_dx", "lato_lontano", "fronte_lontano", "tre_quarti_lontano", "motore_sx", "cannoni_sx", "gondola_sx", "motore_dx", "vano", "coda_alta",
-         "sinistra_100", "destra_100", "davanti_100", "dietro_100", "sinistra_300", "davanti_300", "pista", "pista_avanti", "gregario_sx", "gregario_dietro", "gregario_100"}
+         "sinistra_100", "destra_100", "davanti_100", "dietro_100", "sinistra_300", "davanti_300", "pista", "pista_avanti", "gregario_sx", "gregario_dietro", "gregario_100", "para1_vicino", "para1_lontano", "para1_sotto", "para1_fila", "para1_terra"}
 VISTE_SCOPPIO = {"scoppio_25", "scoppio_50", "scoppio_100", "scoppio_200", "scoppio_500", "zenit_80", "zenit_200"}      # attorno al punto di scoppio, solo per "foto_scoppio" (poligono)
 VISTA = re.compile(r"(\w+?)(?:\*(\d+))?$")                         # "sinistra*8" = otto foto dalla stessa vista, una ogni 0.75 s (raffica)
 PILOTI = {"fermo", "livella", "stallo", "recupero", "prova_assi", "tira", "mani_libere", "rulla", "decollo", "atterraggio", "schianto", "tuffo", "bombarda", "sali",
@@ -56,6 +56,7 @@ COMANDI = {
     # portellone di carico (DLL) e armi: disp 1 = WEAPON_SYSTEM, 5 = COUNTERMEASURES [devices.lua]; stazioni 1 = FIRE, -1 = DROP, 0 = SAFE [weapon_system.lua]
     "PORTELLONE":     dict(tasto=10089, nome="CargoDoor", est=86, val=1, dopo=7), "PORTELLONE_CHIUDI": dict(tasto=10089, nome="CargoDoor", est=86, val=0, dopo=7),
     "PORTELLONE_VIA": dict(tasto=10107, nome="CargoDoorOff", est=437, val=1, dopo=17),      # 5 s per aprirlo e 10 per smontarlo [CargoDoor, ov10_exterior.h]
+    "PARA_PRONTI":    dict(tasto=10109, nome="JumpReady", dopo=.2), "PARA_SALTA": dict(tasto=10108, nome="JumpSignal", dopo=.2),      # luci di lancio [weapon_system.lua]
     "MASTER_ARM":     dict(disp=1, leve=[[3233, 1]], int=233, val=1, dopo=1), "BOMB_ARM": dict(disp=1, leve=[[3238, 1]], int=238, val=1, dopo=1),
     "BOMB_ARM_SAFE":  dict(disp=1, leve=[[3238, 0]], int=238, val=0, dopo=1),
     "CANNONI":        dict(disp=1, leve=[[3236, 1], [3237, 1]], int=237, val=1, dopo=1),
@@ -164,7 +165,8 @@ def leggi(p):
     if t > s["limite_s"]: err.append(f"i passi durano {t} s, il limite e' {s['limite_s']}")
     fasi = {q.get("fase") for q in s["passi"]}
     err += [f"attesa su una fase che non c'e': {a['fase']}" for a in s.get("attese", []) if a.get("fase") and a["fase"] not in fasi]
-    err += [f"azione di missione sconosciuta: {a}" for a in s.get("missione", []) if a.get("tipo") not in ("scoppio", "messaggio", "truppe", "sali", "segui", "prova_lancio", "insegui", "faro", "argomenti")]
+    err += [f"azione di missione sconosciuta: {a}" for a in s.get("missione", []) if a.get("tipo") not in ("scoppio", "messaggio", "truppe", "sali", "segui", "prova_lancio", "insegui", "faro", "argomenti", "squadra", "salta", "conta")]
+    if s.get("script") and not (MOD / s["script"]).exists(): err.append(f"script che non c'e': {s['script']}")
     err += [f"azione con \"quando\": servono sopra_m, sotto_kt, vs_max ed entro: {a}" for a in s.get("missione", []) if "quando" in a and not ({"sopra_m", "sotto_kt", "vs_max"} <= set(a["quando"]) and "entro" in a)]
     note = set(re.findall(r'\{ id = "(\w+)"', (MOD / "OV-10D.lua").read_text(encoding="utf-8", errors="replace")))
     err += [f"avaria {a['id']}: non e' in Failures di OV-10D.lua" for a in s.get("avarie", []) if a["id"] not in note]
@@ -237,7 +239,8 @@ def uomini(s):
     """chi segue l'azione "segui": gruppo, aereo che li porta, nomi"""
     l = [("TRUPPE", NOME, s["truppe"].get("quanti", 5))] if s.get("truppe") else []
     l += [(q["nome"], NOME, q.get("quanti", 3)) for q in s.get("altre_truppe", [])] + [(q["truppe"]["nome"], q["nome"], q["truppe"].get("quanti", 3)) for q in s.get("ia", [])]
-    return [dict(gruppo=g, mezzo=m, nomi=[f"{g}{i + 1}" for i in range(n)]) for g, m, n in l]
+    dati = [dict(gruppo=a["nome"], mezzo=NOME, script=True, nomi=[f"{a['nome']}{i + 1}" for i in range(len(a["tipi"]))]) for a in s.get("missione", []) if a["tipo"] == "squadra"]      # uomini dati allo script della mod
+    return dati + [dict(gruppo=g, mezzo=m, nomi=[f"{g}{i + 1}" for i in range(n)]) for g, m, n in l]
 
 # ---- poligono di misura delle armi (arm_*): poligono.lua accodato a missione.lua
 TIPI = dict(fanteria="Soldier M4", camion="Ural-375", blindato="BTR-80", carro="T-72B", edificio=dict(type="Small house 1A", shape_name="domik1a", category="Fortifications"))      # nomi letti nelle missioni ufficiali; i primi quattro gia' visti in DCS (l_lancio_paracadute, s_mezzi)
@@ -314,11 +317,13 @@ def missione(s):
     blu += [v for i, v in paesi.items() if i != 2]
     # il motore dei trigger: stringhe Lua compilate da DCS, stessa forma delle missioni ufficiali
     cond, act = ["return(c_time_after(1) )"], ['a_do_script_file(getValueResourceByKey("ResKey_Action_1")); ']
+    if s.get("script"): cond.append("return(c_time_after(2) )"); act.append('a_do_script_file(getValueResourceByKey("ResKey_Action_2")); ')      # uno script della mod, com'e', dopo quello di collaudo
     for c, a in riserve(s): cond.append(c); act.append(a)
     n = range(1, len(cond) + 1)
     trig = dict(actions=[a + f"mission.trig.func[{i}]=nil;" for i, a in zip(n, act)], events={}, custom={}, func=[f"if mission.trig.conditions[{i}]() then mission.trig.actions[{i}]() end" for i in n],
                 flag=[True for _ in n], conditions=cond, customStartup={}, funcStartup={})
     rules = [dict(rules=[dict(predicate="c_time_after", seconds=1)], eventlist="", predicate="triggerOnce", comment="script di collaudo", actions=[dict(predicate="a_do_script_file", file="ResKey_Action_1")])]
+    if s.get("script"): rules.append(dict(rules=[dict(predicate="c_time_after", seconds=2)], eventlist="", predicate="triggerOnce", comment="script della mod", actions=[dict(predicate="a_do_script_file", file="ResKey_Action_2")]))
     # avarie programmate, stessi campi della finestra Failures dell'editor: dopo hh:mm, entro mmint minuti (passo 0.01), probabilita' prob
     avarie = {a["id"]: dict(id=a["id"], enable=True, hh=0, mm=int(a["minuto"]), mmint=a.get("entro_min", .02), prob=100) for a in s.get("avarie", [])}
     lato = lambda nome, paesi: dict(bullseye=dict(x=ARIA[0], y=ARIA[1]), nav_points={}, name=nome, country=paesi)
@@ -338,6 +343,7 @@ def missione(s):
 def script(s):
     dati = dict(nome=s["nome"], azioni=[{k: v for k, v in a.items() if k != "nota"} for a in s.get("missione", [])])
     if any(a["tipo"] == "segui" for a in dati["azioni"]): dati["uomini"] = uomini(s)
+    if s.get("impostazioni"): dati["impostazioni"] = s["impostazioni"]
     if s.get("poligono"): dati["poligono"] = poligono(s)
     t = (QUI / "missione.lua").read_text(encoding="utf-8") + ("\n" + (QUI / "poligono.lua").read_text(encoding="utf-8") if s.get("poligono") else ""); assert "--@DATI@" in t
     return t.replace("--@DATI@", "local DATI = " + lua(dati), 1)
@@ -356,6 +362,9 @@ def scrivi_miz(s, out):
     if any(a["tipo"] == "faro" for a in s.get("missione", [])):              # tono a 1020 Hz, 2 s
         import io, wave; b = io.BytesIO(); w = wave.open(b, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(22050)
         w.writeframes(b"".join(int(12000 * math.sin(2 * math.pi * 1020 * i / 22050)).to_bytes(2, "little", signed=True) for i in range(44100))); w.close(); f["l10n/DEFAULT/faro.wav"] = b.getvalue()
+    if s.get("script"):
+        n = pathlib.Path(s["script"]).name; f[f"l10n/DEFAULT/{n}"] = (MOD / s["script"]).read_text(encoding="utf-8")
+        f["l10n/DEFAULT/mapResource"] = f'mapResource = \n{{\n\t["ResKey_Action_1"] = "ov10_missione.lua",\n\t["ResKey_Action_2"] = "{n}",\n}}\n'
     with zipfile.ZipFile(p, "w", zipfile.ZIP_DEFLATED) as z:
         for k, v in f.items(): z.writestr(k, v)
     return p

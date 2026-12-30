@@ -11,9 +11,9 @@ Il portellone è la coda della fusoliera: si apre di lato, in un pezzo solo, con
 > - Porte dell’abitacolo: `LCtrl + C` le chiude o le apre tutte e quattro.
 > - Imbarco e sbarco: menu radio, voce `Airborne Troops`, a portellone aperto.
 > - Cinque soldati pesano 450 kg: ricalcola la velocità di decollo.
-> - Per smontare il portellone a terra: `RAlt + RShift + C`. Senza portellone il FLIR resta spento.
-> - Il lancio in volo dei paracadutisti **non funziona ancora**: è in sviluppo.
-> - Il lancio di casse e rifornimenti non è disponibile.
+> - Portellone smontato a terra: `RAlt + RShift + C`. Il FLIR resta spento.
+> - Lancio: si butta chi è a bordo, comunque ci sia salito, 3 alla volta. Portellone smontato, poi luce verde con `RAlt + RShift + J`. Serve uno script nella missione.
+> - Il lancio di casse e rifornimenti non c’è.
 
 ## Il vano
 
@@ -76,8 +76,12 @@ Si sale e si scende solo a portellone aperto. Allo sbarco i soldati si dispongon
 
 ## Lancio dei paracadutisti
 
-> **ATTENZIONE**
-> Il lancio in volo **non funziona ancora**. Come si è visto nelle prove, DCS non fa uscire nessuno dall’aereo del giocatore e gli uomini restano a bordo. A terra, da fermo, scendono regolarmente. È in preparazione un sistema proprio della mod per lanciare qualunque squadra. Quella che segue è la procedura vera, che servirà quando il lancio sarà disponibile.
+> **NOTA**
+> Il lancio è stato provato in DCS in giocatore singolo. In multiplayer non è ancora stato provato.
+
+Gli uomini non sono un carico da scegliere nell’hangar. Si lancia chiunque sia a bordo, dovunque sia salito: col menu `Airborne Troops` di DCS, con CTLD o con lo script del server. A terra arriva la stessa squadra, viva, con gli stessi uomini.
+
+Serve lo script `OV10_troops.lua` nella missione: lo mette chi la prepara. Senza, le luci si accendono ma non esce nessuno. In volo la voce `Disembark` del menu di DCS non fa niente: l’abbiamo provata.
 
 Si lancia **senza portellone**: va smontato a terra, prima di partire. Aprirlo in volo è un’emergenza, non un modo per lanciare.
 
@@ -92,7 +96,7 @@ Paracadutisti .. A BORDO
 Decollo, se la pista basta .. FLAP 0
 ```
 
-Lo smontaggio richiede circa 15 secondi (stima): il portellone prima si apre, poi sparisce. Lo stesso tasto lo rimonta, sempre da fermo. In alternativa, nell’editor di missione spunta `Cargo Door Removed` fra le proprietà dell’aereo.
+Lo smontaggio richiede circa 15 secondi (stima): il portellone prima si apre, poi sparisce. Lo stesso tasto lo rimonta, sempre da fermo. Puoi farlo anche dalla finestra di riarmo, a motori spenti (a motori accesi il personale di terra rifiuta ogni riarmo): clic destro sulla stazione `DOOR`, `PODS`, `OV-10 cargo door removed`. Per rimontarlo scegli `REMOVE PAYLOAD`. Rimontato resta aperto: chiudilo con `RAlt + C`. Chi prepara la missione può usare la stessa voce nell’editor, oppure la casella `Cargo Door Removed` fra le proprietà dell’aereo.
 
 | In volo senza portellone | Valore |
 |---|---|
@@ -102,14 +106,39 @@ Lo smontaggio richiede circa 15 secondi (stima): il portellone prima si apre, po
 | Quota minima con fune di vincolo | 700 ft dal suolo |
 | Quota minima in caduta libera | 1500 ft dal suolo |
 
-**Il FLIR non funziona.** Il suo convertitore, l’inseguitore video e gli interruttori stanno nel portellone: quando manca, sullo schermo compare `FLIR OFF: CARGO DOOR REMOVED`. Il FLIR torna a funzionare quando rimonti il portellone, ma il sensore deve raffreddarsi di nuovo.
+```checklist
+Lancio, in volo
+Quota e velocità .. NEI LIMITI
+`RAlt + RCtrl + J` .. LUCE AMBRA
+Chi è a bordo .. LETTO
+Sul punto, ali livellate .. `RAlt + RShift + J`
+Rotta, velocità e quota .. FERME
+Messaggio di uomini usciti .. LETTO
+```
+
+Non servono `MASTER ARM` né le stazioni. Le stesse azioni sono nel menu radio, `F10`, voce `Paradrop`. La luce verde non si accende a terra o a portellone montato; fuori dai limiti della tabella la mod avvisa e basta. Si spegne da sola dopo 15 secondi (stima).
+
+Gli uomini escono circa 6 secondi dopo la luce verde, più o meno 400 m più avanti: accendila poco prima del punto. Fino a quel momento vola dritto. Se a bordo sono più di 3, gli altri restano per il passaggio dopo. Se atterri con loro ancora dentro, falli scendere da `F10`, `Paradrop`, `Parked: the men left over get out`: il menu di DCS non li vede più.
+
+Chi cade in acqua è perso. I piloti soccorsi con uno script CSAR restano a bordo: non si lanciano mai.
+
+**Il FLIR non funziona.** Il suo convertitore, l’inseguitore video e gli interruttori stanno nel portellone: senza portellone lo schermo scrive `FLIR OFF: CARGO DOOR REMOVED`. Torna a funzionare quando lo rimonti, ma il sensore deve raffreddarsi di nuovo.
 
 La spia `DOOR OPEN` resta accesa (stima). Peso, baricentro e resistenza senza portellone non cambiano nella mod, perché non sono stati trovati dati.
 
 > **NOTA**
-> Nella mod la squadra da lancio è di tre paracadutisti, per scelta: il manuale tattico ne dà quattro più un accompagnatore.
->
-> L’OV-10D di questa mod probabilmente non lanciava paracadutisti. Il suo manuale parla solo di carico. La procedura viene dal manuale tattico del 1992, che copre OV-10A e OV-10D e, sugli aerei rimodernati, di solito chiamati D+, fa riporre i cavi del FLIR. Se il lancio arriverà nella mod, sarà una libertà rispetto all’aereo vero.
+> L’OV-10D di questa mod probabilmente non lanciava paracadutisti. Il suo manuale parla solo di carico. La procedura viene dal manuale tattico del 1992, che copre OV-10A e OV-10D e fa riporre i cavi del FLIR sugli aerei rimodernati, di solito chiamati D+. Qui il lancio è una libertà che ci siamo presi, e così i tre uomini per volta: il manuale ne ammette quattro, più un addetto alla sicurezza.
+
+## Per chi prepara missioni e server
+
+Lo script è nella cartella `Missions` della mod, con una pagina di istruzioni: `OV10_troops_it.md`. Funziona da solo e non chiede niente ai giocatori.
+
+1. Nell’editor crea un trigger `ONCE` con condizione `TIME MORE`, 3 secondi.
+2. Come azione scegli `DO SCRIPT FILE` e il file `OV10_troops.lua`.
+3. Se la missione usa CTLD o MOOSE, caricali prima.
+
+> **NOTA**
+> Sul server deve esserci anche la mod. Per il lancio lo script crea per pochi secondi un aereo senza forma, `OV-10D-Jump`: nell’editor non va messo. Se non riesce, calcola la discesa e la squadra compare a terra, senza paracadute in vista.
 
 ## Peso e decollo
 
@@ -150,4 +179,4 @@ Con la partenza a freddo trovi le porte già aperte. L’avviamento automatico l
 - Trasporto di truppe: NAVAIR 01-60GCB-1, per l’OV-10A, pagina 1-4.
 - FLIR nel portellone: NAVAIR 01-OV10D-1, pagine 1-25, 1-27 e 8-7.
 - Lancio dei paracadutisti: NWP 55-6-OV10A/D del 1992, pagine da 10-95 a 10-100.
-- Tempi, limiti di velocità delle porte e capienza: codice della mod 0.3.3. Peso dei soldati: prova in DCS e editor di missione.
+- Tempi, limiti di velocità delle porte e capienza: codice della mod 0.3.4. Peso dei soldati: prova in DCS e editor di missione.

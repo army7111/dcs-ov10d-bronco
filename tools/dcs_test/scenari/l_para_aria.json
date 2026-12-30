@@ -1,0 +1,418 @@
+{
+ "nome": "l_para_aria",
+ "descr": "Lancio standard in volo: sei squadre date allo script dalla missione, anche di tipi misti; confronto fra la strada con l'aereo d'appoggio (cinque varianti) e quella calcolata",
+ "facoltativo": true,
+ "partenza": "aria",
+ "finale_m": -3000,
+ "quota_ft": 1070,
+ "kt": 112,
+ "carburante_kg": 410,
+ "vento": [
+  4,
+  90
+ ],
+ "limite_s": 275,
+ "proprieta": {
+  "CargoDoorRemoved": true
+ },
+ "script": "Missions/OV10_troops.lua",
+ "missione": [
+  {
+   "tipo": "segui",
+   "t": 3,
+   "ogni": 0.5,
+   "fino": 258
+  },
+  {
+   "tipo": "squadra",
+   "t": 5,
+   "nome": "Mista",
+   "tipi": [
+    "Soldier M249",
+    "Soldier M4",
+    "Infantry AK"
+   ]
+  },
+  {
+   "tipo": "salta",
+   "t": 33,
+   "nome": "Mista",
+   "riserva": true
+  },
+  {
+   "tipo": "squadra",
+   "t": 45,
+   "nome": "Corta",
+   "tipi": [
+    "Soldier M4",
+    "Soldier M4",
+    "Soldier M4"
+   ]
+  },
+  {
+   "tipo": "salta",
+   "t": 48,
+   "nome": "Corta",
+   "opzioni": {
+    "run_in": 400
+   }
+  },
+  {
+   "tipo": "squadra",
+   "t": 69,
+   "nome": "Propri",
+   "tipi": [
+    "Soldier M249",
+    "Soldier M4",
+    "Infantry AK"
+   ]
+  },
+  {
+   "tipo": "salta",
+   "t": 72,
+   "nome": "Propri",
+   "opzioni": {
+    "own_types": true
+   }
+  },
+  {
+   "tipo": "squadra",
+   "t": 95,
+   "nome": "Indietro",
+   "tipi": [
+    "Soldier M4",
+    "Soldier M4",
+    "Soldier M4"
+   ]
+  },
+  {
+   "tipo": "salta",
+   "t": 98,
+   "nome": "Indietro",
+   "opzioni": {
+    "behind": 1000
+   }
+  },
+  {
+   "tipo": "squadra",
+   "t": 121,
+   "nome": "Visibile",
+   "tipi": [
+    "Soldier M4",
+    "Soldier M4",
+    "Soldier M4"
+   ]
+  },
+  {
+   "tipo": "salta",
+   "t": 124,
+   "nome": "Visibile",
+   "opzioni": {
+    "carrier": "OV-10D-Open"
+   }
+  },
+  {
+   "tipo": "squadra",
+   "t": 147,
+   "nome": "Calcolata",
+   "tipi": [
+    "Soldier M249",
+    "Soldier M4",
+    "Infantry AK"
+   ]
+  },
+  {
+   "tipo": "salta",
+   "t": 150,
+   "nome": "Calcolata",
+   "opzioni": {
+    "road": "virtual"
+   }
+  },
+  {
+   "tipo": "conta",
+   "t": 257,
+   "nome": "fine"
+  }
+ ],
+ "passi": [
+  {
+   "fase": "prova_assi",
+   "durata": 5,
+   "pilota": "prova_assi",
+   "kt": 112
+  },
+  {
+   "fase": "assetto",
+   "durata": 10,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1070,
+   "comandi": [
+    "CARRELLO_SU"
+   ],
+   "foto": [
+    "vano"
+   ]
+  },
+  {
+   "fase": "pronti",
+   "durata": 4,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1070,
+   "comandi": [
+    "PARA_PRONTI"
+   ]
+  },
+  {
+   "fase": "salto",
+   "durata": 29,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1070,
+   "comandi": [
+    "PARA_SALTA"
+   ],
+   "foto": [
+    "dietro",
+    "dietro",
+    "dietro",
+    "dietro",
+    "vano",
+    "para1_vicino",
+    "para1_fila",
+    "para1_lontano"
+   ]
+  },
+  {
+   "fase": "corta",
+   "durata": 24,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1070,
+   "foto": [
+    "dietro",
+    "dietro",
+    "dietro",
+    "dietro",
+    "para1_vicino",
+    "para1_sotto"
+   ]
+  },
+  {
+   "fase": "propri",
+   "durata": 26,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1070,
+   "foto": [
+    "dietro",
+    "dietro",
+    "dietro",
+    "dietro",
+    "dietro",
+    "para1_vicino",
+    "para1_vicino"
+   ]
+  },
+  {
+   "fase": "indietro",
+   "durata": 26,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1070,
+   "foto": [
+    "dietro",
+    "dietro",
+    "dietro",
+    "para1_vicino"
+   ]
+  },
+  {
+   "fase": "visibile",
+   "durata": 26,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1070,
+   "foto": [
+    "dietro",
+    "dietro",
+    "dietro",
+    "dietro",
+    "dietro",
+    "para1_vicino"
+   ]
+  },
+  {
+   "fase": "calcolata",
+   "durata": 30,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1070,
+   "foto": [
+    "dietro",
+    "para1_lontano"
+   ]
+  },
+  {
+   "fase": "a_terra",
+   "durata": 79,
+   "pilota": "livella",
+   "kias": 105,
+   "quota_ft": 1070,
+   "foto": [
+    "para1_terra",
+    "para1_lontano"
+   ]
+  }
+ ],
+ "attese": [
+  {
+   "evento": "|LIGHT|OV10TEST|READY|",
+   "fonte": "DA PROVARE: lo script di missione legge l'ambra (argomento 438 a 0.5; il 437 non la dice)"
+  },
+  {
+   "evento": "|LIGHT|OV10TEST|JUMP|",
+   "fonte": "DA PROVARE: lo script di missione legge la luce verde (argomento 438 o 437)"
+  },
+  {
+   "evento": "|ESITO|Mista1|LANCIATO_VIVO|Soldier M249|",
+   "fonte": "DA PROVARE: uscito in volo, sceso col paracadute, a terra col suo tipo"
+  },
+  {
+   "evento": "|ESITO|Mista2|LANCIATO_VIVO|Soldier M4|",
+   "fonte": "DA PROVARE: uscito in volo, sceso col paracadute, a terra col suo tipo"
+  },
+  {
+   "evento": "|ESITO|Mista3|LANCIATO_VIVO|Infantry AK|",
+   "fonte": "DA PROVARE: uscito in volo, sceso col paracadute, a terra col suo tipo"
+  },
+  {
+   "evento": "|LANDED|OV10TEST|Mista|road carrier|alive 3|lost 0|",
+   "fonte": "DA PROVARE: strada carrier, senza ripiego"
+  },
+  {
+   "evento": "|ESITO|Corta1|LANCIATO_VIVO|Soldier M4|",
+   "fonte": "DA PROVARE: uscito in volo, sceso col paracadute, a terra col suo tipo"
+  },
+  {
+   "evento": "|ESITO|Corta2|LANCIATO_VIVO|Soldier M4|",
+   "fonte": "DA PROVARE: uscito in volo, sceso col paracadute, a terra col suo tipo"
+  },
+  {
+   "evento": "|ESITO|Corta3|LANCIATO_VIVO|Soldier M4|",
+   "fonte": "DA PROVARE: uscito in volo, sceso col paracadute, a terra col suo tipo"
+  },
+  {
+   "evento": "|LANDED|OV10TEST|Corta|road carrier|alive 3|lost 0|",
+   "fonte": "DA PROVARE: strada carrier, senza ripiego"
+  },
+  {
+   "evento": "|ESITO|Propri1|LANCIATO_VIVO|Soldier M249|",
+   "fonte": "DA PROVARE: uscito in volo, sceso col paracadute, a terra col suo tipo"
+  },
+  {
+   "evento": "|ESITO|Propri2|LANCIATO_VIVO|Soldier M4|",
+   "fonte": "DA PROVARE: uscito in volo, sceso col paracadute, a terra col suo tipo"
+  },
+  {
+   "evento": "|ESITO|Propri3|LANCIATO_VIVO|Infantry AK|",
+   "fonte": "DA PROVARE: uscito in volo, sceso col paracadute, a terra col suo tipo"
+  },
+  {
+   "evento": "|LANDED|OV10TEST|Propri|road carrier|alive 3|lost 0|",
+   "fonte": "DA PROVARE: strada carrier, senza ripiego"
+  },
+  {
+   "evento": "|ESITO|Indietro1|LANCIATO_VIVO|Soldier M4|",
+   "fonte": "DA PROVARE: uscito in volo, sceso col paracadute, a terra col suo tipo"
+  },
+  {
+   "evento": "|ESITO|Indietro2|LANCIATO_VIVO|Soldier M4|",
+   "fonte": "DA PROVARE: uscito in volo, sceso col paracadute, a terra col suo tipo"
+  },
+  {
+   "evento": "|ESITO|Indietro3|LANCIATO_VIVO|Soldier M4|",
+   "fonte": "DA PROVARE: uscito in volo, sceso col paracadute, a terra col suo tipo"
+  },
+  {
+   "evento": "|LANDED|OV10TEST|Indietro|road carrier|alive 3|lost 0|",
+   "fonte": "DA PROVARE: strada carrier, senza ripiego"
+  },
+  {
+   "evento": "|ESITO|Visibile1|LANCIATO_VIVO|Soldier M4|",
+   "fonte": "DA PROVARE: uscito in volo, sceso col paracadute, a terra col suo tipo"
+  },
+  {
+   "evento": "|ESITO|Visibile2|LANCIATO_VIVO|Soldier M4|",
+   "fonte": "DA PROVARE: uscito in volo, sceso col paracadute, a terra col suo tipo"
+  },
+  {
+   "evento": "|ESITO|Visibile3|LANCIATO_VIVO|Soldier M4|",
+   "fonte": "DA PROVARE: uscito in volo, sceso col paracadute, a terra col suo tipo"
+  },
+  {
+   "evento": "|LANDED|OV10TEST|Visibile|road carrier|alive 3|lost 0|",
+   "fonte": "DA PROVARE: strada carrier, senza ripiego"
+  },
+  {
+   "evento": "|ESITO|Calcolata1|COMPARSO_A_TERRA|Soldier M249|",
+   "fonte": "DA PROVARE: strada calcolata: compare a terra, vivo, col suo tipo"
+  },
+  {
+   "evento": "|ESITO|Calcolata2|COMPARSO_A_TERRA|Soldier M4|",
+   "fonte": "DA PROVARE: strada calcolata: compare a terra, vivo, col suo tipo"
+  },
+  {
+   "evento": "|ESITO|Calcolata3|COMPARSO_A_TERRA|Infantry AK|",
+   "fonte": "DA PROVARE: strada calcolata: compare a terra, vivo, col suo tipo"
+  },
+  {
+   "evento": "|LANDED|OV10TEST|Calcolata|road virtual|alive 3|lost 0|",
+   "fonte": "DA PROVARE: strada calcolata"
+  },
+  {
+   "evento": "|CONTA|fine|uomini vivi 18|appoggi 0|a bordo per lo script 0|",
+   "fonte": "18 uomini dati, 18 vivi: nessuno perso, nessun doppione, nessun aereo d'appoggio rimasto"
+  },
+  {
+   "massa_scatti": {
+    "quanti": 6,
+    "min": 240,
+    "max": 300
+   },
+   "dopo_s": 4,
+   "fonte": "DA PROVARE: ogni squadra uscita toglie i suoi 3 x 90 kg; l'imbarco li aggiunge e non conta"
+  },
+  {
+   "non_evento_re": "OV10TROOPS\\|[\\d.]+\\|ERROR",
+   "fonte": "nessun errore dello script della mod"
+  },
+  {
+   "non_evento": "|ERRORE|",
+   "fonte": "nessun errore dello script di collaudo"
+  },
+  {
+   "non_evento": "|EVENTO|S_EVENT_HIT",
+   "fonte": "DA PROVARE: l'aereo d'appoggio e gli uomini non urtano il Bronco"
+  },
+  {
+   "numeri": "\\|OUT\\|.*\\|(\\d+) m from the aircraft",
+   "nome": "distanza dal Bronco all'uscita, m",
+   "quanti": 15,
+   "min": 35,
+   "max": 5000,
+   "fonte": "nessuno esce addosso al Bronco (35 m = near dello script, STIMA)"
+  },
+  {
+   "non_evento": "SAFETY TIMEOUT",
+   "fonte": "l'aereo d'appoggio l'ha tolto il giro normale, non la sicurezza"
+  }
+ ],
+ "da_guardare": [
+  "dietro: l'aereo d'appoggio non si vede (nella fase visibile invece si)",
+  "para1_*: calotta aperta; nella fase propri dice se M249 e AK hanno la loro",
+  "a_terra: soldati in piedi, nessuno doppio"
+ ]
+}
