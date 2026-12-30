@@ -95,7 +95,7 @@ pnt = {n: i for n, i in con if re.match(r"PNT_\d+R?$", n)}
 for n, acts in sorted(EL.items()):
     a = int(re.search(r"\d+", n)[0])
     if n not in pnt: err.append(f"{n}: nessun connettore nell'EDM"); continue
-    if a in (590, 591):                              # barra nascosta: l'argomento la fa sparire, il punto da cliccare resta dov'e'
+    if a in (590, 591, 347, 348, 349, 350):          # barra nascosta e maniglie delle porte: il punto da cliccare resta dov'e'
         if not any(a in q["args"] for q in L): err.append(f"{n}: nell'EDM nessuno usa l'argomento {a}")
     elif a not in moving(pnt[n]): err.append(f"{n}: l'argomento {a} non muove il suo connettore")
     for x in acts:
@@ -104,6 +104,7 @@ for n, acts in sorted(EL.items()):
         spring = {"S+": 1, "S-": -1, "S3": -1}.get(CT[a][2]) == float(x[4])      # lato a molla: 3400 + argomento (SPRING_SIDE di controls.lua)
         if int(x[1]) != (3400 if spring else 3000) + a or int(x[2]) != a: err.append(f"{n}: comando {x[1]}, argomento {x[2]}")
         if not 3000 < int(x[1]) < 4000: err.append(f"{n}: comando {x[1]} fuori da 3001..3999: DCS non lo consegna")
+        if x[9] != "false" and CT.get(int(x[2]), [0, 0, 0])[2] == "K": err.append(f"{n}: la manopola {x[2]} non si ferma a fine corsa (cycle)")
         if float(x[7]) not in (0, float(x[1])): err.append(f"{n}: rilascio {x[7]} diverso dal comando {x[1]}")
 for n in set(pnt) - set(EL): err.append(f"{n} nell'EDM senza elemento")
 init = rd(CS / "device_init.lua")

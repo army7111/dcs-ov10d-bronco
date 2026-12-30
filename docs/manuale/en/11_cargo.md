@@ -150,4 +150,4 @@ After a cold start you find the doors already open. The automatic start closes t
 - Carrying troops: NAVAIR 01-60GCB-1, for the OV-10A, page 1-4.
 - FLIR in the cargo door: NAVAIR 01-OV10D-1, pages 1-25, 1-27 and 8-7.
 - Dropping paratroopers: NWP 55-6-OV10A/D of 1992, pages 10-95 to 10-100.
-- Times, door speed limits and capacity: code of mod version 0.3.2. Weight of the soldiers: DCS test and mission editor.
+- Times, door speed limits and capacity: code of mod version 0.3.3. Weight of the soldiers: DCS test and mission editor.

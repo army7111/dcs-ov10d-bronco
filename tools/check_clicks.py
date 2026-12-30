@@ -11,6 +11,7 @@ rd = lambda p: open(os.path.join(R, p), encoding="utf8").read()
 P = lambda s, y, h: Vector((5.00 - s, y, h - 1.90))
 err = []
 CLICK = re.compile(r"PNT_(\d+)(R?)$")
+RAIL = {347, 348, 349, 350}                         # maniglie delle porte: il connettore sta sul bordo fisso, non sulla porta (cockpit_trim.py)
 HIDE = {590: "front", 591: "rear"}                 # barra nascondibile: il connettore sta sulla flangia fissa, fuori da cio' che si nasconde
 
 # --- contratto: righe "| arg | ID | disp | 3000+arg | tipo ..."
@@ -46,6 +47,8 @@ for nm, i in con:
     n, sc = int(m[1]), np.linalg.norm(world(i)[:3, :3], axis=0)
     if n in HIDE:
         if n in chain(i): err.append(f"{nm}: si nasconderebbe con la barra")
+    elif n in RAIL:
+        if chain(i): err.append(f"{nm}: si sposterebbe con la porta {chain(i)}")
     elif n not in chain(i): err.append(f"{nm}: argomento {n} assente dalla catena {chain(i)}")
     if np.linalg.det(world(i)[:3, :3]) <= 0: err.append(f"{nm}: scatola rovesciata, a specchio: una mezza misura e' negativa")
     if max(sc) > 0.2: err.append(f"{nm}: scala {np.round(sc, 3)}")

@@ -234,7 +234,7 @@ With SRS, some controls that do nothing in DCS come alive:
 > DCS voice and SRS listen to the same key. If both are on you talk on both: turn one off.
 
 > **NOTE**
-> The link has been checked with SRS 2.4.1.0, but outside DCS. It has not yet been tried online with other people. If you find a fault, tell us.
+> The link has been checked with SRS 2.5.0.1, but outside DCS. It has not yet been tried online with other people. If you find a fault, tell us.
 
 ## IFF
 
@@ -441,6 +441,6 @@ It needs no power. Read it only in straight, level flight at constant speed: in 
 - UHF radio: NAVAIR 01-OV10D-1, pp. 7-5 and 7-6.
 - VHF-FM: NAVAIR 01-OV10D-1, pp. 7-6 to 7-8. HF: pp. 7-8 and 7-9.
 - IFF: NAVAIR 01-OV10D-1, pp. 7-12 to 7-16. For the warm-up the manual gives 2 minutes on p. 7-16 and 5 on p. 7-14: the mod uses 2. Seat and IFF: p. 1-46.
-- SRS: the mod's `SRS/autoload.lua`, checked with SRS 2.4.1.0.
+- SRS: the mod's `SRS/autoload.lua`, checked with SRS 2.5.0.1.
 - TACAN and BDHI: NAVAIR 01-OV10D-1, pp. 7-10 to 7-12.
 - Electrical buses: NAVAIR 01-OV10D-1, pp. 1-23 to 1-25.

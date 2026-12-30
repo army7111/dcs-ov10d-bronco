@@ -18,8 +18,8 @@ end
 
 DEVICE_OF = { SYS = "SYSTEMS", NAV = "NAVCOM", WPN = "WEAPON_SYSTEM", FLIR = "FLIR", CM = "COUNTERMEASURES" }
 
-local function knob(row, gain, relative)      -- senza animated: la manopola segue il mouse
-	local e = element(row, { class_type.LEV }, { 0 }, { { 0, 1 } }, { gain = { gain }, relative = { relative } })
+local function knob(row, gain, relative)      -- senza animated: la manopola segue il mouse. cycle = false: si ferma ai due capi, se no DCS dal massimo riparte da zero (default_axis_limited dei moduli ufficiali)
+	local e = element(row, { class_type.LEV }, { 0 }, { { 0, 1 } }, { gain = { gain }, relative = { relative }, cycle = relative })
 	e.animated, e.animation_speed = nil, nil
 	return e
 end

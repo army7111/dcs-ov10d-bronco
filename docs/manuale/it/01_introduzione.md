@@ -11,7 +11,7 @@ Questa mod lo porta in DCS World. Modello 3D, abitacolo, modello di volo e suoni
 > - Si pilota dal posto davanti. Con `2` passi al posto dietro, dove però non può salire un altro giocatore.
 > - Le leve di condizione sono la novità principale da imparare: `T.O./LAND` per decollare e atterrare, `NORMAL FLIGHT` per tutto il resto.
 > - Dei 202 comandi dell’abitacolo, 158 funzionano davvero, 16 in parte, 16 solo con SRS, 12 si muovono soltanto.
-> - È una versione di prova, la 0.3.2. I limiti noti sono in questo capitolo e nel capitolo 13.
+> - È una versione di prova, la 0.3.3. I limiti noti sono in questo capitolo e nel capitolo 13.
 
 <!-- Il conteggio dei comandi non si scrive a mano: python -X utf8 tools/count_controls.py --scrivi rifà la riga qui sopra, quella inglese e le figure 01_stato. -->
 

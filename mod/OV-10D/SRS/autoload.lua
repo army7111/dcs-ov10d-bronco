@@ -1,6 +1,6 @@
 -- OV-10D Bronco: radio, interfono e IFF per DCS-SimpleRadio Standalone (SRS). Lo carica SRS da solo, a ogni missione, con il meccanismo per le mod
 -- (Mods/aircraft/<cartella>/SRS/autoload.lua): niente da copiare. Argomenti e dispositivi: reference/dcs/07_contratto.md, "Aggiunte RADIO" e "Aggiunte IFF".
--- FONTE: NATOPS NAVAIR 01-OV10D-1, 7-2..7-9, 7-12..7-16 e FO-2. Provato con SRS 2.4.1.0 senza DCS: tools/check_srs.py.
+-- FONTE: NATOPS NAVAIR 01-OV10D-1, 7-2..7-9, 7-12..7-16 e FO-2. Provato senza DCS con SRS 2.5.0.1 e, per la 2.4, con un SRS finto: tools/check_srs.py.
 --
 -- LIMITI
 --   * HF: SRS ha solo AM, FM, interfono, HAVEQUICK, SATCOM, MIDS e SINCGARS, niente banda laterale. USB e LSB viaggiano in AM: due apparati in modi diversi si sentono lo stesso.
@@ -15,8 +15,11 @@ local RETRAN_GAP = 5 * MHZ                         -- [7-8]
 local NORMAL = 0.8                                 -- posizione di nascita dei volumi dell'interfono: li' il volume e' quello dell'apparato [contratto]
 
 -- ------------------------------------------------------------ letture prudenti: qui niente puo' dare errore, nemmeno ad aereo non pronto
+-- Dalla 2.5 SRS gira fuori da Export.lua: i dispositivi stanno nella tabella Export e i parametri si chiedono a SR.getParam; con la 2.4 valgono le funzioni di sempre
+local srs_param
+local function device(n) return (Export and Export.GetDevice or GetDevice)(n) end
 local function arg(n)
-	local ok, v = pcall(function() return GetDevice(0):get_argument_value(n) end)
+	local ok, v = pcall(function() return device(0):get_argument_value(n) end)
 	v = ok and tonumber(v) or 0
 	return v > -10 and v < 10 and v or 0           -- scarta anche i "non numeri"
 end
@@ -24,7 +27,7 @@ local function at(n, steps) return math.floor(arg(n) * steps + 0.5) end
 local function unit(v) return math.max(0, math.min(1, v)) end
 
 local function param(name)
-	local ok, v = pcall(function() return get_param_handle(name):get() end)
+	local ok, v = pcall(function() if srs_param then return srs_param(name) end return get_param_handle(name):get() end)
 	return ok and tonumber(v) or 0
 end
 -- come bus() in Systems/switches.lua: senza il modello di volo tutto e' alimentato
@@ -33,7 +36,7 @@ local function powered(bus) return param("OV10_FM_SYS") < 0.5 or param("OV10_BUS
 -- La verita' e' il dispositivo (dopo un cambio la FM resta fuori frequenza circa 5 s [7-7]); se manca si leggono le manopole.
 local function tuned(id, knobs)
 	local found, on, hz = pcall(function()
-		local d = GetDevice(id)
+		local d = device(id)
 		local on = d:is_on()
 		return on, on and d:get_frequency()
 	end)
@@ -144,4 +147,4 @@ local function export(data, SR)
 	return data
 end
 
-return { register = function(SR) SR.exporters[UNIT] = export end }
+return { register = function(SR) srs_param = SR.getParam SR.exporters[UNIT] = export end }

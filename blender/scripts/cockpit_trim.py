@@ -174,7 +174,9 @@ def build():
                 hand.matrix_parent_inverse = door.matrix_world.inverted()
             m = H((b + c) / 2, 0.054, 0.362)
             # mezza scatola: tutta la maniglia meno 17 mm per capo; 14 e 18 mm di spessore = STIMA, per prenderla col mouse (con 0.17 la lunghezza era negativa e la scatola a specchio)
-            K.connector(arg, hand, m, ((c - b) / 2 - 0.017, 0.014, 0.018), world=True)
+            # sul bordo fisso e non sulla maniglia: DCS riprende il posto del punto solo dopo un clic (clickable_def_doc.txt, updatable), quindi chiudendo la porta
+            # il punto restava fuori, dove stava la porta aperta, e non si poteva piu' riaprire [segnalato il 29/12/2026]
+            K.connector(arg, D["CanopyFrame_sill_" + t], m, ((c - b) / 2 - 0.017, 0.014, 0.018), world=True)
         # (3) ugello orientabile dello sbrinamento, posato sul bordo; il tubo arriva da davanti, da dietro il cruscotto [foto fig. 1-4, schema fig. 1-16]. Misure e percorso STIMA
         n = Vector((-0.60, -sd * 0.72, 0.25)).normalized()
         p = Vector((P(1.745, 0, 0).x, sd * 0.392, sill[sd](1.745) + 0.045))

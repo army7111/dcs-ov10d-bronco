@@ -160,10 +160,22 @@ loadfile = function(p) if p == SPY then return function() return { register = fu
 local DIRS = { ["W\\Mods\\Services\\DCS-SRS\\Scripts\\DCS-SRS-Modules"] = { "spy.lua", "UH1H.lua" }, ["W\\Mods\\Aircraft"] = { ".", "..", "OV-10D" }, ["W\\Mods\\Tech"] = {} }
 lfs = { writedir = function() return "W\\" end, dir = function(p) local i, t = 0, DIRS[p] or {} return function() i = i + 1 return t[i] end end,
 	attributes = function(p) if DIRS[p] then return "directory" end if p == SPY or FILES[p] then return "file" end return nil, "manca" end }
-dofile(SRS .. "DCS-SimpleRadioStandalone.lua")
+-- dalla 2.5 SRS e' un gancio di DCS: niente GetDevice ne' get_param_handle globali, solo la tabella Export e la sua lua-srs.dll
+local NEW = tonumber((SRS_VERSION or ""):match("^%d+%.%d+")) or 0
+NEW = NEW >= 2.5
+if NEW then
+	Export = {} for _, k in ipairs { "GetDevice", "LoGetEngineInfo", "LoGetSelfData", "LoGetPlayerPlaneId", "LoLoCoordinatesToGeoCoordinates" } do Export[k], _G[k] = _G[k], nil end
+	get_param_handle = nil
+	package.preload["srs.cockpit"] = function() return { get_param = function(k) return P[k] or 0 end, list_indication = function() return "" end, close = function() end } end
+	net = { get_my_player_id = function() return 1 end, get_player_info = function() return "7" end }
+	DCS = { getRealTime = function() return now end, setUserCallbacks = function() end }
+	sock.setsockname, sock.close = function() return true end, function() end
+end
+local ret = dofile(SRS .. "DCS-SimpleRadioStandalone.lua")
+if NEW then SR = ret SR.onSimulationStart() end
 ok(SR and SR.exporters["OV-10D-Open"] and SR.exporters["UH-1H"] and #errors == 0, "SRS trova e carica il plugin dalla cartella della mod " .. table.concat(errors, "; "))
 SR.lastKnownSlot, SR.lastKnownSeat = "7", 0
-local function step() now, sent = now + 1, nil LuaExportActivityNextEvent(now) assert(sent, "niente pacchetto: " .. table.concat(errors, "; ")) return SR.JSON:decode(sent) end
+local function step() now, sent = now + 1, nil (NEW and SR.onSimulationFrame or LuaExportActivityNextEvent)(now) assert(sent, "niente pacchetto: " .. table.concat(errors, "; ")) return SR.JSON:decode(sent) end
 tests(step)
 hot() unit = "UH-1H" local uh = step() is(uh.unit .. " " .. uh.radios[2].name .. " " .. uh.radios[3].name, "UH-1H AN/ARC-131 AN/ARC-51BX - UHF", "un altro aereo resta suo")
 unit = "Su-25T" is(step().radios[2].name, "FC3 VHF", "un aereo senza plugin prende le radio di SRS")

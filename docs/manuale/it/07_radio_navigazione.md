@@ -234,7 +234,7 @@ Con SRS funzionano anche alcuni comandi che in DCS non hanno un effetto proprio:
 > La voce di DCS e SRS rispondono allo stesso tasto. Se sono accesi insieme parli su tutti e due: spegnine uno.
 
 > **NOTA**
-> Il collegamento è stato controllato con SRS 2.4.1.0, ma fuori da DCS. Manca ancora una prova in rete con altre persone. Se trovi un difetto, segnalalo.
+> Il collegamento è stato controllato con SRS 2.5.0.1, ma fuori da DCS. Manca ancora una prova in rete con altre persone. Se trovi un difetto, segnalalo.
 
 ## IFF
 
@@ -441,6 +441,6 @@ Non ha bisogno di corrente. Leggila solo in volo diritto, livellato e a velocit�
 - Radio UHF: NAVAIR 01-OV10D-1, pag. 7-5 e 7-6.
 - VHF-FM: NAVAIR 01-OV10D-1, pag. da 7-6 a 7-8. HF: pag. 7-8 e 7-9.
 - IFF: NAVAIR 01-OV10D-1, pag. da 7-12 a 7-16. Per il riscaldamento il manuale dà 2 minuti a pag. 7-16 e 5 a pag. 7-14: la mod usa 2. Sedile e IFF: pag. 1-46.
-- SRS: file `SRS/autoload.lua` della mod, controllato con SRS 2.4.1.0.
+- SRS: file `SRS/autoload.lua` della mod, controllato con SRS 2.5.0.1.
 - TACAN e BDHI: NAVAIR 01-OV10D-1, pag. da 7-10 a 7-12.
 - Barre elettriche: NAVAIR 01-OV10D-1, pag. da 1-23 a 1-25.

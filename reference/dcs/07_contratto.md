@@ -76,7 +76,7 @@ argomento; per il secondo serve un Empty padre. "Scrive" = chi da' il valore in 
 | 0, 3, 5 | gambe: anteriore, destra, sinistra; 0 su, 1 giu' (esistente). 3 e 5 aprono anche il portello del radiatore olio sul dorso della gondola dello stesso lato [NATOPS 1-12] | gear.py, nacelle.py | DCS da `Suspension.lua` | si' |
 | 1, 4, 6 | ammortizzatori, stesso ordine (esistente) | gear.py | DCS da `Suspension.lua` | no |
 | 101, 102, 103 | rotazione ruote (esistente) | gear.py | DCS da `Suspension.lua` | no |
-| **2** | sterzo del ruotino, -1..1 = +-55 gradi. Nodo `NoseSteer` attorno al solo `to` (`NoseTorque`). Verso DA PROVARE | ASPETTO | DCS, `arg_wheel_yaw = 2` solo davanti | si' |
+| **2** | sterzo del ruotino, -1..1 = +-55 gradi, +1 = ruota a sinistra. Nodo `NoseSteer` attorno al solo `to` (`NoseTorque`). Verso misurato in DCS (z_rullaggio, 29/12/2026) | ASPETTO | DCS, `arg_wheel_yaw = 2` solo davanti | si' |
 | 9, 10 | flap, 0..1 = 0..40 gradi (esistente) | build_exterior | DLL | si' |
 | 11, 12 | alettone destro, sinistro, +1 = bordo d'uscita su, 25 gradi (chiavi da 20 a 25) | build_exterior | DLL | si' |
 | 15 | equilibratore: +1 = 35 gradi su, -1 = 25 giu' (chiavi da correggere, la DLL no) | build_exterior | DLL | si' |
@@ -779,7 +779,7 @@ Modello del 27/12 (`blender/scripts/exterior_parts.py`). Posizioni DCS (x, y, z)
 - Vetri: oggetti `Lamp_*` e `Nose_lamp_lens`, materiale `OV10_Lamps`; intensita' `LAMP_ON` = 6 in `export_edm.py` [STIMA]. Aloni e luci vere: `exterior_lights.py`, posizioni lette dai vetri.
 - Superfici (`surfaces.py`, `details.py`): fondo corsa alettoni +/-25 (11/12), equilibratore +1 = 35 su e -1 = 25 giu' (15), timoni +/-25, flap 40. Versi invariati.
 - 120 diruttori destri, 123 sinistri, quattro piastre per ala: 0 = tutte dentro l'ala, 1 = 86 gradi fuori. Nel modello ci sono, la DLL non li scrive ancora.
-- 2 (`NoseSteer`): +/-1 = +/-55 gradi, +1 = ruota a destra, come i timoni. La DLL non lo scrive ancora; se lo muove DCS dal Suspension.lua il verso e' DA PROVARE.
+- 2 (`NoseSteer`): +/-1 = +/-55 gradi, +1 = ruota a sinistra. Lo scrive DCS dal Suspension.lua, negativo quando si gira a destra [z_rullaggio, 29/12/2026].
 - 38 porte destre (`CanopyDoor_R_front_open`, `CanopyDoor_R_rear_open`): 0 chiuse, 0.9 = 80 gradi [STIMA], fermo da 0.9 a 1. Stesso argomento nell'EDM
   dell'abitacolo, dove le chiusure `Canopy_lock_*R` seguono la porta. Vetro, telaio e aste hanno il 114; animati sono i vuoti.
 - `external_model_canopy_arg = 38` e il gauge `CANOPY` sono in `mainpanel_init.lua`; 2, 38, 120 e 123 in `net_animation`.

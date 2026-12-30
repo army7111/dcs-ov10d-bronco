@@ -2,6 +2,14 @@
 
 Riassunto; dalla 0.3.2 il testo completo è nella pagina di ogni [release](https://github.com/army7111/dcs-ov10d-bronco/releases). / Summary; from 0.3.2 on, the full text is on each release page.
 
+## 0.3.3 — 30/12/2026
+
+- Il ruotino si gira dalla parte in cui sterza l'aereo; prima era disegnato al contrario. / *The nose wheel turns the same way as the aircraft; it was drawn reversed.*
+- GPU-2/A da 20 mm: tolta la fiamma fissa a cannone fermo. / *20 mm GPU-2/A: no more permanent flame when the gun is not firing.*
+- Le porte dell'abitacolo si riaprono col mouse anche dopo averle chiuse. / *The cockpit doors can be opened with the mouse again after closing them.*
+- Le manopole si fermano a fine corsa, per esempio i mil e la luminosità del collimatore. / *Knobs stop at the end of their travel, such as the gunsight mils and brightness.*
+- Radio con SRS 2.5: non risultano più spente. / *Radios with SRS 2.5: no longer shown as off.*
+
 ## 0.3.2 — 29/12/2026
 
 - **Nuova licenza per tutto il progetto: [CC BY-NC-SA 4.0](LICENSE.md).** La mod si può usare, modificare e ripubblicare gratis, ma non vendere. / ***New licence for the whole project: [CC BY-NC-SA 4.0](LICENSE.md).** The mod may be used, changed and republished for free, but not sold.*

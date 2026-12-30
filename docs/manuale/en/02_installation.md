@@ -168,5 +168,5 @@ To remove the mod, just delete the folder. The controls you assigned stay in the
 
 ## Sources
 
-- Axis names, travel zones, options: the mod’s input files and flight model, version 0.3.2.
+- Axis names, travel zones, options: the mod’s input files and flight model, version 0.3.3.
 - Condition lever positions: NAVAIR 01-OV10D-1, section 1.

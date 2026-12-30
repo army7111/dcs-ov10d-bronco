@@ -169,6 +169,8 @@ def add(kind, name, at, arg, parent=None):
         material(kind)
     made = []
     for k in range(N):
+        if kind == "m197" and len(SHOTS) <= k < N - 1:      # senza un suo intervallo la forma resterebbe sempre accesa (0.3.2)
+            continue
         V, F, UV = [], [], []
         for c, u, v, (a, b, d, e) in quads(kind, k):
             for sg in (1, -1):                      # due facce opposte invece di TWO_SIDED: Opacity Fresnel guarda il verso della normale (fire.py)
@@ -192,6 +194,7 @@ def add(kind, name, at, arg, parent=None):
         if k == N - 1:                              # l'ultima forma c'e' ancora con l'argomento a 1, se mai DCS lo tenesse fisso li'
             keys[.98 if kind == "m197" else round(BANDS[k] + .5, 2)] = True
             keys.pop(round(BANDS[N] + .5, 2), None)
+        assert any(keys.values()), n + ": nessun intervallo, in DCS si vedrebbe sempre"
         for a, on in sorted(keys.items()):
             o.VISIBLE = on
             o.keyframe_insert("VISIBLE", frame=round((a + 1) * 100))

@@ -52,7 +52,7 @@ local function wheel(t)
 		arg_amortizer                        = t.arg_amortizer,       -- 0 esteso, 1 corsa intera; gear.py
 		arg_wheel_rotation                   = t.arg_rotation,
 		arg_wheel_damage                     = t.arg_damage,          -- gomma a terra (tabella Damage, damage.py): 134 naso, 136 sinistra, 135 destra, come C-101, F-5E, AV-8B
-		arg_wheel_yaw                        = t.arg_yaw or -1,       -- solo il ruotino (NoseSteer in gear.py); verso DA PROVARE IN DCS
+		arg_wheel_yaw                        = t.arg_yaw or -1,       -- solo il ruotino (NoseSteer in gear.py): DCS scrive negativo quando si gira a destra
 	}
 	return w
 end

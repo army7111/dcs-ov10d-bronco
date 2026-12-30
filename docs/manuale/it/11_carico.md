@@ -150,4 +150,4 @@ Con la partenza a freddo trovi le porte già aperte. L’avviamento automatico l
 - Trasporto di truppe: NAVAIR 01-60GCB-1, per l’OV-10A, pagina 1-4.
 - FLIR nel portellone: NAVAIR 01-OV10D-1, pagine 1-25, 1-27 e 8-7.
 - Lancio dei paracadutisti: NWP 55-6-OV10A/D del 1992, pagine da 10-95 a 10-100.
-- Tempi, limiti di velocità delle porte e capienza: codice della mod 0.3.2. Peso dei soldati: prova in DCS e editor di missione.
+- Tempi, limiti di velocità delle porte e capienza: codice della mod 0.3.3. Peso dei soldati: prova in DCS e editor di missione.

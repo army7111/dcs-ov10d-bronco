@@ -1,0 +1,76 @@
+{
+ "nome": "v_correzioni",
+ "descr": "Correzioni dopo la 0.3.2: GPU-2/A senza vampa a cannone fermo, ruotino disegnato dal lato della virata. Le porte si provano a mano col mouse",
+ "facoltativo": true,
+ "partenza": "terra",
+ "carburante_kg": 600,
+ "limite_s": 90,
+ "carichi": {
+  "2": "{OV10_GPU2A}"
+ },
+ "passi": [
+  {
+   "fase": "fermo",
+   "durata": 8,
+   "pilota": "fermo",
+   "foto": [
+    "gondola_sx*2",
+    "tre_quarti_sx"
+   ]
+  },
+  {
+   "fase": "parte",
+   "durata": 14,
+   "pilota": "rulla",
+   "gs": 8,
+   "comandi": [
+    "COND_TOL"
+   ]
+  },
+  {
+   "fase": "destra",
+   "durata": 9,
+   "pilota": "rulla",
+   "gs": 8,
+   "pedali": 1,
+   "foto": [
+    "davanti*3"
+   ]
+  },
+  {
+   "fase": "sinistra",
+   "durata": 9,
+   "pilota": "rulla",
+   "gs": 8,
+   "pedali": -1,
+   "foto": [
+    "davanti*3"
+   ]
+  },
+  {
+   "fase": "ferma",
+   "durata": 6,
+   "pilota": "fermo"
+  }
+ ],
+ "attese": [
+  {
+   "fase": "destra",
+   "campo": "imbardata_gs",
+   "stat": "media",
+   "salta_s": 3,
+   "min": 10,
+   "max": 85,
+   "fonte": "z_rullaggio 29/12/2026: DCS scrive negativo quando si gira a destra"
+  },
+  {
+   "fase": "sinistra",
+   "campo": "imbardata_gs",
+   "stat": "media",
+   "salta_s": 3,
+   "min": -85,
+   "max": -10,
+   "fonte": "z_rullaggio 29/12/2026: DCS scrive negativo quando si gira a destra"
+  }
+ ]
+}

@@ -13,7 +13,7 @@ controvento stanno dietro il montante, su una manovella imperniata fra i bracci 
 l'ammortizzatore, rigido, ripieghi cosi' il braccio e' una DEDUZIONE: con i perni di fig. 4-16 porta la ruota dove la disegna la fig. 1-1 (s 6.17).
 Lo stelo cromato sta in alto, la canna sul braccio [NATOPS fig. 1-24 J].
 Anteriore: gamba quasi verticale, biscottino davanti, forcella incernierata al biscottino.
-Sterzo: 55 gradi per lato [NATOPS 1-33], argomento 2, +1 = ruota a destra come i timoni: collare, biscottino, forcella e ruota girano attorno all'asse della gamba.
+Sterzo: 55 gradi per lato [NATOPS 1-33], argomento 2, +1 = ruota a sinistra: lo scrive DCS, negativo quando si gira a destra [z_rullaggio, 29/12/2026]: collare, biscottino, forcella e ruota girano attorno all'asse della gamba.
 STIME: diametri dei tubi, posizione dei perni dentro la cellula, controvento anteriore telescopico, tempi del ripiegamento, misure prese a occhio dalle foto (+-1-3 cm).
 
 Pose: rotazioni a zero = carrello giu', ammortizzatore esteso. Argomenti DCS: gambe 0/5/3, ammortizzatori 1/6/4, ruote 101/102/103, sterzo 2.
@@ -939,7 +939,7 @@ def nose_gear(X, fus, M):
         bpy.context.scene.collection.objects.link(e)
     sax.matrix_world = fr
     steer.parent = sax
-    X.animate(steer, 2, "NoseSteer", {-1: STEER_DEG, -.5: STEER_DEG / 2, 0: 0, .5: -STEER_DEG / 2, 1: -STEER_DEG}, axis=2)
+    X.animate(steer, 2, "NoseSteer", {-1: -STEER_DEG, -.5: -STEER_DEG / 2, 0: 0, .5: STEER_DEG / 2, 1: STEER_DEG}, axis=2)
     bpy.context.view_layer.update()
     for c in (collar, to):
         c.parent = steer
